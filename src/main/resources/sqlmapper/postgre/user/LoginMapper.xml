@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.user.mapper.LoginMapper">
+
+    <!-- 로그인  -->
+<!--    <select id="login" parameterType="userInfo" resultType="userInfo">-->
+<!--        /* 일반로그인 loginServiceDao.actionLogin */-->
+<!--        SELECT-->
+<!--        USR_ID		as usrSn-->
+<!--        , USR_NM		as usrNm-->
+<!--        , USR_PWD		as user_pwd-->
+<!--        , AUTH_SN		as authSn-->
+<!--        , MNG_FCLTY_CD	as mngFcltyCd-->
+<!--        , TEL			as tel-->
+<!--        , HP			as hp-->
+<!--        , EMAIL			as eMail-->
+<!--        , LOGIN_TRY_CO  as loginTryCo-->
+<!--        , LOGIN_IP		as loginIp-->
+<!--        FROM-->
+<!--        usr_info-->
+<!--        WHERE-->
+<!--        1=1-->
+<!--        AND USR_ID = #{usrIn}-->
+<!--        <if test="user_pwd != null and user_pwd != ''.toString()">-->
+<!--            AND USR_PWD = #{user_pwd}-->
+<!--        </if>-->
+<!--    </select>-->
+
+<!--    &lt;!&ndash; ID로 회원 정보 조회 &ndash;&gt;-->
+<!--    <select id="getUsrById" parameterType="userInfo" resultType="userInfo">-->
+<!--        /* ID, 지자체코드로 회원 정보 조회 : LoginMapper.getUsrById */-->
+<!--        select-->
+<!--        usr_id as user_id-->
+<!--        , usr_nm as usrNm-->
+<!--        , mng_fclty_cd as mngFcltyCd-->
+<!--        from usr_info-->
+<!--        where 1=1-->
+<!--        and usr_id = #{user_id}-->
+<!--    </select>-->
+
+<!--    <select id="getsalt_key" parameterType="userInfo" resultType="string">-->
+<!--        select-->
+<!--        salt_key-->
+<!--        from-->
+<!--        usr_info-->
+<!--        where 1=1-->
+<!--        and usr_id = #{user_id}-->
+<!--    </select>-->
+
+<!--    &lt;!&ndash; ID, PWD로 회원 정보 조회 &ndash;&gt;-->
+<!--    <select id="getUsrByIdAndPw" parameterType="userInfo" resultType="userInfo">-->
+<!--        /* ID, PWD, 지자체코드로 회원 정보 조회 : LoginMapper.getUsrByIdAndPw */-->
+<!--        select-->
+<!--        usr_id as user_id-->
+<!--        , usr_pwd as user_pwd-->
+<!--        , mng_fclty_cd as mngFcltyCd-->
+<!--        , t2.auth_cd  as auth_cd-->
+<!--        , usr_nm as usrNm-->
+<!--        from usr_info t1,auth_info t2-->
+<!--        where 1=1-->
+<!--        and t1.auth_cd = t2.auth_cd-->
+<!--        and t1.usr_id = #{user_id}-->
+<!--        and t1.usr_pwd = #{user_pwd}-->
+<!--    </select>-->
+    <select id="getUsers" resultType="userInfo" >
+        SELECT user_id, user_name, auth_cd, tel, hp, email, last_try_dtm, login_dtm, login_ip, regt_id, regt_dt, updt_id, updt_dt
+        FROM user_info;
+    </select>
+    <select id="getUser" parameterType="string" resultType="userInfo" >
+        SELECT *
+        FROM user_info where user_id=#{id};
+    </select>
+
+    <!-- 사용자 정보 저장 -->
+    <insert id="saveUserInfo" parameterType="userInfo" >
+        /* 사용자 정보 저장 GetUserInfoMapper.saveUserInfo */
+        with upsert as(
+            update user_info
+            set user_name =#{user_name}
+            <if test="user_pwd!=null and user_pwd!=''">
+                , user_pwd=#{user_pwd}
+            </if>
+            <if test="salt_key!=null and salt_key!=''">
+                , salt_key=#{salt_key}
+            </if>
+            , last_try_dtm=#{last_try_dtm}
+            , login_dtm=#{login_dtm}
+            , auth_cd=#{auth_cd}
+            where user_id=#{user_id}
+            RETURNING *
+        )
+        insert into user_info(user_id,user_pwd,user_name,salt_key, last_try_dtm, login_dtm, regt_id, auth_cd)
+        select #{user_id}, #{user_pwd}, #{user_name}, #{salt_key}, #{last_try_dtm}, #{login_dtm}, #{regt_id}, #{auth_cd}
+        where not exists(select * from upsert)
+    </insert>
+</mapper >
