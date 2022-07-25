@@ -18,7 +18,7 @@ public class ResponseMessage {
 	 */
 	public static final String USER_NOT_EXIST = "사용자가 존재하지 않습니다.";
 	public static final String UNAUTHORIZED = "잘못된 토큰입니다.";//403
-	public static final String EXPIRED_TOKEN = "완료됱 토큰입니다.";//410
+	public static final String EXPIRED_TOKEN = "완료된 토큰입니다.";//410
 	public static final String USER_DISABLED = "사용할 수 없는 사용자입니다.";
 	public static final String PASSWORD_NOT_CORRECT = "비밀번호가 일치하지 않습니다.";
 	public static final String LOGIN_TRY_COUNT_LIMIT = "로그인 시도 횟수를 초과했습니다.";

@@ -1,9 +1,11 @@
 package kr.co.mindone.intelligent.common.config.filter;
 
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.security.SignatureException;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
+import kr.co.mindone.intelligent.exception.exception.JWTExpireException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -36,7 +38,7 @@ public class AuthorizationFilter implements Filter {
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws ServletException, IOException {
 		HttpServletRequest req = (HttpServletRequest) request;
-		log.debug("doFilter start : "+req.getHeader(AUTHORIZATION));
+		log.debug("doFilter start AUTHORIZATION : "+req.getHeader(AUTHORIZATION));
 		log.info("doFilter start : "+req.getServletPath());
 		log.debug("doFilter start : "+req.getContentType());
 //			chain.doFilter(request, response);
@@ -48,13 +50,16 @@ public class AuthorizationFilter implements Filter {
 			chain.doFilter(request, response);
 			return;
 		}
-		String token = req.getHeader(AUTHORIZATION);
-		try {
+		try{
+			String token = req.getHeader(AUTHORIZATION);
 			secret.parseJwtToken(token);
 			chain.doFilter(request, response);
 		} catch (SignatureException e) {
 			log.error("SignatureException : " +e.getMessage());
 			resolver.resolveException(req, (HttpServletResponse) response, null, new JwtException(ResponseMessage.UNAUTHORIZED));
+		} catch (ExpiredJwtException ej){
+			log.error("ExpiredJwtException : " +ej.getMessage());
+			resolver.resolveException(req, (HttpServletResponse) response, null, new JWTExpireException(ej.getMessage() + "\n"+ResponseMessage.EXPIRED_TOKEN));
 		}
 		log.debug("doFilter done");
 	}

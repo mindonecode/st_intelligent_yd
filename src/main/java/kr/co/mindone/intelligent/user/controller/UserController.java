@@ -3,7 +3,6 @@ package kr.co.mindone.intelligent.user.controller;
 import com.google.gson.Gson;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
@@ -13,11 +12,14 @@ import kr.co.mindone.intelligent.user.service.LoginService;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.*;
 
 import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.sql.SQLException;
 import java.util.HashMap;
+
+import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 
 @RestController
 @Slf4j
@@ -91,7 +93,7 @@ public class UserController {
     public @ResponseBody ResponseObject register(@RequestBody UserInfo userInfo) throws SQLException, NullPointerException, PasswordIncorrectException, AlreadyUserException {
         int insertCnt = loginService.saveUserInfo(userInfo);
         log.debug("register : "+insertCnt);
-        if(insertCnt<0){
+        if(insertCnt>0){
             userInfo.user_pwd = null;
             userInfo.salt_key = null;
             String userJson = new Gson().toJson(userInfo);
@@ -119,6 +121,19 @@ public class UserController {
         responseObject.setCode(200);
         responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
         responseObject.setData("update complete");
+        return responseObject;
+    }
+    @GetMapping("refreshToken")
+    public @ResponseBody ResponseObject refreshToken(@RequestHeader HttpHeaders req) {
+        String token = req.get(AUTHORIZATION).get(0);
+        log.debug("refreshToken : " +token);
+        token = loginService.refreshToken(token);
+        ResponseObject responseObject = new ResponseObject();
+        responseObject.setCode(200);
+        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
+        HashMap<String, String> map = new HashMap<>();
+        map.put("token", token);
+        responseObject.setData(map);
         return responseObject;
     }
 }

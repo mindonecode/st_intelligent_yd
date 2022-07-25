@@ -1,7 +1,10 @@
 package kr.co.mindone.intelligent.exception.exception;
 
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
+@ResponseStatus(HttpStatus.BAD_REQUEST)
 public class AlreadyUserException extends Exception {
 	private final String id;
 

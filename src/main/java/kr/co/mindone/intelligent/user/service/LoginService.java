@@ -72,4 +72,8 @@ public class LoginService {
             throw new UserPrincipalNotFoundException(userInfo.user_id);
         }
 	}
+
+    public String refreshToken(String token) {
+        return jwtSecret.refreshToken(token);
+    }
 }

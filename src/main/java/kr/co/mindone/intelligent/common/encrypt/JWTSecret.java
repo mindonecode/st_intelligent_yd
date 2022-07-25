@@ -11,6 +11,7 @@ import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
+import java.util.Base64;
 import java.util.Date;
 @Slf4j
 @Component
@@ -42,7 +43,7 @@ public class JWTSecret {
                 .setHeaderParam(Header.TYPE, Header.JWT_TYPE) // (1)
                 .setIssuer("") // (2)
                 .setIssuedAt(now) // (3)
-                .setExpiration(new Date(now.getTime() + Duration.ofMinutes(30).toMillis())) // (4)
+                .setExpiration(new Date(now.getTime() + Duration.ofMinutes(24*60).toMillis())) // (4)
                 .claim("user_id", userInfo.user_id) // (5)
                 .claim("auth_cd", userInfo.auth_cd)
                 .signWith(privateKey, SignatureAlgorithm.RS256) // (6)
@@ -52,20 +53,13 @@ public class JWTSecret {
     //'Bearer'을 제외한 문자열만 반환해주도록 처리해줍니다.
     //시크릿 키를 넣어주어 토큰을 해석할 수 있습니다.
     //해석할 토큰을 문자열(String) 형태로 넣어줍니다.
-    public void parseJwtToken(String authorizationHeader) throws JwtException{
+    public void parseJwtToken(String authorizationHeader){
         validationAuthorizationHeader(authorizationHeader); // (1)
         String token = extractToken(authorizationHeader); // (2)
-//        log.info("token : "+token);
-        String[] tokens = token.split("\\.");
-//        log.info("token : "+tokens[0]);
-//        log.info("token : "+tokens[1]);
-//        log.info("token : "+ new String(Base64.getUrlDecoder().decode(tokens[0])));
-//        log.info("token : "+new String(Base64.getUrlDecoder().decode(tokens[1])));
-//        log.info("token : "+new String(Base64.getUrlDecoder().decode(tokens[2])));
         Jwt jwt = Jwts.parserBuilder()
-            .setSigningKey(publicKey) // (3)
-                .build().
-                parse(token);
+                .setSigningKey(publicKey) // (3)
+                .build()
+                .parse(token);
         log.debug("isSign : "+new Gson().toJson(jwt.getBody()));
     }
 
@@ -78,5 +72,12 @@ public class JWTSecret {
 
     private String extractToken(String authorizationHeader) {
         return authorizationHeader.substring("Bearer ".length());
+    }
+
+    public String refreshToken(String token){
+        parseJwtToken(token);
+        String[] tokens = token.split("\\.");
+        UserInfo userInfo = new Gson().fromJson(new String(Base64.getUrlDecoder().decode(tokens[1])), UserInfo.class);
+        return makeJwtToken(userInfo);
     }
 }

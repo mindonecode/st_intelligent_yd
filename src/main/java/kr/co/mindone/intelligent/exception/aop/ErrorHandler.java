@@ -1,10 +1,8 @@
 package kr.co.mindone.intelligent.exception.aop;
 
-import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
-import kr.co.mindone.intelligent.exception.exception.AlreadyUserException;
-import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
+import kr.co.mindone.intelligent.exception.exception.JWTExpireException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -35,14 +33,6 @@ public class ErrorHandler {
         e.printStackTrace();
         return e.getMessage();
     }
-    @ExceptionHandler(PasswordIncorrectException.class)
-    @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    public String passwordException(final PasswordIncorrectException e, HttpServletRequest request) {
-//        setErrHist(e.getMessage(), request);
-        log.error(e.getMessage());
-        e.printStackTrace();
-        return e.getMessage();
-    }
     @ExceptionHandler(SQLException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     public String sqlException(final SQLException e, HttpServletRequest request) {
@@ -51,9 +41,9 @@ public class ErrorHandler {
         e.printStackTrace();
         return e.getMessage();
     }
-    @ExceptionHandler(ExpiredJwtException.class)
+    @ExceptionHandler(JWTExpireException.class)
     @ResponseStatus(HttpStatus.GONE)
-    public String expiredJwtException(final ExpiredJwtException e, HttpServletRequest request) {
+    public String expiredJwtException(final JWTExpireException e, HttpServletRequest request) {//filter에서는 여기서 동작.
 //        setErrHist(e.getMessage(), request);
         log.error(e.getMessage());
         e.printStackTrace();
@@ -67,13 +57,5 @@ public class ErrorHandler {
         log.error(e.getMessage());
         e.printStackTrace();
         return ResponseMessage.USER_NOT_EXIST+" "+e.getName();
-    }
-    @ExceptionHandler(AlreadyUserException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public String AlreadyUserHadException(final AlreadyUserException e, HttpServletRequest request) {
-//        setErrHist(e.getMessage(), request);
-        log.error(e.getMessage());
-        e.printStackTrace();
-        return e.getMessage();
     }
 }
