@@ -19,11 +19,11 @@ public class EncryptUtil {
         String result = null;
         try {
             MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-
+            byte[] digit = Base64.getUrlDecoder().decode(salt);
             // 초기화
             messageDigest.reset();
             // 비밀번호 입력
-            messageDigest.update(salt.getBytes());
+            messageDigest.update(digit);
             byte[] stringBytes = messageDigest.digest(password.getBytes());
 
             StringBuilder sb = new StringBuilder();
@@ -52,6 +52,5 @@ public class EncryptUtil {
             log.error("No Such Algorithm!");
         }
         return result;
-
     }
 }

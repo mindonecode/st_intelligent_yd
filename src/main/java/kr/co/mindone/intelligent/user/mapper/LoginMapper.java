@@ -11,4 +11,8 @@ public interface LoginMapper {
 
     UserInfo getUser(String id);
     int saveUserInfo(UserInfo userInfo);
+
+    int login(UserInfo loginUser);
+
+    int tryLogin(UserInfo loginUser);
 }

@@ -60,7 +60,10 @@ public class LoginService {
 	public String login(UserInfo userInfo) throws Exception{
         UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
         if(loginUser !=null){
-            if(loginUser.user_pwd.equals(EncryptUtil.encryptSHA256(userInfo.user_pwd, loginUser.salt_key))){
+            loginMapper.tryLogin(loginUser);
+            String wrotePwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, loginUser.salt_key);
+            if(loginUser.user_pwd.equals(wrotePwd)){
+                loginMapper.login(loginUser);
                 return jwtSecret.makeJwtToken(loginUser);
             }else{
                 throw new PasswordIncorrectException();

@@ -83,14 +83,26 @@
             <if test="salt_key!=null and salt_key!=''">
                 , salt_key=#{salt_key}
             </if>
-            , last_try_dtm=#{last_try_dtm}
-            , login_dtm=#{login_dtm}
-            , auth_cd=#{auth_cd}
+<!--            , last_try_dtm=#{last_try_dtm}-->
+<!--            , login_dtm=#{login_dtm}-->
+                , auth_cd=#{auth_cd}
             where user_id=#{user_id}
             RETURNING *
         )
-        insert into user_info(user_id,user_pwd,user_name,salt_key, last_try_dtm, login_dtm, regt_id, auth_cd)
+        insert into user_info(user_id, user_pwd, user_name, salt_key, last_try_dtm, login_dtm, regt_id, auth_cd)
         select #{user_id}, #{user_pwd}, #{user_name}, #{salt_key}, #{last_try_dtm}, #{login_dtm}, #{regt_id}, #{auth_cd}
         where not exists(select * from upsert)
+    </insert>
+    <insert id="login" parameterType="userInfo" >
+        update user_info
+        set
+        login_dtm = now()
+        where user_id=#{user_id}
+    </insert>
+    <insert id="tryLogin" parameterType="userInfo" >
+        update user_info
+        set
+        last_try_dtm = now()
+        where user_id=#{user_id}
     </insert>
 </mapper >

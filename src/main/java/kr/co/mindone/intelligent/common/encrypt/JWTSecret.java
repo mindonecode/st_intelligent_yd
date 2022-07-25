@@ -43,8 +43,8 @@ public class JWTSecret {
                 .setIssuer("") // (2)
                 .setIssuedAt(now) // (3)
                 .setExpiration(new Date(now.getTime() + Duration.ofMinutes(30).toMillis())) // (4)
-                .claim("id", userInfo.user_id) // (5)
-                .claim("pwd", userInfo.user_pwd)
+                .claim("user_id", userInfo.user_id) // (5)
+                .claim("auth_cd", userInfo.auth_cd)
                 .signWith(privateKey, SignatureAlgorithm.RS256) // (6)
                 .compact();
     }
