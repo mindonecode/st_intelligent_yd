@@ -20,6 +20,7 @@
         <typeAlias alias="map" type="java.util.Map" />
         <typeAlias alias="userInfo" type="kr.co.mindone.intelligent.user.vo.UserInfo" />
         <typeAlias alias="AuthInfo" type="kr.co.mindone.intelligent.user.vo.AuthInfo" />
+        <typeAlias alias="LoginHist" type="kr.co.mindone.intelligent.user.vo.LoginHist" />
 
 <!--        <typeAlias alias="moMap" type="kr.co.mo.wam.common.util.MoMap" />-->
 <!--        <typeAlias alias="usrVo" type="kr.co.mo.wam.system.vo.UsrVO" />-->

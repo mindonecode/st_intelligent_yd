@@ -93,11 +93,23 @@
         select #{user_id}, #{user_pwd}, #{user_name}, #{salt_key}, #{last_try_dtm}, #{login_dtm}, #{regt_id}, #{auth_cd}
         where not exists(select * from upsert)
     </insert>
+
+
     <insert id="login" parameterType="userInfo" >
         update user_info
         set
         login_dtm = now()
         where user_id=#{user_id}
+    </insert>
+    <insert id="logoutHist" parameterType="userInfo" >
+        UPDATE login_hist
+        SET logout_dt=now()
+        WHERE user_id=#{user_id} and logout_dt is null;
+    </insert>
+    <insert id="loginHist" parameterType="LoginHist" >
+        INSERT INTO login_hist(
+        user_id, login_dt, login_ip)
+        VALUES (#{user_id}, now(), #{login_ip});
     </insert>
     <insert id="tryLogin" parameterType="userInfo" >
         update user_info

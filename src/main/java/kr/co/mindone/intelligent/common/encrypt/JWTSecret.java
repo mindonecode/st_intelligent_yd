@@ -16,7 +16,7 @@ import java.util.Date;
 @Slf4j
 @Component
 public class JWTSecret {
-
+    private static final int MINUTES = 24*60;
     KeyPair keyPair;
     Key publicKey;
     Key privateKey;
@@ -31,6 +31,13 @@ public class JWTSecret {
         }
     }
 
+    /**
+     * 토큰을 생성하는 함수
+     * @param userInfo
+     * jwt 에 포함될 데이터 id 및 auth 코드 값을 입력 할 userInfo
+     * @return
+     * 생성된 토큰.
+     */
     public String makeJwtToken(UserInfo userInfo) {
         Date now = new Date();
         //헤더의 타입(type)을 지정할 수 있습니다. jwt를 사용하기 때문에 Header.JWT_TYPE로 사용해줍니다.
@@ -43,16 +50,20 @@ public class JWTSecret {
                 .setHeaderParam(Header.TYPE, Header.JWT_TYPE) // (1)
                 .setIssuer("") // (2)
                 .setIssuedAt(now) // (3)
-                .setExpiration(new Date(now.getTime() + Duration.ofMinutes(24*60).toMillis())) // (4)
+                .setExpiration(new Date(now.getTime() + Duration.ofMinutes(MINUTES).toMillis())) // (4)
                 .claim("user_id", userInfo.user_id) // (5)
                 .claim("auth_cd", userInfo.auth_cd)
                 .signWith(privateKey, SignatureAlgorithm.RS256) // (6)
                 .compact();
     }
-    //헤더가 'Bearer'로 시작하는지 검사합니다.
-    //'Bearer'을 제외한 문자열만 반환해주도록 처리해줍니다.
-    //시크릿 키를 넣어주어 토큰을 해석할 수 있습니다.
-    //해석할 토큰을 문자열(String) 형태로 넣어줍니다.
+
+    /**
+     * 토큰을 서명값이 정상인지 확인해주는 함수.
+     * @param authorizationHeader
+     * authorization 받아서 그대로 전달된 값
+     * @throws JwtException
+     * 파싱 중 오류가 발생시 error handle 로 전달.
+     */
     public void parseJwtToken(String authorizationHeader){
         validationAuthorizationHeader(authorizationHeader); // (1)
         String token = extractToken(authorizationHeader); // (2)
@@ -74,10 +85,28 @@ public class JWTSecret {
         return authorizationHeader.substring("Bearer ".length());
     }
 
+    /**
+     * 토큰이 만료되기 전에 초기화 시켜주는 작업.
+     * @param token
+     * 기존 토큰
+     * @return
+     * 초기화되어 새로운 토큰으로 발급.
+     */
     public String refreshToken(String token){
         parseJwtToken(token);
         String[] tokens = token.split("\\.");
         UserInfo userInfo = new Gson().fromJson(new String(Base64.getUrlDecoder().decode(tokens[1])), UserInfo.class);
         return makeJwtToken(userInfo);
+    }
+
+    /**
+     * 토큰에 해당하는 유저 정보 가지고 오는 함수
+     * @param token
+     * @return
+     * 유저의 auth_cd, user_id 를 반환.
+     */
+    public UserInfo getUserInfoFromToken(String token){
+        String[] tokens = token.split("\\.");
+        return new Gson().fromJson(new String(Base64.getUrlDecoder().decode(tokens[1])), UserInfo.class);
     }
 }

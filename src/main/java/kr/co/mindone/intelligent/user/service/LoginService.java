@@ -2,16 +2,19 @@ package kr.co.mindone.intelligent.user.service;
 
 import kr.co.mindone.intelligent.common.encrypt.EncryptUtil;
 import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
+import kr.co.mindone.intelligent.common.util.NetworkUtil;
 import kr.co.mindone.intelligent.exception.exception.AlreadyUserException;
 import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
 import kr.co.mindone.intelligent.user.mapper.AuthMapper;
 import kr.co.mindone.intelligent.user.mapper.LoginMapper;
 import kr.co.mindone.intelligent.user.vo.AuthInfo;
+import kr.co.mindone.intelligent.user.vo.LoginHist;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import javax.servlet.http.HttpServletRequest;
 import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.util.List;
 import java.util.Objects;
@@ -57,13 +60,18 @@ public class LoginService {
             throw new UserPrincipalNotFoundException(userInfo.user_id);
         }
 	}
-	public String login(UserInfo userInfo) throws Exception{
+	public String login(HttpServletRequest req, UserInfo userInfo) throws Exception{
         UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
         if(loginUser !=null){
             loginMapper.tryLogin(loginUser);
             String wrotePwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, loginUser.salt_key);
             if(loginUser.user_pwd.equals(wrotePwd)){
                 loginMapper.login(loginUser);
+                LoginHist loginHist = new LoginHist();
+                loginHist.user_id=loginUser.user_id;
+                loginHist.login_ip = NetworkUtil.getIp(req);
+                log.debug("login_ip : "+loginHist.login_ip);
+                loginMapper.loginHist(loginHist);
                 return jwtSecret.makeJwtToken(loginUser);
             }else{
                 throw new PasswordIncorrectException();
@@ -72,6 +80,13 @@ public class LoginService {
             throw new UserPrincipalNotFoundException(userInfo.user_id);
         }
 	}
+
+    public int logout(String token){
+        UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+        LoginHist loginHist = new LoginHist();
+        loginHist.user_id = userInfo.user_id;
+        return loginMapper.logoutHist(loginHist);
+    }
 
     public String refreshToken(String token) {
         return jwtSecret.refreshToken(token);

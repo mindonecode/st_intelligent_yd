@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.user.mapper;
 
+import kr.co.mindone.intelligent.user.vo.LoginHist;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -13,6 +14,8 @@ public interface LoginMapper {
     int saveUserInfo(UserInfo userInfo);
 
     int login(UserInfo loginUser);
+    int loginHist(LoginHist loginHist);
+    int logoutHist(LoginHist loginHist);
 
     int tryLogin(UserInfo loginUser);
 }

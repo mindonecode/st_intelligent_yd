@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.sql.SQLException;
 import java.util.HashMap;
@@ -28,6 +29,9 @@ import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 public class UserController {
     @Autowired
     LoginService loginService;
+
+    @Autowired
+    private HttpServletRequest req;
 
     @ApiOperation(
             value = "hello, checker",
@@ -49,7 +53,7 @@ public class UserController {
     @ApiResponse(responseCode = "200", description = "로그인 완료시 jwt 토큰 발행.")
     @PostMapping("login")
     public ResponseObject login(@RequestBody UserInfo userInfo) throws Exception {
-        String token = loginService.login(userInfo);
+        String token = loginService.login(req, userInfo);
         ResponseObject responseObject = new ResponseObject();
         responseObject.setCode(200);
         responseObject.setMessage(ResponseMessage.LOGIN_SUCCESS);
@@ -134,6 +138,17 @@ public class UserController {
         HashMap<String, String> map = new HashMap<>();
         map.put("token", token);
         responseObject.setData(map);
+        return responseObject;
+    }
+
+    @GetMapping("logout")
+    public @ResponseBody ResponseObject logout(@RequestHeader HttpHeaders req) {
+        String token = req.get(AUTHORIZATION).get(0);
+        loginService.logout(token);
+        ResponseObject responseObject = new ResponseObject();
+        responseObject.setCode(200);
+        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
+        responseObject.setData(ResponseMessage.LOGOUT_SUCCESS);
         return responseObject;
     }
 }
