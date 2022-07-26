@@ -23,6 +23,7 @@
         <typeAlias alias="AuthMenu" type="kr.co.mindone.intelligent.user.vo.AuthMenuInfo" />
         <typeAlias alias="LoginHist" type="kr.co.mindone.intelligent.user.vo.LoginHist" />
         <typeAlias alias="ErrorHist" type="kr.co.mindone.intelligent.exception.vo.ErrorHIst" />
+        <typeAlias alias="PreBlowVol" type="kr.co.mindone.intelligent.prediction.vo.PreBlowVol" />
 
 <!--        <typeAlias alias="moMap" type="kr.co.mo.wam.common.util.MoMap" />-->
 <!--        <typeAlias alias="usrVo" type="kr.co.mo.wam.system.vo.UsrVO" />-->
