@@ -87,11 +87,13 @@
         </appender>
 
         <logger name="kr.co.mindone.intelligent" additivity="false">
-            <appender-ref ref="CONSOLE"/>
+<!--            <appender-ref ref="FILE"/>-->
+<!--            <appender-ref ref="CONSOLE"/>-->
+<!--            <appender-ref ref="ERR_FILE"/>-->
         </logger>
         <root>
-            <!--            <appender-ref ref="CONSOLE"/>-->
             <appender-ref ref="FILE"/>
+            <appender-ref ref="CONSOLE"/>
             <appender-ref ref="ERR_FILE"/>
         </root>
 

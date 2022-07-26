@@ -21,7 +21,7 @@ import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 
 @Component
 @Slf4j
-public class AuthorizationFilter implements Filter {
+public class AuthenticationFilter implements Filter {
 	@Autowired
 	JWTSecret secret;
 
@@ -60,6 +60,9 @@ public class AuthorizationFilter implements Filter {
 		} catch (ExpiredJwtException ej){
 			log.error("ExpiredJwtException : " +ej.getMessage());
 			resolver.resolveException(req, (HttpServletResponse) response, null, new JWTExpireException(ej.getMessage() + "\n"+ResponseMessage.EXPIRED_TOKEN));
+		} catch (JwtException je){
+			log.error("JwtException : " +je.getMessage());
+			resolver.resolveException(req, (HttpServletResponse) response, null, new JwtException(je.getMessage() + "\n"+ResponseMessage.UNAUTHORIZED));
 		}
 		log.debug("doFilter done");
 	}

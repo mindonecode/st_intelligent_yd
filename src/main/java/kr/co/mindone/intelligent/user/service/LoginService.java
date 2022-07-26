@@ -44,7 +44,7 @@ public class LoginService {
                 throw new AlreadyUserException(userInfo.user_id);
             }
         }else{
-            throw new PasswordIncorrectException();
+            throw new PasswordIncorrectException(userInfo.user_id);
         }
         log.debug("saveUserInfo");
         return loginMapper.saveUserInfo(userInfo);
@@ -74,7 +74,7 @@ public class LoginService {
                 loginMapper.loginHist(loginHist);
                 return jwtSecret.makeJwtToken(loginUser);
             }else{
-                throw new PasswordIncorrectException();
+                throw new PasswordIncorrectException(userInfo.user_id);
             }
         }else {
             throw new UserPrincipalNotFoundException(userInfo.user_id);

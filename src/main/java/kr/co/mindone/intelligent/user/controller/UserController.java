@@ -1,6 +1,7 @@
 package kr.co.mindone.intelligent.user.controller;
 
 import com.google.gson.Gson;
+import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -19,13 +20,14 @@ import javax.servlet.http.HttpServletRequest;
 import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.sql.SQLException;
 import java.util.HashMap;
+import java.util.List;
 
 import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 
 @RestController
 @Slf4j
 @RequestMapping("user")
-@Api( tags = "user")
+@Api( tags = "User")
 public class UserController {
     @Autowired
     LoginService loginService;
@@ -94,7 +96,7 @@ public class UserController {
             notes = "관리자가 유저 정보를 직접 입력해서 넣을때 사용하는 API로 유저에 대한 기본 정보는 꼭 입력해야 한다."
     )
     @PostMapping("register")
-    public @ResponseBody ResponseObject register(@RequestBody UserInfo userInfo) throws SQLException, NullPointerException, PasswordIncorrectException, AlreadyUserException {
+    public ResponseObject register(@RequestBody UserInfo userInfo) throws SQLException, NullPointerException, PasswordIncorrectException, AlreadyUserException {
         int insertCnt = loginService.saveUserInfo(userInfo);
         log.debug("register : "+insertCnt);
         if(insertCnt>0){
@@ -129,26 +131,36 @@ public class UserController {
     }
     @GetMapping("refreshToken")
     public @ResponseBody ResponseObject refreshToken(@RequestHeader HttpHeaders req) {
-        String token = req.get(AUTHORIZATION).get(0);
-        log.debug("refreshToken : " +token);
-        token = loginService.refreshToken(token);
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-        HashMap<String, String> map = new HashMap<>();
-        map.put("token", token);
-        responseObject.setData(map);
-        return responseObject;
+        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+        if(headers!=null&&headers.size()>0){
+            String token = headers.get(0);
+            log.debug("refreshToken : " +token);
+            token = loginService.refreshToken(token);
+            ResponseObject responseObject = new ResponseObject();
+            responseObject.setCode(200);
+            responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
+            HashMap<String, String> map = new HashMap<>();
+            map.put("token", token);
+            responseObject.setData(map);
+            return responseObject;
+        }else{
+            throw new JwtException(ResponseMessage.UNAUTHORIZED);
+        }
     }
 
     @GetMapping("logout")
     public @ResponseBody ResponseObject logout(@RequestHeader HttpHeaders req) {
-        String token = req.get(AUTHORIZATION).get(0);
-        loginService.logout(token);
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-        responseObject.setData(ResponseMessage.LOGOUT_SUCCESS);
-        return responseObject;
+        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+        if(headers!=null&&headers.size()>0){
+            String token = headers.get(0);
+            loginService.logout(token);
+            ResponseObject responseObject = new ResponseObject();
+            responseObject.setCode(200);
+            responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
+            responseObject.setData(ResponseMessage.LOGOUT_SUCCESS);
+            return responseObject;
+        }else{
+            throw new JwtException(ResponseMessage.UNAUTHORIZED);
+        }
     }
 }

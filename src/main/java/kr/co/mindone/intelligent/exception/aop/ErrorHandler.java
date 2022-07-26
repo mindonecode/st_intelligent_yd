@@ -3,10 +3,12 @@ package kr.co.mindone.intelligent.exception.aop;
 import io.jsonwebtoken.JwtException;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.exception.exception.JWTExpireException;
+import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
 import kr.co.mindone.intelligent.exception.service.ErrHistService;
 import kr.co.mindone.intelligent.exception.vo.ErrorHIst;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.PermissionDeniedDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -49,7 +51,15 @@ public class ErrorHandler {
     }
     @ExceptionHandler(JWTExpireException.class)
     @ResponseStatus(HttpStatus.GONE)
-    public String expiredJwtException(final JWTExpireException e, HttpServletRequest request) {//filter에서는 여기서 동작.
+    public String expiredJwtException(final JWTExpireException e, HttpServletRequest request) {
+        setErrHist(e, request);
+        log.error(e.getMessage());
+        e.printStackTrace();
+        return e.getMessage();
+    }
+    @ExceptionHandler(PermissionDeniedDataAccessException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public String permissionDeniedException(final PermissionDeniedDataAccessException e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
         log.error(e.getMessage());
         e.printStackTrace();
@@ -60,15 +70,38 @@ public class ErrorHandler {
         ErrorHIst hist = new ErrorHIst();
         hist.err_ctnt = message;
         hist.err_url = request.getRequestURI();
-        errHistService.saveErrHist(request.getHeader(AUTHORIZATION), hist);
+        String token = request.getHeader(AUTHORIZATION);
+        if(token !=null){
+            errHistService.saveErrHist(token, hist);
+        }else{
+            errHistService.saveErrHist(hist);
+        }
     }
-
+    private void setErrHist(Exception e, HttpServletRequest request) {
+        ErrorHIst hist = new ErrorHIst();
+        hist.err_ctnt = e.getMessage();
+        hist.err_url = request.getRequestURI();
+        if(e instanceof PasswordIncorrectException) {
+            hist.user_id = ((PasswordIncorrectException) e).getName();
+        }else if(e instanceof UserPrincipalNotFoundException){
+            hist.user_id = ((UserPrincipalNotFoundException) e).getName();
+        }
+        errHistService.saveErrHist(hist);
+    }
     @ExceptionHandler(UserPrincipalNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String userDoesNotFoundException(final UserPrincipalNotFoundException e, HttpServletRequest request) {
-        setErrHist(e.getMessage(), request);
+        setErrHist(e, request);
         log.error(e.getMessage());
         e.printStackTrace();
         return ResponseMessage.USER_NOT_EXIST+" "+e.getName();
+    }
+    @ExceptionHandler(PasswordIncorrectException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public String passwordException(final PasswordIncorrectException e, HttpServletRequest request) {
+        setErrHist(e, request);
+        log.error(e.getMessage());
+        e.printStackTrace();
+        return e.getMessage();
     }
 }

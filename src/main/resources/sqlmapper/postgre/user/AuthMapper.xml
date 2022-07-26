@@ -6,5 +6,18 @@
         SELECT *
         FROM auth_info
     </select>
+    <select id="getAuthMenuList" parameterType="string" resultType="AuthMenu">
+        SELECT *
+        FROM auth_menu_info where auth_cd=#{auth_cd}
+    </select>
+    <select id="getAuthMenu" parameterType="string" resultType="AuthMenu">
+        SELECT *
+        FROM auth_menu_info where auth_cd=#{auth_cd} and menu_cd=#{menu_cd};
+    </select>
+    <insert id="saveFullAuthInfoMenu" parameterType="AuthMenu">
+        INSERT INTO auth_menu_info(
+        auth_cd, menu_cd, select_yn, insert_yn, update_yn, delete_yn, regt_id, regt_dt, updt_id, updt_dt)
+        select #{auth_cd}, menu_cd, #{select_yn}, #{insert_yn}, #{update_yn}, #{delete_yn}, #{regt_id}, now(), null, null from menu_info;
+    </insert>
 
 </mapper >
