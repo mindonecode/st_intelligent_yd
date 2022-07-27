@@ -8,4 +8,29 @@
         order by update_time
         limit 1000;
     </select>
+
+    <insert id="setPacInput" parameterType="PrePacInputVO">
+        insert into
+        pre_pac_input (
+        id,
+        PFI1001_AI_FL,
+        PFI1001_AI_PO4P,
+        PFI1001_AI_PH,
+        A_Ptime,
+        update_time,
+        PFI1003_AI_FL,
+        flag
+        )
+        values
+        (
+        nextval('pacin_seq'),
+        #{PFI1001_AI_FL},
+        #{PFI1001_AI_PO4P},
+        #{PFI1001_AI_PH},
+        #{A_Ptime},
+        CURRENT_TIMESTAMP,
+        #{PFI1003_AI_FL},
+        #{flag}
+        );
+    </insert>
 </mapper>

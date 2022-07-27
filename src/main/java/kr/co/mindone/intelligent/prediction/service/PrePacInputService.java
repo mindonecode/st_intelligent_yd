@@ -24,5 +24,7 @@ public class PrePacInputService {
         //log.debug("service time" + time);
         Date date = ISO8601Utils.parse(time, new ParsePosition(0));
         return prePacinputMapper.getPacInput(date);}
-
+    public int setPacInput(PrePacInputVO prePacInputVO)  {
+        return prePacinputMapper.setPacInput(prePacInputVO);
+    }
 }

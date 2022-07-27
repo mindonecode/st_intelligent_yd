@@ -10,5 +10,5 @@ import java.util.List;
 @Mapper
 public interface PrePacInputMapper {
     List<PrePacInputVO> getPacInput(Date time);
-
+    int setPacInput(PrePacInputVO prePacInputVO);
 }

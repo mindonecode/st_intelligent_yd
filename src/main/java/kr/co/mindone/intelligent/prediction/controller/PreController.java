@@ -6,11 +6,13 @@ import io.swagger.annotations.ApiOperation;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
+import kr.co.mindone.intelligent.prediction.mapper.PrePacInputMapper;
 import kr.co.mindone.intelligent.prediction.service.PreBlowVolService;
 import kr.co.mindone.intelligent.prediction.service.PreInflowService;
 import kr.co.mindone.intelligent.prediction.service.PrePacInputService;
 import kr.co.mindone.intelligent.prediction.vo.PreBlowVol;
 import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
+import kr.co.mindone.intelligent.prediction.vo.PrePacInputVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -84,6 +86,7 @@ public class PreController extends BaseContoller {
             throw new SQLException(ResponseMessage.INSERT_FAILURE);
         }
     }
+
     @ApiOperation(
             value = "select",
             notes = "select time"
@@ -93,4 +96,20 @@ public class PreController extends BaseContoller {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,prePacInputService.getPacInput(time));
     }
 
+    @ApiOperation(
+            value = "insert",
+            notes = "setInflow"
+    )
+    @PostMapping("setPacInput")
+    public ResponseObject setPacInput(@RequestBody PrePacInputVO prePacInputVO) throws SQLException {
+        log.debug("setPacInput : "+new Gson().toJson(prePacInputVO));
+        int insertCnt = prePacInputService.setPacInput(prePacInputVO);
+        //log.debug("register : "+insertCnt);
+        if(insertCnt>0){
+            String PacInputJson = new Gson().toJson(prePacInputVO);
+            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,PacInputJson);
+        }else{
+            throw new SQLException(ResponseMessage.INSERT_FAILURE);
+        }
+    }
 }
