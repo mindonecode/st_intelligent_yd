@@ -8,6 +8,7 @@ import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.prediction.service.PreBlowVolService;
 import kr.co.mindone.intelligent.prediction.service.PreInflowService;
+import kr.co.mindone.intelligent.prediction.service.PrePacInputService;
 import kr.co.mindone.intelligent.prediction.vo.PreBlowVol;
 import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
 import lombok.extern.slf4j.Slf4j;
@@ -29,6 +30,8 @@ public class PreController extends BaseContoller {
     PreBlowVolService preBlowVolService;
     @Autowired
     PreInflowService preinflowService;
+    @Autowired
+    PrePacInputService prePacInputService;
 
     @ApiOperation(
             value = "test 가장 최근 최근날짜의 데이터 출력",
@@ -60,8 +63,8 @@ public class PreController extends BaseContoller {
             value = "select",
             notes = "select time"
     )
-    @GetMapping("/{time}")
-    public ResponseObject select(@PathVariable String time) throws ParseException {
+    @GetMapping("/preInflow/{time}")
+    public ResponseObject getInflow(@PathVariable String time) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preinflowService.getInflow(time));
     }
 
@@ -81,4 +84,13 @@ public class PreController extends BaseContoller {
             throw new SQLException(ResponseMessage.INSERT_FAILURE);
         }
     }
+    @ApiOperation(
+            value = "select",
+            notes = "select time"
+    )
+    @GetMapping("/prepacInput/{time}")
+    public ResponseObject getPacInput(@PathVariable String time) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,prePacInputService.getPacInput(time));
+    }
+
 }

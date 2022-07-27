@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PrePacInputMapper">
+    <select id="getPacInput" parameterType="Date" resultType="PrePacInputVO">
+        select *
+        from pre_pac_input
+        where update_time &gt;= #{time}
+        order by update_time
+        limit 1000;
+    </select>
+</mapper>
