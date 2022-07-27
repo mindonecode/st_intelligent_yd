@@ -1,7 +1,6 @@
 package kr.co.mindone.intelligent.user.controller;
 
 import com.google.gson.Gson;
-import com.google.gson.internal.bind.util.ISO8601Utils;
 import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -21,7 +20,6 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletRequest;
 import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.sql.SQLException;
-import java.text.ParsePosition;
 import java.util.HashMap;
 import java.util.List;
 
@@ -52,9 +50,6 @@ public class UserController extends BaseContoller {
     @ApiResponse(responseCode = "200", description = "로그인 완료시 jwt 토큰 발행.")
     @PostMapping("login")
     public ResponseObject login(@RequestBody UserInfo userInfo) throws Exception {
-        ParsePosition parsePosition = new ParsePosition(0);
-        ISO8601Utils.parse("", new ParsePosition(0));
-
         String token = loginService.login(req, userInfo);
         HashMap<String, String> map = new HashMap<>();
         map.put("token", token);
