@@ -18,6 +18,7 @@
         <typeAlias alias="hashMap" type="java.util.HashMap" />
         <typeAlias alias="list" type="java.util.List" />
         <typeAlias alias="map" type="java.util.Map" />
+        <typeAlias alias="Date" type="java.util.Date" />
         <typeAlias alias="userInfo" type="kr.co.mindone.intelligent.user.vo.UserInfo" />
         <typeAlias alias="AuthInfo" type="kr.co.mindone.intelligent.user.vo.AuthInfo" />
         <typeAlias alias="AuthMenu" type="kr.co.mindone.intelligent.user.vo.AuthMenuInfo" />

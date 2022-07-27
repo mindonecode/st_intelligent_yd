@@ -1,16 +1,21 @@
 package kr.co.mindone.intelligent.prediction.controller;
 
+import com.google.gson.Gson;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.prediction.service.PreBlowVolService;
 import kr.co.mindone.intelligent.prediction.service.PreInflowService;
+import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.sql.SQLException;
+import java.text.ParseException;
+import java.util.Date;
+import java.util.HashMap;
 
 
 @Slf4j
@@ -41,12 +46,29 @@ public class PreController {
             value = "select",
             notes = "select practice"
     )
-    @GetMapping("/")
-    public ResponseObject select() {
+    @GetMapping("/{time}")
+    public ResponseObject select(@PathVariable String time) throws ParseException {
+        log.debug("param time:"+ time);
         ResponseObject responseObject = new ResponseObject();
         responseObject.setCode(200);
         responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-        responseObject.setData(preinflowService.getInflow());
+        responseObject.setData(preinflowService.getInflow(time));
         return responseObject;
+    }
+
+    @PostMapping("insert")
+    public ResponseObject insert(@RequestBody PreInflowVO preInflowVO) throws SQLException {
+        int insertCnt = preinflowService.insert(preInflowVO);
+        log.debug("register : "+insertCnt);
+        if(insertCnt>0){
+            String inflowJson = new Gson().toJson(preInflowVO);
+            ResponseObject responseObject = new ResponseObject();
+            responseObject.setCode(200);
+            responseObject.setMessage(ResponseMessage.INSERT_SUCCESS);
+            responseObject.setData(inflowJson);
+            return responseObject;
+        }else{
+            throw new SQLException(ResponseMessage.INSERT_FAILURE);
+        }
     }
 }

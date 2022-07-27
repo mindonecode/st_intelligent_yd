@@ -1,8 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper">
-    <select id="getInflow" resultType="PreInflowVO">
+    <select id="getInflow" parameterType="Date" resultType="PreInflowVO">
         select *
-        from pre_st_inflow;
+        from pre_st_inflow
+        where update_time &gt;= #{time}
+        order by update_time
+        limit 1000;
     </select>
+    <insert id="insert" parameterType="PreInflowVO">
+        insert into
+        pre_st_inflow (
+        FI102_AI_FL,
+        FI804_AI_FL,
+        rain_fall,
+        snow_fall,
+        update_time,
+        flag,
+        id)
+        values
+        (
+
+        inflow_seq.NEXTVAL
+        );
+    </insert>
 </mapper>
