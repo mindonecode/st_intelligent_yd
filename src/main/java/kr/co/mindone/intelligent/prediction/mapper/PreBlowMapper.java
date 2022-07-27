@@ -8,4 +8,8 @@ import java.util.List;
 @Mapper
 public interface PreBlowMapper {
     PreBlowVol lastData();
+
+    List<PreBlowVol> getPreBlowData(String select_date);
+
+    void savePreBlowInfo(PreBlowVol preBlowVol);
 }

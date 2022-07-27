@@ -1,7 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreBlowMapper">
-    <select id="lastData" resultType="preBlowVol">
+    <select id="lastData" resultType="PreBlowVol">
         select * from pre_st_blow_vol order by date_time desc limit 1;
     </select>
-</mapper >
+
+    <select id="getPreBlowData" parameterType="string" resultType="PreBlowVol">
+        select * from pre_st_blow_vol where date_time &lt;= to_timestamp(#{select_date},'yyyy-mm-dd') order by date_time desc limit 10000;
+    </select>
+
+    <insert id="savePreBlowInfo" parameterType="PreBlowVol">
+        INSERT INTO st_intelligent_schema.pre_st_blow_vol
+        (
+        fi1001_ai_fl,
+        fi402_ai_fl,
+        fi401a_ai_fl,
+        fi401b_ai_fl,
+        fi401acai_fl,
+        fi401d_ai_fl,
+        do401a_ai_do,
+        do401b_ai_do,
+        do401c_ai_do,
+        do401d_ai_do,
+        orp402a_ai_orp,
+        orp402b_ai_orp,
+        orp402c_ai_orp,
+        mlss403a_ai_mlss,
+        mlss403b_ai_mlss,
+        date_time,
+        p_fi1001_ai_fl,
+        p_fi402_ai_fl,
+        flag
+        )VALUES(
+        #{fi1001_ai_fl},
+        #{fi402_ai_fl},
+        #{fi401a_ai_fl},
+        #{fi401b_ai_fl},
+        #{fi401acai_fl},
+        #{fi401d_ai_fl},
+        #{do401a_ai_do},
+        #{do401b_ai_do},
+        #{do401c_ai_do},
+        #{do401d_ai_do},
+        #{orp402a_ai_orp},
+        #{orp402b_ai_orp},
+        #{orp402c_ai_orp},
+        #{mlss403a_ai_mlss},
+        #{mlss403b_ai_mlss},
+        now(),
+        null,
+        null,
+        #{flag});
+    </insert>
+</mapper>
