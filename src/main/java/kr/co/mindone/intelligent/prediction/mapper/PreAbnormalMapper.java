@@ -1,0 +1,13 @@
+package kr.co.mindone.intelligent.prediction.mapper;
+
+import kr.co.mindone.intelligent.prediction.vo.PreAbnormal;
+import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
+
+@Mapper
+public interface PreAbnormalMapper {
+    List<PreAbnormal> lastAbnormalDetect(String select_date);
+
+    void setAbnormalData(PreAbnormal preAbnormal);
+}

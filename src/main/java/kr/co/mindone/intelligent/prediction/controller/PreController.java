@@ -6,8 +6,10 @@ import io.swagger.annotations.ApiOperation;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
+import kr.co.mindone.intelligent.prediction.service.PreAbnormalService;
 import kr.co.mindone.intelligent.prediction.service.PreBlowVolService;
 import kr.co.mindone.intelligent.prediction.service.PreInflowService;
+import kr.co.mindone.intelligent.prediction.vo.PreAbnormal;
 import kr.co.mindone.intelligent.prediction.vo.PreBlowVol;
 import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
 import lombok.extern.slf4j.Slf4j;
@@ -29,6 +31,8 @@ public class PreController extends BaseContoller {
     PreBlowVolService preBlowVolService;
     @Autowired
     PreInflowService preinflowService;
+    @Autowired
+    PreAbnormalService preAbnormalService;
 
     @ApiOperation(
             value = "test 가장 최근 최근날짜의 데이터 출력",
@@ -49,8 +53,13 @@ public class PreController extends BaseContoller {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
 
+    @ApiOperation(
+            value = "insert",
+            notes = "setBlowVolume"
+    )
     @PostMapping("preBlowRegister")
     public ResponseObject preBlowRegister(@RequestBody PreBlowVol preBlowVol){
+        preBlowVolService.savePreBlowInfo(preBlowVol);
         String preBlowJson = new Gson().toJson(preBlowVol);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,preBlowJson);
     }
@@ -81,4 +90,27 @@ public class PreController extends BaseContoller {
             throw new SQLException(ResponseMessage.INSERT_FAILURE);
         }
     }
+
+    @ApiOperation(
+            value = "지정날짜 이하의 10개 데이터 출력",
+            notes = "날짜 형식의 데이터 입력"
+    )
+    @GetMapping("/lastAbnormal/{select_date}")
+    public ResponseObject lastAbnormalDetect(@PathVariable String select_date){
+        List<PreAbnormal> list = preAbnormalService.lastAbnormalDetect(select_date);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
+
+    @ApiOperation(
+            value = "abnormal insert(a_ptime제외)",
+            notes = "날짜 형식의 데이터 입력"
+    )
+    @PostMapping("setAbnormal")
+    public ResponseObject setAbnormalData(@RequestBody PreAbnormal preAbnormal){
+        preAbnormalService.setAbnormalData(preAbnormal);
+        String abnormalJson = new Gson().toJson(preAbnormal);
+        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,abnormalJson);
+    }
+
+
 }
