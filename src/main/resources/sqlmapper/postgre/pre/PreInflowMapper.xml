@@ -8,7 +8,7 @@
         order by update_time
         limit 1000;
     </select>
-    <insert id="insert" parameterType="PreInflowVO">
+    <insert id="setInflow" parameterType="PreInflowVO">
         insert into
         pre_st_inflow (
         FI102_AI_FL,
@@ -16,12 +16,21 @@
         rain_fall,
         snow_fall,
         update_time,
+        P_FI102_AI_FL,
+        P_FI101_AI_FL,
         flag,
         id)
         values
         (
-
-        inflow_seq.NEXTVAL
+        #{FI102_AI_FL},
+        #{FI804_AI_FL},
+        #{rain_fall},
+        #{snow_fall},
+        CURRENT_TIMESTAMP,
+        #{P_FI102_AI_FL},
+        #{P_FI101_AI_FL},
+        #{flag},
+        nextval('inflow_seq')
         );
     </insert>
 </mapper>

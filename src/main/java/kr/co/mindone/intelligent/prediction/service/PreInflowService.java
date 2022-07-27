@@ -21,11 +21,11 @@ public class PreInflowService {
     PreInflowMapper preInflowMapper;
 
     public List<PreInflowVO> getInflow(String time) throws ParseException {
-        log.debug("service time" + time);
-        Date date =  ISO8601Utils.parse(time, new ParsePosition(0));
+        //log.debug("service time" + time);
+        Date date = ISO8601Utils.parse(time, new ParsePosition(0));
         return preInflowMapper.getInflow(date);}
 
-    public int insert(PreInflowVO preInflowVO)  {
-        return preInflowMapper.insert(preInflowVO);
+    public int setInflow(PreInflowVO preInflowVO)  {
+        return preInflowMapper.setInflow(preInflowVO);
     }
 }

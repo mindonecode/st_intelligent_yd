@@ -9,5 +9,5 @@ import java.util.List;
 @Mapper
 public interface PreInflowMapper {
     List<PreInflowVO> getInflow(Date time);
-    int insert(PreInflowVO preInflowVO);
+    int setInflow(PreInflowVO preInflowVO);
 }

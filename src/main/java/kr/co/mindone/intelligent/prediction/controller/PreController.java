@@ -44,11 +44,11 @@ public class PreController {
 
     @ApiOperation(
             value = "select",
-            notes = "select practice"
+            notes = "select time"
     )
     @GetMapping("/{time}")
     public ResponseObject select(@PathVariable String time) throws ParseException {
-        log.debug("param time:"+ time);
+        //log.debug("param time:"+ time);
         ResponseObject responseObject = new ResponseObject();
         responseObject.setCode(200);
         responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
@@ -56,10 +56,15 @@ public class PreController {
         return responseObject;
     }
 
-    @PostMapping("insert")
-    public ResponseObject insert(@RequestBody PreInflowVO preInflowVO) throws SQLException {
-        int insertCnt = preinflowService.insert(preInflowVO);
-        log.debug("register : "+insertCnt);
+    @ApiOperation(
+            value = "insert",
+            notes = "setInflow"
+    )
+    @PostMapping("setInflow")
+    public ResponseObject setInflow(@RequestBody PreInflowVO preInflowVO) throws SQLException {
+        log.debug("setInflow : "+new Gson().toJson(preInflowVO));
+        int insertCnt = preinflowService.setInflow(preInflowVO);
+        //log.debug("register : "+insertCnt);
         if(insertCnt>0){
             String inflowJson = new Gson().toJson(preInflowVO);
             ResponseObject responseObject = new ResponseObject();
