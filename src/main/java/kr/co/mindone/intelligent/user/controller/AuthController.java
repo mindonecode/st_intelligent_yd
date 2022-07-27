@@ -3,6 +3,7 @@ package kr.co.mindone.intelligent.user.controller;
 import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.user.service.AuthService;
@@ -20,7 +21,7 @@ import java.util.List;
 @Slf4j
 @RestController
 @RequestMapping("auth")
-public class AuthController {
+public class AuthController extends BaseContoller {
 	AuthService authService;
 
 
@@ -32,13 +33,9 @@ public class AuthController {
 	public ResponseObject saveAuthMenu(@RequestBody AuthMenuInfo authMenuInfo){
 		log.debug("saveAuthMenu");
 		int saveCount = authService.saveAuthInfoMenu(authMenuInfo);
-		ResponseObject responseObject = new ResponseObject();
-		responseObject.setCode(200);
-		responseObject.setMessage(ResponseMessage.INSERT_SUCCESS);
 		HashMap<String, Integer> map = new HashMap<>();
 		map.put("saveCount", saveCount);
-		responseObject.setData(map);
-		return responseObject;
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, map);
 	}
 
 	@GetMapping("/get_auth_menu/{auth_cd}")
@@ -46,11 +43,7 @@ public class AuthController {
 		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
 		if(headers!=null&&headers.size()>0){
 			String token = headers.get(0);
-			ResponseObject responseObject = new ResponseObject();
-			responseObject.setCode(200);
-			responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-			responseObject.setData(authService.getAuthMenuList(token,auth_cd));
-			return responseObject;
+			return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, authService.getAuthMenuList(token,auth_cd));
 		}else{
 			throw new JwtException(ResponseMessage.UNAUTHORIZED);
 		}

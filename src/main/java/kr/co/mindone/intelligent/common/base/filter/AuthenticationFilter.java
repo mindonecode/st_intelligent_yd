@@ -1,4 +1,4 @@
-package kr.co.mindone.intelligent.common.config.filter;
+package kr.co.mindone.intelligent.common.base.filter;
 
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;

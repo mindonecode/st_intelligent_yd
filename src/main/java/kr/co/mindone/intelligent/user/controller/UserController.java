@@ -1,10 +1,12 @@
 package kr.co.mindone.intelligent.user.controller;
 
 import com.google.gson.Gson;
+import com.google.gson.internal.bind.util.ISO8601Utils;
 import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.exception.exception.AlreadyUserException;
@@ -19,16 +21,15 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletRequest;
 import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.sql.SQLException;
+import java.text.ParsePosition;
 import java.util.HashMap;
 import java.util.List;
-
-import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 
 @RestController
 @Slf4j
 @RequestMapping("user")
 @Api( tags = "User")
-public class UserController {
+public class UserController extends BaseContoller {
     @Autowired
     LoginService loginService;
 
@@ -41,11 +42,7 @@ public class UserController {
     )
     @GetMapping("/")
     public ResponseObject main() throws NullPointerException {
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-        responseObject.setData("main checker");
-        return responseObject;
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "main checker");
     }
 
     @ApiOperation(
@@ -55,14 +52,13 @@ public class UserController {
     @ApiResponse(responseCode = "200", description = "로그인 완료시 jwt 토큰 발행.")
     @PostMapping("login")
     public ResponseObject login(@RequestBody UserInfo userInfo) throws Exception {
+        ParsePosition parsePosition = new ParsePosition(0);
+        ISO8601Utils.parse("", new ParsePosition(0));
+
         String token = loginService.login(req, userInfo);
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.LOGIN_SUCCESS);
         HashMap<String, String> map = new HashMap<>();
         map.put("token", token);
-        responseObject.setData(map);
-        return responseObject;
+        return makeSuccessObj(ResponseMessage.LOGIN_SUCCESS, map);
     }
 
     @ApiOperation(
@@ -71,11 +67,7 @@ public class UserController {
     )
     @GetMapping("auth")
     public ResponseObject getAuths() {
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-        responseObject.setData(loginService.getAuth());
-        return responseObject;
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, loginService.getAuth());
     }
     @ApiOperation(
             value = "auth 코드정보를 전달하는 API",
@@ -84,11 +76,7 @@ public class UserController {
     @GetMapping("users")
     public ResponseObject getUsers() {
         log.debug("users");
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-        responseObject.setData(loginService.getUsers());
-        return responseObject;
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, loginService.getUsers());
     }
 
     @ApiOperation(
@@ -104,11 +92,7 @@ public class UserController {
             userInfo.salt_key = null;
             String userJson = new Gson().toJson(userInfo);
             log.info(ResponseMessage.INSERT_SUCCESS + " "+userJson);
-            ResponseObject responseObject = new ResponseObject();
-            responseObject.setCode(200);
-            responseObject.setMessage(ResponseMessage.INSERT_SUCCESS);
-            responseObject.setData(userJson);
-            return responseObject;
+            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, userJson);
         }else{
             throw new SQLException(ResponseMessage.INSERT_FAILURE);
         }
@@ -123,11 +107,7 @@ public class UserController {
         log.debug("userInfoStr : "+new Gson().toJson(userInfo));
         int insertCnt = loginService.updateUserInfo(userInfo);
         log.debug("register : "+insertCnt);
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-        responseObject.setData("update complete");
-        return responseObject;
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "update complete");
     }
     @GetMapping("refreshToken")
     public @ResponseBody ResponseObject refreshToken(@RequestHeader HttpHeaders req) {
@@ -136,13 +116,9 @@ public class UserController {
             String token = headers.get(0);
             log.debug("refreshToken : " +token);
             token = loginService.refreshToken(token);
-            ResponseObject responseObject = new ResponseObject();
-            responseObject.setCode(200);
-            responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
             HashMap<String, String> map = new HashMap<>();
             map.put("token", token);
-            responseObject.setData(map);
-            return responseObject;
+            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, map);
         }else{
             throw new JwtException(ResponseMessage.UNAUTHORIZED);
         }
@@ -154,11 +130,7 @@ public class UserController {
         if(headers!=null&&headers.size()>0){
             String token = headers.get(0);
             loginService.logout(token);
-            ResponseObject responseObject = new ResponseObject();
-            responseObject.setCode(200);
-            responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-            responseObject.setData(ResponseMessage.LOGOUT_SUCCESS);
-            return responseObject;
+            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, ResponseMessage.LOGOUT_SUCCESS);
         }else{
             throw new JwtException(ResponseMessage.UNAUTHORIZED);
         }
