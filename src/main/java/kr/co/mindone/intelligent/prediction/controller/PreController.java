@@ -3,6 +3,7 @@ package kr.co.mindone.intelligent.prediction.controller;
 import com.google.gson.Gson;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.prediction.service.PreBlowVolService;
@@ -22,7 +23,7 @@ import java.util.List;
 @Api(tags = "Prediction")
 @RestController
 @RequestMapping("pre")
-public class PreController {
+public class PreController extends BaseContoller {
 
     @Autowired
     PreBlowVolService preBlowVolService;
@@ -35,11 +36,7 @@ public class PreController {
     )
     @GetMapping("lastData")
     public ResponseObject lastData(){
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-        responseObject.setData(preBlowVolService.lastData());
-        return responseObject;
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preBlowVolService.lastData());
     }
 
     @ApiOperation(
@@ -48,25 +45,14 @@ public class PreController {
     )
     @GetMapping("/get_preBlow_data/{select_date}")
     public ResponseObject getPreBlowData(@PathVariable String select_date){
-
         List<PreBlowVol> list = preBlowVolService.getPreBlowData(select_date);
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-        responseObject.setData(list);
-        return responseObject;
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
 
     @PostMapping("preBlowRegister")
     public ResponseObject preBlowRegister(@RequestBody PreBlowVol preBlowVol){
-        preBlowVolService.savePreBlowInfo(preBlowVol);
         String preBlowJson = new Gson().toJson(preBlowVol);
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.INSERT_SUCCESS);
-        responseObject.setData(preBlowJson);
-
-        return responseObject;
+        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,preBlowJson);
     }
 
 
@@ -76,12 +62,7 @@ public class PreController {
     )
     @GetMapping("/{time}")
     public ResponseObject select(@PathVariable String time) throws ParseException {
-        //log.debug("param time:"+ time);
-        ResponseObject responseObject = new ResponseObject();
-        responseObject.setCode(200);
-        responseObject.setMessage(ResponseMessage.SELECT_SUCCESS);
-        responseObject.setData(preinflowService.getInflow(time));
-        return responseObject;
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preinflowService.getInflow(time));
     }
 
     @ApiOperation(
@@ -95,11 +76,7 @@ public class PreController {
         //log.debug("register : "+insertCnt);
         if(insertCnt>0){
             String inflowJson = new Gson().toJson(preInflowVO);
-            ResponseObject responseObject = new ResponseObject();
-            responseObject.setCode(200);
-            responseObject.setMessage(ResponseMessage.INSERT_SUCCESS);
-            responseObject.setData(inflowJson);
-            return responseObject;
+            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,inflowJson);
         }else{
             throw new SQLException(ResponseMessage.INSERT_FAILURE);
         }
