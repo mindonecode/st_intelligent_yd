@@ -6,7 +6,12 @@
     </select>
 
     <select id="getPreBlowData" parameterType="string" resultType="PreBlowVol">
-        select * from pre_st_blow_vol where date_time &lt;= to_timestamp(#{select_date},'yyyy-mm-dd') order by date_time desc limit 10000;
+        select *
+        from
+        pre_st_blow_vol
+        where date_time &lt;= to_timestamp(#{select_date},'yyyy-mm-dd')
+        order by date_time desc
+        limit 10000;
     </select>
 
     <insert id="savePreBlowInfo" parameterType="PreBlowVol">
@@ -48,8 +53,8 @@
         #{mlss403a_ai_mlss},
         #{mlss403b_ai_mlss},
         now(),
-        null,
-        null,
+        #{p_fi1001_ai_fl},
+        #{p_fi402_ai_fl},
         #{flag});
     </insert>
 </mapper>
