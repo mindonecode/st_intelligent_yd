@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PrePacInputMapper">
+    <select id="getPacInput" parameterType="Date" resultType="PrePacInputVO">
+        select *
+        from pre_pac_input
+        where update_time &gt;= #{time}
+        order by update_time
+        limit 1000;
+    </select>
+
+    <insert id="setPacInput" parameterType="PrePacInputVO">
+        insert into
+        pre_pac_input (
+        id,
+        PFI1001_AI_FL,
+        PFI1001_AI_PO4P,
+        PFI1001_AI_PH,
+        A_Ptime,
+        update_time,
+        PFI1003_AI_FL,
+        flag
+        )
+        values
+        (
+        nextval('pacin_seq'),
+        #{PFI1001_AI_FL},
+        #{PFI1001_AI_PO4P},
+        #{PFI1001_AI_PH},
+        #{A_Ptime},
+        CURRENT_TIMESTAMP,
+        #{PFI1003_AI_FL},
+        #{flag}
+        );
+    </insert>
+</mapper>

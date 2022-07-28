@@ -7,11 +7,14 @@ import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.prediction.service.PreAbnormalService;
+import kr.co.mindone.intelligent.prediction.mapper.PrePacInputMapper;
 import kr.co.mindone.intelligent.prediction.service.PreBlowVolService;
 import kr.co.mindone.intelligent.prediction.service.PreInflowService;
 import kr.co.mindone.intelligent.prediction.vo.PreAbnormal;
+import kr.co.mindone.intelligent.prediction.service.PrePacInputService;
 import kr.co.mindone.intelligent.prediction.vo.PreBlowVol;
 import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
+import kr.co.mindone.intelligent.prediction.vo.PrePacInputVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -31,6 +34,8 @@ public class PreController extends BaseContoller {
     PreBlowVolService preBlowVolService;
     @Autowired
     PreInflowService preinflowService;
+    @Autowired
+    PrePacInputService prePacInputService;
     @Autowired
     PreAbnormalService preAbnormalService;
 
@@ -59,7 +64,6 @@ public class PreController extends BaseContoller {
     )
     @PostMapping("preBlowRegister")
     public ResponseObject preBlowRegister(@RequestBody PreBlowVol preBlowVol){
-        preBlowVolService.savePreBlowInfo(preBlowVol);
         String preBlowJson = new Gson().toJson(preBlowVol);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,preBlowJson);
     }
@@ -69,8 +73,8 @@ public class PreController extends BaseContoller {
             value = "select",
             notes = "select time"
     )
-    @GetMapping("/{time}")
-    public ResponseObject select(@PathVariable String time) throws ParseException {
+    @GetMapping("/preInflow/{time}")
+    public ResponseObject getInflow(@PathVariable String time) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preinflowService.getInflow(time));
     }
 
@@ -113,4 +117,30 @@ public class PreController extends BaseContoller {
     }
 
 
+
+    @ApiOperation(
+            value = "select",
+            notes = "select time"
+    )
+    @GetMapping("/prepacInput/{time}")
+    public ResponseObject getPacInput(@PathVariable String time) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,prePacInputService.getPacInput(time));
+    }
+
+    @ApiOperation(
+            value = "insert",
+            notes = "setInflow"
+    )
+    @PostMapping("setPacInput")
+    public ResponseObject setPacInput(@RequestBody PrePacInputVO prePacInputVO) throws SQLException {
+        log.debug("setPacInput : "+new Gson().toJson(prePacInputVO));
+        int insertCnt = prePacInputService.setPacInput(prePacInputVO);
+        //log.debug("register : "+insertCnt);
+        if(insertCnt>0){
+            String PacInputJson = new Gson().toJson(prePacInputVO);
+            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,PacInputJson);
+        }else{
+            throw new SQLException(ResponseMessage.INSERT_FAILURE);
+        }
+    }
 }
