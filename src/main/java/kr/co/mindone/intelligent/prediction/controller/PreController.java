@@ -7,7 +7,6 @@ import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.prediction.service.PreAbnormalService;
-import kr.co.mindone.intelligent.prediction.mapper.PrePacInputMapper;
 import kr.co.mindone.intelligent.prediction.service.PreBlowVolService;
 import kr.co.mindone.intelligent.prediction.service.PreInflowService;
 import kr.co.mindone.intelligent.prediction.vo.PreAbnormal;
