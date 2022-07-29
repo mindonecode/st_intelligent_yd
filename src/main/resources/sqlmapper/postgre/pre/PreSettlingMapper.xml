@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreSettlingMapper">
+    <select id="getSettlingData" resultType="PreSettling">
+        select
+            id,
+            lt501_ai_lev,
+            fte203a_ai_fl,
+            fte203a_ai_flsm,
+            dt501_ai_ph,
+            fi805a_ai_fl,
+            fq1003_ai_flsm,
+            fi1003_ai_fl,
+            fq1003_ai_flsm03,
+            pre_q_rw,
+            pei1003_ai_fl,
+            pre_sl_gen,
+            pre_sl_extrac,
+            update_time,
+            flag
+        from
+            pre_settling_tank
+        where
+            update_time &lt;= to_timestamp(concat(#{select_date},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss')
+        order by
+            update_time desc
+        limit 1000;
+    </select>
+    <insert id="setSettlingData" parameterType="PreSettling">
+        INSERT INTO pre_settling_tank
+        (
+            lt501_ai_lev,
+            fte203a_ai_fl,
+            fte203a_ai_flsm,
+            dt501_ai_ph,
+            fi805a_ai_fl,
+            fq1003_ai_flsm,
+            fi1003_ai_fl,
+            fq1003_ai_flsm03,
+            pre_q_rw,
+            pei1003_ai_fl,
+            pre_sl_gen,
+            pre_sl_extrac,
+            update_time,
+            flag
+        )
+        VALUES(
+            #{lt501_ai_lev},
+            #{fte203a_ai_fl},
+            #{fte203a_ai_flsm},
+            #{dt501_ai_ph},
+            #{fi805a_ai_fl},
+            #{fq1003_ai_flsm},
+            #{fi1003_ai_fl},
+            #{fq1003_ai_flsm03},
+            #{pre_q_rw},
+            #{pei1003_ai_fl},
+            #{pre_sl_gen},
+            #{pre_sl_extrac},
+            now(),
+            #{flag}
+        );
+    </insert>
+</mapper>

@@ -12,10 +12,10 @@
         flag
         from pre_abnormal_detection
         where
-        update_time &lt;= to_timestamp(#{select_date},'yyyy-mm-dd hh24:mi:ss')
+        update_time &lt;= to_timestamp(concat(#{select_date},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss')
         order by
         update_time desc
-        limit 10;
+        limit 1000;
     </select>
     <insert id="setAbnormalData" parameterType="PreAbnormal">
         INSERT INTO st_intelligent_schema.pre_abnormal_detection(

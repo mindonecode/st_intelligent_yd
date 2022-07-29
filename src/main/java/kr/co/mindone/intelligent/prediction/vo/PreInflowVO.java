@@ -7,4 +7,13 @@ public class PreInflowVO {
     public Date update_time;
     public int flag,id;
     public String P_FI102_AI_FL, P_FI101_AI_FL;
+
+    public Date getUpdate_time() {
+        return update_time;
+    }
+
+    public void setUpdate_time(Date update_time) {
+        this.update_time = update_time;
+    }
+
 }

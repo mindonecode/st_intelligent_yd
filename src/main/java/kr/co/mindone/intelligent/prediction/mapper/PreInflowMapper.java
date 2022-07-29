@@ -10,4 +10,6 @@ import java.util.List;
 public interface PreInflowMapper {
     List<PreInflowVO> getInflow(Date time);
     int setInflow(PreInflowVO preInflowVO);
+
+    List<PreInflowVO> inflowFind(String startDate, String endDate);
 }
