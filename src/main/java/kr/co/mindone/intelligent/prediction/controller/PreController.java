@@ -6,14 +6,8 @@ import io.swagger.annotations.ApiOperation;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
-import kr.co.mindone.intelligent.prediction.service.PreAbnormalService;
-import kr.co.mindone.intelligent.prediction.service.PreBlowVolService;
-import kr.co.mindone.intelligent.prediction.service.PreInflowService;
-import kr.co.mindone.intelligent.prediction.vo.PreAbnormal;
-import kr.co.mindone.intelligent.prediction.service.PrePacInputService;
-import kr.co.mindone.intelligent.prediction.vo.PreBlowVol;
-import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
-import kr.co.mindone.intelligent.prediction.vo.PrePacInputVO;
+import kr.co.mindone.intelligent.prediction.service.*;
+import kr.co.mindone.intelligent.prediction.vo.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -37,6 +31,8 @@ public class PreController extends BaseContoller {
     PrePacInputService prePacInputService;
     @Autowired
     PreAbnormalService preAbnormalService;
+    @Autowired
+    PreFlowAdjService preFlowAdjService;
 
     @ApiOperation(
             value = "test 가장 최근 최근날짜의 데이터 출력",
@@ -69,8 +65,8 @@ public class PreController extends BaseContoller {
 
 
     @ApiOperation(
-            value = "select",
-            notes = "select time"
+            value = "지정날짜 이후의 유입하수 데이터 출력",
+            notes = "유입하수 예측 데이터"
     )
     @GetMapping("/preInflow/{time}")
     public ResponseObject getInflow(@PathVariable String time) throws ParseException {
@@ -78,8 +74,8 @@ public class PreController extends BaseContoller {
     }
 
     @ApiOperation(
-            value = "insert",
-            notes = "setInflow"
+            value = "유입하수 예측 데이터 입력",
+            notes = "유입하수 예측 데이터"
     )
     @PostMapping("setInflow")
     public ResponseObject setInflow(@RequestBody PreInflowVO preInflowVO) throws SQLException {
@@ -118,8 +114,8 @@ public class PreController extends BaseContoller {
 
 
     @ApiOperation(
-            value = "select",
-            notes = "select time"
+            value = "지정날짜 이후의 PAC 투입량 예측 데이터 출력",
+            notes = "PAC 투입량 예측 데이터"
     )
     @GetMapping("/prepacInput/{time}")
     public ResponseObject getPacInput(@PathVariable String time) throws ParseException {
@@ -127,8 +123,8 @@ public class PreController extends BaseContoller {
     }
 
     @ApiOperation(
-            value = "insert",
-            notes = "setInflow"
+            value = "PAC 투입량 예측 데이터 입력",
+            notes = "PAC 투입량 예측 데이터"
     )
     @PostMapping("setPacInput")
     public ResponseObject setPacInput(@RequestBody PrePacInputVO prePacInputVO) throws SQLException {
@@ -142,4 +138,29 @@ public class PreController extends BaseContoller {
             throw new SQLException(ResponseMessage.INSERT_FAILURE);
         }
     }
+    @ApiOperation(
+            value = "지정날짜 이후의 유량 조정설비 데이터 출력",
+            notes = "유량 조정설비 데이터"
+    )
+    @GetMapping("/preFlowAdj/{time}")
+    public ResponseObject getFlowAdj(@PathVariable String time) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preFlowAdjService.getFlowAdj((time)));
+    }
+
+    @ApiOperation(
+            value = "유량 조정설비 데이터 입력",
+            notes = "유량 조정설비 데이터"
+    )
+    @PostMapping("setFlowAdj")
+    public ResponseObject setFlowAdj(@RequestBody PreFlowAdjVO preFlowAdjVO) throws SQLException {
+        int insertCnt = preFlowAdjService.setFlowAdj(preFlowAdjVO);
+        //log.debug("register : "+insertCnt);
+        if(insertCnt>0){
+            String PreFlowJson = new Gson().toJson(preFlowAdjVO);
+            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,PreFlowJson);
+        }else{
+            throw new SQLException(ResponseMessage.INSERT_FAILURE);
+        }
+    }
+
 }
