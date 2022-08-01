@@ -32,19 +32,12 @@ public class PreController extends BaseContoller {
     @Autowired
     PreAbnormalService preAbnormalService;
     @Autowired
+    PreSettlingService preSettlingService;
+    @Autowired
     PreFlowAdjService preFlowAdjService;
 
     @ApiOperation(
-            value = "test 가장 최근 최근날짜의 데이터 출력",
-            notes = "test 출력"
-    )
-    @GetMapping("lastData")
-    public ResponseObject lastData(){
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preBlowVolService.lastData());
-    }
-
-    @ApiOperation(
-            value = "지정날짜 이하의 1만개 데이터 출력",
+            value = "preStBlowVolume 지정날짜 이하의 1,000개 데이터 출력",
             notes = "문자열 형식 데이터 입력"
     )
     @GetMapping("/get_preBlow_data/{select_date}")
@@ -57,8 +50,9 @@ public class PreController extends BaseContoller {
             value = "insert",
             notes = "setBlowVolume"
     )
-    @PostMapping("preBlowRegister")
+    @PostMapping("setStBlowVol")
     public ResponseObject preBlowRegister(@RequestBody PreBlowVol preBlowVol){
+        preBlowVolService.savePreBlowInfo(preBlowVol);
         String preBlowJson = new Gson().toJson(preBlowVol);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,preBlowJson);
     }
@@ -91,10 +85,10 @@ public class PreController extends BaseContoller {
     }
 
     @ApiOperation(
-            value = "지정날짜 이하의 10개 데이터 출력",
+            value = "preAbnormalDetection 지정날짜 이하의 1000개 데이터 출력",
             notes = "날짜 형식의 데이터 입력"
     )
-    @GetMapping("/lastAbnormal/{select_date}")
+    @GetMapping("/get_abnormal_data/{select_date}")
     public ResponseObject lastAbnormalDetect(@PathVariable String select_date){
         List<PreAbnormal> list = preAbnormalService.lastAbnormalDetect(select_date);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
@@ -163,4 +157,35 @@ public class PreController extends BaseContoller {
         }
     }
 
+    @ApiOperation(
+            value = "지정 날짜 inflow 일일 데이터 출력",
+            notes = "날짜 형식의 데이터 입력 2개"
+    )
+    @GetMapping("/inflowFind/{startDate}/{endDate}")
+    public ResponseObject inflowFindList(@PathVariable String startDate, @PathVariable String endDate) {
+        List<PreInflowVO> list = preinflowService.inflowFind(startDate, endDate);
+        System.out.println(list);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
+
+    @ApiOperation(
+            value = "preSettlingTank 지정날짜 이하의 1000개 데이터 출력",
+            notes = "날짜 형식의 데이터 입력"
+    )
+    @GetMapping("/get_settling_data/{select_date}")
+    public ResponseObject getSettlingData(@PathVariable String select_date){
+        List<PreSettling> list = preSettlingService.getSettlingData(select_date);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
+
+    @ApiOperation(
+            value = "settling insert",
+            notes = "settling insert"
+    )
+    @PostMapping("set_settling")
+    public ResponseObject setSettlingData(@RequestBody PreSettling preSettling){
+        preSettlingService.setSettlingData(preSettling);
+        String settlingJson = new Gson().toJson(preSettling);
+        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,settlingJson);
+    }
 }

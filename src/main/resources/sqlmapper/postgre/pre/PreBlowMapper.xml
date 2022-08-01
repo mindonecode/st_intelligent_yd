@@ -9,9 +9,9 @@
         select *
         from
         pre_st_blow_vol
-        where date_time &lt;= to_timestamp(#{select_date},'yyyy-mm-dd')
+        where date_time &lt;= to_timestamp(concat(#{select_date},' ','23:59:59.999'),'yyyy-mm-dd')
         order by date_time desc
-        limit 10000;
+        limit 1000;
     </select>
 
     <insert id="savePreBlowInfo" parameterType="PreBlowVol">

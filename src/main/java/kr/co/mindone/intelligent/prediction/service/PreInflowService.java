@@ -11,8 +11,11 @@ import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
 import java.text.ParseException;
 import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.List;
+import java.util.TimeZone;
 
 @Service
 @Slf4j
@@ -27,5 +30,10 @@ public class PreInflowService {
 
     public int setInflow(PreInflowVO preInflowVO)  {
         return preInflowMapper.setInflow(preInflowVO);
+    }
+
+    public List<PreInflowVO> inflowFind(String startDate, String endDate) {
+        List<PreInflowVO> list = preInflowMapper.inflowFind(startDate, endDate);
+        return list;
     }
 }
