@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpHeaders;
 import org.springframework.lang.NonNull;
+import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
@@ -20,8 +21,11 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
+import static org.springframework.web.bind.annotation.RequestMethod.OPTIONS;
+
 
 @Slf4j
+@Component
 public class AuthenticationFilter extends OncePerRequestFilter{
 	@Autowired
 	JWTSecret secret;
@@ -32,7 +36,11 @@ public class AuthenticationFilter extends OncePerRequestFilter{
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest req, @NonNull HttpServletResponse res, @NonNull FilterChain chain) throws ServletException, IOException {
-		log.debug("doFilterInternal");
+		log.debug("doFilterInternal : "+req.getMethod());
+		if(req.getMethod().equals(OPTIONS.name())){
+			chain.doFilter(req, res);
+			return;
+		}
 		if(req.getServletPath().equals("/user/login")
 		|| req.getServletPath().startsWith("/swagger")
 		|| req.getServletPath().startsWith("/user/register")
