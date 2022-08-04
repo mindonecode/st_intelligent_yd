@@ -62,9 +62,9 @@ public class PreController extends BaseContoller {
             value = "지정날짜 이후의 유입하수 데이터 출력",
             notes = "유입하수 예측 데이터"
     )
-    @GetMapping("/preInflow/{time}")
-    public ResponseObject getInflow(@PathVariable String time) throws ParseException {
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preinflowService.getInflow(time));
+    @GetMapping("/preInflow/{time}/{flag}")
+    public ResponseObject getInflow(@PathVariable String time, @PathVariable int flag) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preinflowService.getInflow(time, flag));
     }
 
     @ApiOperation(
@@ -95,7 +95,7 @@ public class PreController extends BaseContoller {
     }
 
     @ApiOperation(
-            value = "abnormal insert(a_ptime제외)",
+            value = "abnormal insert(a_ptime 제외)",
             notes = "날짜 형식의 데이터 입력"
     )
     @PostMapping("setAbnormal")

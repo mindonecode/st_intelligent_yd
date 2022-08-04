@@ -14,6 +14,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.TimeZone;
 
@@ -23,10 +24,14 @@ import java.util.TimeZone;
 public class PreInflowService {
     PreInflowMapper preInflowMapper;
 
-    public List<PreInflowVO> getInflow(String time) throws ParseException {
+    public List<PreInflowVO> getInflow(String time, int flag) throws ParseException {
         //log.debug("service time" + time);
         Date date = ISO8601Utils.parse(time, new ParsePosition(0));
-        return preInflowMapper.getInflow(date);}
+        HashMap <String, Object> hashMap = new HashMap<>();
+        hashMap.put("time", date);
+        hashMap.put("flag", flag);
+        return preInflowMapper.getInflow(hashMap);
+    }
 
     public int setInflow(PreInflowVO preInflowVO)  {
         return preInflowMapper.setInflow(preInflowVO);
