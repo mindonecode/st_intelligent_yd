@@ -32,6 +32,11 @@ public class PreInflowService {
         hashMap.put("flag", flag);
         return preInflowMapper.getInflow(hashMap);
     }
+    public PreInflowVO getLastInflow(int flag) throws ParseException {
+        //log.debug("service time" + time);
+//        Date date = ISO8601Utils.parse(time, new ParsePosition(0));
+        return preInflowMapper.getLastInflow(flag);
+    }
 
     public int setInflow(PreInflowVO preInflowVO)  {
         return preInflowMapper.setInflow(preInflowVO);

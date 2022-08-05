@@ -13,4 +13,6 @@ public interface PreInflowMapper {
     int setInflow(PreInflowVO preInflowVO);
 
     List<PreInflowVO> inflowFind(String startDate, String endDate);
+
+	PreInflowVO getLastInflow(int flag);
 }

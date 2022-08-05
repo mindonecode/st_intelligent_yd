@@ -60,11 +60,20 @@ public class PreController extends BaseContoller {
 
     @ApiOperation(
             value = "지정날짜 이후의 유입하수 데이터 출력",
-            notes = "유입하수 예측 데이터"
+            notes = "유입하수 데이터"
     )
     @GetMapping("/preInflow/{time}/{flag}")
     public ResponseObject getInflow(@PathVariable String time, @PathVariable int flag) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preinflowService.getInflow(time, flag));
+    }
+
+    @ApiOperation(
+            value = "유입하수 마지막 데이터 출력",
+            notes = "유입하수 마지막 데이터"
+    )
+    @GetMapping("/lastInflow/{flag}")
+    public ResponseObject getLastInflow(@PathVariable int flag) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preinflowService.getLastInflow(flag));
     }
 
     @ApiOperation(

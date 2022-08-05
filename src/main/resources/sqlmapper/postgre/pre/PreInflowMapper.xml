@@ -9,6 +9,13 @@
         order by update_time
         limit 1000;
     </select>
+    <select id="getLastInflow" parameterType="int" resultType="PreInflowVO">
+        select *
+        from pre_st_inflow
+        where flag=#{flag}
+        order by update_time
+        limit 1;
+    </select>
     <insert id="setInflow" parameterType="PreInflowVO">
         insert into
         pre_st_inflow (

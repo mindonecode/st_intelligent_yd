@@ -107,6 +107,10 @@ public class JWTSecret {
      */
     public UserInfo getUserInfoFromToken(String token){
         String[] tokens = token.split("\\.");
-        return new Gson().fromJson(new String(Base64.getUrlDecoder().decode(tokens[1])), UserInfo.class);
+        if(tokens.length==3) {
+            return new Gson().fromJson(new String(Base64.getUrlDecoder().decode(tokens[1])), UserInfo.class);
+        }else{
+            return null;
+        }
     }
 }
