@@ -19,7 +19,7 @@
             update_time,
             flag
         from
-            pre_settling_tank
+            prcs_anly_stng_tank
         where
             update_time &lt;= to_timestamp(concat(#{select_date},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss')
         order by
@@ -27,7 +27,7 @@
         limit 1000;
     </select>
     <insert id="setSettlingData" parameterType="PreSettling">
-        INSERT INTO pre_settling_tank
+        INSERT INTO prcs_anly_stng_tank
         (
             lt501_ai_lev,
             fte203a_ai_fl,

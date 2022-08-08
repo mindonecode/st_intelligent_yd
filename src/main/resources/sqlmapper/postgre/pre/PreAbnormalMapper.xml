@@ -3,14 +3,14 @@
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreAbnormalMapper">
     <select id="lastAbnormalDetect" parameterType="string" resultType="PreAbnormal">
         select
-        id,
+        prcs_anly_abnr_det_id,
         v_data,
         v_thres1,
         v_thres2,
         a_ptime,
         update_time,
         flag
-        from pre_abnormal_detection
+        from prcs_anly_abnr_det
         where
         update_time &lt;= to_timestamp(concat(#{select_date},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss')
         order by
@@ -18,7 +18,7 @@
         limit 1000;
     </select>
     <insert id="setAbnormalData" parameterType="PreAbnormal">
-        INSERT INTO st_intelligent_schema.pre_abnormal_detection(
+        INSERT INTO st_intelligent_schema.prcs_anly_abnr_det(
         v_data,
         v_thres1,
         v_thres2,

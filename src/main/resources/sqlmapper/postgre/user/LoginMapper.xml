@@ -64,18 +64,18 @@
 <!--    </select>-->
     <select id="getUsers" resultType="userInfo" >
         SELECT user_id, user_name, auth_cd, tel, hp, email, last_try_dtm, login_dtm, login_ip, regt_id, regt_dt, updt_id, updt_dt
-        FROM user_info;
+        FROM syst_mngm_user_info;
     </select>
     <select id="getUser" parameterType="string" resultType="userInfo" >
         SELECT *
-        FROM user_info where user_id=#{id};
+        FROM syst_mngm_user_info where user_id=#{id};
     </select>
 
     <!-- 사용자 정보 저장 -->
     <insert id="saveUserInfo" parameterType="userInfo" >
         /* 사용자 정보 저장 GetUserInfoMapper.saveUserInfo */
         with upsert as(
-            update user_info
+            update syst_mngm_user_info
             set user_name =#{user_name}
             <if test="user_pwd!=null and user_pwd!=''">
                 , user_pwd=#{user_pwd}
@@ -89,30 +89,30 @@
             where user_id=#{user_id}
             RETURNING *
         )
-        insert into user_info(user_id, user_pwd, user_name, salt_key, last_try_dtm, login_dtm, regt_id, auth_cd)
+        insert into syst_mngm_user_info(user_id, user_pwd, user_name, salt_key, last_try_dtm, login_dtm, regt_id, auth_cd)
         select #{user_id}, #{user_pwd}, #{user_name}, #{salt_key}, #{last_try_dtm}, #{login_dtm}, #{regt_id}, #{auth_cd}
         where not exists(select * from upsert)
     </insert>
 
 
     <insert id="login" parameterType="userInfo" >
-        update user_info
+        update syst_mngm_user_info
         set
         login_dtm = now()
         where user_id=#{user_id}
     </insert>
     <insert id="logoutHist" parameterType="userInfo" >
-        UPDATE login_hist
+        UPDATE syst_mngm_lgn_hist
         SET logout_dt=now()
         WHERE user_id=#{user_id} and logout_dt is null;
     </insert>
     <insert id="loginHist" parameterType="LoginHist" >
-        INSERT INTO login_hist(
+        INSERT INTO syst_mngm_lgn_hist(
         user_id, login_dt, login_ip)
         VALUES (#{user_id}, now(), #{login_ip});
     </insert>
     <insert id="tryLogin" parameterType="userInfo" >
-        update user_info
+        update syst_mngm_user_info
         set
         last_try_dtm = now()
         where user_id=#{user_id}

@@ -3,7 +3,7 @@
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PrePacInputMapper">
     <select id="getPacInput" parameterType="Date" resultType="PrePacInputVO">
         select *
-        from pre_pac_input
+        from prcs_anly_pac_inpt
         where update_time &gt;= #{time}
         order by update_time
         limit 1000;
@@ -11,7 +11,7 @@
 
     <insert id="setPacInput" parameterType="PrePacInputVO">
         insert into
-        pre_pac_input (
+        prcs_anly_pac_inpt (
         id,
         PFI1001_AI_FL,
         PFI1001_AI_PO4P,

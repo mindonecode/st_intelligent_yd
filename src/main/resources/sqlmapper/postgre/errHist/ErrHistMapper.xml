@@ -3,7 +3,7 @@
 <mapper namespace="kr.co.mindone.intelligent.exception.mapper.ErrHistMapper">
 
     <insert id="saveErrHist" parameterType="ErrorHist" >
-        INSERT INTO st_intelligent_schema.err_hist(
+        INSERT INTO st_intelligent_schema.syst_mngm_err_hist(
         user_id, err_ctnt, err_dt, err_url)
         VALUES (#{user_id}, #{err_ctnt}, now(), #{err_url});
     </insert>

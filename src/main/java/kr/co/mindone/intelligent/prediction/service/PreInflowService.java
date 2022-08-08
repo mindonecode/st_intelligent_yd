@@ -24,7 +24,7 @@ import java.util.TimeZone;
 public class PreInflowService {
     PreInflowMapper preInflowMapper;
 
-    public List<PreInflowVO> getInflow(String time, int flag) throws ParseException {
+    public List<PreInflowVO> getInflow(String time, String flag) throws ParseException {
         //log.debug("service time" + time);
         Date date = ISO8601Utils.parse(time, new ParsePosition(0));
         HashMap <String, Object> hashMap = new HashMap<>();
@@ -32,9 +32,7 @@ public class PreInflowService {
         hashMap.put("flag", flag);
         return preInflowMapper.getInflow(hashMap);
     }
-    public PreInflowVO getLastInflow(int flag) throws ParseException {
-        //log.debug("service time" + time);
-//        Date date = ISO8601Utils.parse(time, new ParsePosition(0));
+    public PreInflowVO getLastInflow(String flag) {
         return preInflowMapper.getLastInflow(flag);
     }
 
@@ -43,7 +41,6 @@ public class PreInflowService {
     }
 
     public List<PreInflowVO> inflowFind(String startDate, String endDate) {
-        List<PreInflowVO> list = preInflowMapper.inflowFind(startDate, endDate);
-        return list;
+        return preInflowMapper.inflowFind(startDate, endDate);
     }
 }

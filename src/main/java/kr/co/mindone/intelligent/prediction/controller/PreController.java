@@ -63,7 +63,7 @@ public class PreController extends BaseContoller {
             notes = "유입하수 데이터"
     )
     @GetMapping("/preInflow/{time}/{flag}")
-    public ResponseObject getInflow(@PathVariable String time, @PathVariable int flag) throws ParseException {
+    public ResponseObject getInflow(@PathVariable String time, @PathVariable String flag) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preinflowService.getInflow(time, flag));
     }
 
@@ -72,7 +72,7 @@ public class PreController extends BaseContoller {
             notes = "유입하수 마지막 데이터"
     )
     @GetMapping("/lastInflow/{flag}")
-    public ResponseObject getLastInflow(@PathVariable int flag) throws ParseException {
+    public ResponseObject getLastInflow(@PathVariable String flag) {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preinflowService.getLastInflow(flag));
     }
 
