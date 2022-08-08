@@ -8,8 +8,8 @@ import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.prediction.service.*;
 import kr.co.mindone.intelligent.prediction.vo.*;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.sql.SQLException;
@@ -20,20 +20,14 @@ import java.util.List;
 @Slf4j
 @Api(tags = "Prediction")
 @RestController
-@RequestMapping("pre")
+@AllArgsConstructor
 public class PreController extends BaseContoller {
 
-    @Autowired
     PreBlowVolService preBlowVolService;
-    @Autowired
     PreInflowService preinflowService;
-    @Autowired
     PrePacInputService prePacInputService;
-    @Autowired
     PreAbnormalService preAbnormalService;
-    @Autowired
     PreSettlingService preSettlingService;
-    @Autowired
     PreFlowAdjService preFlowAdjService;
 
     @ApiOperation(

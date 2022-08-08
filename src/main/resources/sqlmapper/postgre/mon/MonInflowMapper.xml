@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper">
+    <select id="monitoringInflow" parameterType="hashMap" resultType="MonInflowVo">
+        select *
+        from prcs_mntr_infl
+        where update_time &gt;= #{time}
+        and flag=#{flag}
+        order by update_time
+        limit 36;
+    </select>
+</mapper>
