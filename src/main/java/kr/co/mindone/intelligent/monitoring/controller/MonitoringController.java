@@ -23,11 +23,27 @@ import java.text.ParseException;
 public class MonitoringController extends BaseContoller {
 	MonitoringService monitoringService;
 	@ApiOperation(
-			value = "get_mon_inflow 지정날짜 36개 데이터 출력",
+			value = "monitoring inflow 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
 	)
-	@GetMapping("/get_mon_inflow/{select_date}/{flag}")
-	public ResponseObject monInflow(@PathVariable String select_date, String flag) throws ParseException {
+	@GetMapping("/getMonInflow/{select_date}/{flag}")
+	public ResponseObject monMainInflow(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringInflow(select_date, flag));
+	}
+	@ApiOperation(
+			value = "유입하수 지정날짜 36개 데이터 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonStInflow/{select_date}/{flag}")
+	public ResponseObject monStInflow(@PathVariable String select_date,@PathVariable String flag) {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringSTInflow(select_date, flag));
+	}
+	@ApiOperation(
+			value = "monitoring inflow 지정날짜 36개 데이터 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/lastInflow/{flag}")
+	public ResponseObject lastInflow(@PathVariable String flag) {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringLastInflow(flag));
 	}
 }

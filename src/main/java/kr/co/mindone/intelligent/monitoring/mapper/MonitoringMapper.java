@@ -9,4 +9,6 @@ import java.util.List;
 @Mapper
 public interface MonitoringMapper {
 	List<MonInflowVo> monitoringInflow(HashMap map);
+
+	MonInflowVo monitoringLastInflow(String flag);
 }

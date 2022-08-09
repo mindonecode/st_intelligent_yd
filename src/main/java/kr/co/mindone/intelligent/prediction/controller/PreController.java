@@ -19,6 +19,7 @@ import java.util.List;
 
 @Slf4j
 @Api(tags = "Prediction")
+@RequestMapping("pre")
 @RestController
 @AllArgsConstructor
 public class PreController extends BaseContoller {
@@ -34,7 +35,7 @@ public class PreController extends BaseContoller {
             value = "preStBlowVolume 지정날짜 이하의 1,000개 데이터 출력",
             notes = "문자열 형식 데이터 입력"
     )
-    @GetMapping("/get_preBlow_data/{select_date}")
+    @GetMapping("/getPreBlowData/{select_date}")
     public ResponseObject getPreBlowData(@PathVariable String select_date){
         List<PreBlowVol> list = preBlowVolService.getPreBlowData(select_date);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
@@ -91,7 +92,7 @@ public class PreController extends BaseContoller {
             value = "preAbnormalDetection 지정날짜 이하의 1000개 데이터 출력",
             notes = "날짜 형식의 데이터 입력"
     )
-    @GetMapping("/get_abnormal_data/{select_date}")
+    @GetMapping("/getAbnormalData/{select_date}")
     public ResponseObject lastAbnormalDetect(@PathVariable String select_date){
         List<PreAbnormal> list = preAbnormalService.lastAbnormalDetect(select_date);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
@@ -175,7 +176,7 @@ public class PreController extends BaseContoller {
             value = "preSettlingTank 지정날짜 이하의 1000개 데이터 출력",
             notes = "날짜 형식의 데이터 입력"
     )
-    @GetMapping("/get_settling_data/{select_date}")
+    @GetMapping("/getSettlingData/{select_date}")
     public ResponseObject getSettlingData(@PathVariable String select_date){
         List<PreSettling> list = preSettlingService.getSettlingData(select_date);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
@@ -185,7 +186,7 @@ public class PreController extends BaseContoller {
             value = "settling insert",
             notes = "settling insert"
     )
-    @PostMapping("set_settling")
+    @PostMapping("setSettling")
     public ResponseObject setSettlingData(@RequestBody PreSettling preSettling){
         preSettlingService.setSettlingData(preSettling);
         String settlingJson = new Gson().toJson(preSettling);

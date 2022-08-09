@@ -4,9 +4,17 @@
     <select id="monitoringInflow" parameterType="hashMap" resultType="MonInflowVo">
         select *
         from prcs_mntr_infl
-        where update_time &gt;= #{time}
+        where update_time &gt;= #{date}
         and flag=#{flag}
         order by update_time
         limit 36;
+    </select>
+    <select id="monitoringLastInflow" parameterType="string" resultType="MonInflowVo">
+        select *
+        from prcs_mntr_infl
+        where
+        flag=#{flag}
+        order by update_time desc
+        limit 1;
     </select>
 </mapper>
