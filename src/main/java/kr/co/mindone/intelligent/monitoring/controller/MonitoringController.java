@@ -35,7 +35,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "문자열 형식 데이터 입력"
 	)
 	@GetMapping("/getMonStInflow/{select_date}/{flag}")
-	public ResponseObject monStInflow(@PathVariable String select_date,@PathVariable String flag) {
+	public ResponseObject monStInflow(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringSTInflow(select_date, flag));
 	}
 	@ApiOperation(

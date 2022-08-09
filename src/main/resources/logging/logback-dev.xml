@@ -86,7 +86,7 @@
             </rollingPolicy>
         </appender>
 
-        <logger name="kr.co.mindone.intelligent" additivity="true">
+        <logger name="kr.co.mindone.intelligent" additivity="false">
             <appender-ref ref="FILE"/>
             <appender-ref ref="CONSOLE"/>
             <appender-ref ref="ERR_FILE"/>
