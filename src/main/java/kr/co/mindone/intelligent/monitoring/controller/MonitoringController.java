@@ -23,7 +23,7 @@ import java.text.ParseException;
 public class MonitoringController extends BaseContoller {
 	MonitoringService monitoringService;
 	@ApiOperation(
-			value = "monitoring inflow 지정날짜 36개 데이터 출력",
+			value = "유입하수 모니터링 테이블만의 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
 	)
 	@GetMapping("/getMonInflow/{select_date}/{flag}")
@@ -31,12 +31,28 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringInflow(select_date, flag));
 	}
 	@ApiOperation(
-			value = "유입하수 지정날짜 36개 데이터 출력",
+			value = "유입하수 전체데이터 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
 	)
 	@GetMapping("/getMonStInflow/{select_date}/{flag}")
 	public ResponseObject monStInflow(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringSTInflow(select_date, flag));
+	}
+	@ApiOperation(
+			value = "송풍량에 해당하는 데이터 지정날짜 36개 데이터 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonBlowVol/{select_date}/{flag}")
+	public ResponseObject monBlowVol(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monBlowVoList(select_date, flag));
+	}
+	@ApiOperation(
+			value = "반응조 감시에 대한 데이터 지정날짜 36개 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonReactionTank/{select_date}/{flag}")
+	public ResponseObject monReactionTank(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monBlowVoList(select_date, flag));
 	}
 	@ApiOperation(
 			value = "monitoring inflow 지정날짜 36개 데이터 출력",

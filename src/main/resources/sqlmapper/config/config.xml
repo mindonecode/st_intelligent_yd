@@ -31,6 +31,7 @@
         <typeAlias alias="PreFlowAdjVO" type="kr.co.mindone.intelligent.prediction.vo.PreFlowAdjVO" />
         <typeAlias alias="PreSettling" type="kr.co.mindone.intelligent.prediction.vo.PreSettling" />
         <typeAlias alias="MonInflowVo" type="kr.co.mindone.intelligent.monitoring.vo.MonInflowVo" />
+        <typeAlias alias="MonReactionTankVo" type="kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo" />
 
 <!--        <typeAlias alias="moMap" type="kr.co.mo.wam.common.util.MoMap" />-->
 <!--        <typeAlias alias="usrVo" type="kr.co.mo.wam.system.vo.UsrVO" />-->

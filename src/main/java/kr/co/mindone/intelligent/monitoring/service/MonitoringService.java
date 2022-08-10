@@ -1,10 +1,11 @@
 package kr.co.mindone.intelligent.monitoring.service;
 
-import com.google.gson.Gson;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper;
 import kr.co.mindone.intelligent.monitoring.vo.MonInflowVo;
+import kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
+import kr.co.mindone.intelligent.prediction.vo.PreBlowVol;
 import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,14 +24,18 @@ public class MonitoringService {
 	MonitoringMapper monitoringMapper;
 	PreInflowMapper preInflowMapper;
 
+	public List<PreBlowVol> monBlowVoList(String time, String flag) throws ParseException {
+		HashMap<String, Object> hashMap = mapMaker(time, flag);
+		return monitoringMapper.monitoringBlowVol(hashMap);
+	}
+
 	public List<MonInflowVo> monitoringInflow(String time, String flag) throws ParseException {
-		log.debug("monitoringInflow : "+time);
-		Date date = ISO8601Utils.parse(time, new ParsePosition(0));
-		HashMap<String, Object> hashMap = new HashMap<>();
-		hashMap.put("time", date);
-		hashMap.put("flag", flag);
-		log.debug("monitoringInflow : "+new Gson().toJson(hashMap));
+		HashMap<String, Object> hashMap = mapMaker(time, flag);
 		return monitoringMapper.monitoringInflow(hashMap);
+	}
+	public List<MonReactionTankVo> monitoringReactionTank(String time, String flag) throws ParseException {
+		HashMap<String, Object> hashMap = mapMaker(time, flag);
+		return monitoringMapper.monitoringReactionTank(hashMap);
 	}
 
 	public MonInflowVo monitoringLastInflow(String flag) {
@@ -38,10 +43,7 @@ public class MonitoringService {
 	}
 
 	public List<MonInflowVo> monitoringSTInflow(String date, String flag) throws ParseException {
-		Date time = ISO8601Utils.parse(date, new ParsePosition(0));
-		HashMap<String, Object> hashMap = new HashMap<>();
-		hashMap.put("time", time);
-		hashMap.put("flag", flag);
+		HashMap<String, Object> hashMap = mapMaker(date, flag);
 		List<PreInflowVO> inflows=  preInflowMapper.getInflow(hashMap);
 		List<MonInflowVo> monInflows=  monitoringMapper.monitoringInflow(hashMap);
 		List minList = monInflows.size()<inflows.size()?monInflows:inflows;
@@ -49,5 +51,13 @@ public class MonitoringService {
 			monInflows.get(i).FI102_AI_FL = inflows.get(i).FI102_AI_FL;
 		}
 		return monInflows;
+	}
+
+	private HashMap mapMaker(String time, String flag) throws ParseException {
+		Date date = ISO8601Utils.parse(time, new ParsePosition(0));
+		HashMap<String, Object> hashMap = new HashMap<>();
+		hashMap.put("time", date);
+		hashMap.put("flag", flag);
+		return hashMap;
 	}
 }
