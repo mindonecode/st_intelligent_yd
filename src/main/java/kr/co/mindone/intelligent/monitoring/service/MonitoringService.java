@@ -24,18 +24,21 @@ public class MonitoringService {
 	MonitoringMapper monitoringMapper;
 	PreInflowMapper preInflowMapper;
 
-	public List<PreBlowVol> monBlowVoList(String time, String flag) throws ParseException {
-		HashMap<String, Object> hashMap = mapMaker(time, flag);
-		return monitoringMapper.monitoringBlowVol(hashMap);
-	}
-
 	public List<MonInflowVo> monitoringInflow(String time, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
 		return monitoringMapper.monitoringInflow(hashMap);
 	}
 	public List<MonReactionTankVo> monitoringReactionTank(String time, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
-		return monitoringMapper.monitoringReactionTank(hashMap);
+		List<MonReactionTankVo> vos = monitoringMapper.monitoringReactionTank(hashMap);
+		List<PreBlowVol> bVos = monitoringMapper.monitoringBlowVol(hashMap);
+		List list = vos.size()< bVos.size()?bVos:vos;
+		for (int i = 0; i < list.size(); i++) {
+			vos.get(i).do401a_ai_do = bVos.get(i).do401a_ai_do;
+			vos.get(i).orp402c_ai_orp = bVos.get(i).orp402c_ai_orp;
+			vos.get(i).mlss403a_ai_mlss = bVos.get(i).mlss403a_ai_mlss;
+		}
+		return vos;
 	}
 
 	public MonInflowVo monitoringLastInflow(String flag) {
