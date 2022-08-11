@@ -31,14 +31,15 @@ public class MonitoringService {
 	public List<MonReactionTankVo> monitoringReactionTank(String time, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
 		List<MonReactionTankVo> vos = monitoringMapper.monitoringReactionTank(hashMap);
-		List<PreBlowVol> bVos = monitoringMapper.monitoringBlowVol(hashMap);
 
-		List list = vos.size()<bVos.size() ?vos:bVos;
-		for (int i = 0; i < list.size(); i++) {
-			vos.get(i).do401a_ai_do = bVos.get(i).do401a_ai_do;
-			vos.get(i).orp402c_ai_orp = bVos.get(i).orp402c_ai_orp;
-			vos.get(i).mlss403a_ai_mlss = bVos.get(i).mlss403a_ai_mlss;
-		}
+
+//		List<PreBlowVol> bVos = monitoringMapper.monitoringBlowVol(hashMap);
+//		List list = vos.size()<bVos.size() ?vos:bVos;
+//		for (int i = 0; i < list.size(); i++) {
+//			vos.get(i).do401a_ai_do = bVos.get(i).do401a_ai_do;
+//			vos.get(i).orp402c_ai_orp = bVos.get(i).orp402c_ai_orp;
+//			vos.get(i).mlss403a_ai_mlss = bVos.get(i).mlss403a_ai_mlss;
+//		}
 		return vos;
 	}
 
@@ -48,13 +49,14 @@ public class MonitoringService {
 
 	public List<MonInflowVo> monitoringSTInflow(String date, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(date, flag);
-		List<PreInflowVO> inflows=  preInflowMapper.getInflow(hashMap);
+//		List<PreInflowVO> inflows=  preInflowMapper.getInflow(hashMap);
 		List<MonInflowVo> monInflows=  monitoringMapper.monitoringInflow(hashMap);
-		List minList = monInflows.size()<inflows.size()?monInflows:inflows;
-		for (int i = 0; i < minList.size(); i++) {
-			monInflows.get(i).fi102_ai_fl = inflows.get(i).fi102_ai_fl;
-			monInflows.get(i).rain_fall = inflows.get(i).rain_fall;
-		}
+
+		//		List minList = monInflows.size()<inflows.size()?monInflows:inflows;
+//		for (int i = 0; i < minList.size(); i++) {
+//			monInflows.get(i).fi102_ai_fl = inflows.get(i).fi102_ai_fl;
+//			monInflows.get(i).rain_fall = inflows.get(i).rain_fall;
+//		}
 		return monInflows;
 	}
 
