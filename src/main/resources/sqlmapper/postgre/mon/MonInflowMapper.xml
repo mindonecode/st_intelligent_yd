@@ -4,7 +4,7 @@
     <select id="monitoringInflow" parameterType="hashMap" resultType="MonInflowVo">
         select *
         from prcs_mntr_infl
-        where update_time &gt;= #{time}
+        where update_time &lt;= #{time}
         and flag=#{flag}
         order by update_time
         limit 36;
@@ -12,7 +12,7 @@
     <select id="monitoringBlowVol" parameterType="hashMap" resultType="PreBlowVol">
         select *
         from prcs_anly_blow_vol
-        where update_time &gt;= #{time}
+        where update_time &lt;= #{time}
         and flag=#{flag}
         order by update_time
         limit 36;
@@ -20,7 +20,7 @@
     <select id="monitoringReactionTank" parameterType="hashMap" resultType="MonReactionTankVo">
         select *
         from prcs_mntr_rctn_tank
-        where update_time &gt;= #{time}
+        where update_time &lt;= #{time}
         and flag=#{flag}
         order by update_time
         limit 36;

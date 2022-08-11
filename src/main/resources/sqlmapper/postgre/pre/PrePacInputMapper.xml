@@ -4,7 +4,7 @@
     <select id="getPacInput" parameterType="Date" resultType="PrePacInputVO">
         select *
         from prcs_anly_pac_inpt
-        where update_time &gt;= #{time}
+        where update_time &lt;= #{time}
         order by update_time
         limit 1000;
     </select>

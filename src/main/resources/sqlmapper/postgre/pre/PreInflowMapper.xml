@@ -4,7 +4,7 @@
     <select id="getInflow" parameterType="hashMap" resultType="PreInflowVO">
         select *
         from prcs_anly_infl
-        where update_time &gt;= #{time}
+        where update_time &lt;= #{time}
         and flag=#{flag}
         order by update_time
         limit 1000;
