@@ -32,7 +32,8 @@ public class MonitoringService {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
 		List<MonReactionTankVo> vos = monitoringMapper.monitoringReactionTank(hashMap);
 		List<PreBlowVol> bVos = monitoringMapper.monitoringBlowVol(hashMap);
-		List list = vos.size()< bVos.size()?bVos:vos;
+
+		List list = vos.size()<bVos.size() ?vos:bVos;
 		for (int i = 0; i < list.size(); i++) {
 			vos.get(i).do401a_ai_do = bVos.get(i).do401a_ai_do;
 			vos.get(i).orp402c_ai_orp = bVos.get(i).orp402c_ai_orp;
@@ -51,7 +52,8 @@ public class MonitoringService {
 		List<MonInflowVo> monInflows=  monitoringMapper.monitoringInflow(hashMap);
 		List minList = monInflows.size()<inflows.size()?monInflows:inflows;
 		for (int i = 0; i < minList.size(); i++) {
-			monInflows.get(i).FI102_AI_FL = inflows.get(i).FI102_AI_FL;
+			monInflows.get(i).fi102_ai_fl = inflows.get(i).fi102_ai_fl;
+			monInflows.get(i).rain_fall = inflows.get(i).rain_fall;
 		}
 		return monInflows;
 	}
