@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreRgstDataMapper">
+    <select id="getPreRgstData" parameterType="string" resultType="PreRgstDataVO">
+        SELECT
+        to_char(date,'yyyy-mm-dd') as date,
+        inlt_rain_fall,
+        inlt_infl_flow,
+        inlt_bod,
+        inlt_toc,
+        inlt_ss,
+        inlt_tn,
+        inlt_tp,
+        inlt_esch_coli,
+        rctn_drvn_fctr_bod_vlmt_load,
+        rctn_drvn_fctr_srt,
+        rctn_drvn_fctr_bnc_rate,
+        rctn_drvn_fctr_wtr_tmpr,
+        rctn_drvn_fctr_do,
+        rctn_drvn_fctr_svi,
+        rctn_drvn_fctr_mlss,
+        rctn_drvn_fctr_for_artn_air_vlm,
+        otlt_bod,
+        otlt_toc,
+        otlt_ss,
+        otlt_tn,
+        otlt_tp,
+        otlt_esch_coli
+        FROM prcs_mntr_dlyd_rgst
+        where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        order by to_char(date,'yyyy-mm-dd') desc;
+    </select>
+</mapper>

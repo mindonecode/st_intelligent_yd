@@ -10,4 +10,6 @@ public interface PreSettlingMapper {
     List<PreSettling> getSettlingData(String select_date);
 
     void setSettlingData(PreSettling preSettling);
+
+    List<PreSettling> settlingFind(String startDate, String endDate);
 }

@@ -30,6 +30,7 @@
         <typeAlias alias="PreAbnormal" type="kr.co.mindone.intelligent.prediction.vo.PreAbnormal" />
         <typeAlias alias="PreFlowAdjVO" type="kr.co.mindone.intelligent.prediction.vo.PreFlowAdjVO" />
         <typeAlias alias="PreSettling" type="kr.co.mindone.intelligent.prediction.vo.PreSettling" />
+        <typeAlias alias="PreRgstDataVO" type="kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO" />
 
 <!--        <typeAlias alias="moMap" type="kr.co.mo.wam.common.util.MoMap" />-->
 <!--        <typeAlias alias="usrVo" type="kr.co.mo.wam.system.vo.UsrVO" />-->

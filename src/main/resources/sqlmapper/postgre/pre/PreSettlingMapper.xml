@@ -61,4 +61,69 @@
             #{flag}
         );
     </insert>
+<!--    <insert id="setSettlingData" parameterType="PreSettling">-->
+<!--        INSERT INTO st_intelligent_schema.prcs_anly_stng_tank-->
+<!--        (-->
+<!--        lt501_ai_lev,-->
+<!--        fte203a_ai_fl,-->
+<!--        fte203a_ai_flsm,-->
+<!--        dt501_ai_ph,-->
+<!--        fi805a_ai_fl,-->
+<!--        fq1003_ai_flsm,-->
+<!--        fi1003_ai_fl,-->
+<!--        fq1003_ai_flsm03,-->
+<!--        pre_q_rw,-->
+<!--        pei1003_ai_fl,-->
+<!--        pre_sl_gen,-->
+<!--        pre_sl_extrac,-->
+<!--        update_time,-->
+<!--        flag-->
+<!--        )-->
+<!--        VALUES-->
+<!--        (-->
+<!--        #{lt501_ai_lev},-->
+<!--        #{fte203a_ai_fl},-->
+<!--        #{fte203a_ai_flsm},-->
+<!--        #{dt501_ai_ph},-->
+<!--        #{fi805a_ai_fl},-->
+<!--        #{fq1003_ai_flsm},-->
+<!--        #{fi1003_ai_fl},-->
+<!--        #{fq1003_ai_flsm03},-->
+<!--        #{pre_q_rw},-->
+<!--        #{pei1003_ai_fl},-->
+<!--        #{pre_sl_gen},-->
+<!--        #{pre_sl_extrac},-->
+<!--        now(),-->
+<!--        #{flag}-->
+<!--        )-->
+<!--        on conflict on constraint prcs_anly_stng_tank_pk-->
+<!--        do update-->
+<!--        set prcs_anly_stng_tank_id=#{prcs_anly_stng_tank_id},-->
+<!--        lt501_ai_lev=#{lt501_ai_lev},-->
+<!--        fte203a_ai_fl=#{fte203a_ai_fl},-->
+<!--        fte203a_ai_flsm=#{fte203a_ai_flsm},-->
+<!--        dt501_ai_ph=#{dt501_ai_ph},-->
+<!--        fi805a_ai_fl=#{fi805a_ai_fl},-->
+<!--        fq1003_ai_flsm=#{fq1003_ai_flsm},-->
+<!--        fi1003_ai_fl=#{fi1003_ai_fl},-->
+<!--        fq1003_ai_flsm03=#{fq1003_ai_flsm03},-->
+<!--        pei1003_ai_fl=#{pei1003_ai_fl},-->
+<!--        update_time=now(),-->
+<!--        flag=#{flag}-->
+<!--        ;-->
+<!--    </insert>-->
+    <select id="settlingFind" parameterType="string" resultType="PreSettling">
+    SELECT
+    to_char(update_time,'yyyy-mm-dd') as update_time,
+    avg(lt501_ai_lev) as lt501_ai_lev,
+    avg(dt501_ai_ph) as dt501_ai_ph,
+    avg(fi1003_ai_fl) as fi1003_ai_fl,
+    avg(fq1003_ai_flsm) as fq1003_ai_flsm,
+    avg(fq1003_ai_flsm03) as fq1003_ai_flsm03,
+    avg(fi805a_ai_fl) as fi805a_ai_fl
+    FROM prcs_anly_stng_tank
+    where update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+    group by to_char(update_time,'yyyy-mm-dd')
+    order by to_char(update_time,'yyyy-mm-dd') desc;
+    </select>
 </mapper>
