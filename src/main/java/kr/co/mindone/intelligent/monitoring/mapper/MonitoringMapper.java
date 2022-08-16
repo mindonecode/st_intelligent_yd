@@ -1,8 +1,6 @@
 package kr.co.mindone.intelligent.monitoring.mapper;
-
-import kr.co.mindone.intelligent.monitoring.vo.MonInflowVo;
-import kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo;
-import kr.co.mindone.intelligent.prediction.vo.PreBlowVol;
+import kr.co.mindone.intelligent.prediction.vo.*;
+import kr.co.mindone.intelligent.monitoring.vo.*;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.HashMap;
@@ -14,5 +12,8 @@ public interface MonitoringMapper {
 	List<PreBlowVol> monitoringBlowVol(HashMap map);
 	List<MonReactionTankVo> monitoringReactionTank(HashMap map);
 
+	List<MonSettlingTankVo> monitoringSettlingTank(HashMap map);
+
+	List<MonPacInptVo> monitoringPacInpt(HashMap map);
 	MonInflowVo monitoringLastInflow(String flag);
 }

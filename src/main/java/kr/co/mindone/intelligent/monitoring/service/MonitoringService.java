@@ -3,7 +3,9 @@ package kr.co.mindone.intelligent.monitoring.service;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper;
 import kr.co.mindone.intelligent.monitoring.vo.MonInflowVo;
+import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo;
+import kr.co.mindone.intelligent.monitoring.vo.MonSettlingTankVo;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
 import kr.co.mindone.intelligent.prediction.vo.PreBlowVol;
 import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
@@ -32,7 +34,6 @@ public class MonitoringService {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
 		List<MonReactionTankVo> vos = monitoringMapper.monitoringReactionTank(hashMap);
 
-
 //		List<PreBlowVol> bVos = monitoringMapper.monitoringBlowVol(hashMap);
 //		List list = vos.size()<bVos.size() ?vos:bVos;
 //		for (int i = 0; i < list.size(); i++) {
@@ -59,6 +60,18 @@ public class MonitoringService {
 //		}
 		return monInflows;
 	}
+
+	public List<MonSettlingTankVo> monitoringSettlingTank(String date, String flag) throws ParseException {
+		HashMap<String, Object> hashMap = mapMaker(date, flag);
+		return monitoringMapper.monitoringSettlingTank(hashMap);
+	}
+
+	public List<MonPacInptVo> monitoringPacInpt(String date, String flag) throws ParseException {
+		HashMap<String, Object> hashMap = mapMaker(date, flag);
+		return monitoringMapper.monitoringPacInpt(hashMap);
+	}
+
+
 
 	private HashMap mapMaker(String time, String flag) throws ParseException {
 		Date date = ISO8601Utils.parse(time, new ParsePosition(0));

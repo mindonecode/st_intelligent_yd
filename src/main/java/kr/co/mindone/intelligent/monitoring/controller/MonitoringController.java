@@ -46,6 +46,9 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject monReactionTank(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringReactionTank(select_date, flag));
 	}
+
+
+
 	@ApiOperation(
 			value = "monitoring inflow 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
@@ -54,4 +57,25 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject lastInflow(@PathVariable String flag) {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringLastInflow(flag));
 	}
+
+	@ApiOperation(
+			value = "2차 침전지 감시에 대한 데이터 지정날짜 36개 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonSettlingTank/{select_date}/{flag}")
+	public ResponseObject monSettlingTank(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringSettlingTank(select_date, flag));
+	}
+
+
+
+	@ApiOperation(
+			value = "총인처리시설 감시에 대한 데이터 지정날짜 36개 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonPacInpt/{select_date}/{flag}")
+	public ResponseObject monPacInpt(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringPacInpt(select_date, flag));
+	}
+
 }
