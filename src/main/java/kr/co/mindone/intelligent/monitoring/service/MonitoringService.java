@@ -5,8 +5,6 @@ import kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper;
 import kr.co.mindone.intelligent.monitoring.vo.MonInflowVo;
 import kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
-import kr.co.mindone.intelligent.prediction.vo.PreBlowVol;
-import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -30,7 +28,7 @@ public class MonitoringService {
 	}
 	public List<MonReactionTankVo> monitoringReactionTank(String time, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
-		List<MonReactionTankVo> vos = monitoringMapper.monitoringReactionTank(hashMap);
+		List<MonReactionTankVo> rtVos = monitoringMapper.monitoringReactionTank(hashMap);
 
 
 //		List<PreBlowVol> bVos = monitoringMapper.monitoringBlowVol(hashMap);
@@ -40,7 +38,7 @@ public class MonitoringService {
 //			vos.get(i).orp402c_ai_orp = bVos.get(i).orp402c_ai_orp;
 //			vos.get(i).mlss403a_ai_mlss = bVos.get(i).mlss403a_ai_mlss;
 //		}
-		return vos;
+		return rtVos;
 	}
 
 	public MonInflowVo monitoringLastInflow(String flag) {
