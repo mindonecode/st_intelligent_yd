@@ -29,7 +29,6 @@ import static org.springframework.web.bind.annotation.RequestMethod.OPTIONS;
 public class AuthenticationFilter extends OncePerRequestFilter{
 	@Autowired
 	JWTSecret secret;
-
 	@Autowired
 	@Qualifier("handlerExceptionResolver")
 	private HandlerExceptionResolver resolver;//에러 핸들링 호출
@@ -64,7 +63,6 @@ public class AuthenticationFilter extends OncePerRequestFilter{
 			resolver.resolveException(req, res, null, new JwtException(je.getMessage() + "\n"+ResponseMessage.UNAUTHORIZED));
 		}
 		log.debug("doFilter done");
-
 	}
 
 }
