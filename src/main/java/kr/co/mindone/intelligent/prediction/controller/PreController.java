@@ -139,9 +139,9 @@ public class PreController extends BaseContoller {
             value = "지정 날짜 일자료 등록항목 출력",
             notes = "날짜 형식의 데이터 입력 2개"
     )
-    @GetMapping("/getRgstData/{startDate}/{endDate}")
-    public ResponseObject getRgstData(@PathVariable String startDate, @PathVariable String endDate) {
-        List<PreRgstDataVO> list = preRgstDataService.getPreRgstData(startDate, endDate);
+    @GetMapping("/getRgstData/{startDate}/{endDate}/{orderParam}")
+    public ResponseObject getRgstData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String orderParam) {
+        List<PreRgstDataVO> list = preRgstDataService.getPreRgstData(startDate, endDate, orderParam);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
 

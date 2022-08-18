@@ -25,9 +25,18 @@
         otlt_ss,
         otlt_tn,
         otlt_tp,
-        otlt_esch_coli
+        otlt_esch_coli,
+        sldg_drwn_rtrn_cncn,
+        sldg_drwn_rtrn_vlm,
+        sldg_drwn_srpl_sldg_pull_out
         FROM prcs_mntr_dlyd_rgst
         where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        order by to_char(date,'yyyy-mm-dd') desc;
+        <if test='orderParam == "A"'>
+            order by to_char(date,'yyyy-mm-dd') ASC;
+        </if>
+        <if test='orderParam == "D"'>
+            order by to_char(date,'yyyy-mm-dd') DESC;
+        </if>
+
     </select>
 </mapper>
