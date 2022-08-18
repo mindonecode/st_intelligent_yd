@@ -6,6 +6,7 @@ import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
+import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,6 +23,7 @@ import java.text.ParseException;
 @RestController
 public class MonitoringController extends BaseContoller {
 	MonitoringService monitoringService;
+	WeatherService weatherService;
 	@ApiOperation(
 			value = "유입하수 모니터링 테이블만의 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
@@ -46,8 +48,6 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject monReactionTank(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringReactionTank(select_date, flag));
 	}
-
-
 
 	@ApiOperation(
 			value = "monitoring inflow 지정날짜 36개 데이터 출력",
@@ -78,4 +78,12 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringPacInpt(select_date, flag));
 	}
 
+	@ApiOperation(
+			value = "최근 날씨 정보",
+			notes = "가장 최근에 들어온 날씨 정보를 출력"
+	)
+	@GetMapping("/getWeather/")
+	public ResponseObject monWeatherCnd() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,weatherService.lastData());
+	}
 }
