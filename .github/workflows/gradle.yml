@@ -34,10 +34,10 @@ jobs:
         arguments: build
     - name: Deploy server for scp
       uses: appleboy/scp-action@master
-        with:
-          host: ${{ secrets.host }}
-          username: ${{ secrets.user }}
-          port: ${{ secrets.port }}
-          password: ${{ secrets.password }}
-          source: "./build/libs/intelligent-0.0.1.war"
-          target: ${{ secrets.target }}
+      with:
+        host: ${{ secrets.host }}
+        username: ${{ secrets.user }}
+        port: ${{ secrets.port }}
+        password: ${{ secrets.password }}
+        source: "./build/libs/intelligent-0.0.1.war"
+        target: ${{ secrets.target }}
