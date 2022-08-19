@@ -41,4 +41,4 @@ jobs:
         password: ${{ secrets.password }}
         source: "build/libs/intelligent-0.0.1.war"
         target: ${{ secrets.target }}
-        strip_components: 1
+        strip_components: 2
