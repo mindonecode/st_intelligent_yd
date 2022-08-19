@@ -39,5 +39,5 @@ jobs:
         username: ${{ secrets.user }}
         port: ${{ secrets.port }}
         password: ${{ secrets.password }}
-        source: "./build/libs/intelligent-0.0.1.war"
+        source: "build/libs/intelligent-0.0.1.war"
         target: ${{ secrets.target }}
