@@ -123,9 +123,9 @@ public class PreController extends BaseContoller {
             value = "지정 날짜 settling 일일 데이터 출력",
             notes = "날짜 형식의 데이터 입력 2개"
     )
-    @GetMapping("/settlingFind/{startDate}/{endDate}")
-    public ResponseObject settlingFindList(@PathVariable String startDate, @PathVariable String endDate) {
-        List<PreSettling> list = preSettlingService.settlingFind(startDate, endDate);
+    @GetMapping("/settlingFind/{startDate}/{endDate}/{orderParam}")
+    public ResponseObject settlingFindList(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String orderParam) {
+        List<PreSettling> list = preSettlingService.settlingFind(startDate, endDate, orderParam);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
 

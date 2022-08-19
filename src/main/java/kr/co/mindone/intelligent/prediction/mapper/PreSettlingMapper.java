@@ -11,5 +11,5 @@ public interface PreSettlingMapper {
 
     void setSettlingData(PreSettling preSettling);
 
-    List<PreSettling> settlingFind(String startDate, String endDate);
+    List<PreSettling> settlingFind(String startDate, String endDate, String orderParam);
 }
