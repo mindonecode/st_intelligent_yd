@@ -102,6 +102,8 @@
                 limit 36
             ) as temp
         ),t3 as (
+
+        
             select row_number() over (), *
             from (
                 select *
