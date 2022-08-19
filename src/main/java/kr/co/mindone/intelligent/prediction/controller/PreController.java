@@ -30,7 +30,6 @@ public class PreController extends BaseContoller {
     PreAbnormalService preAbnormalService;
     PreSettlingService preSettlingService;
     PreFlowAdjService preFlowAdjService;
-    @Autowired
     PreRgstDataService preRgstDataService;
     @ApiOperation(
             value = "preStBlowVolume 지정날짜 이하의 1,000개 데이터 출력",
