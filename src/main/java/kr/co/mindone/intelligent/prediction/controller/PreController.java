@@ -30,7 +30,8 @@ public class PreController extends BaseContoller {
     PreAbnormalService preAbnormalService;
     PreSettlingService preSettlingService;
     PreFlowAdjService preFlowAdjService;
-
+    @Autowired
+    PreRgstDataService preRgstDataService;
     @ApiOperation(
             value = "preStBlowVolume 지정날짜 이하의 1,000개 데이터 출력",
             notes = "문자열 형식 데이터 입력"
@@ -119,11 +120,31 @@ public class PreController extends BaseContoller {
     public ResponseObject getPacInput(@PathVariable String time) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,prePacInputService.getPacInput(time));
     }
+    @ApiOperation(
+            value = "지정 날짜 settling 일일 데이터 출력",
+            notes = "날짜 형식의 데이터 입력 2개"
+    )
+    @GetMapping("/settlingFind/{startDate}/{endDate}")
+    public ResponseObject settlingFindList(@PathVariable String startDate, @PathVariable String endDate) {
+        List<PreSettling> list = preSettlingService.settlingFind(startDate, endDate);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
+
+    @ApiOperation(
+            value = "지정 날짜 일자료 등록항목 출력",
+            notes = "날짜 형식의 데이터 입력 2개"
+    )
+    @GetMapping("/getRgstData/{startDate}/{endDate}/{orderParam}")
+    public ResponseObject getRgstData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String orderParam) {
+        List<PreRgstDataVO> list = preRgstDataService.getPreRgstData(startDate, endDate, orderParam);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
 
     @ApiOperation(
             value = "PAC 투입량 예측 데이터 입력",
             notes = "PAC 투입량 예측 데이터"
     )
+
     @PostMapping("setPacInput")
     public ResponseObject setPacInput(@RequestBody PrePacInputVO prePacInputVO) throws SQLException {
         log.debug("setPacInput : "+new Gson().toJson(prePacInputVO));
@@ -192,4 +213,5 @@ public class PreController extends BaseContoller {
         String settlingJson = new Gson().toJson(preSettling);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,settlingJson);
     }
+
 }

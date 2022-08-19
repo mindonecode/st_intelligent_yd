@@ -22,4 +22,9 @@ public class PreSettlingService {
     public void setSettlingData(PreSettling preSettling) {
         preSettlingMapper.setSettlingData(preSettling);
     }
+
+    public List<PreSettling> settlingFind(String startDate, String endDate) {
+        List<PreSettling> list = preSettlingMapper.settlingFind(startDate, endDate);
+        return list;
+    }
 }
