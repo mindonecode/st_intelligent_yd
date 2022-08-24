@@ -12,7 +12,7 @@ public interface LoginMapper {
 
     UserInfo getUser(String id);
     int saveUserInfo(UserInfo userInfo);
-
+    int deleteUserInfo(UserInfo userInfo);
     int login(UserInfo loginUser);
     int loginHist(LoginHist loginHist);
     int logoutHist(LoginHist loginHist);

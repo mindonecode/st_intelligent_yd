@@ -104,6 +104,13 @@ public class UserController extends BaseContoller {
         log.debug("register : "+insertCnt);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "update complete");
     }
+
+    @DeleteMapping("delete")
+    public @ResponseBody ResponseObject delete(@RequestBody UserInfo userInfo) throws NullPointerException, UserPrincipalNotFoundException {
+        int insertCnt = loginService.deleteUserInfo(userInfo);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "delete complete");
+    }
+
     @GetMapping("refreshToken")
     public @ResponseBody ResponseObject refreshToken(@RequestHeader HttpHeaders req) {
         List<String> headers = req.get(HttpHeaders.AUTHORIZATION);

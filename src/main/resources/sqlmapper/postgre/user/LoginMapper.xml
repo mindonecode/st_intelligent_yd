@@ -93,7 +93,11 @@
         select #{user_id}, #{user_pwd}, #{user_name}, #{salt_key}, #{last_try_dtm}, #{login_dtm}, #{regt_id}, #{auth_cd}
         where not exists(select * from upsert)
     </insert>
-
+    <delete id="deleteUserInfo" parameterType="userInfo">
+        DELETE
+        FROM syst_mngm_user_info
+        WHERE user_id=#{user_id};
+    </delete>
 
     <insert id="login" parameterType="userInfo" >
         update syst_mngm_user_info
