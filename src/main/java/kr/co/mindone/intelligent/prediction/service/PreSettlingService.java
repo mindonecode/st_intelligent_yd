@@ -23,8 +23,8 @@ public class PreSettlingService {
         preSettlingMapper.setSettlingData(preSettling);
     }
 
-    public List<PreSettling> settlingFind(String startDate, String endDate) {
-        List<PreSettling> list = preSettlingMapper.settlingFind(startDate, endDate);
+    public List<PreSettling> settlingFind(String startDate, String endDate, String orderParam) {
+        List<PreSettling> list = preSettlingMapper.settlingFind(startDate, endDate, orderParam);
         return list;
     }
 }

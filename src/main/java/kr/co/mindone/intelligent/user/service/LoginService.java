@@ -60,6 +60,16 @@ public class LoginService {
             throw new UserPrincipalNotFoundException(userInfo.user_id);
         }
 	}
+    public int deleteUserInfo(UserInfo userInfo) throws UserPrincipalNotFoundException {
+        UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
+        if(loginUser !=null){
+            userInfo.user_pwd = loginUser.user_pwd;
+            userInfo.salt_key = loginUser.salt_key;
+            return loginMapper.deleteUserInfo(userInfo);
+        }else {
+            throw new UserPrincipalNotFoundException(userInfo.user_id);
+        }
+    }
 	public String login(HttpServletRequest req, UserInfo userInfo) throws Exception{
         UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
         if(loginUser !=null){
