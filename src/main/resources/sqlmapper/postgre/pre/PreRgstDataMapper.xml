@@ -29,7 +29,7 @@
         sldg_drwn_rtrn_cncn,
         sldg_drwn_rtrn_vlm,
         sldg_drwn_srpl_sldg_pull_out
-        FROM prcs_mntr_dlyd_rgst
+        FROM prcs_dgns_dlyd_rgst
         where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
         <if test='orderParam == "A"'>
             order by to_char(date,'yyyy-mm-dd') ASC;
