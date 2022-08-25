@@ -36,7 +36,7 @@
         <typeAlias alias="MonSettlingTankVo" type="kr.co.mindone.intelligent.monitoring.vo.MonSettlingTankVo" />
         <typeAlias alias="MonPacInptVo" type="kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo" />
         <typeAlias alias="WeatherCndVo" type="kr.co.mindone.intelligent.monitoring.vo.WeatherCndVo" />
-
+        <typeAlias alias="CodeInfo" type="kr.co.mindone.intelligent.manage.vo.CodeInfo" />
 <!--        <typeAlias alias="moMap" type="kr.co.mo.wam.common.util.MoMap" />-->
 <!--        <typeAlias alias="usrVo" type="kr.co.mo.wam.system.vo.UsrVO" />-->
 <!--        <typeAlias alias="cmLayerVO" type="kr.co.mo.wam.gis.vo.CmLayerVO" />-->
