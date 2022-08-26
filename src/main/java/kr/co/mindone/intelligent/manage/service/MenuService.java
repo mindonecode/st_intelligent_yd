@@ -1,0 +1,37 @@
+package kr.co.mindone.intelligent.manage.service;
+
+import kr.co.mindone.intelligent.manage.mapper.MenuMapper;
+import kr.co.mindone.intelligent.manage.vo.MenuVo;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+@Service
+@Slf4j
+@AllArgsConstructor
+public class MenuService {
+    MenuMapper menuMapper;
+
+    public List<MenuVo> getMenuList() {return menuMapper.getMenuList();}
+
+    public List<MenuVo> getProgmList() {
+        return menuMapper.getProgmList();
+    }
+
+    public void setMenuList(MenuVo menuVo) {
+        menuMapper.setMenuList(menuVo);
+    }
+
+    public void setProgmList(MenuVo menuVo) {
+        menuMapper.setProgmList(menuVo);
+    }
+
+    public int deleteMenuList(MenuVo menuVo) {
+        return menuMapper.deleteMenuList(menuVo);
+    }
+
+    public int deleteProgmList(MenuVo menuVo) {
+        return menuMapper.deleteProgmList(menuVo);
+    }
+}
