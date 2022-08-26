@@ -5,9 +5,11 @@ import io.swagger.annotations.ApiOperation;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
+import kr.co.mindone.intelligent.monitoring.service.GisService;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import lombok.AllArgsConstructor;
+import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,6 +26,9 @@ import java.text.ParseException;
 public class MonitoringController extends BaseContoller {
 	MonitoringService monitoringService;
 	WeatherService weatherService;
+
+	GisService gisService;
+
 	@ApiOperation(
 			value = "유입하수 모니터링 테이블만의 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
@@ -86,4 +91,14 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject monWeatherCnd() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,weatherService.lastData());
 	}
+
+	@ApiOperation(
+			value = "GIS 멘홀 정보",
+			notes = "모든 멘홀 정보를 출력"
+	)
+	@GetMapping("/getGisManHole")
+	public ResponseObject monGisManHole() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisManhole());
+	}
+
 }
