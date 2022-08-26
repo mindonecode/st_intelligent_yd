@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.user.mapper.AuthMapper;
+import kr.co.mindone.intelligent.user.vo.AuthInfo;
 import kr.co.mindone.intelligent.user.vo.AuthMenuInfo;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
@@ -49,4 +50,14 @@ public class AuthService {
 			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
 		}
 	}
+
+	/**
+	 * 권한 정보 리스트를 가져오는 함수.
+	 * @return
+	 * 권한 정보 리스트
+	 */
+    public List<AuthInfo> getAuthList() {
+		List<AuthInfo> list = authMapper.getAuthList();
+		return list;
+    }
 }
