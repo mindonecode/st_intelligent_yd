@@ -10,7 +10,7 @@
         from
         prcs_anly_blow_vol
         where update_time &lt;= to_timestamp(concat(#{select_date},' ','23:59:59.999'),'yyyy-mm-dd')
-        order by date_time desc
+        order by update_time desc
         limit 1000;
     </select>
 
@@ -32,7 +32,12 @@
         orp402c_ai_orp,
         mlss403a_ai_mlss,
         mlss403b_ai_mlss,
-        date_time,
+        do1001_ai_do,
+        orp1002_ai_orp,
+        mlss1003_ai_mlss,
+        slt1001_ai_ph,
+        dt404_ai_ph,
+        update_time,
         p_fi1001_ai_fl,
         p_fi402_ai_fl,
         flag
@@ -52,6 +57,11 @@
         #{orp402c_ai_orp},
         #{mlss403a_ai_mlss},
         #{mlss403b_ai_mlss},
+        #{do1001_ai_do},
+        #{orp1002_ai_orp},
+        #{mlss1003_ai_mlss},
+        #{slt1001_ai_ph},
+        #{dt404_ai_ph},
         now(),
         #{p_fi1001_ai_fl},
         #{p_fi402_ai_fl},
