@@ -50,7 +50,7 @@ public class CodeController extends BaseContoller {
 
     @ApiOperation(
             value = "상세 공통코드 추가 및 수정",
-            notes = "상세 공통코드 UPSERT"
+            notes = "상세 공통코드 INSERT(UPSERT 주석)"
     )
     @PostMapping("/setCommonCode")
     public ResponseObject setCommonCode(@RequestBody CodeInfo codeInfo){
@@ -61,7 +61,7 @@ public class CodeController extends BaseContoller {
 
     @ApiOperation(
             value = "그룹코드 추가 및 수정",
-            notes = "그룹코드 UPSERT"
+            notes = "그룹코드 INSERT(UPSERT 주석)"
     )
     @PostMapping("/setGroupCommonCode")
     public ResponseObject setGroupCommonCode(@RequestBody CodeInfo codeInfo){
@@ -114,7 +114,7 @@ public class CodeController extends BaseContoller {
 
     @ApiOperation(
             value = "메뉴 목록 추가 및 수정",
-            notes = "메뉴 목록 UPSERT"
+            notes = "메뉴 목록 INSERT"
     )
     @PostMapping("/setMenuList")
     public ResponseObject setMenuList(@RequestBody MenuVo menuVo){
@@ -125,7 +125,7 @@ public class CodeController extends BaseContoller {
 
     @ApiOperation(
             value = "프로그램 목록 추가 및 수정",
-            notes = "프로그램 목록 UPSERT"
+            notes = "프로그램 목록 INSERT"
     )
     @PostMapping("/setProgmList")
     public ResponseObject setProgmList(@RequestBody MenuVo menuVo){
