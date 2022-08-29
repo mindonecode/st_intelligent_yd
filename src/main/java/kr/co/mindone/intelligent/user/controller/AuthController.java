@@ -7,6 +7,7 @@ import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.user.service.AuthService;
+import kr.co.mindone.intelligent.user.vo.AuthInfo;
 import kr.co.mindone.intelligent.user.vo.AuthMenuInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -47,5 +48,10 @@ public class AuthController extends BaseContoller {
 		}else{
 			throw new JwtException(ResponseMessage.UNAUTHORIZED);
 		}
+	}
+	@GetMapping("/getAuthList")
+	public ResponseObject getAuthList(){
+		List<AuthInfo> list = authService.getAuthList();
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
 }
