@@ -11,10 +11,8 @@ import kr.co.mindone.intelligent.manage.vo.CodeInfo;
 import kr.co.mindone.intelligent.manage.vo.MenuVo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.ibatis.annotations.Delete;
 import org.springframework.web.bind.annotation.*;
 
-import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.util.List;
 
 @Slf4j
@@ -22,7 +20,7 @@ import java.util.List;
 @RequestMapping("mng")
 @RestController
 @AllArgsConstructor
-public class CodeController extends BaseContoller {
+public class ManageController extends BaseContoller {
     CodeService codeService;
     MenuService menuService;
 
