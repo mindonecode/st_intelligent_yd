@@ -13,11 +13,9 @@ import java.util.List;
 public class MenuService {
     MenuMapper menuMapper;
 
-    public List<MenuVo> getMenuList() {return menuMapper.getMenuList();}
+    public List<MenuVo> getMenuList() { return menuMapper.getMenuList(); }
 
-    public List<MenuVo> getProgmList() {
-        return menuMapper.getProgmList();
-    }
+    public List<MenuVo> getProgmList(String menu_cd) { return menuMapper.getProgmList(menu_cd); }
 
     public void setMenuList(MenuVo menuVo) {
         menuMapper.setMenuList(menuVo);

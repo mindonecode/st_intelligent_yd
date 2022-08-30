@@ -110,9 +110,9 @@ public class ManageController extends BaseContoller {
             value = "프로그램 목록 출력",
             notes = "프로그램 목록 관리"
     )
-    @GetMapping("/getProgmList")
-    public ResponseObject getProgmList(){
-        List<MenuVo> list = menuService.getProgmList();
+    @GetMapping("/getProgmList/{menu_cd}")
+    public ResponseObject getProgmList(@PathVariable String menu_cd){
+        List<MenuVo> list = menuService.getProgmList(menu_cd);
         System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }

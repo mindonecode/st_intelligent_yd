@@ -11,6 +11,7 @@
     <select id="getProgmList" resultType="MenuVo">
         select *
         from syst_mngm_progm_info
+        where menu_cd=#{menu_cd}
         ;
     </select>
 <!--    메뉴 목록 추가 및 수정-->
