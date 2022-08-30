@@ -9,14 +9,12 @@ import kr.co.mindone.intelligent.monitoring.service.GisService;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import lombok.AllArgsConstructor;
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.text.ParseException;
+import java.util.ArrayList;
 
 @AllArgsConstructor
 @Slf4j
@@ -99,6 +97,24 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/getGisManHole")
 	public ResponseObject monGisManHole() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisManhole());
+	}
+
+
+	@ApiOperation(
+			value = "GIS 정보 엑셀 문서",
+			notes = "GIS 정보 엑셀 업로드"
+	)
+	@PostMapping("/postGisInfo")
+	public ResponseObject monPostGisInfo(@RequestPart ArrayList<MultipartFile> xlsxFile) {
+
+		System.out.println("text = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ");
+
+
+		System.out.println("xlsxFile = " + xlsxFile);
+
+
+
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisInfo(null));
 	}
 
 }

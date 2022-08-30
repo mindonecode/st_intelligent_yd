@@ -11,5 +11,6 @@ public interface GisMapper {
 
     List<GisManholeVo> gisManHole();
 
+    String inputGisInfo();
 
 }
