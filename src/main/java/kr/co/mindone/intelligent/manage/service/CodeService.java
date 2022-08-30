@@ -39,4 +39,5 @@ public class CodeService {
     public int deleteDetailCommonCode(CodeInfo codeInfo) {
         return codeMapper.deleteDetailCommonCode(codeInfo);
     }
+
 }

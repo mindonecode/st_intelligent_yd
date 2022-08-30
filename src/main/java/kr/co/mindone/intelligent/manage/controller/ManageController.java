@@ -1,18 +1,25 @@
 package kr.co.mindone.intelligent.manage.controller;
+import ch.qos.logback.core.net.SyslogOutputStream;
 import com.google.gson.Gson;
+import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
+import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.manage.service.CodeService;
 import kr.co.mindone.intelligent.manage.service.MenuService;
+import kr.co.mindone.intelligent.manage.service.UserService;
 import kr.co.mindone.intelligent.manage.vo.CodeInfo;
 import kr.co.mindone.intelligent.manage.vo.MenuVo;
+import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @Slf4j
@@ -23,7 +30,7 @@ import java.util.List;
 public class ManageController extends BaseContoller {
     CodeService codeService;
     MenuService menuService;
-
+    UserService userService;
 //    코드관리 시작
     @ApiOperation(
             value = "그룹코드 출력",
@@ -152,4 +159,17 @@ public class ManageController extends BaseContoller {
     }
     //메뉴관리 끝
 
+    //로그인 아이디 구하기기
+   JWTSecret jwtSecret;
+    @GetMapping("/username/{user_id}")
+    public ResponseObject getUserInfo(@RequestHeader HttpHeaders req){
+        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+        if(headers!=null&&headers.size()>0){
+            String token = headers.get(0);
+            UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, userService.getUserInfo(token,userInfo.user_id));
+        }else{
+            throw new JwtException(ResponseMessage.UNAUTHORIZED);
+        }
+    }
 }
