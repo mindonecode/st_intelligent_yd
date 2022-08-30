@@ -64,7 +64,7 @@
         <if test="grp_cd!=null and grp_cd!=''">
             AND T1.grp_cd = #{grp_cd}
         </if>
-        order by t1.grp_cd
+        order by t2.sort_ordr
     </select>
     <!--    공통코드 상세정보 저장-->
     <insert id="setCommonCode" parameterType="CodeInfo">

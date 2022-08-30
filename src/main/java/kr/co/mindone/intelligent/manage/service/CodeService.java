@@ -3,12 +3,10 @@ package kr.co.mindone.intelligent.manage.service;
 
 import kr.co.mindone.intelligent.manage.mapper.CodeMapper;
 import kr.co.mindone.intelligent.manage.vo.CodeInfo;
-import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.util.List;
 @Service
 @Slf4j
@@ -20,8 +18,8 @@ public class CodeService {
         return codeMapper.getCommonCode();
     }
 
-    public List<CodeInfo> getDetailCommonCode() {
-        return codeMapper.getDetailCommonCode();
+    public List<CodeInfo> getDetailCommonCode(String grp_cd) {
+        return codeMapper.getDetailCommonCode(grp_cd);
     }
 
     public void setCommonCode(CodeInfo codeInfo) {

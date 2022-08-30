@@ -39,9 +39,9 @@ public class ManageController extends BaseContoller {
             value = "상세 공통코드 출력",
             notes = "상세 공통코드 관리"
     )
-    @GetMapping("/getDetailCommonCode")
-    public ResponseObject getDetailCommonCode(){
-        List<CodeInfo> list = codeService.getDetailCommonCode();
+    @GetMapping("/getDetailCommonCode/{grp_cd}")
+    public ResponseObject getDetailCommonCode(@PathVariable String grp_cd){
+        List<CodeInfo> list = codeService.getDetailCommonCode(grp_cd);
         System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
