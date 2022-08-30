@@ -21,8 +21,6 @@
         prcs_anly_infl (
         FI102_AI_FL,
         FI804_AI_FL,
-        rain_fall,
-        snow_fall,
         update_time,
         p_fi102_ai_fl,
         p_fi101_ai_fl,
@@ -37,8 +35,6 @@
         (
         #{FI102_AI_FL},
         #{FI804_AI_FL},
-        #{rain_fall},
-        #{snow_fall},
         CURRENT_TIMESTAMP,
         #{p_fi102_ai_fl},
         #{p_fi101_ai_fl},
@@ -55,9 +51,7 @@
         SELECT
         to_char(update_time,'yyyy-mm-dd') as update_time,
         sum(fi102_ai_fl) as fi102_ai_fl,
-        sum(fi804_ai_fl) as fi804_ai_fl,
-        sum(rain_fall) as rain_fall,
-        sum(snow_fall) as snow_fall
+        sum(fi804_ai_fl) as fi804_ai_fl
         FROM prcs_anly_infl
         where update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
         group by to_char(update_time,'yyyy-mm-dd')
