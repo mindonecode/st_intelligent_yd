@@ -12,6 +12,7 @@ import kr.co.mindone.intelligent.user.vo.LoginHist;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.catalina.User;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
@@ -100,5 +101,10 @@ public class LoginService {
 
     public String refreshToken(String token) {
         return jwtSecret.refreshToken(token);
+    }
+
+    public UserInfo getTokenUser(String token) {
+        UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+        return userInfo;
     }
 }

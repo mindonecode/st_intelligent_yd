@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
+import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.exception.exception.AlreadyUserException;
 import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
 import kr.co.mindone.intelligent.user.service.LoginService;
@@ -133,6 +134,22 @@ public class UserController extends BaseContoller {
             String token = headers.get(0);
             loginService.logout(token);
             return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, ResponseMessage.LOGOUT_SUCCESS);
+        }else{
+            throw new JwtException(ResponseMessage.UNAUTHORIZED);
+        }
+    }
+
+    @ApiOperation(
+            value = "로그인한 유저의 토큰에서 ID 받아온 API",
+            notes = "데이터 수정시 로그인한 ID정보가 필요할 때 사용하는 API"
+    )
+    @GetMapping("tokenUser")
+    public @ResponseBody ResponseObject getTokenUser(@RequestHeader HttpHeaders req){
+        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+        if(headers!=null&&headers.size()>0){
+            String token = headers.get(0);
+            UserInfo userInfo = loginService.getTokenUser(token);
+            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, userInfo);
         }else{
             throw new JwtException(ResponseMessage.UNAUTHORIZED);
         }

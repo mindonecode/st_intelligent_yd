@@ -13,6 +13,7 @@ import org.springframework.dao.PermissionDeniedDataAccessException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 @Slf4j
@@ -51,13 +52,49 @@ public class AuthService {
 		}
 	}
 
-	/**
-	 * 권한 정보 리스트를 가져오는 함수.
-	 * @return
-	 * 권한 정보 리스트
-	 */
-    public List<AuthInfo> getAuthList() {
-		List<AuthInfo> list = authMapper.getAuthList();
-		return list;
-    }
+	public void saveAuthInfo(AuthInfo authInfo, String token) {
+		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
+		log.debug("saveAuthInfo : "+new Gson().toJson(authMenuInfo));
+		if(authMenuInfo.insert_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
+			authMapper.saveAuthInfo(authInfo);
+		} else{
+			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
+		}
+
+	}
+
+	public void updateAuthInfo(AuthInfo authInfo, String token) {
+		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
+		log.debug("updateAuthInfo : "+new Gson().toJson(authMenuInfo));
+		if(authMenuInfo.update_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
+			authMapper.updateAuthInfo(authInfo);
+		} else {
+			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
+		}
+	}
+
+	public void updateAuthMenu(AuthMenuInfo authMenuInfo, String token) {
+		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+		AuthMenuInfo authMenuInfo2 = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
+		log.debug("updateAuthMenu : "+new Gson().toJson(authMenuInfo2));
+		if(authMenuInfo2.update_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
+			authMapper.updateAuthMenu(authMenuInfo);
+		} else {
+			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
+		}
+	}
+
+
+	public List<Map<String, String>> getFullAuthMenuList(String token, String auth_cd) {
+		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
+		log.debug("getFullAuthMenuList : "+new Gson().toJson(authMenuInfo));
+		if(authMenuInfo.select_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
+			return authMapper.getFullAuthMenuList(auth_cd);
+		} else{
+			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
+		}
+	}
 }

@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.user.controller;
 
+import com.google.gson.Gson;
 import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Api(tags = "Authorization")
 @AllArgsConstructor
@@ -49,9 +51,64 @@ public class AuthController extends BaseContoller {
 			throw new JwtException(ResponseMessage.UNAUTHORIZED);
 		}
 	}
-	@GetMapping("/getAuthList")
-	public ResponseObject getAuthList(){
-		List<AuthInfo> list = authService.getAuthList();
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+
+	@ApiOperation(
+			value = "유저 권한 추가",
+			notes = "유저 권한 코드는 따로 입력 필요X(자동 증가 추가)"
+	)
+	@PostMapping("save_auth")
+	public ResponseObject saveAuth(@RequestHeader HttpHeaders req, @RequestBody AuthInfo authInfo){
+		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+		if(headers!=null&&headers.size()>0){
+			String token = headers.get(0);
+			authService.saveAuthInfo(authInfo,token);
+			return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "select complete");
+		}else{
+			throw new JwtException(ResponseMessage.UNAUTHORIZED);
+		}
 	}
+	@ApiOperation(
+			value = "권한 정보 업데이트",
+			notes = "권한 사용유무 수정"
+	)
+	@PostMapping("update_auth")
+	public ResponseObject updateAuth(@RequestHeader HttpHeaders req, @RequestBody AuthInfo authInfo){
+		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+		if(headers!=null&&headers.size()>0){
+			String token = headers.get(0);
+			authService.updateAuthInfo(authInfo, token);
+			return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "update complete");
+		}else {
+			throw new JwtException(ResponseMessage.UNAUTHORIZED);
+		}
+	}
+
+	@ApiOperation(
+			value = "유저 권한에 따른 권한 별 메뉴 권한 수정 api",
+			notes = "권한 별 메뉴 권한 수정만 가능한 api"
+	)
+	@PostMapping("update_auth_menu")
+	public ResponseObject updateAuthMenu(@RequestHeader HttpHeaders req, @RequestBody AuthMenuInfo authMenuInfo){
+		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+		if(headers!=null&&headers.size()>0){
+			String token = headers.get(0);
+			authService.updateAuthMenu(authMenuInfo, token);
+			return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "update complete");
+		}else {
+			throw new JwtException(ResponseMessage.UNAUTHORIZED);
+		}
+	}
+
+	@GetMapping("/get_full_auth_menu/{auth_cd}")
+	public ResponseObject getFullAuthMenu(@RequestHeader HttpHeaders req, @PathVariable String auth_cd){
+		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+		if(headers!=null&&headers.size()>0){
+			String token = headers.get(0);
+			List<Map<String, String>> list = authService.getFullAuthMenuList(token,auth_cd);
+			return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+		}else{
+			throw new JwtException(ResponseMessage.UNAUTHORIZED);
+		}
+	}
+
 }
