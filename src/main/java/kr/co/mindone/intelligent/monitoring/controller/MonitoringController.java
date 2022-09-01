@@ -10,9 +10,12 @@ import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.awt.*;
+import java.io.IOException;
 import java.text.ParseException;
 import java.util.ArrayList;
 
@@ -99,22 +102,14 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisManhole());
 	}
 
-
 	@ApiOperation(
 			value = "GIS 정보 엑셀 문서",
 			notes = "GIS 정보 엑셀 업로드"
 	)
 	@PostMapping("/postGisInfo")
-	public ResponseObject monPostGisInfo(@RequestPart ArrayList<MultipartFile> xlsxFile) {
-
-		System.out.println("text = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ");
-
-
-		System.out.println("xlsxFile = " + xlsxFile);
-
-
-
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisInfo(null));
+	public ResponseObject monPostGisInfo(@RequestParam("file") MultipartFile xlsxFile) throws IOException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisInfo(xlsxFile));
 	}
+
 
 }

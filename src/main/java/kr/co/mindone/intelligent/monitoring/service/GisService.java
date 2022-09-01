@@ -4,10 +4,17 @@ import kr.co.mindone.intelligent.monitoring.mapper.GisMapper;
 import kr.co.mindone.intelligent.monitoring.vo.GisManholeVo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.*;
+
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.List;
+import java.io.IOException;
+import java.util.*;
+
 
 @Service
 @Slf4j
@@ -20,20 +27,73 @@ public class GisService {
         return gisMapper.gisManHole();
     }
 
-    public String inputGisInfo(MultipartFile xlsxFile) {
-
-
-        //여기서 xlsx -> object 로 변환하자
-//        requestBody.get('fileaa');
-
-
-
+    public String inputGisInfo(MultipartFile xlsxFile) throws IOException {
+        List<HashMap<String,Object>> DBInputList = xlsxFileToObject(xlsxFile);
+        String message = gisMapper.inputGisInfo(DBInputList);
+        return message;
+    }
 
 
 
+    private List<HashMap<String,Object>> xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException {
 
+        boolean checkTitleRow = true;
+        ArrayList<String> titleArrList = new ArrayList<String>();
+        List<HashMap<String,Object>> rowDataList = new ArrayList<HashMap<String,Object>>();
+        Workbook workbook = null;
+        HashMap<String,Object> cellDatasMap = new HashMap<>();
 
-        return gisMapper.inputGisInfo();
+        if (xlsxFile.getOriginalFilename().endsWith(".xls")) {
+            workbook = new HSSFWorkbook(xlsxFile.getInputStream());
+        } else if (xlsxFile.getOriginalFilename().endsWith("xlsx")) {
+            workbook = new XSSFWorkbook(xlsxFile.getInputStream());
+        } else {
+            System.out.println("workbook = " + workbook);
+        }
+
+        //첫번째 sheet를 선택
+        Sheet sheet = workbook.getSheetAt(0);
+
+        //row 별로 진행
+        for (Row row : sheet) {
+
+            if(row.getRowNum() == 0){  // row index가 0 : title을 의미
+                Iterator<Cell> cellIterator = sheet.getRow(0).cellIterator();
+                while (true) {
+                    if (!cellIterator.hasNext()) break;
+                    Cell cell = cellIterator.next();
+                    switch (cell.getCellType()) {
+                        case STRING: titleArrList.add(cell.getStringCellValue());  break;
+                        default:                                                   break;
+                    }
+                }
+            }
+            else{     // row index가 1이상
+                //초기화
+                cellDatasMap = new HashMap<>();
+                for (int i = 0; i < titleArrList.size(); i++) {
+                    Cell cell = row.getCell(i);
+                    if (cell == null) {
+                        cellDatasMap.put(titleArrList.get(i), "");
+                    } else {
+                        switch (cell.getCellType()) {
+                            case STRING:  cellDatasMap.put(titleArrList.get(i), cell.getStringCellValue());  break;
+                            case NUMERIC: cellDatasMap.put(titleArrList.get(i), cell.getNumericCellValue()); break;
+                            case BLANK:   cellDatasMap.put(titleArrList.get(i), "");                         break;
+                            default:      System.out.println("cell.getCellType() = " + cell.getCellType());  break;
+                        }
+                    }
+                }
+                rowDataList.add(cellDatasMap);
+            }
+        } //for end
+
+//        Set<String> keySet = cellDatasMap.keySet();
+//        for (String key : keySet) {
+//            System.out.println(key + " : " + cellDatasMap.get(key));
+//        }
+        return rowDataList;
     }
 
 }
+

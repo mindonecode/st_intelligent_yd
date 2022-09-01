@@ -5,4 +5,16 @@
         SELECT *
         FROM gis_manh_info;
     </select>
+
+    <insert id="inputGisInfo" parameterType="java.util.List">
+
+        INSERT INTO gis_manh_info (point_x, point_y, manh_id)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.POINT_X}, #{item.POINT_Y}, #{item.맨홀_ID})
+        </foreach>
+        ON CONFLICT (point_X, point_y)
+        DO NOTHING;
+    </insert>
+
 </mapper>
