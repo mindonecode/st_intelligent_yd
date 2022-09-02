@@ -51,4 +51,6 @@ public interface AuthMapper {
 	void updateAuthMenu(AuthMenuInfo authInfo);
 
 	List<Map<String, String>> getFullAuthMenuList(String auth_cd);
+
+	void settingAuthInfoMenu(AuthMenuInfo setAuthMenuInfo);
 }

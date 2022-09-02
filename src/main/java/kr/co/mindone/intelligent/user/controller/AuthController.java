@@ -62,7 +62,7 @@ public class AuthController extends BaseContoller {
 		if(headers!=null&&headers.size()>0){
 			String token = headers.get(0);
 			authService.saveAuthInfo(authInfo,token);
-			return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "select complete");
+			return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "insert complete");
 		}else{
 			throw new JwtException(ResponseMessage.UNAUTHORIZED);
 		}
@@ -110,5 +110,4 @@ public class AuthController extends BaseContoller {
 			throw new JwtException(ResponseMessage.UNAUTHORIZED);
 		}
 	}
-
 }

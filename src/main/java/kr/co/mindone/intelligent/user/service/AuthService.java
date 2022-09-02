@@ -57,11 +57,15 @@ public class AuthService {
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
 		log.debug("saveAuthInfo : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.insert_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
+			authInfo.regt_id = userInfo.user_id;
 			authMapper.saveAuthInfo(authInfo);
+			AuthMenuInfo setAuthMenuInfo = new AuthMenuInfo();
+			setAuthMenuInfo.auth_cd = authInfo.auth_cd;
+			setAuthMenuInfo.regt_id = userInfo.user_id;
+			authMapper.settingAuthInfoMenu(setAuthMenuInfo);
 		} else{
 			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
 		}
-
 	}
 
 	public void updateAuthInfo(AuthInfo authInfo, String token) {
@@ -69,6 +73,7 @@ public class AuthService {
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
 		log.debug("updateAuthInfo : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.update_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
+			authInfo.updt_id = userInfo.user_id;
 			authMapper.updateAuthInfo(authInfo);
 		} else {
 			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
@@ -80,6 +85,7 @@ public class AuthService {
 		AuthMenuInfo authMenuInfo2 = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
 		log.debug("updateAuthMenu : "+new Gson().toJson(authMenuInfo2));
 		if(authMenuInfo2.update_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
+			authMenuInfo.updt_id = userInfo.user_id;
 			authMapper.updateAuthMenu(authMenuInfo);
 		} else {
 			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
@@ -97,4 +103,5 @@ public class AuthService {
 			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
 		}
 	}
+
 }
