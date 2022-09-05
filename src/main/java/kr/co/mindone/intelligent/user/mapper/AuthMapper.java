@@ -5,6 +5,7 @@ import kr.co.mindone.intelligent.user.vo.AuthMenuInfo;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface AuthMapper {
@@ -42,4 +43,14 @@ public interface AuthMapper {
 	 * 등록된 갯수 반환.
 	 */
 	int saveFullAuthInfoMenu(AuthMenuInfo authMenuInfo);
+
+	void saveAuthInfo(AuthInfo authInfo);
+
+	void updateAuthInfo(AuthInfo authInfo);
+
+	void updateAuthMenu(AuthMenuInfo authInfo);
+
+	List<Map<String, String>> getFullAuthMenuList(String auth_cd);
+
+	void settingAuthInfoMenu(AuthMenuInfo setAuthMenuInfo);
 }
