@@ -64,7 +64,8 @@
 <!--    </select>-->
     <select id="getUsers" resultType="userInfo" >
         SELECT user_id, user_name, auth_cd, tel, hp, email, last_try_dtm, login_dtm, login_ip, regt_id, regt_dt, updt_id, updt_dt
-        FROM syst_mngm_user_info;
+        FROM syst_mngm_user_info
+        order by regt_dt;
     </select>
     <select id="getUser" parameterType="string" resultType="userInfo" >
         SELECT *
@@ -86,6 +87,8 @@
 <!--            , last_try_dtm=#{last_try_dtm}-->
 <!--            , login_dtm=#{login_dtm}-->
                 , auth_cd=#{auth_cd}
+                , updt_id=#{updt_id}
+                , updt_dt=now()
             where user_id=#{user_id}
             RETURNING *
         )
