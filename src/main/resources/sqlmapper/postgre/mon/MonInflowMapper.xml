@@ -3,17 +3,7 @@
 <mapper namespace="kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper">
     <select id="monitoringInflow" parameterType="hashMap" resultType="MonInflowVo">
         with
-        t1 AS (
-            select row_number() over (), *
-            from (
-                select *
-                from prcs_mntr_infl
-                where update_time &lt;= #{time}
-                and flag=#{flag}
-                order by update_time desc
-                limit 36
-            )as temp
-        ),t2 as (
+        t1 as (
             select row_number() over (), *
             from (
                 select *
@@ -26,8 +16,6 @@
         )
         select *
         from t1
-        inner join t2
-        on t1.row_number = t2.row_number
         order by t1.row_number desc;
     </select>
     <select id="monitoringBlowVol" parameterType="hashMap" resultType="PreBlowVol">
@@ -60,29 +48,17 @@
                 order by update_time desc
                 limit 36
                 ) as temp
-        ), t3 as (
-            select row_number() over (), *
-            from (
-                select *
-                from prcs_mntr_rctn_tank
-                where update_time &lt;= #{time}
-                and flag=#{flag}
-                order by update_time desc
-                limit 36
-            ) as temp
         )
         select *
         from t1
         inner join t2
         on t1.row_number = t2.row_number
-        inner join t3
-        on t1.row_number = t3.row_number
         order by t1.row_number desc;
     </select>
     <select id="monitoringSettlingTank" parameterType="hashMap" resultType="MonSettlingTankVo">
         with
         t1 AS (
-            select row_number() over (), *
+            select row_number() over (), fi501_al_fl+fi502_al_fl AS fi501_al_fl$SUM$fi502_al_fl, *
             from (
                 select *
                 from prcs_anly_stng_tank
@@ -91,19 +67,7 @@
                 order by update_time desc
                 limit 36
             )as temp
-        ),t2 as (
-            select row_number() over (), fi501_al_fl+fi502_al_fl AS fi501_al_fl$SUM$fi502_al_fl, *
-            from (
-                select *
-                from prcs_mntr_stng_tank
-                where update_time &lt;= #{time}
-                and flag=#{flag}
-                order by update_time desc
-                limit 36
-            ) as temp
-        ),t3 as (
-
-        
+        ), t3 as (
             select row_number() over (), *
             from (
                 select *
@@ -116,8 +80,6 @@
         )
         select *
         from t1
-        inner join t2
-        on t1.row_number = t2.row_number
         inner join t3
         on t1.row_number = t3.row_number
         order by t1.row_number desc;
@@ -125,16 +87,16 @@
     <select id="monitoringPacInpt" parameterType="hashMap" resultType="MonPacInptVo">
         with
         t1 AS (
-        select row_number() over (), *
-        from (
-        select *
-        from prcs_anly_pac_inpt
-        where update_time &lt;= #{time}
-        and flag=#{flag}
-        order by update_time desc
-        limit 36
-        )as temp
-        )
+            select row_number() over (), *
+            from (
+                select *
+                from prcs_anly_pac_inpt
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 36
+            )as temp
+            )
         select *
         from t1
         order by t1.row_number desc;
@@ -143,7 +105,7 @@
 
     <select id="monitoringLastInflow" parameterType="string" resultType="MonInflowVo">
         select *
-        from prcs_mntr_infl
+        from prcs_anly_infl
         where
         flag=#{flag}
         order by update_time desc

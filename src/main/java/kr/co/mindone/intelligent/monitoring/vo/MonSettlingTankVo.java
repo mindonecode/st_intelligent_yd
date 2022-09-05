@@ -3,7 +3,7 @@ package kr.co.mindone.intelligent.monitoring.vo;
 import java.util.Date;
 
 public class MonSettlingTankVo {
-	public int prcs_anly_stng_tank_id, prcs_mntr_stng_tank_id;
+	public int prcs_anly_stng_tank_id;
 	public Date update_time;
 	public String pre_sl_extrac, flag, p_fi1001_ai_fl, p_fi402_ai_fl, pre_q_rw, pre_sl_gen;
 	public double
@@ -34,7 +34,5 @@ public class MonSettlingTankVo {
 ,orp402c_ai_orp
 ,mlss403a_ai_mlss
 ,mlss403b_ai_mlss;
-
-
 }
 

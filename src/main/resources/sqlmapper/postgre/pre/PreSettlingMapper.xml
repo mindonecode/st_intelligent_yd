@@ -2,22 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreSettlingMapper">
     <select id="getSettlingData" resultType="PreSettling">
-        select
-        id,
-        lt501_ai_lev,
-        fte203a_ai_fl,
-        fte203a_ai_flsm,
-        dt501_ai_ph,
-        fi805a_ai_fl,
-        fq1003_ai_flsm,
-        fi1003_ai_fl,
-        fq1003_ai_flsm03,
-        pre_q_rw,
-        pei1003_ai_fl,
-        pre_sl_gen,
-        pre_sl_extrac,
-        update_time,
-        flag
+        select *
         from
         prcs_anly_stng_tank
         where
@@ -41,6 +26,8 @@
         pei1003_ai_fl,
         pre_sl_gen,
         pre_sl_extrac,
+        fi501_al_fl
+        fi502_al_fl,
         update_time,
         flag
         )
@@ -57,6 +44,8 @@
         #{pei1003_ai_fl},
         #{pre_sl_gen},
         #{pre_sl_extrac},
+        #{fi501_al_fl},
+        #{fi502_al_fl},
         now(),
         #{flag}
         );
