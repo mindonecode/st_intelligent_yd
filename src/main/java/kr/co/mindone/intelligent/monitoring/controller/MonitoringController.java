@@ -8,16 +8,15 @@ import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.monitoring.service.GisService;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
+import kr.co.mindone.intelligent.monitoring.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.awt.*;
 import java.io.IOException;
 import java.text.ParseException;
-import java.util.ArrayList;
+import java.util.List;
 
 @AllArgsConstructor
 @Slf4j
@@ -35,7 +34,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "문자열 형식 데이터 입력"
 	)
 	@GetMapping("/getMonInflow/{select_date}/{flag}")
-	public ResponseObject monMainInflow(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
+	public ResponseObject<List<MonInflowVo>> monMainInflow(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringInflow(select_date, flag));
 	}
 	@ApiOperation(
@@ -43,7 +42,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "문자열 형식 데이터 입력"
 	)
 	@GetMapping("/getMonStInflow/{select_date}/{flag}")
-	public ResponseObject monStInflow(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
+	public ResponseObject<List<MonInflowVo>> monStInflow(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringSTInflow(select_date, flag));
 	}
 	@ApiOperation(
@@ -51,7 +50,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "문자열 형식 데이터 입력"
 	)
 	@GetMapping("/getMonReactionTank/{select_date}/{flag}")
-	public ResponseObject monReactionTank(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
+	public ResponseObject<List<MonReactionTankVo>> monReactionTank(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringReactionTank(select_date, flag));
 	}
 
@@ -60,7 +59,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "문자열 형식 데이터 입력"
 	)
 	@GetMapping("/lastInflow/{flag}")
-	public ResponseObject lastInflow(@PathVariable String flag) {
+	public ResponseObject<MonInflowVo> lastInflow(@PathVariable String flag) {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringLastInflow(flag));
 	}
 
@@ -69,7 +68,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "문자열 형식 데이터 입력"
 	)
 	@GetMapping("/getMonSettlingTank/{select_date}/{flag}")
-	public ResponseObject monSettlingTank(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
+	public ResponseObject<List<MonSettlingTankVo>> monSettlingTank(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringSettlingTank(select_date, flag));
 	}
 
@@ -80,7 +79,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "문자열 형식 데이터 입력"
 	)
 	@GetMapping("/getMonPacInpt/{select_date}/{flag}")
-	public ResponseObject monPacInpt(@PathVariable String select_date,@PathVariable String flag) throws ParseException {
+	public ResponseObject<List<MonPacInptVo>> monPacInpt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringPacInpt(select_date, flag));
 	}
 
@@ -89,7 +88,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "가장 최근에 들어온 날씨 정보를 출력"
 	)
 	@GetMapping("/getWeather/")
-	public ResponseObject monWeatherCnd() {
+	public ResponseObject<WeatherCndVo> monWeatherCnd() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,weatherService.lastData());
 	}
 
@@ -98,7 +97,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "모든 멘홀 정보를 출력"
 	)
 	@GetMapping("/getGisManHole")
-	public ResponseObject monGisManHole() {
+	public ResponseObject<List<GisManholeVo>> monGisManHole() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisManhole());
 	}
 
@@ -107,7 +106,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "GIS 정보 엑셀 업로드"
 	)
 	@PostMapping("/postGisInfo")
-	public ResponseObject monPostGisInfo(@RequestParam("file") MultipartFile xlsxFile) throws IOException {
+	public ResponseObject<String> monPostGisInfo(@RequestParam("file") MultipartFile xlsxFile) throws IOException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisInfo(xlsxFile));
 	}
 

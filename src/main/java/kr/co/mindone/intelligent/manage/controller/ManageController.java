@@ -1,5 +1,4 @@
 package kr.co.mindone.intelligent.manage.controller;
-import ch.qos.logback.core.net.SyslogOutputStream;
 import com.google.gson.Gson;
 import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
@@ -19,7 +18,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.*;
 
-import java.security.Principal;
 import java.util.List;
 
 @Slf4j
@@ -37,7 +35,7 @@ public class ManageController extends BaseContoller {
             notes = "그룹코드 관리"
     )
     @GetMapping("/getCommonCode")
-    public ResponseObject getCommonCode(){
+    public ResponseObject<List<CodeInfo>> getCommonCode(){
         List<CodeInfo> list = codeService.getCommonCode();
         System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
@@ -47,7 +45,7 @@ public class ManageController extends BaseContoller {
             notes = "상세 공통코드 관리"
     )
     @GetMapping("/getDetailCommonCode/{grp_cd}")
-    public ResponseObject getDetailCommonCode(@PathVariable String grp_cd){
+    public ResponseObject<List<CodeInfo>> getDetailCommonCode(@PathVariable String grp_cd){
         List<CodeInfo> list = codeService.getDetailCommonCode(grp_cd);
         System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
@@ -58,7 +56,7 @@ public class ManageController extends BaseContoller {
             notes = "상세 공통코드 INSERT(UPSERT 주석)"
     )
     @PostMapping("/setCommonCode")
-    public ResponseObject setCommonCode(@RequestBody CodeInfo codeInfo){
+    public ResponseObject<String> setCommonCode(@RequestBody CodeInfo codeInfo){
         codeService.setCommonCode(codeInfo);
         String codeInfoJson = new Gson().toJson(codeInfo);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,codeInfoJson);
@@ -69,7 +67,7 @@ public class ManageController extends BaseContoller {
             notes = "그룹코드 INSERT(UPSERT 주석)"
     )
     @PostMapping("/setGroupCommonCode")
-    public ResponseObject setGroupCommonCode(@RequestBody CodeInfo codeInfo){
+    public ResponseObject<String> setGroupCommonCode(@RequestBody CodeInfo codeInfo){
         codeService.setGroupCommonCode(codeInfo);
         String groupCodeInfoJson = new Gson().toJson(codeInfo);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,groupCodeInfoJson);
@@ -80,7 +78,7 @@ public class ManageController extends BaseContoller {
             notes = "상세 공통코드 DELETE"
     )
     @DeleteMapping("/deleteCommonCode")
-    public @ResponseBody ResponseObject deleteCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
+    public @ResponseBody ResponseObject<String> deleteCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
         int insertCnt = codeService.deleteCommonCode(codeInfo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
@@ -89,7 +87,7 @@ public class ManageController extends BaseContoller {
             notes = "그룹코드 DELETE"
     )
     @DeleteMapping("/deleteDetailCommonCode")
-    public @ResponseBody ResponseObject deleteDetailCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
+    public @ResponseBody ResponseObject<String> deleteDetailCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
         int insertCnt = codeService.deleteDetailCommonCode(codeInfo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
@@ -101,7 +99,7 @@ public class ManageController extends BaseContoller {
             notes = "메뉴 목록 관리"
     )
     @GetMapping("/getMenuList")
-    public ResponseObject getMenuList(){
+    public ResponseObject<List<MenuVo>> getMenuList(){
         List<MenuVo> list = menuService.getMenuList();
         System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
@@ -111,7 +109,7 @@ public class ManageController extends BaseContoller {
             notes = "프로그램 목록 관리"
     )
     @GetMapping("/getProgmList/{menu_cd}")
-    public ResponseObject getProgmList(@PathVariable String menu_cd){
+    public ResponseObject<List<MenuVo>> getProgmList(@PathVariable String menu_cd){
         List<MenuVo> list = menuService.getProgmList(menu_cd);
         System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
@@ -122,7 +120,7 @@ public class ManageController extends BaseContoller {
             notes = "메뉴 목록 INSERT"
     )
     @PostMapping("/setMenuList")
-    public ResponseObject setMenuList(@RequestBody MenuVo menuVo){
+    public ResponseObject<String> setMenuList(@RequestBody MenuVo menuVo){
         menuService.setMenuList(menuVo);
         String menuListJson = new Gson().toJson(menuVo);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,menuListJson);
@@ -133,7 +131,7 @@ public class ManageController extends BaseContoller {
             notes = "프로그램 목록 INSERT"
     )
     @PostMapping("/setProgmList")
-    public ResponseObject setProgmList(@RequestBody MenuVo menuVo){
+    public ResponseObject<String> setProgmList(@RequestBody MenuVo menuVo){
         menuService.setProgmList(menuVo);
         String progmListInfoJson = new Gson().toJson(menuVo);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,progmListInfoJson);
@@ -144,7 +142,7 @@ public class ManageController extends BaseContoller {
             notes = "메뉴 목록 DELETE"
     )
     @DeleteMapping("/deleteMenuList")
-    public @ResponseBody ResponseObject deleteMenuList(@RequestBody MenuVo menuVo) throws NullPointerException {
+    public @ResponseBody ResponseObject<String> deleteMenuList(@RequestBody MenuVo menuVo) throws NullPointerException {
         int insertCnt = menuService.deleteMenuList(menuVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
@@ -153,7 +151,7 @@ public class ManageController extends BaseContoller {
             notes = "프로그램 목록 DELETE"
     )
     @DeleteMapping("/deleteProgmList")
-    public @ResponseBody ResponseObject deleteProgmList(@RequestBody MenuVo menuVo) throws NullPointerException {
+    public @ResponseBody ResponseObject<String> deleteProgmList(@RequestBody MenuVo menuVo) throws NullPointerException {
         int insertCnt = menuService.deleteProgmList(menuVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
@@ -162,7 +160,7 @@ public class ManageController extends BaseContoller {
     //로그인 아이디 구하기기
    JWTSecret jwtSecret;
     @GetMapping("/username/{user_id}")
-    public ResponseObject getUserInfo(@RequestHeader HttpHeaders req){
+    public ResponseObject<List<UserInfo>> getUserInfo(@RequestHeader HttpHeaders req){
         List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
         if(headers!=null&&headers.size()>0){
             String token = headers.get(0);

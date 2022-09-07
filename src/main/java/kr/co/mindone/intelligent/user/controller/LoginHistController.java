@@ -10,7 +10,6 @@ import kr.co.mindone.intelligent.user.vo.LoginHist;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -29,7 +28,7 @@ public class LoginHistController extends BaseContoller {
             notes = "CRUD 기본 출력, 로그인 기록 전체 리스트 출력"
     )
     @GetMapping("/getLoginHistList")
-    public ResponseObject getLoginHistList(){
+    public ResponseObject<List<LoginHist>> getLoginHistList(){
         List<LoginHist> list = loginHistService.getLoginHistList();
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }

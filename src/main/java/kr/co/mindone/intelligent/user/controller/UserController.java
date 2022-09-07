@@ -8,10 +8,10 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
-import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.exception.exception.AlreadyUserException;
 import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
 import kr.co.mindone.intelligent.user.service.LoginService;
+import kr.co.mindone.intelligent.user.vo.AuthInfo;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +40,7 @@ public class UserController extends BaseContoller {
             notes = "hello world swagger check with jwt"
     )
     @GetMapping("/")
-    public ResponseObject main() throws NullPointerException {
+    public ResponseObject<String> main() throws NullPointerException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "main checker");
     }
 
@@ -50,7 +50,7 @@ public class UserController extends BaseContoller {
     )
     @ApiResponse(responseCode = "200", description = "로그인 완료시 jwt 토큰 발행.")
     @PostMapping("login")
-    public ResponseObject login(@RequestBody UserInfo userInfo) throws Exception {
+    public ResponseObject<HashMap<String, String>> login(@RequestBody UserInfo userInfo) throws Exception {
         String token = loginService.login(req, userInfo);
         HashMap<String, String> map = new HashMap<>();
         map.put("token", token);
@@ -62,7 +62,7 @@ public class UserController extends BaseContoller {
             notes = "auth 코드를 알려주어 회원가입 및 회원정보 수정에서 사용할 수 있도록 정보 전달."
     )
     @GetMapping("auth")
-    public ResponseObject getAuths() {
+    public ResponseObject<List<AuthInfo>> getAuths() {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, loginService.getAuth());
     }
     @ApiOperation(
@@ -70,7 +70,7 @@ public class UserController extends BaseContoller {
             notes = "auth 코드를 알려주어 회원가입 및 회원정보 수정에서 사용할 수 있도록 정보 전달."
     )
     @GetMapping("users")
-    public ResponseObject getUsers() {
+    public ResponseObject<List<UserInfo>> getUsers() {
         log.debug("users");
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, loginService.getUsers());
     }
@@ -80,7 +80,7 @@ public class UserController extends BaseContoller {
             notes = "관리자가 유저 정보를 직접 입력해서 넣을때 사용하는 API로 유저에 대한 기본 정보는 꼭 입력해야 한다."
     )
     @PostMapping("register")
-    public ResponseObject register(@RequestBody UserInfo userInfo) throws SQLException, NullPointerException, PasswordIncorrectException, AlreadyUserException {
+    public ResponseObject<String> register(@RequestBody UserInfo userInfo) throws SQLException, NullPointerException, PasswordIncorrectException, AlreadyUserException {
         int insertCnt = loginService.saveUserInfo(userInfo);
         log.debug("register : "+insertCnt);
         if(insertCnt>0){
@@ -99,7 +99,7 @@ public class UserController extends BaseContoller {
             notes = "유저에 대한 정보가 수정 될때 사용하는 API"
     )
     @PutMapping("user")
-    public @ResponseBody ResponseObject update(@RequestBody UserInfo userInfo) throws NullPointerException, UserPrincipalNotFoundException {
+    public @ResponseBody ResponseObject<String> update(@RequestBody UserInfo userInfo) throws NullPointerException, UserPrincipalNotFoundException {
         log.debug("userInfoStr : "+new Gson().toJson(userInfo));
         int insertCnt = loginService.updateUserInfo(userInfo);
         log.debug("register : "+insertCnt);
@@ -107,13 +107,13 @@ public class UserController extends BaseContoller {
     }
 
     @DeleteMapping("delete")
-    public @ResponseBody ResponseObject delete(@RequestBody UserInfo userInfo) throws NullPointerException, UserPrincipalNotFoundException {
+    public @ResponseBody ResponseObject<String> delete(@RequestBody UserInfo userInfo) throws NullPointerException, UserPrincipalNotFoundException {
         int insertCnt = loginService.deleteUserInfo(userInfo);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "delete complete");
     }
 
     @GetMapping("refreshToken")
-    public @ResponseBody ResponseObject refreshToken(@RequestHeader HttpHeaders req) {
+    public @ResponseBody ResponseObject<HashMap<String, String>> refreshToken(@RequestHeader HttpHeaders req) {
         List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
         if(headers!=null&&headers.size()>0){
             String token = headers.get(0);
@@ -128,7 +128,7 @@ public class UserController extends BaseContoller {
     }
 
     @GetMapping("logout")
-    public @ResponseBody ResponseObject logout(@RequestHeader HttpHeaders req) {
+    public @ResponseBody ResponseObject<String> logout(@RequestHeader HttpHeaders req) {
         List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
         if(headers!=null&&headers.size()>0){
             String token = headers.get(0);
@@ -144,7 +144,7 @@ public class UserController extends BaseContoller {
             notes = "데이터 수정시 로그인한 ID정보가 필요할 때 사용하는 API"
     )
     @GetMapping("tokenUser")
-    public @ResponseBody ResponseObject getTokenUser(@RequestHeader HttpHeaders req){
+    public @ResponseBody ResponseObject<UserInfo> getTokenUser(@RequestHeader HttpHeaders req){
         List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
         if(headers!=null&&headers.size()>0){
             String token = headers.get(0);
