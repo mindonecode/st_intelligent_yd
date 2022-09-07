@@ -1,11 +1,43 @@
 package kr.co.mindone.intelligent.prediction.vo;
 
-import java.util.Date;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 
+import java.util.Date;
+@ApiModel(value = "최초 침전지", description = "prcs_anly_stng_tank Domain Class")
 public class PreSettling {
+    @ApiModelProperty(value = "최초 침전지 아이디")
     public int prcs_anly_stng_tank_id;
+    @ApiModelProperty(value = "날짜")
     public Date update_time;
-    public float fte203a_ai_fl, fte203a_ai_flsm, dt501_ai_ph, fi805a_ai_fl, fq1003_ai_flsm, fi1003_ai_fl, fq1003_ai_flsm03, pei1003_ai_fl, fi501_al_fl, fi502_al_fl;
+    @ApiModelProperty(value = "예측여부")
+    public String flag;
+    @ApiModelProperty(value = "분배조수위")
     public double lt501_ai_lev;
-    public String pre_q_rw, pre_sl_gen, pre_sl_extrac, flag;
+    @ApiModelProperty(value = "반송슬러지량(시간)")
+    public float fte203a_ai_fl;
+    @ApiModelProperty(value = "반송슬러지량(일)")
+    public float fte203a_ai_flsm;
+    @ApiModelProperty(value = "반송슬러지농도")
+    public float dt501_ai_ph;
+    @ApiModelProperty(value = "잉여슬러지량(시간)")
+    public float fi805a_ai_fl;
+    @ApiModelProperty(value = "잉여슬러지량(일)")
+    public float fq1003_ai_flsm;
+    @ApiModelProperty(value = "잉여슬러지순시")
+    public float fi1003_ai_fl;
+    @ApiModelProperty(value = "잉여슬러지공식")
+    public float fq1003_ai_flsm03;
+    @ApiModelProperty(value = "(예정)하수원수수질")
+    public String pre_q_rw;
+    @ApiModelProperty(value = "PAC공급유량순시")
+    public float pei1003_ai_fl;
+    @ApiModelProperty(value = "슬러지발생량")
+    public String pre_sl_gen;
+    @ApiModelProperty(value = "슬러지인발시점")
+    public String pre_sl_extrac;
+    @ApiModelProperty(value = "슬러지 인발량")
+    public float fi501_al_fl;
+    @ApiModelProperty(value = "반송슬러지")
+    public float fi502_al_fl;
 }
