@@ -1,38 +1,47 @@
 package kr.co.mindone.intelligent.monitoring.vo;
 
-import java.util.Date;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 
+import java.util.Date;
+@ApiModel(value = "최초 침전지(감시)", description = "prcs_anly_stng_tank Domain Class")
 public class MonSettlingTankVo {
+	@ApiModelProperty(value = "최초 침전지 아이디")
 	public int prcs_anly_stng_tank_id;
+	@ApiModelProperty(value = "날짜")
 	public Date update_time;
-	public String pre_sl_extrac, flag, p_fi1001_ai_fl, p_fi402_ai_fl, pre_q_rw, pre_sl_gen;
-	public double
- dt501_ai_ph
-,fi1003_ai_fl
-,fi501_al_fl
-,fi502_al_fl
-,fi501_al_fl$SUM$fi502_al_fl    // 합산 결과값 : fi501_al_fl + fi502_al_fl
-,fi805a_ai_fl
-,fq1003_ai_flsm
-,fq1003_ai_flsm03
-,fte203a_ai_fl
-,fte203a_ai_flsm
-,lt501_ai_lev
-,pei1003_ai_fl
-,fi1001_ai_fl
-,fi402_ai_fl
-,fi401a_ai_fl
-,fi401b_ai_fl
-,fi401c_ai_fl
-,fi401d_ai_fl
-,do401a_ai_do
-,do401b_ai_do
-,do401c_ai_do
-,do401d_ai_do
-,orp402a_ai_orp
-,orp402b_ai_orp
-,orp402c_ai_orp
-,mlss403a_ai_mlss
-,mlss403b_ai_mlss;
+	@ApiModelProperty(value = "예측여부")
+	public String flag;
+	@ApiModelProperty(value = "분배조수위")
+	public double lt501_ai_lev;
+	@ApiModelProperty(value = "반송슬러지량(시간)")
+	public float fte203a_ai_fl;
+	@ApiModelProperty(value = "반송슬러지량(일)")
+	public float fte203a_ai_flsm;
+	@ApiModelProperty(value = "반송슬러지농도")
+	public float dt501_ai_ph;
+	@ApiModelProperty(value = "잉여슬러지량(시간)")
+	public float fi805a_ai_fl;
+	@ApiModelProperty(value = "잉여슬러지량(일)")
+	public float fq1003_ai_flsm;
+	@ApiModelProperty(value = "잉여슬러지순시")
+	public float fi1003_ai_fl;
+	@ApiModelProperty(value = "잉여슬러지공식")
+	public float fq1003_ai_flsm03;
+	@ApiModelProperty(value = "(예정)하수원수수질")
+	public String pre_q_rw;
+	@ApiModelProperty(value = "PAC공급유량순시")
+	public float pei1003_ai_fl;
+	@ApiModelProperty(value = "슬러지발생량")
+	public String pre_sl_gen;
+	@ApiModelProperty(value = "슬러지인발시점")
+	public String pre_sl_extrac;
+	@ApiModelProperty(value = "슬러지 인발량")
+	public float fi501_al_fl;
+	@ApiModelProperty(value = "반송슬러지")
+	public float fi502_al_fl;
+	@ApiModelProperty(value = "합산 결과값 : 슬러지 인발량 + 반송슬러지")
+	public float fi501_al_fl$SUM$fi502_al_fl;   // 합산 결과값 : fi501_al_fl + fi502_al_fl
+
 }
 
