@@ -45,5 +45,6 @@
         <!--        <typeAlias alias="fileManageVo" type="kr.co.mo.wam.common.vo.FileManageVO" />-->
         <!--        <typeAlias alias="assetsFileManageVo" type="kr.co.mo.wam.common.vo.AssetsFileManageVO" />-->
         <typeAlias alias="OptiPumpVo" type="kr.co.mindone.intelligent.optimization.vo.OptiPumpVo" />
+        <typeAlias alias="OptiWattVo" type="kr.co.mindone.intelligent.optimization.vo.OptiWattVo" />
     </typeAliases>
 </configuration>

@@ -1,6 +1,5 @@
 package kr.co.mindone.intelligent.user.controller;
 
-import com.google.gson.Gson;
 import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -33,7 +32,7 @@ public class AuthController extends BaseContoller {
 			notes = "유저 권한에 따른 메뉴 상태 저장<br>CRUD 기준."
 	)
 	@PostMapping("save_auth_menu")
-	public ResponseObject saveAuthMenu(@RequestBody AuthMenuInfo authMenuInfo){
+	public ResponseObject<HashMap<String, Integer>> saveAuthMenu(@RequestBody AuthMenuInfo authMenuInfo){
 		log.debug("saveAuthMenu");
 		int saveCount = authService.saveAuthInfoMenu(authMenuInfo);
 		HashMap<String, Integer> map = new HashMap<>();
@@ -42,7 +41,7 @@ public class AuthController extends BaseContoller {
 	}
 
 	@GetMapping("/get_auth_menu/{auth_cd}")
-	public ResponseObject getAuthMenu(@RequestHeader HttpHeaders req, @PathVariable String auth_cd){
+	public ResponseObject<List<AuthMenuInfo>> getAuthMenu(@RequestHeader HttpHeaders req, @PathVariable String auth_cd){
 		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
 		if(headers!=null&&headers.size()>0){
 			String token = headers.get(0);
@@ -57,7 +56,7 @@ public class AuthController extends BaseContoller {
 			notes = "유저 권한 코드는 따로 입력 필요X(자동 증가 추가)"
 	)
 	@PostMapping("save_auth")
-	public ResponseObject saveAuth(@RequestHeader HttpHeaders req, @RequestBody AuthInfo authInfo){
+	public ResponseObject<String> saveAuth(@RequestHeader HttpHeaders req, @RequestBody AuthInfo authInfo){
 		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
 		if(headers!=null&&headers.size()>0){
 			String token = headers.get(0);
@@ -72,7 +71,7 @@ public class AuthController extends BaseContoller {
 			notes = "권한 사용유무 수정"
 	)
 	@PostMapping("update_auth")
-	public ResponseObject updateAuth(@RequestHeader HttpHeaders req, @RequestBody AuthInfo authInfo){
+	public ResponseObject<String> updateAuth(@RequestHeader HttpHeaders req, @RequestBody AuthInfo authInfo){
 		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
 		if(headers!=null&&headers.size()>0){
 			String token = headers.get(0);
@@ -88,7 +87,7 @@ public class AuthController extends BaseContoller {
 			notes = "권한 별 메뉴 권한 수정만 가능한 api"
 	)
 	@PostMapping("update_auth_menu")
-	public ResponseObject updateAuthMenu(@RequestHeader HttpHeaders req, @RequestBody AuthMenuInfo authMenuInfo){
+	public ResponseObject<String> updateAuthMenu(@RequestHeader HttpHeaders req, @RequestBody AuthMenuInfo authMenuInfo){
 		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
 		if(headers!=null&&headers.size()>0){
 			String token = headers.get(0);
@@ -100,7 +99,7 @@ public class AuthController extends BaseContoller {
 	}
 
 	@GetMapping("/get_full_auth_menu/{auth_cd}")
-	public ResponseObject getFullAuthMenu(@RequestHeader HttpHeaders req, @PathVariable String auth_cd){
+	public ResponseObject<List<Map<String, String>>> getFullAuthMenu(@RequestHeader HttpHeaders req, @PathVariable String auth_cd){
 		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
 		if(headers!=null&&headers.size()>0){
 			String token = headers.get(0);

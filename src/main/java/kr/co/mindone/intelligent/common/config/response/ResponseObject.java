@@ -3,6 +3,8 @@ package kr.co.mindone.intelligent.common.config.response;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 /**
  * 정상 응답시 
  * 데이터 및 코드, 메시지 송출 객체 
@@ -10,8 +12,8 @@ import lombok.Setter;
  */
 @Setter
 @Getter
-public class ResponseObject{
+public class ResponseObject<O> {
 	private int code;
 	private String message;
-	private Object data;
+	private O data;
 }

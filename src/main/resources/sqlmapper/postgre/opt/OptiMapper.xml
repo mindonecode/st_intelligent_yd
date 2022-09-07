@@ -8,6 +8,14 @@
         order by
         infl_num asc;
     </select>
+    <select id="getOptiWatt" resultType="OptiWattVo">
+        select *
+        from prcs_anly_infl
+        where update_time &lt;= #{startTime}
+        and update_time &gt;= #{endTime}
+        and flag=#{flag}
+        order by update_time desc
+    </select>
     <insert id="putOptiPump" parameterType="OptiPumpVo">
         UPDATE st_intelligent_schema.prcs_anly_opti_pump
         SET infl_num=?, pump_a=?, pump_b=?, pump_c=?, pump_d=?
