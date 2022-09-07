@@ -213,4 +213,11 @@ public class PreController extends BaseContoller {
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,settlingJson);
     }
 
+    @GetMapping("/getRgstSelectData/{startDate}/{endDate}/{flag}")
+    public  ResponseObject getRgstSelectData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag){
+        List<PreRgstDataVO> list = preRgstDataService.getRgstSelectData(startDate, endDate, flag);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
+
+
 }

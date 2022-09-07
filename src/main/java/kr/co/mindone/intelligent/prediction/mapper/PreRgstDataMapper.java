@@ -9,4 +9,6 @@ import java.util.List;
 @Mapper
 public interface PreRgstDataMapper {
     List<PreRgstDataVO> getPreRgstData(String startDate, String endDate, String orderParam);
+
+    List<PreRgstDataVO> getRgstSelectData(String startDate, String endDate, String flag);
 }

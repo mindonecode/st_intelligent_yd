@@ -17,4 +17,9 @@ public class PreRgstDataService {
         List<PreRgstDataVO> list = preRgstDataMapper.getPreRgstData(startDate, endDate, orderParam);
         return list;
     }
+
+    public List<PreRgstDataVO> getRgstSelectData(String startDate, String endDate, String flag) {
+        List<PreRgstDataVO> list = preRgstDataMapper.getRgstSelectData(startDate, endDate, flag);
+        return list;
+    }
 }

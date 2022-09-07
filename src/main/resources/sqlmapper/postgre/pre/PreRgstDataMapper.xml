@@ -39,4 +39,123 @@
         </if>
 
     </select>
+    <select id="getRgstSelectData" resultType="PreRgstDataVO" parameterType="string">
+        <if test='flag == "PSBR"'>
+            SELECT
+            to_char(date,'yyyy-mm-dd') as date,
+            flag,
+            inlt_rain_fall,
+            inlt_infl_flow,
+            inlt_bod,
+            inlt_toc,
+            inlt_ss,
+            inlt_tn,
+            inlt_tp,
+            inlt_esch_coli,
+            rctn_drvn_fctr_bod_vlmt_load,
+            rctn_drvn_fctr_srt,
+            rctn_drvn_fctr_wtr_tmpr,
+            rctn_drvn_fctr_do,
+            rctn_drvn_fctr_svi,
+            rctn_drvn_fctr_mlss,
+            rctn_drvn_fctr_for_artn_air_vlm,
+            otlt_bod,
+            otlt_toc,
+            otlt_ss,
+            otlt_tn,
+            otlt_tp,
+            otlt_esch_coli,
+            sldg_drwn_rtrn_cncn,
+            sldg_drwn_rtrn_vlm,
+            sldg_drwn_srpl_sldg_pull_out
+            FROM prcs_dgns_dlyd_rgst
+            where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+            and flag = #{flag}
+            and inlt_rain_fall is not null
+            and inlt_infl_flow is not null
+            and inlt_bod is not null
+            and inlt_toc is not null
+            and inlt_ss is not null
+            and inlt_tn is not null
+            and inlt_tp is not null
+            and inlt_esch_coli  is not null
+            and rctn_drvn_fctr_bod_vlmt_load is not null
+            and rctn_drvn_fctr_srt is not null
+            and rctn_drvn_fctr_wtr_tmpr is not null
+            and rctn_drvn_fctr_do is not null
+            and rctn_drvn_fctr_svi is not null
+            and rctn_drvn_fctr_mlss is not null
+            and rctn_drvn_fctr_for_artn_air_vlm is not null
+            and otlt_bod is not null
+            and otlt_toc is not null
+            and otlt_ss is not null
+            and otlt_tn is not null
+            and otlt_tp is not null
+            and otlt_esch_coli is not null
+            and sldg_drwn_rtrn_cncn is not null
+            and sldg_drwn_rtrn_vlm is not null
+            and sldg_drwn_srpl_sldg_pull_out is not null
+            order by to_char(date,'yyyy-mm-dd');
+        </if>
+        <if test='flag == "DeNiPho"'>
+            SELECT
+            to_char(date,'yyyy-mm-dd') as date,
+            flag,
+            inlt_rain_fall,
+            inlt_infl_flow,
+            inlt_bod,
+            inlt_toc,
+            inlt_ss,
+            inlt_tn,
+            inlt_tp,
+            inlt_esch_coli,
+            rctn_drvn_fctr_bod_vlmt_load,
+            rctn_drvn_fctr_srt,
+            rctn_drvn_fctr_bnc_rate,
+            rctn_drvn_fctr_wtr_tmpr,
+            rctn_drvn_fctr_do,
+            rctn_drvn_fctr_svi,
+            rctn_drvn_fctr_mlss,
+            rctn_drvn_fctr_for_artn_air_vlm,
+            otlt_bod,
+            otlt_toc,
+            otlt_ss,
+            otlt_tn,
+            otlt_tp,
+            otlt_esch_coli,
+            sldg_drwn_rtrn_cncn,
+            sldg_drwn_rtrn_vlm,
+            sldg_drwn_srpl_sldg_pull_out
+            FROM prcs_dgns_dlyd_rgst
+            where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+            and flag = #{flag}
+            and inlt_rain_fall is not null
+            and inlt_infl_flow is not null
+            and inlt_bod is not null
+            and inlt_toc is not null
+            and inlt_ss is not null
+            and inlt_tn is not null
+            and inlt_tp is not null
+            and inlt_esch_coli  is not null
+            and rctn_drvn_fctr_bod_vlmt_load is not null
+            and rctn_drvn_fctr_srt is not null
+            and rctn_drvn_fctr_bnc_rate is not null
+            and rctn_drvn_fctr_wtr_tmpr is not null
+            and rctn_drvn_fctr_do is not null
+            and rctn_drvn_fctr_svi is not null
+            and rctn_drvn_fctr_mlss is not null
+            and rctn_drvn_fctr_for_artn_air_vlm is not null
+            and otlt_bod is not null
+            and otlt_toc is not null
+            and otlt_ss is not null
+            and otlt_tn is not null
+            and otlt_tp is not null
+            and otlt_esch_coli is not null
+            and sldg_drwn_rtrn_cncn is not null
+            and sldg_drwn_rtrn_vlm is not null
+            and sldg_drwn_srpl_sldg_pull_out is not null
+            order by to_char(date,'yyyy-mm-dd');
+        </if>
+
+    </select>
 </mapper>
