@@ -41,6 +41,7 @@
         menu_cd,
         progm_cd,
         progm_nm,
+        progm_url,
         use_yn,
         regt_dt,
         regt_id
@@ -50,6 +51,7 @@
         #{menu_cd},
         #{progm_cd},
         #{progm_nm},
+        #{progm_url},
         #{use_yn},
         now(),
         #{regt_id}
