@@ -13,8 +13,13 @@ import java.util.List;
 @AllArgsConstructor
 public class PreRgstDataService {
     PreRgstDataMapper preRgstDataMapper;
+
     public List<PreRgstDataVO> getPreRgstData(String startDate, String endDate, String orderParam) {
         List<PreRgstDataVO> list = preRgstDataMapper.getPreRgstData(startDate, endDate, orderParam);
+        return list;
+    }
+    public List<PreRgstDataVO> getPrdcRgstData(String startDate, String endDate,String flag) {
+        List<PreRgstDataVO> list = preRgstDataMapper.getPrdcRgstData(startDate, endDate, flag);
         return list;
     }
 }
