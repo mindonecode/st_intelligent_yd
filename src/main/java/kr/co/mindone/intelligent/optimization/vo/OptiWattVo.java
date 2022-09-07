@@ -29,4 +29,8 @@ public class OptiWattVo {
 	public float m118_ai_w;
 	@ApiModelProperty(value = "펌프 D 에 해당하는 전력량")
 	public float m118_ai_wh;
+	@ApiModelProperty(value = "DeNiPho 유입량")
+	public float fi102_ai_fl;
+	@ApiModelProperty(value = "DeNiPho 펌프 전체 가동 전력")
+	public float lt101_ai_lev;
 }

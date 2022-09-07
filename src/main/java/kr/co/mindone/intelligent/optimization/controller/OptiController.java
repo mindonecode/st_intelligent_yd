@@ -11,8 +11,11 @@ import kr.co.mindone.intelligent.optimization.vo.OptiWattVo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.text.ParseException;
 
 
 @Api(tags="Optimization")
@@ -31,8 +34,9 @@ public class OptiController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiPump());
 	}
 
-	@GetMapping("pumpWatt")
-	public ResponseObject<OptiWattVo> getOptiWatt(){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiWatt());
+	@ApiOperation(value = "실제 펌프에서 사용하는 전력", notes = "실제 펌프에서 사용중인 전력 현황 정보")
+	@GetMapping("pumpWatt/{startDate}/{endDate}/{flag}")
+	public ResponseObject<OptiWattVo> getOptiWatt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiWatt(startDate, endDate, flag));
 	}
 }
