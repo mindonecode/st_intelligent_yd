@@ -29,17 +29,14 @@ public class GisService {
 
     public String inputGisInfo(MultipartFile xlsxFile) throws IOException {
         List<HashMap<String,Object>> DBInputList = xlsxFileToObject(xlsxFile);
-        String message = gisMapper.inputGisInfo(DBInputList);
-        return message;
+        gisMapper.inputGisInfo(DBInputList);
+        return "";
     }
-
-
 
     private List<HashMap<String,Object>> xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException {
 
-        boolean checkTitleRow = true;
-        ArrayList<String> titleArrList = new ArrayList<String>();
-        List<HashMap<String,Object>> rowDataList = new ArrayList<HashMap<String,Object>>();
+        ArrayList<String> titleArrList = new ArrayList<>();
+        List<HashMap<String,Object>> rowDataList = new ArrayList<>();
         Workbook workbook = null;
         HashMap<String,Object> cellDatasMap = new HashMap<>();
 
