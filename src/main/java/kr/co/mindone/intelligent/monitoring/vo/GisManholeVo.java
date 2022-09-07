@@ -3,7 +3,7 @@ package kr.co.mindone.intelligent.monitoring.vo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
-@ApiModel(value = "gis_manh_info", description = "GIS 맨홀 정보 Domain Class")
+@ApiModel(value = "GIS 맨홀 정보", description = "gis_manh_info Domain Class")
 public class GisManholeVo {
     @ApiModelProperty(value = "맨홀 아이디")
     public String manh_id;

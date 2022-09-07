@@ -1,16 +1,28 @@
 package kr.co.mindone.intelligent.monitoring.vo;
 
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+
 import java.util.Date;
 
+@ApiModel(value = "PAC 투입량 예측(감시)", description = "prcs_anly_pac_inpt Domain Class")
 public class MonPacInptVo {
+	@ApiModelProperty(value = "PAC 투입량 예측 아이디")
 	public int prcs_anly_pac_inpt_id;
+	@ApiModelProperty(value = "날짜")
 	public Date update_time;
-	public String a_ptime, flag, pfi1003_ai_fl;
-	public double
-fi1002_ai_fl
-,pfi1001_ai_fl
-,pfi1001_ai_ph
-,pfi1001_ai_po4p;
-
+	@ApiModelProperty(value = "예측여부")
+	public String flag;
+	@ApiModelProperty(value = "원수조 토출량 순시")
+	public float pfi1001_ai_fl;
+	@ApiModelProperty(value = "원수조 PO4P")
+	public float pfi1001_ai_po4p;
+	@ApiModelProperty(value = "원수조 PH")
+	public float pfi1001_ai_ph;
+	@ApiModelProperty(value = "약품 투입량 순시")
+	public String a_ptime;
+	@ApiModelProperty(value = "약품 투입량 예측")
+	public String pfi1003_ai_fl;
+	@ApiModelProperty(value = "SBR처리수 유입유량")
+	public float fi1002_ai_fl;
 }
-
