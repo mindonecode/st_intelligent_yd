@@ -6,6 +6,8 @@ import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.optimization.service.OptiService;
+import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
+import kr.co.mindone.intelligent.optimization.vo.OptiDeniVo;
 import kr.co.mindone.intelligent.optimization.vo.OptiPumpVo;
 import kr.co.mindone.intelligent.optimization.vo.OptiWattVo;
 import lombok.AllArgsConstructor;
@@ -39,5 +41,15 @@ public class OptiController extends BaseContoller {
 	@GetMapping("pumpWatt/{startDate}/{endDate}/{flag}")
 	public ResponseObject<List<OptiWattVo>> getOptiWatt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiWatt(startDate, endDate, flag));
+	}
+	@ApiOperation(value = "PSBR 수질 현황", notes = "PSBR 수질 현황 추이")
+	@GetMapping("psbrStat/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<AnlyPsbrStatVo>> getPsbrStat(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getPsbrStat(startDate, endDate, flag));
+	}
+	@ApiOperation(value = "denipho에 최적화를 하기 위한 수질 정보", notes = "denipho에 들어온 do, no3, 수온 정보에 따라 최적화가 되도록 해주는 정보.")
+	@GetMapping("denipho/")
+	public ResponseObject<OptiDeniVo> getOptiDenipho() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiDenipho());
 	}
 }
