@@ -29,25 +29,5 @@ public class WebConfig implements WebMvcConfigurer {
                         HttpMethod.PATCH.name()
                 );
     }
-//    @Override
-//    public void addInterceptors(InterceptorRegistry registry) {
-//        registry.addWebRequestInterceptor(new WebRequestInterceptor() {
-//            @Override
-//            public void preHandle(WebRequest request) throws Exception {
-//                log.debug("preHandle");
-//            }
-//
-//            @Override
-//            public void postHandle(WebRequest request, ModelMap model) throws Exception {
-//                log.debug("postHandle");
-//            }
-//
-//            @Override
-//            public void afterCompletion(WebRequest request, Exception ex) throws Exception {
-//                log.debug("afterCompletion");
-//            }
-//        });
-//        WebMvcConfigurer.super.addInterceptors(registry);
-//    }
 }
 

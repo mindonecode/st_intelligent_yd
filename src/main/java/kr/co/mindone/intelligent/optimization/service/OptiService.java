@@ -2,10 +2,7 @@ package kr.co.mindone.intelligent.optimization.service;
 
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.optimization.mapper.OptiMapper;
-import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
-import kr.co.mindone.intelligent.optimization.vo.OptiDeniVo;
-import kr.co.mindone.intelligent.optimization.vo.OptiPumpVo;
-import kr.co.mindone.intelligent.optimization.vo.OptiWattVo;
+import kr.co.mindone.intelligent.optimization.vo.*;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -49,5 +46,8 @@ public class OptiService {
 
 	public OptiDeniVo getOptiDenipho(){
 		return optiMapper.getOptiDenipho();
+	}
+	public OptiPsbrVo getOptiPsbr(){
+		return optiMapper.getOptiPsbr();
 	}
 }

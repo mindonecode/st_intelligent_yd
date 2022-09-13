@@ -6,10 +6,7 @@ import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.optimization.service.OptiService;
-import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
-import kr.co.mindone.intelligent.optimization.vo.OptiDeniVo;
-import kr.co.mindone.intelligent.optimization.vo.OptiPumpVo;
-import kr.co.mindone.intelligent.optimization.vo.OptiWattVo;
+import kr.co.mindone.intelligent.optimization.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -51,5 +48,10 @@ public class OptiController extends BaseContoller {
 	@GetMapping("denipho/")
 	public ResponseObject<OptiDeniVo> getOptiDenipho() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiDenipho());
+	}
+	@ApiOperation(value = "psbr에 최적화를 하기 위한 수질 정보", notes = "psbr에 들어온 do, no3, 수온 정보에 따라 최적화가 되도록 해주는 정보.")
+	@GetMapping("psbr/")
+	public ResponseObject<OptiPsbrVo> getOptiPsbr() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiPsbr());
 	}
 }
