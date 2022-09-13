@@ -239,7 +239,7 @@ public class PreController extends BaseContoller {
     )
     @GetMapping("/getRgstNormalizaion/{startDate}/{endDate}/{flag}")
     public ResponseObject getRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag){
-        List<Map<String, String>> list = preRgstDataService.getRgstNormalizaion(startDate, endDate, flag);
+        List<Map> list = preRgstDataService.getRgstNormalizaion(startDate, endDate, flag);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
     @ApiOperation(

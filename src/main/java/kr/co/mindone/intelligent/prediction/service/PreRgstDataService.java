@@ -6,10 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -27,23 +25,23 @@ public class PreRgstDataService {
         return list;
     }
 
-    public List<Map<String, String>> getRgstNormalizaion(String startDate, String endDate, String flag) {
+    public List<Map> getRgstNormalizaion(String startDate, String endDate, String flag) {
         List<PreRgstDataVO> rgstNormalizaionList = preRgstDataMapper.getRgstNormalizaion(startDate, endDate, flag);
-        Map<String, String> map = new HashMap<String,String>();
-        List list = new ArrayList<Object>();
+        Map<String, Object> map = new HashMap<>();
+        List<Map> list = new LinkedList<>();
         if(flag.equals("DeNiPho")){
             for(PreRgstDataVO rgstDataVO : rgstNormalizaionList) {
                 map = preRgstDataMapper.getRgstDeNiPhoMainIngr(rgstDataVO);
                 list.add(map);
             }
-
         } else{
             for(PreRgstDataVO rgstDataVO : rgstNormalizaionList) {
                 map = preRgstDataMapper.getRgstPSBRMainIngr(rgstDataVO);
                 list.add(map);
             }
-
         }
+        list = list.stream().sorted((o1, o2) -> o1.get("date").toString().compareTo(o2.get("date").toString()) ).collect(Collectors.toList());
+
         return list;
     }
 

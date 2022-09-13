@@ -16,9 +16,9 @@ public interface PreRgstDataMapper {
 
     List<PreRgstDataVO> getRgstNormalizaion(String startDate, String endDate, String flag);
 
-    Map<String, String> getRgstDeNiPhoMainIngr(PreRgstDataVO rgstDataVO);
+    Map<String, Object> getRgstDeNiPhoMainIngr(PreRgstDataVO rgstDataVO);
 
-    Map<String, String> getRgstPSBRMainIngr(PreRgstDataVO rgstDataVO);
+    Map<String, Object> getRgstPSBRMainIngr(PreRgstDataVO rgstDataVO);
 
     Map<String, Object> rgstDgnsClstAnly(Map<String, Object> clstMap);
 
