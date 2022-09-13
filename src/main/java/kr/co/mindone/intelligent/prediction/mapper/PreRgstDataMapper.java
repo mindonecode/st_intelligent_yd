@@ -11,6 +11,7 @@ import java.util.Map;
 public interface PreRgstDataMapper {
     List<PreRgstDataVO> getPreRgstData(String startDate, String endDate, String orderParam);
 
+
     List<PreRgstDataVO> getRgstSelectData(String startDate, String endDate, String flag);
 
     List<PreRgstDataVO> getRgstNormalizaion(String startDate, String endDate, String flag);
@@ -20,4 +21,7 @@ public interface PreRgstDataMapper {
     Map<String, String> getRgstPSBRMainIngr(PreRgstDataVO rgstDataVO);
 
     Map<String, Object> rgstDgnsClstAnly(Map<String, Object> clstMap);
+
+    List<PreRgstDataVO> getPrdcRgstData(String startDate, String endDate, String flag);
+
 }

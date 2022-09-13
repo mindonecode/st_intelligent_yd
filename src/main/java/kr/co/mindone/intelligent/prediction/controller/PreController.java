@@ -131,11 +131,21 @@ public class PreController extends BaseContoller {
     }
 
     @ApiOperation(
+            value = "기준일 일자료 등록항목 예측데이터 출력",
+            notes = "날짜데이터 2개, Denipho, PSBR 구분 flag"
+    )
+    @GetMapping("/getPrdcRgstData/{startDate}/{endDate}/{flag}")
+    public ResponseObject<List<PreRgstDataVO>> getPrdcRgstData(@PathVariable String startDate, @PathVariable String endDate,@PathVariable String flag) {
+        List<PreRgstDataVO> list = preRgstDataService.getPrdcRgstData(startDate, endDate, flag);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
+
+    @ApiOperation(
             value = "지정 날짜 일자료 등록항목 출력",
             notes = "날짜 형식의 데이터 입력 2개"
     )
     @GetMapping("/getRgstData/{startDate}/{endDate}/{orderParam}")
-    public ResponseObject<List<PreRgstDataVO>> getRgstData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String orderParam) {
+    public ResponseObject<List<PreRgstDataVO>> getRgstData(@PathVariable String startDate, @PathVariable String endDate,@PathVariable String orderParam) {
         List<PreRgstDataVO> list = preRgstDataService.getPreRgstData(startDate, endDate, orderParam);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
