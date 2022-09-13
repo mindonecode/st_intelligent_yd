@@ -8,13 +8,103 @@
         order by
         infl_num asc;
     </select>
-    <select id="getOptiWatt" resultType="OptiWattVo">
+    <select id="getOptiDenipho" resultType="OptiDeniVo">
+        with
+        t1 as (
+            select row_number() over (), *
+            from (
+                SELECT *
+                FROM st_intelligent_schema.prcs_anly_opti_denipho order by update_time desc limit 1
+            ) as temp
+        ), t2 as(
+            select row_number() over (), *
+            from (
+                SELECT do401a_ai_do
+                FROM st_intelligent_schema.prcs_anly_blow_vol order by update_time desc limit 1
+            ) as temp
+        )
         select *
-        from prcs_anly_infl
-        where update_time &lt;= #{startTime}
-        and update_time &gt;= #{endTime}
-        and flag=#{flag}
-        order by update_time desc
+        from t2
+        right outer join t1
+        on t1.row_number = t2.row_number
+    </select>
+    <select id="getOptiPsbr" resultType="OptiPsbrVo">
+        with
+        t1 as (
+            select row_number() over (), *
+            from (
+                SELECT *
+                FROM st_intelligent_schema.prcs_anly_opti_psbr order by update_time desc limit 1
+            ) as temp
+        ), t2 as(
+            select row_number() over (), *
+            from (
+                SELECT do1002_ai_do
+                FROM st_intelligent_schema.prcs_anly_psbr_stat order by update_time desc limit 1
+            ) as temp
+        )
+        select *
+        from t2
+        right outer join t1
+        on t1.row_number = t2.row_number
+    </select>
+    <select id="getPsbrStat" parameterType="HashMap" resultType="AnlyPsbrStatVo">
+        with
+        t1 as (
+            select row_number() over (), *
+            from (
+                SELECT *
+                FROM st_intelligent_schema.prcs_anly_psbr_stat
+                where update_time &lt;= #{startDate}
+                and update_time &gt;= #{endDate}
+                and flag=#{flag}
+                order by update_time desc
+            ) as temp
+        ), t2 as(
+            select row_number() over (), *
+            from (
+                SELECT fi1001_ai_fl
+                FROM st_intelligent_schema.prcs_anly_blow_vol
+                where update_time &lt;= #{startDate}
+                and update_time &gt;= #{endDate}
+                and flag=#{flag}
+                order by update_time desc
+            ) as temp
+        )
+        select *
+        from t2
+        right outer join t1
+        on t1.row_number = t2.row_number
+        order by t1.row_number desc;
+    </select>
+    <select id="getOptiWatt" parameterType="HashMap" resultType="OptiWattVo">
+        with
+        t1 as (
+            select row_number() over (), *
+            from (
+                select fi102_ai_fl, lt101_ai_lev, update_time
+                from prcs_anly_infl
+                where update_time &lt;= #{startDate}
+                and update_time &gt;= #{endDate}
+                and flag=#{flag}
+                order by update_time desc
+            ) as temp
+        ), t2 as(
+            select row_number() over (), *
+            from (
+                select *
+                from prcs_anly_infl_pump
+                where update_time &lt;= #{startDate}
+                and update_time &gt;= #{endDate}
+                and flag=#{flag}
+                order by update_time desc
+            ) as temp
+        )
+        select *
+        from t1
+        inner join t2
+        on t1.row_number = t2.row_number
+        order by t1.row_number desc;
     </select>
     <insert id="putOptiPump" parameterType="OptiPumpVo">
         UPDATE st_intelligent_schema.prcs_anly_opti_pump

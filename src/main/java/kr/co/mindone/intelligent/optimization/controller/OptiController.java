@@ -6,13 +6,16 @@ import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.optimization.service.OptiService;
-import kr.co.mindone.intelligent.optimization.vo.OptiPumpVo;
-import kr.co.mindone.intelligent.optimization.vo.OptiWattVo;
+import kr.co.mindone.intelligent.optimization.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.text.ParseException;
+import java.util.List;
 
 
 @Api(tags="Optimization")
@@ -31,8 +34,24 @@ public class OptiController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiPump());
 	}
 
-	@GetMapping("pumpWatt")
-	public ResponseObject<OptiWattVo> getOptiWatt(){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiWatt());
+	@ApiOperation(value = "실제 펌프에서 사용하는 전력", notes = "실제 펌프에서 사용중인 전력 현황 정보")
+	@GetMapping("pumpWatt/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<OptiWattVo>> getOptiWatt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiWatt(startDate, endDate, flag));
+	}
+	@ApiOperation(value = "PSBR 수질 현황", notes = "PSBR 수질 현황 추이")
+	@GetMapping("psbrStat/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<AnlyPsbrStatVo>> getPsbrStat(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getPsbrStat(startDate, endDate, flag));
+	}
+	@ApiOperation(value = "denipho에 최적화를 하기 위한 수질 정보", notes = "denipho에 들어온 do, no3, 수온 정보에 따라 최적화가 되도록 해주는 정보.")
+	@GetMapping("denipho/")
+	public ResponseObject<OptiDeniVo> getOptiDenipho() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiDenipho());
+	}
+	@ApiOperation(value = "psbr에 최적화를 하기 위한 수질 정보", notes = "psbr에 들어온 do, no3, 수온 정보에 따라 최적화가 되도록 해주는 정보.")
+	@GetMapping("psbr/")
+	public ResponseObject<OptiPsbrVo> getOptiPsbr() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiPsbr());
 	}
 }
