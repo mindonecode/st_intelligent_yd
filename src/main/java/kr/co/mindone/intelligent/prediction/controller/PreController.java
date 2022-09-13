@@ -225,14 +225,17 @@ public class PreController extends BaseContoller {
     }
     @ApiOperation(
             value = "지정 날짜 일자료 타입별 데이터 정규화 후 주성분 계산",
-            notes = "내부 계산용"
+            notes = "리스트 형식 데이터 출력"
     )
     @GetMapping("/getRgstNormalizaion/{startDate}/{endDate}/{flag}")
     public ResponseObject getRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag){
         List<Map<String, String>> list = preRgstDataService.getRgstNormalizaion(startDate, endDate, flag);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
-
+    @ApiOperation(
+            value = "주성분 계산된 데이터 군집분석 판별함수로 계산",
+            notes = "날짜, 타입, 그룹번호 출력"
+    )
     @PostMapping("/rgstDgnsClstAnly")
     public ResponseObject rgstDgnsClstAnly(@RequestBody Map<String, Object> clstMap){
         Map<String, Object> map = preRgstDataService.rgstDgnsClstAnly(clstMap);
