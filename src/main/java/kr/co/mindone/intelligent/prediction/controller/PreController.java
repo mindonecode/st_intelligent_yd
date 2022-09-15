@@ -237,9 +237,9 @@ public class PreController extends BaseContoller {
             value = "지정 날짜 일자료 타입별 데이터 정규화 후 주성분 계산",
             notes = "리스트 형식 데이터 출력"
     )
-    @GetMapping("/getRgstNormalizaion/{startDate}/{endDate}/{flag}")
-    public ResponseObject getRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag){
-        List<Map> list = preRgstDataService.getRgstNormalizaion(startDate, endDate, flag);
+    @GetMapping("/getRgstNormalizaion/{startDate}/{endDate}/{flag}/{kind}")
+    public ResponseObject getRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag, @PathVariable String kind){
+        List<Map> list = preRgstDataService.getRgstNormalizaion(startDate, endDate, flag, kind);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
     @ApiOperation(
