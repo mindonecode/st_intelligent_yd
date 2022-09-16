@@ -23,6 +23,8 @@ public class MonPacInptVo {
 	public String a_ptime;
 	@ApiModelProperty(value = "약품 투입량 예측")
 	public String pfi1003_ai_fl;
+	@ApiModelProperty(value = "원수조 수심")
+	public float plt101_ai_lev;
 	@ApiModelProperty(value = "SBR처리수 유입유량")
 	public float fi1002_ai_fl;
 }

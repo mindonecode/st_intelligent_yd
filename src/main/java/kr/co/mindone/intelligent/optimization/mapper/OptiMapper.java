@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.optimization.mapper;
 
+import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.optimization.vo.*;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -16,4 +17,11 @@ public interface OptiMapper {
 
 	List<AnlyPsbrStatVo> getPsbrStat(HashMap<String, Object> params);
 	OptiPsbrVo getOptiPsbr();
+	List<OptiRtrnVo> getOptiRtrns(HashMap<String, Object> params);
+	OptiCntrCndtVo getOptiCntrCndt();
+	List<OptiCntrCndtVo> getOptiCntrCndts(HashMap<String, Object> params);
+	List<MonPacInptVo> getPacInpt(HashMap<String, Object> params);
+	List<OptiUseMlssVo> getOptiUseMlss();
+
+
 }

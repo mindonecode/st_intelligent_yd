@@ -1,6 +1,8 @@
 package kr.co.mindone.intelligent.optimization.service;
 
+import com.google.gson.Gson;
 import com.google.gson.internal.bind.util.ISO8601Utils;
+import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.optimization.mapper.OptiMapper;
 import kr.co.mindone.intelligent.optimization.vo.*;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
@@ -13,6 +15,7 @@ import java.text.ParsePosition;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.logging.Logger;
 
 @Slf4j
 @Service
@@ -49,5 +52,37 @@ public class OptiService {
 	}
 	public OptiPsbrVo getOptiPsbr(){
 		return optiMapper.getOptiPsbr();
+	}
+	public List<OptiRtrnVo> getOptiRtrns(String startDate, String endDate, String flag)throws ParseException {
+		HashMap<String, Object> params = new HashMap<>();
+		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
+		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
+		params.put("startDate", start);
+		params.put("endDate", end);
+		params.put("flag", flag);
+		return optiMapper.getOptiRtrns(params);
+	}
+	public List<OptiUseMlssVo> getOptiUseMlss() {
+		return optiMapper.getOptiUseMlss();
+	}
+	public OptiCntrCndtVo getOptiCntrCndt(){
+		return optiMapper.getOptiCntrCndt();
+	}
+	public List<OptiCntrCndtVo> getOptiCntrCndts(String startDate, String endDate) throws ParseException {
+		HashMap<String, Object> params = new HashMap<>();
+		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
+		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
+		params.put("startDate", start);
+		params.put("endDate", end);
+		return optiMapper.getOptiCntrCndts(params);
+	}
+	public List<MonPacInptVo> getPacInpt(String startDate, String endDate, String flag) throws ParseException {
+		HashMap<String, Object> params = new HashMap<>();
+		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
+		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
+		params.put("startDate", start);
+		params.put("endDate", end);
+		params.put("flag", flag);
+		return optiMapper.getPacInpt(params);
 	}
 }

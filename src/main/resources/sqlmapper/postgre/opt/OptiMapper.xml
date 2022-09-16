@@ -1,6 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.optimization.mapper.OptiMapper">
+
+    <select id="getOptiUseMlss" resultType="OptiUseMlssVo">
+        select *
+        from prcs_anly_opti_use_mlss_deni
+        order by month asc;
+    </select>
+    <select id="getPacInpt" parameterType="HashMap" resultType="MonPacInptVo">
+        select *
+        from prcs_anly_pac_inpt
+        where update_time &lt;= #{endDate}
+        and update_time &gt;= #{startDate}
+        and flag = #{flag}
+        order by update_time desc;
+    </select>
+    <select id="getOptiCntrCndts" parameterType="HashMap" resultType="OptiCntrCndtVo">
+        select rctn_drvn_fctr_srt, rctn_drvn_fctr_bnc_rate, sldg_drwn_rtrn_vlm, sldg_drwn_srpl_sldg_pull_out, sldg_drwn_rtrn_cncn
+        from prcs_dgns_dlyd_rgst
+        where date &lt;= #{endDate}
+        and date &gt;= #{startDate}
+        order by date
+    </select>
+    <select id="getOptiCntrCndt" resultType="OptiCntrCndtVo">
+        select rctn_drvn_fctr_srt, rctn_drvn_fctr_bnc_rate, sldg_drwn_rtrn_vlm, sldg_drwn_srpl_sldg_pull_out, sldg_drwn_rtrn_cncn, date
+        from prcs_dgns_dlyd_rgst
+        order by date desc limit 1
+    </select>
     <select id="getOptiPump" resultType="OptiPumpVo">
         select
         *
@@ -55,8 +81,8 @@
             from (
                 SELECT *
                 FROM st_intelligent_schema.prcs_anly_psbr_stat
-                where update_time &lt;= #{startDate}
-                and update_time &gt;= #{endDate}
+                where update_time &gt;= #{startDate}
+                and update_time &lt;= #{endDate}
                 and flag=#{flag}
                 order by update_time desc
             ) as temp
@@ -65,8 +91,8 @@
             from (
                 SELECT fi1001_ai_fl
                 FROM st_intelligent_schema.prcs_anly_blow_vol
-                where update_time &lt;= #{startDate}
-                and update_time &gt;= #{endDate}
+                where update_time &gt;= #{startDate}
+                and update_time &lt;= #{endDate}
                 and flag=#{flag}
                 order by update_time desc
             ) as temp
@@ -76,6 +102,47 @@
         right outer join t1
         on t1.row_number = t2.row_number
         order by t1.row_number desc;
+    </select>
+    <select id="getOptiRtrns" parameterType="HashMap" resultType="OptiRtrnVo">
+    with
+    t1 as (
+        select row_number() over (), *
+        from (
+            select ss501_ai_ss, update_time
+            from prcs_anly_new_fclt
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
+            order by update_time desc
+        ) as temp
+    ), t2 as(
+        select row_number() over (), *
+        from (
+            select mlss403a_ai_mlss, update_time
+            from prcs_anly_blow_vol
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
+            order by update_time desc
+        ) as temp
+    ), t3 as(
+        select row_number() over (), *
+        from (
+            select fi501_ai_fl, fi502_ai_fl, update_time
+            from prcs_anly_stng_tank
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
+            order by update_time desc
+        ) as temp
+    )
+    select *
+    from t1
+    inner join t2
+    on t1.row_number = t2.row_number
+    inner join t3
+    on t1.row_number = t3.row_number
+    order by t1.row_number desc;
     </select>
     <select id="getOptiWatt" parameterType="HashMap" resultType="OptiWattVo">
         with
@@ -94,8 +161,8 @@
             from (
                 select *
                 from prcs_anly_infl_pump
-                where update_time &lt;= #{startDate}
-                and update_time &gt;= #{endDate}
+                where update_time &gt;= #{startDate}
+                and update_time &lt;= #{endDate}
                 and flag=#{flag}
                 order by update_time desc
             ) as temp

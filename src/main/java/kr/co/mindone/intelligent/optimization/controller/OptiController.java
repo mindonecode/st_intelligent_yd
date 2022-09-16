@@ -5,6 +5,7 @@ import io.swagger.annotations.ApiOperation;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
+import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.optimization.service.OptiService;
 import kr.co.mindone.intelligent.optimization.vo.*;
 import lombok.AllArgsConstructor;
@@ -53,5 +54,31 @@ public class OptiController extends BaseContoller {
 	@GetMapping("psbr/")
 	public ResponseObject<OptiPsbrVo> getOptiPsbr() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiPsbr());
+	}
+
+	@ApiOperation(value = "반송량 정보", notes = "반송량 그래프를 위한 정보")
+	@GetMapping("rtrn/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<OptiRtrnVo>> getOptiRtrns(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiRtrns(startDate, endDate, flag));
+	}
+	@ApiOperation(value = "PAC 투입량", notes = "PAC 투입량 정보")
+	@GetMapping("pacInpt/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<MonPacInptVo>> getPacInpt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getPacInpt(startDate, endDate, flag));
+	}
+	@ApiOperation(value = "계절별 mlss 가중치 정보", notes = "계절별 mlss 가중치")
+	@GetMapping("useMlss")
+	public ResponseObject<List<OptiUseMlssVo>> getOptiUseMlss() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiUseMlss());
+	}
+	@ApiOperation(value = "엑셀로 입력된 운전조건 정보", notes = "실제 운전조건에 해당하는 정보")
+	@GetMapping("cntrCndt")
+	public ResponseObject<OptiCntrCndtVo> getOptiCntrCndt() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrCndt());
+	}
+	@ApiOperation(value = "엑셀로 입력된 운전조건 정보", notes = "실제 운전조건에 해당하는 정보")
+	@GetMapping("cntrCndt/{startDate}/{endDate}/")
+	public ResponseObject<OptiCntrCndtVo> getOptiCntrCndts(@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrCndts(startDate, endDate));
 	}
 }

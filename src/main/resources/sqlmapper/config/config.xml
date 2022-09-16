@@ -48,6 +48,9 @@
         <typeAlias alias="OptiWattVo" type="kr.co.mindone.intelligent.optimization.vo.OptiWattVo" />
         <typeAlias alias="OptiDeniVo" type="kr.co.mindone.intelligent.optimization.vo.OptiDeniVo" />
         <typeAlias alias="OptiPsbrVo" type="kr.co.mindone.intelligent.optimization.vo.OptiPsbrVo" />
+        <typeAlias alias="OptiRtrnVo" type="kr.co.mindone.intelligent.optimization.vo.OptiRtrnVo" />
+        <typeAlias alias="OptiCntrCndtVo" type="kr.co.mindone.intelligent.optimization.vo.OptiCntrCndtVo" />
+        <typeAlias alias="OptiUseMlssVo" type="kr.co.mindone.intelligent.optimization.vo.OptiUseMlssVo" />
         <typeAlias alias="AnlyPsbrStatVo" type="kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo" />
     </typeAliases>
 </configuration>
