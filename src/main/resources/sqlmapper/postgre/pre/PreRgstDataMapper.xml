@@ -167,59 +167,59 @@
             a.flag,
             case
                 when stddev_pop(b.inlt_infl_flow) = 0 then a.inlt_infl_flow - avg(b.inlt_infl_flow)
-                else a.inlt_infl_flow - avg(b.inlt_infl_flow)/stddev_pop(b.inlt_infl_flow) end as inlt_infl_flow,
+                else (a.inlt_infl_flow - avg(b.inlt_infl_flow))/stddev_pop(b.inlt_infl_flow) end as inlt_infl_flow,
             case
                 when stddev_pop(b.inlt_bod) = 0 then a.inlt_bod - avg(b.inlt_bod)
-                else a.inlt_bod - avg(b.inlt_bod)/stddev_pop(b.inlt_bod) end as inlt_bod,
+                else (a.inlt_bod - avg(b.inlt_bod))/stddev_pop(b.inlt_bod) end as inlt_bod,
             case
                 when stddev_pop(b.inlt_toc) = 0 then a.inlt_toc - avg(b.inlt_toc)
-                else a.inlt_toc - avg(b.inlt_toc)/stddev_pop(b.inlt_toc) end as inlt_toc,
+                else (a.inlt_toc - avg(b.inlt_toc))/stddev_pop(b.inlt_toc) end as inlt_toc,
             case
                 when stddev_pop(b.inlt_ss) = 0 then a.inlt_ss - avg(b.inlt_ss)
-                else a.inlt_ss - avg(b.inlt_ss)/stddev_pop(b.inlt_ss) end as inlt_ss,
+                else (a.inlt_ss - avg(b.inlt_ss))/stddev_pop(b.inlt_ss) end as inlt_ss,
             case
                 when stddev_pop(b.inlt_tn) = 0 then a.inlt_tn - avg(b.inlt_tn)
-                else a.inlt_tn - avg(b.inlt_tn)/stddev_pop(b.inlt_tn) end as inlt_tn,
+                else (a.inlt_tn - avg(b.inlt_tn))/stddev_pop(b.inlt_tn) end as inlt_tn,
             case
                 when stddev_pop(b.inlt_tp) = 0 then a.inlt_tp - avg(b.inlt_tp)
-                else a.inlt_tp - avg(b.inlt_tp)/stddev_pop(b.inlt_tp) end as inlt_tp,
+                else (a.inlt_tp - avg(b.inlt_tp))/stddev_pop(b.inlt_tp) end as inlt_tp,
             case
                 when stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) = 0 then a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr)
-                else a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr)/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) end as rctn_drvn_fctr_wtr_tmpr,
+                else (a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr))/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) end as rctn_drvn_fctr_wtr_tmpr,
             case
                 when stddev_pop(b.rctn_drvn_fctr_do) = 0 then a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do)
-                else a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do)/stddev_pop(b.rctn_drvn_fctr_do) end as rctn_drvn_fctr_do,
+                else (a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do))/stddev_pop(b.rctn_drvn_fctr_do) end as rctn_drvn_fctr_do,
             case
                 when stddev_pop(b.rctn_drvn_fctr_svi) = 0 then a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi)
-                else a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi)/stddev_pop(b.rctn_drvn_fctr_svi) end as rctn_drvn_fctr_svi,
+                else (a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi))/stddev_pop(b.rctn_drvn_fctr_svi) end as rctn_drvn_fctr_svi,
             case
                 when stddev_pop(b.rctn_drvn_fctr_mlss) = 0 then a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss)
-                else a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss)/stddev_pop(b.rctn_drvn_fctr_mlss) end as rctn_drvn_fctr_mlss,
+                else (a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss))/stddev_pop(b.rctn_drvn_fctr_mlss) end as rctn_drvn_fctr_mlss,
             case
                 when stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) = 0 then a.rctn_drvn_fctr_for_artn_air_vlm - avg(b.rctn_drvn_fctr_for_artn_air_vlm)
-                else a.rctn_drvn_fctr_for_artn_air_vlm - avg(b.rctn_drvn_fctr_for_artn_air_vlm)/stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) end as rctn_drvn_fctr_for_artn_air_vlm,
+                else (a.rctn_drvn_fctr_for_artn_air_vlm - avg(b.rctn_drvn_fctr_for_artn_air_vlm))/stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) end as rctn_drvn_fctr_for_artn_air_vlm,
             case
                 when stddev_pop(b.otlt_bod) = 0 then a.otlt_bod - avg(b.otlt_bod)
-                else a.otlt_bod - avg(b.otlt_bod)/stddev_pop(b.otlt_bod) end as otlt_bod,
+                else (a.otlt_bod - avg(b.otlt_bod))/stddev_pop(b.otlt_bod) end as otlt_bod,
             case
                 when stddev_pop(b.otlt_toc) = 0 then a.otlt_toc - avg(b.otlt_toc)
-                else a.otlt_toc - avg(b.otlt_toc)/stddev_pop(b.otlt_toc) end as otlt_toc,
+                else (a.otlt_toc - avg(b.otlt_toc))/stddev_pop(b.otlt_toc) end as otlt_toc,
             case
                 when stddev_pop(b.otlt_ss) = 0 then a.otlt_ss - avg(b.otlt_ss)
-                else a.otlt_ss - avg(b.otlt_ss)/stddev_pop(b.otlt_ss) end as otlt_ss,
+                else (a.otlt_ss - avg(b.otlt_ss))/stddev_pop(b.otlt_ss) end as otlt_ss,
             case
                 when stddev_pop(b.otlt_tn) = 0 then a.otlt_tn - avg(b.otlt_tn)
-                else a.otlt_tn - avg(b.otlt_tn)/stddev_pop(b.otlt_tn) end as otlt_tn,
+                else (a.otlt_tn - avg(b.otlt_tn))/stddev_pop(b.otlt_tn) end as otlt_tn,
             case
                 when stddev_pop(b.otlt_tp) = 0 then a.otlt_tp - avg(b.otlt_tp)
-                else a.otlt_tp - avg(b.otlt_tp)/stddev_pop(b.otlt_tp) end as otlt_tp,
+                else (a.otlt_tp - avg(b.otlt_tp))/stddev_pop(b.otlt_tp) end as otlt_tp,
             case
                 when stddev_pop(b.sldg_drwn_srpl_sldg_pull_out) = 0 then a.sldg_drwn_srpl_sldg_pull_out - avg(b.sldg_drwn_srpl_sldg_pull_out)
-                else a.sldg_drwn_srpl_sldg_pull_out - avg(b.sldg_drwn_srpl_sldg_pull_out)/stddev_pop(b.sldg_drwn_srpl_sldg_pull_out) end as sldg_drwn_srpl_sldg_pull_out
+                else (a.sldg_drwn_srpl_sldg_pull_out - avg(b.sldg_drwn_srpl_sldg_pull_out))/stddev_pop(b.sldg_drwn_srpl_sldg_pull_out) end as sldg_drwn_srpl_sldg_pull_out
             <if test='flag == "DeNiPho"'>
                 ,case
                     when stddev_pop(b.rctn_drvn_fctr_bnc_rate) = 0 then a.rctn_drvn_fctr_bnc_rate - avg(b.rctn_drvn_fctr_bnc_rate)
-                    else a.rctn_drvn_fctr_bnc_rate - avg(b.rctn_drvn_fctr_bnc_rate)/stddev_pop(b.rctn_drvn_fctr_bnc_rate) end as rctn_drvn_fctr_bnc_rate
+                    else (a.rctn_drvn_fctr_bnc_rate - avg(b.rctn_drvn_fctr_bnc_rate))/stddev_pop(b.rctn_drvn_fctr_bnc_rate) end as rctn_drvn_fctr_bnc_rate
             </if>
         from
             (<include refid="getDefaultRgstData"/>)a,
@@ -731,5 +731,317 @@
         and flag = #{flag}
         order by to_char(date,'yyyy-mm-dd');
     </select>
+<!--공정예측진단-->
+    <sql id="getDefaultPrdcRgstData">
+    <if test='flag == "PSBR"'>
+        select * from
+        (
+        SELECT
+        to_char(date,'yyyy-mm-dd') as date,
+        flag,
+        inlt_rain_fall,
+        inlt_infl_flow,
+        inlt_bod,
+        inlt_toc,
+        inlt_ss,
+        inlt_tn,
+        inlt_tp,
+        inlt_esch_coli,
+        rctn_drvn_fctr_bod_vlmt_load,
+        rctn_drvn_fctr_srt,
+        rctn_drvn_fctr_wtr_tmpr,
+        rctn_drvn_fctr_do,
+        rctn_drvn_fctr_svi,
+        rctn_drvn_fctr_mlss,
+        rctn_drvn_fctr_for_artn_air_vlm,
+        otlt_bod,
+        otlt_toc,
+        otlt_ss,
+        otlt_tn,
+        otlt_tp,
+        otlt_esch_coli,
+        sldg_drwn_rtrn_cncn,
+        sldg_drwn_rtrn_vlm,
+        sldg_drwn_srpl_sldg_pull_out
+        FROM prcs_dgns_prdc_rgst
+        where date between to_timestamp(#{prdcStartDate},'yyyy-mm-dd') and to_timestamp(concat(#{prdcEndDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        and flag = #{flag}
+        and inlt_rain_fall is not null
+        and inlt_infl_flow is not null
+        and inlt_bod is not null
+        and inlt_toc is not null
+        and inlt_ss is not null
+        and inlt_tn is not null
+        and inlt_tp is not null
+        and inlt_esch_coli  is not null
+        and rctn_drvn_fctr_bod_vlmt_load is not null
+        and rctn_drvn_fctr_srt is not null
+        and rctn_drvn_fctr_wtr_tmpr is not null
+        and rctn_drvn_fctr_do is not null
+        and rctn_drvn_fctr_svi is not null
+        and rctn_drvn_fctr_mlss is not null
+        and rctn_drvn_fctr_for_artn_air_vlm is not null
+        and otlt_bod is not null
+        and otlt_toc is not null
+        and otlt_ss is not null
+        and otlt_tn is not null
+        and otlt_tp is not null
+        and otlt_esch_coli is not null
+        and sldg_drwn_rtrn_cncn is not null
+        and sldg_drwn_rtrn_vlm is not null
+        and sldg_drwn_srpl_sldg_pull_out is not null
+        UNION
+        SELECT
+        to_char(date,'yyyy-mm-dd') as date,
+        flag,
+        inlt_rain_fall,
+        inlt_infl_flow,
+        inlt_bod,
+        inlt_toc,
+        inlt_ss,
+        inlt_tn,
+        inlt_tp,
+        inlt_esch_coli,
+        rctn_drvn_fctr_bod_vlmt_load,
+        rctn_drvn_fctr_srt,
+        rctn_drvn_fctr_wtr_tmpr,
+        rctn_drvn_fctr_do,
+        rctn_drvn_fctr_svi,
+        rctn_drvn_fctr_mlss,
+        rctn_drvn_fctr_for_artn_air_vlm,
+        otlt_bod,
+        otlt_toc,
+        otlt_ss,
+        otlt_tn,
+        otlt_tp,
+        otlt_esch_coli,
+        sldg_drwn_rtrn_cncn,
+        sldg_drwn_rtrn_vlm,
+        sldg_drwn_srpl_sldg_pull_out
+        FROM prcs_dgns_dlyd_rgst
+        where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        and flag = #{flag}
+        and inlt_rain_fall is not null
+        and inlt_infl_flow is not null
+        and inlt_bod is not null
+        and inlt_toc is not null
+        and inlt_ss is not null
+        and inlt_tn is not null
+        and inlt_tp is not null
+        and inlt_esch_coli  is not null
+        and rctn_drvn_fctr_bod_vlmt_load is not null
+        and rctn_drvn_fctr_srt is not null
+        and rctn_drvn_fctr_wtr_tmpr is not null
+        and rctn_drvn_fctr_do is not null
+        and rctn_drvn_fctr_svi is not null
+        and rctn_drvn_fctr_mlss is not null
+        and rctn_drvn_fctr_for_artn_air_vlm is not null
+        and otlt_bod is not null
+        and otlt_toc is not null
+        and otlt_ss is not null
+        and otlt_tn is not null
+        and otlt_tp is not null
+        and otlt_esch_coli is not null
+        and sldg_drwn_rtrn_cncn is not null
+        and sldg_drwn_rtrn_vlm is not null
+        and sldg_drwn_srpl_sldg_pull_out is not null
+        )as A
+        order by A."date"
+    </if>
+    <if test='flag == "DeNiPho"'>
+        select * from
+        (
+        SELECT
+        to_char(date,'yyyy-mm-dd') as date,
+        flag,
+        inlt_rain_fall,
+        inlt_infl_flow,
+        inlt_bod,
+        inlt_toc,
+        inlt_ss,
+        inlt_tn,
+        inlt_tp,
+        inlt_esch_coli,
+        rctn_drvn_fctr_bod_vlmt_load,
+        rctn_drvn_fctr_srt,
+        rctn_drvn_fctr_bnc_rate,
+        rctn_drvn_fctr_wtr_tmpr,
+        rctn_drvn_fctr_do,
+        rctn_drvn_fctr_svi,
+        rctn_drvn_fctr_mlss,
+        rctn_drvn_fctr_for_artn_air_vlm,
+        otlt_bod,
+        otlt_toc,
+        otlt_ss,
+        otlt_tn,
+        otlt_tp,
+        otlt_esch_coli,
+        sldg_drwn_rtrn_cncn,
+        sldg_drwn_rtrn_vlm,
+        sldg_drwn_srpl_sldg_pull_out
+        FROM prcs_dgns_prdc_rgst
+        where date between to_timestamp(#{prdcStartDate},'yyyy-mm-dd') and to_timestamp(concat(#{prdcEndDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        and flag = #{flag}
+        and inlt_rain_fall is not null
+        and inlt_infl_flow is not null
+        and inlt_bod is not null
+        and inlt_toc is not null
+        and inlt_ss is not null
+        and inlt_tn is not null
+        and inlt_tp is not null
+        and inlt_esch_coli  is not null
+        and rctn_drvn_fctr_bod_vlmt_load is not null
+        and rctn_drvn_fctr_srt is not null
+        and rctn_drvn_fctr_bnc_rate is not null
+        and rctn_drvn_fctr_wtr_tmpr is not null
+        and rctn_drvn_fctr_do is not null
+        and rctn_drvn_fctr_svi is not null
+        and rctn_drvn_fctr_mlss is not null
+        and rctn_drvn_fctr_for_artn_air_vlm is not null
+        and otlt_bod is not null
+        and otlt_toc is not null
+        and otlt_ss is not null
+        and otlt_tn is not null
+        and otlt_tp is not null
+        and otlt_esch_coli is not null
+        and sldg_drwn_rtrn_cncn is not null
+        and sldg_drwn_rtrn_vlm is not null
+        and sldg_drwn_srpl_sldg_pull_out is not null
+        UNION
+        SELECT
+        to_char(date,'yyyy-mm-dd') as date,
+        flag,
+        inlt_rain_fall,
+        inlt_infl_flow,
+        inlt_bod,
+        inlt_toc,
+        inlt_ss,
+        inlt_tn,
+        inlt_tp,
+        inlt_esch_coli,
+        rctn_drvn_fctr_bod_vlmt_load,
+        rctn_drvn_fctr_srt,
+        rctn_drvn_fctr_bnc_rate,
+        rctn_drvn_fctr_wtr_tmpr,
+        rctn_drvn_fctr_do,
+        rctn_drvn_fctr_svi,
+        rctn_drvn_fctr_mlss,
+        rctn_drvn_fctr_for_artn_air_vlm,
+        otlt_bod,
+        otlt_toc,
+        otlt_ss,
+        otlt_tn,
+        otlt_tp,
+        otlt_esch_coli,
+        sldg_drwn_rtrn_cncn,
+        sldg_drwn_rtrn_vlm,
+        sldg_drwn_srpl_sldg_pull_out
+        FROM prcs_dgns_dlyd_rgst
+        where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        and flag = 'DeNiPho'
+        and inlt_rain_fall is not null
+        and inlt_infl_flow is not null
+        and inlt_bod is not null
+        and inlt_toc is not null
+        and inlt_ss is not null
+        and inlt_tn is not null
+        and inlt_tp is not null
+        and inlt_esch_coli  is not null
+        and rctn_drvn_fctr_bod_vlmt_load is not null
+        and rctn_drvn_fctr_srt is not null
+        and rctn_drvn_fctr_bnc_rate is not null
+        and rctn_drvn_fctr_wtr_tmpr is not null
+        and rctn_drvn_fctr_do is not null
+        and rctn_drvn_fctr_svi is not null
+        and rctn_drvn_fctr_mlss is not null
+        and rctn_drvn_fctr_for_artn_air_vlm is not null
+        and otlt_bod is not null
+        and otlt_toc is not null
+        and otlt_ss is not null
+        and otlt_tn is not null
+        and otlt_tp is not null
+        and otlt_esch_coli is not null
+        and sldg_drwn_rtrn_cncn is not null
+        and sldg_drwn_rtrn_vlm is not null
+        and sldg_drwn_srpl_sldg_pull_out is not null
+        )as A
+        order by A."date"
+    </if>
+</sql>
+    <select id="getPrdcRgstSelectData" resultType="PreRgstDataVO" parameterType="string">
+        <include refid="getDefaultPrdcRgstData"/>;
+    </select>
 
+    <select id="getPrdcRgstNormalizaion" resultType="PreRgstDataVO" parameterType="string">
+        select
+        a.date,
+        a.flag,
+        case
+        when stddev_pop(b.inlt_infl_flow) = 0 then a.inlt_infl_flow - avg(b.inlt_infl_flow)
+        else (a.inlt_infl_flow - avg(b.inlt_infl_flow))/stddev_pop(b.inlt_infl_flow) end as inlt_infl_flow,
+        case
+        when stddev_pop(b.inlt_bod) = 0 then a.inlt_bod - avg(b.inlt_bod)
+        else (a.inlt_bod - avg(b.inlt_bod))/stddev_pop(b.inlt_bod) end as inlt_bod,
+        case
+        when stddev_pop(b.inlt_toc) = 0 then a.inlt_toc - avg(b.inlt_toc)
+        else (a.inlt_toc - avg(b.inlt_toc))/stddev_pop(b.inlt_toc) end as inlt_toc,
+        case
+        when stddev_pop(b.inlt_ss) = 0 then a.inlt_ss - avg(b.inlt_ss)
+        else (a.inlt_ss - avg(b.inlt_ss))/stddev_pop(b.inlt_ss) end as inlt_ss,
+        case
+        when stddev_pop(b.inlt_tn) = 0 then a.inlt_tn - avg(b.inlt_tn)
+        else (a.inlt_tn - avg(b.inlt_tn))/stddev_pop(b.inlt_tn) end as inlt_tn,
+        case
+        when stddev_pop(b.inlt_tp) = 0 then a.inlt_tp - avg(b.inlt_tp)
+        else (a.inlt_tp - avg(b.inlt_tp))/stddev_pop(b.inlt_tp) end as inlt_tp,
+        case
+        when stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) = 0 then a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr)
+        else (a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr))/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) end as rctn_drvn_fctr_wtr_tmpr,
+        case
+        when stddev_pop(b.rctn_drvn_fctr_do) = 0 then a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do)
+        else (a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do))/stddev_pop(b.rctn_drvn_fctr_do) end as rctn_drvn_fctr_do,
+        case
+        when stddev_pop(b.rctn_drvn_fctr_svi) = 0 then a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi)
+        else (a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi))/stddev_pop(b.rctn_drvn_fctr_svi) end as rctn_drvn_fctr_svi,
+        case
+        when stddev_pop(b.rctn_drvn_fctr_mlss) = 0 then a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss)
+        else (a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss))/stddev_pop(b.rctn_drvn_fctr_mlss) end as rctn_drvn_fctr_mlss,
+        case
+        when stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) = 0 then a.rctn_drvn_fctr_for_artn_air_vlm - avg(b.rctn_drvn_fctr_for_artn_air_vlm)
+        else (a.rctn_drvn_fctr_for_artn_air_vlm - avg(b.rctn_drvn_fctr_for_artn_air_vlm))/stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) end as rctn_drvn_fctr_for_artn_air_vlm,
+        case
+        when stddev_pop(b.otlt_bod) = 0 then a.otlt_bod - avg(b.otlt_bod)
+        else (a.otlt_bod - avg(b.otlt_bod))/stddev_pop(b.otlt_bod) end as otlt_bod,
+        case
+        when stddev_pop(b.otlt_toc) = 0 then a.otlt_toc - avg(b.otlt_toc)
+        else (a.otlt_toc - avg(b.otlt_toc))/stddev_pop(b.otlt_toc) end as otlt_toc,
+        case
+        when stddev_pop(b.otlt_ss) = 0 then a.otlt_ss - avg(b.otlt_ss)
+        else (a.otlt_ss - avg(b.otlt_ss))/stddev_pop(b.otlt_ss) end as otlt_ss,
+        case
+        when stddev_pop(b.otlt_tn) = 0 then a.otlt_tn - avg(b.otlt_tn)
+        else (a.otlt_tn - avg(b.otlt_tn))/stddev_pop(b.otlt_tn) end as otlt_tn,
+        case
+        when stddev_pop(b.otlt_tp) = 0 then a.otlt_tp - avg(b.otlt_tp)
+        else (a.otlt_tp - avg(b.otlt_tp))/stddev_pop(b.otlt_tp) end as otlt_tp,
+        case
+        when stddev_pop(b.sldg_drwn_srpl_sldg_pull_out) = 0 then a.sldg_drwn_srpl_sldg_pull_out - avg(b.sldg_drwn_srpl_sldg_pull_out)
+        else (a.sldg_drwn_srpl_sldg_pull_out - avg(b.sldg_drwn_srpl_sldg_pull_out))/stddev_pop(b.sldg_drwn_srpl_sldg_pull_out) end as sldg_drwn_srpl_sldg_pull_out
+        <if test='flag == "DeNiPho"'>
+            ,case
+            when stddev_pop(b.rctn_drvn_fctr_bnc_rate) = 0 then a.rctn_drvn_fctr_bnc_rate - avg(b.rctn_drvn_fctr_bnc_rate)
+            else (a.rctn_drvn_fctr_bnc_rate - avg(b.rctn_drvn_fctr_bnc_rate))/stddev_pop(b.rctn_drvn_fctr_bnc_rate) end as rctn_drvn_fctr_bnc_rate
+        </if>
+        from
+        (<include refid="getDefaultPrdcRgstData"/>)a,
+        (<include refid="getDefaultPrdcRgstData"/>)b
+        group by
+        a.date, a.flag, a.inlt_infl_flow, a.inlt_bod, a.inlt_toc, a.inlt_ss, a.inlt_tn, a.inlt_tp,
+        a.rctn_drvn_fctr_wtr_tmpr, a.rctn_drvn_fctr_do, a.rctn_drvn_fctr_svi, a.rctn_drvn_fctr_mlss, a.rctn_drvn_fctr_for_artn_air_vlm,
+        a.otlt_bod, a.otlt_toc, a.otlt_ss, a.otlt_tn, a.otlt_tp, a.sldg_drwn_srpl_sldg_pull_out
+        <if test='flag == "DeNiPho"'>
+            ,a.rctn_drvn_fctr_bnc_rate
+        </if>
+        ;
+    </select>
 </mapper>
