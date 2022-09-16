@@ -131,16 +131,6 @@ public class PreController extends BaseContoller {
     }
 
     @ApiOperation(
-            value = "기준일 일자료 등록항목 예측데이터 출력",
-            notes = "날짜데이터 2개, Denipho, PSBR 구분 flag"
-    )
-    @GetMapping("/getPrdcRgstData/{startDate}/{endDate}/{flag}")
-    public ResponseObject<List<PreRgstDataVO>> getPrdcRgstData(@PathVariable String startDate, @PathVariable String endDate,@PathVariable String flag) {
-        List<PreRgstDataVO> list = preRgstDataService.getPrdcRgstData(startDate, endDate, flag);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-    }
-
-    @ApiOperation(
             value = "지정 날짜 일자료 등록항목 출력",
             notes = "날짜 형식의 데이터 입력 2개"
     )
@@ -250,5 +240,25 @@ public class PreController extends BaseContoller {
     public ResponseObject rgstDgnsClstAnly(@RequestBody Map<String, Object> clstMap){
         Map<String, Object> map = preRgstDataService.rgstDgnsClstAnly(clstMap);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, map);
+    }
+
+//    공정예측진단
+    @ApiOperation(
+            value = "지정 날짜 예측자료 타입별 데이터 출력",
+            notes = "그리드 출력용 데이터"
+    )
+    @GetMapping("/getPrdcRgstSelectData/{startDate}/{endDate}/{prdcStartDate}/{prdcEndDate}/{flag}")
+    public ResponseObject getPrdcRgstSelectData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String prdcStartDate,@PathVariable String prdcEndDate, @PathVariable String flag){
+        List<PreRgstDataVO> list = preRgstDataService.getPrdcRgstSelectData(startDate, endDate,prdcStartDate, prdcEndDate, flag);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+}
+    @ApiOperation(
+            value = "지정 날짜 예측자료 타입별 데이터 정규화 후 주성분 계산",
+            notes = "리스트 형식 데이터 출력"
+    )
+    @GetMapping("/getPrdcRgstNormalizaion/{startDate}/{endDate}/{prdcStartDate}/{prdcEndDate}/{flag}/{kind}")
+    public ResponseObject getPrdcRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String prdcStartDate,@PathVariable String prdcEndDate, @PathVariable String flag, @PathVariable String kind){
+        List<Map> list = preRgstDataService.getPrdcRgstNormalizaion(startDate, endDate,prdcStartDate, prdcEndDate, flag, kind);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
 }

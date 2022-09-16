@@ -22,6 +22,8 @@ public interface PreRgstDataMapper {
 
     Map<String, Object> rgstDgnsClstAnly(Map<String, Object> clstMap);
 
-    List<PreRgstDataVO> getPrdcRgstData(String startDate, String endDate, String flag);
+    List<PreRgstDataVO> getPrdcRgstSelectData(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag);
+
+    List<PreRgstDataVO> getPrdcRgstNormalizaion(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag);
 
 }
