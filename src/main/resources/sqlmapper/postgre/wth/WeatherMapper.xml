@@ -3,6 +3,6 @@
 <mapper namespace="kr.co.mindone.intelligent.monitoring.mapper.WeatherMapper">
     <select id="lastData" resultType="WeatherCndVo">
         SELECT * FROM st_intelligent_schema.godt_wthr_cnd
-        ORDER BY clct_dt ASC limit 1;
+        ORDER BY clct_dt DESC limit 1;
     </select>
 </mapper>
