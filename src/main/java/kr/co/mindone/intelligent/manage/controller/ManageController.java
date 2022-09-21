@@ -125,6 +125,16 @@ public class ManageController extends BaseContoller {
         String menuListJson = new Gson().toJson(menuVo);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,menuListJson);
     }
+    @ApiOperation(
+            value = "메뉴 목록 수정",
+            notes = "메뉴 목록 UPDATE"
+    )
+    @PostMapping("/updateMenuList")
+    public ResponseObject<String> updateMenuList(@RequestBody MenuVo menuVo){
+        menuService.updateMenuList(menuVo);
+        String menuListJson = new Gson().toJson(menuVo);
+        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,menuListJson);
+    }
 
     @ApiOperation(
             value = "프로그램 목록 추가 및 수정",
@@ -157,7 +167,7 @@ public class ManageController extends BaseContoller {
     }
     //메뉴관리 끝
 
-    //로그인 아이디 구하기기
+    //로그인 아이디 구하기
    JWTSecret jwtSecret;
     @GetMapping("/username/{user_id}")
     public ResponseObject<List<UserInfo>> getUserInfo(@RequestHeader HttpHeaders req){

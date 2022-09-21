@@ -32,6 +32,25 @@
         now(),
         #{regt_id}
         )
+        on conflict on constraint menu_info_pkey
+        do update
+        set
+        menu_cd=#{menu_cd},
+        menu_nm=#{menu_nm},
+        use_yn=#{use_yn},
+        updt_dt=now(),
+        updt_id=#{updt_id}
+        ;
+    </insert>
+    <insert id="updateMenuList" parameterType="MenuVo">
+        update st_intelligent_schema.syst_mngm_menu_info
+        set
+        menu_cd=#{menu_cd},
+        menu_nm=#{menu_nm},
+        use_yn=#{use_yn},
+        regt_dt=now(),
+        regt_id=#{regt_id}
+        where menu_cd=#{menu_cd};
         ;
     </insert>
 <!--프로그램 목록 추가 및 수정-->
@@ -56,6 +75,16 @@
         now(),
         #{regt_id}
         )
+        on conflict on constraint progm_info_pkey
+        do update
+        set
+        menu_cd=#{menu_cd},
+        progm_cd=#{progm_cd},
+        progm_nm=#{progm_nm},
+        progm_url=#{progm_url},
+        use_yn=#{use_yn},
+        updt_dt=now(),
+        updt_id=#{updt_id}
         ;
     </insert>
     <delete id="deleteMenuList" parameterType="MenuVo">
