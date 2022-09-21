@@ -25,4 +25,6 @@ public class MonInflowVo {
 	public double fi101_ai_fl;
 	@ApiModelProperty(value = "유입량 순시")
 	public double fi102_ai_fl;
+	@ApiModelProperty(value = "강우량")
+	public double rain_fall;
 }

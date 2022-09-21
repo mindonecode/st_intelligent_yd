@@ -13,9 +13,25 @@
                 order by update_time desc
                 limit 36
             ) as temp
+        ),
+        t2 as (
+            select row_number() over(), *
+            from(
+                SELECT
+                TIMESTAMP WITHOUT TIME ZONE 'epoch' +
+                INTERVAL '1 second' * round(extract('epoch' from clct_dt) / 3600) * 3600 as clctdt,
+                AVG(rn1::float) as rain_fall
+                FROM st_intelligent_schema.godt_wthr_cnd
+                where clct_dt &lt;= #{time}
+                GROUP BY
+                round(extract('epoch' from clct_dt) / 3600)
+                ORDER BY clctdt DESC limit 36
+            ) as temp
         )
         select *
         from t1
+        inner join t2
+        on t1.row_number = t2.row_number
         order by t1.row_number desc;
     </select>
     <select id="monitoringBlowVol" parameterType="hashMap" resultType="PreBlowVol">
