@@ -146,119 +146,52 @@
         <id column="sldg_result_per" property="sldg_result_per"/>
     </resultMap>
     <sql id="getEnergyData">
-        m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w
+        SUM(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w
         + m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w
         + m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w
-        + m505a_ai_w + m505c_ai_w as all_result_w,
-        m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w as all_infl_result_w,
-        m117a_ai_w as infl_a_result_w,
-        m117b_ai_w as infl_b_result_w,
-        m117c_ai_w as infl_c_result_w,
-        m118_ai_w as infl_d_result_w,
-        m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w as rctr_result_w,
-        m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w as fnls_result_w,
-        m505a_ai_w + m505c_ai_w as sldg_result_w,
-        m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
+        + m505a_ai_w + m505c_ai_w) as all_result_w,
+        SUM(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w) as all_infl_result_w,
+        SUM(m117a_ai_w) as infl_a_result_w,
+        SUM(m117b_ai_w) as infl_b_result_w,
+        SUM(m117c_ai_w) as infl_c_result_w,
+        SUM(m118_ai_w) as infl_d_result_w,
+        SUM(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) as rctr_result_w,
+        SUM(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w) as fnls_result_w,
+        SUM(m505a_ai_w + m505c_ai_w) as sldg_result_w,
+        SUM(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
         + m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
         + m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
-        + m505a_ai_wh + m505c_ai_wh as all_result_wh,
-        m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh as all_infl_result_wh,
-        m117a_ai_wh as infl_a_result_wh,
-        m117b_ai_wh as infl_b_result_wh,
-        m117c_ai_wh as infl_c_result_wh,
-        m118_ai_wh as infl_d_result_wh,
-        m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh as rctr_result_wh,
-        m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as fnls_result_wh,
-        m505a_ai_wh + m505c_ai_wh as sldg_result_wh,
-        m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per
+        + m505a_ai_wh + m505c_ai_wh) as all_result_wh,
+        SUM(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+        SUM(m117a_ai_wh) as infl_a_result_wh,
+        SUM(m117b_ai_wh) as infl_b_result_wh,
+        SUM(m117c_ai_wh) as infl_c_result_wh,
+        SUM(m118_ai_wh) as infl_d_result_wh,
+        SUM(m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as rctr_result_wh,
+        SUM(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as fnls_result_wh,
+        SUM(m505a_ai_wh + m505c_ai_wh) as sldg_result_wh,
+        SUM(m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per
         + m405a_ai_per + m405b_ai_per + m1002a_ai_per + m1002b_ai_per
         + m820a_ai_per + m820b_ai_per + m805a_ai_per + m805b_ai_per
-        + m505a_ai_per + m505c_ai_per as all_result_per,
-        m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per as all_infl_result_per,
-        m117a_ai_per as infl_a_result_per,
-        m117b_ai_per as infl_b_result_per,
-        m117c_ai_per as infl_c_result_per,
-        m118_ai_per as infl_d_result_per,
-        m405a_ai_per + m405b_ai_per + m1002a_ai_per + m1002b_ai_per as rctr_result_per,
-        m820a_ai_per + m820b_ai_per + m805a_ai_per + m805b_ai_per as fnls_result_per,
-        m505a_ai_per + m505c_ai_per as sldg_result_per
-    </sql>
-    <sql id="energyUsageGroupBy">
-        all_result_w,
-        all_infl_result_w,
-        infl_a_result_w,
-        infl_b_result_w,
-        infl_c_result_w,
-        infl_d_result_w,
-        rctr_result_w,
-        fnls_result_w,
-        sldg_result_w,
-        all_result_wh,
-        all_infl_result_wh,
-        infl_a_result_wh,
-        infl_b_result_wh,
-        infl_c_result_wh,
-        infl_d_result_wh,
-        rctr_result_wh,
-        fnls_result_wh,
-        sldg_result_wh,
-        all_result_per,
-        all_infl_result_per,
-        infl_a_result_per,
-        infl_b_result_per,
-        infl_c_result_per,
-        infl_d_result_per,
-        rctr_result_per,
-        fnls_result_per,
-        sldg_result_per
-    </sql>
-    <sql id="energySum">
-        sum(a.all_result_w) as all_result_w,
-        sum(a.all_infl_result_w) as all_infl_result_w,
-        sum(a.infl_a_result_w) as infl_a_result_w,
-        sum(a.infl_b_result_w) as infl_b_result_w,
-        sum(a.infl_c_result_w) as infl_c_result_w,
-        sum(a.infl_d_result_w) as infl_d_result_w,
-        sum(a.rctr_result_w) as rctr_result_w,
-        sum(a.fnls_result_w) as fnls_result_w,
-        sum(a.sldg_result_w) as sldg_result_w,
-        sum(a.all_result_wh) as all_result_wh,
-        sum(a.all_infl_result_wh) as all_infl_result_wh,
-        sum(a.infl_a_result_wh) as infl_a_result_wh,
-        sum(a.infl_b_result_wh) as infl_b_result_wh,
-        sum(a.infl_c_result_wh) as infl_c_result_wh,
-        sum(a.infl_d_result_wh) as infl_d_result_wh,
-        sum(a.rctr_result_wh) as rctr_result_wh,
-        sum(a.fnls_result_wh) as fnls_result_wh,
-        sum(a.sldg_result_wh) as sldg_result_wh,
-        sum(a.all_result_per) as all_result_per,
-        sum(a.all_infl_result_per) as all_infl_result_per,
-        sum(a.infl_a_result_per) as infl_a_result_per,
-        sum(a.infl_b_result_per) as infl_b_result_per,
-        sum(a.infl_c_result_per) as infl_c_result_per,
-        sum(a.infl_d_result_per) as infl_d_result_per,
-        sum(a.rctr_result_per) as rctr_result_per,
-        sum(a.fnls_result_per) as fnls_result_per,
-        sum(a.sldg_result_per) as sldg_result_per
+        + m505a_ai_per + m505c_ai_per) as all_result_per,
+        SUM(m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per) as all_infl_result_per,
+        SUM(m117a_ai_per) as infl_a_result_per,
+        SUM(m117b_ai_per) as infl_b_result_per,
+        SUM(m117c_ai_per) as infl_c_result_per,
+        SUM(m118_ai_per) as infl_d_result_per,
+        SUM(m405a_ai_per + m405b_ai_per + m1002a_ai_per + m1002b_ai_per) as rctr_result_per,
+        SUM(m820a_ai_per + m820b_ai_per + m805a_ai_per + m805b_ai_per) as fnls_result_per,
+        SUM(m505a_ai_per + m505c_ai_per) as sldg_result_per
     </sql>
     <select id="getEnergyUsageHour" parameterType="String" resultMap="EnergyUsageMap">
         select
-            a.hour as hour,
-            <include refid="energySum"/>
-        from
-            (
-                select
-                    date_part('hour',update_time) as hour,
-                    <include refid="getEnergyData"/>
-                FROM prcs_anly_pwr
-                where
-                    flag = 'avg'
-                and
-                    update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-                group by
-                    hour,
-                    <include refid="energyUsageGroupBy"/>
-            ) a
+            date_part('hour',update_time) as hour,
+            <include refid="getEnergyData"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'avg'
+        and
+            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
         group by
             hour
         order by
@@ -266,22 +199,13 @@
     </select>
     <select id="getEnergyUsageWeek" parameterType="String" resultMap="EnergyUsageMap">
         select
-            a.week as week,
-            <include refid="energySum"/>
-        from
-            (
-                select
-                    date_part('dow',update_time) as week,
-                    <include refid="getEnergyData"/>
-                FROM prcs_anly_pwr
-                where
-                    flag = 'avg'
-                and
-                    update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-                group by
-                    week,
-                    <include refid="energyUsageGroupBy"/>
-            ) a
+            date_part('dow',update_time) as week,
+            <include refid="getEnergyData"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'avg'
+        and
+            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
         group by
             week
         order by
@@ -289,60 +213,17 @@
     </select>
     <select id="getEnergyUsageSeason" parameterType="String" resultMap="EnergyUsageMap">
         select
-            b.season as season,
-            sum(b.all_result_w) as all_result_w,
-            sum(b.all_infl_result_w) as all_infl_result_w,
-            sum(b.infl_a_result_w) as infl_a_result_w,
-            sum(b.infl_b_result_w) as infl_b_result_w,
-            sum(b.infl_c_result_w) as infl_c_result_w,
-            sum(b.infl_d_result_w) as infl_d_result_w,
-            sum(b.rctr_result_w) as rctr_result_w,
-            sum(b.fnls_result_w) as fnls_result_w,
-            sum(b.sldg_result_w) as sldg_result_w,
-            sum(b.all_result_wh) as all_result_wh,
-            sum(b.all_infl_result_wh) as all_infl_result_wh,
-            sum(b.infl_a_result_wh) as infl_a_result_wh,
-            sum(b.infl_b_result_wh) as infl_b_result_wh,
-            sum(b.infl_c_result_wh) as infl_c_result_wh,
-            sum(b.infl_d_result_wh) as infl_d_result_wh,
-            sum(b.rctr_result_wh) as rctr_result_wh,
-            sum(b.fnls_result_wh) as fnls_result_wh,
-            sum(b.sldg_result_wh) as sldg_result_wh,
-            sum(b.all_result_per) as all_result_per,
-            sum(b.all_infl_result_per) as all_infl_result_per,
-            sum(b.infl_a_result_per) as infl_a_result_per,
-            sum(b.infl_b_result_per) as infl_b_result_per,
-            sum(b.infl_c_result_per) as infl_c_result_per,
-            sum(b.infl_d_result_per) as infl_d_result_per,
-            sum(b.rctr_result_per) as rctr_result_per,
-            sum(b.fnls_result_per) as fnls_result_per,
-            sum(b.sldg_result_per) as sldg_result_per
-        from
-            (
-                select
-                    case
-                        when a.month &gt;= 3 and a.month &lt;= 5 then 1
-                        when a.month &gt;= 6 and a.month &lt;= 8 then 2
-                        when a.month &gt;= 9 and a.month &lt;= 11 then 3
-                        else 4 end as season,
-                    <include refid="energySum"/>
-                from
-                    (
-                        select
-                            date_part('MONTH',update_time) as month,
-                            <include refid="getEnergyData"/>
-                        FROM prcs_anly_pwr
-                        where
-                            flag = 'avg'
-                        and
-                            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-                        group by
-                            month,
-                            <include refid="energyUsageGroupBy"/>
-                    ) a
-                group by
-                    season
-            ) b
+            case
+                when date_part('MONTH',update_time) &gt;= 3 and date_part('MONTH',update_time) &lt;= 5 then 1
+                when date_part('MONTH',update_time) &gt;= 6 and date_part('MONTH',update_time) &lt;= 8 then 2
+                when date_part('MONTH',update_time) &gt;= 9 and date_part('MONTH',update_time) &lt;= 11 then 3
+                when date_part('MONTH',update_time) &gt;= 12 or date_part('MONTH',update_time) &lt;= 2 then 4 end as season,
+            <include refid="getEnergyData"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'avg'
+        and
+            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
         group by
             season
     </select>
