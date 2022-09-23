@@ -17,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.text.ParseException;
 import java.util.List;
+import java.util.Map;
 
 @AllArgsConstructor
 @Slf4j
@@ -110,5 +111,33 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisInfo(xlsxFile));
 	}
 
+	@ApiOperation(
+			value = "에너지 사용량 기간 내 시간별 데이터 데이터 출력",
+			notes = "유효전력, 유효전력량, 부하율 분기 전체 출력"
+	)
+	@GetMapping("/getEnergeUsageHour/{startDate}/{endDate}")
+	public ResponseObject getEnergyUsageHour(@PathVariable String startDate, @PathVariable String endDate){
+		List<Map> list = monitoringService.getEnergyUsageHour(startDate, endDate);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
 
+	@ApiOperation(
+			value = "에너지 사용량 기간 내 요일별 데이터 출력",
+			notes = "유효전력, 유효전력량, 부하율 분기 전체 출력"
+	)
+	@GetMapping("/getEnergyUsageWeek/{startDate}/{endDate}")
+	public ResponseObject getEnergyUsageWeek(@PathVariable String startDate, @PathVariable String endDate){
+		List<Map> list = monitoringService.getEnergyUsageWeek(startDate, endDate);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+
+	@ApiOperation(
+			value = "에너지 사용량 기간 내 계절별 데이터 출력",
+			notes = "유효전력, 유효전력량, 부하율 분기 전체 출력"
+	)
+	@GetMapping("/getEnergyUsageSeason/{startDate}/{endDate}")
+	public ResponseObject getEnergyUsageSeason(@PathVariable String startDate, @PathVariable String endDate){
+		List<Map> list = monitoringService.getEnergyUsageSeason(startDate, endDate);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
 }

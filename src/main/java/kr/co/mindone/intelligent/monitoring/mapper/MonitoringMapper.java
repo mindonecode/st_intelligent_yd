@@ -5,9 +5,12 @@ import org.apache.ibatis.annotations.Mapper;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface MonitoringMapper {
+	List<Map> getEnergyUsageHour(String startDate, String endDate);
+
 	List<MonInflowVo> monitoringInflow(HashMap map);
 	List<PreBlowVol> monitoringBlowVol(HashMap map);
 	List<MonReactionTankVo> monitoringReactionTank(HashMap map);
@@ -16,4 +19,8 @@ public interface MonitoringMapper {
 
 	List<MonPacInptVo> monitoringPacInpt(HashMap map);
 	MonInflowVo monitoringLastInflow(String flag);
+
+	List<Map> getEnergyUsageWeek(String startDate, String endDate);
+
+	List<Map> getEnergyUsageSeason(String startDate, String endDate);
 }
