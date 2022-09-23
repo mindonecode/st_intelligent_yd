@@ -1,7 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.optimization.mapper.OptiMapper">
-
+    <select id="getOptiCntrPacPump" resultType="OptiCntrPacPumpVo">
+        select *
+        from prcs_cntr_pac_inpt
+        order by cntr_infl asc;
+    </select>
+    <select id="getMchnData" parameterType="HashMap" resultType="OptiMchnDataVo">
+        select infl.*, blow.*, (
+        SELECT avg(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as ai_wh_avg
+        FROM st_intelligent_schema.prcs_anly_pwr
+        where flag='avg'
+        and update_time &lt;= #{endDate}
+        and update_time &gt;= #{startDate}
+        group by flag
+        ),
+        (
+        SELECT count(m117a_ai_w>0)+ count(m117b_ai_w>0) + count(m117c_ai_w>0) + count(m118_ai_w>0) as ai_w_cnt
+        FROM st_intelligent_schema.prcs_anly_pwr
+        where flag='cur'
+        and update_time &lt;= #{endDate}
+        and update_time &gt;= #{startDate}
+        group by flag
+        )
+        from (
+        SELECT avg(fi102_ai_fl) as fi102_ai_fl_avg,
+        avg(lt101_ai_lev) as lt101_ai_lev_avg,
+        avg(ftn102_ai_fl) as ftn102_ai_fl_avg,
+        avg(ftn101_ai_fl) as ftn101_ai_fl_avg,
+        avg(fte101_ai_fl) as fte101_ai_fl_avg,
+        avg(fi201_ai_fl) as fi201_ai_fl_avg,
+        avg(lt201_ai_lev) as lt201_ai_lev_avg,
+        avg(fi301_ai_fl) as fi301_ai_fl_avg,
+        flag
+        FROM st_intelligent_schema.prcs_anly_infl
+        where flag='avg'
+        and update_time &lt;= #{endDate}
+        and update_time &gt;= #{startDate}
+        group by flag
+        ) as infl
+        join (select avg(fi1001_ai_fl) fi1001_ai_fl_avg, avg(fi402_ai_fl) fi402_ai_fl_avg, flag
+        from st_intelligent_schema.prcs_anly_blow_vol
+        where flag='avg'
+        and update_time &lt;= #{endDate}
+        and update_time &gt;= #{startDate}
+        group by flag
+        ) as blow
+        on infl.flag=blow.flag
+        join (
+        select avg(fi501_ai_fl) fi501_ai_fl_avg, flag
+        from st_intelligent_schema.prcs_anly_stng_tank
+        where flag='avg'
+        and update_time &lt;= #{endDate}
+        and update_time &gt;= #{startDate}
+        group by flag
+        ) as stng
+        on stng.flag = infl.flag;
+    </select>
     <select id="getOptiUseMlss" resultType="OptiUseMlssVo">
         select *
         from prcs_anly_opti_use_mlss_deni

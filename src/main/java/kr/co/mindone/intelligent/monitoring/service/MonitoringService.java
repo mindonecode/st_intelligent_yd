@@ -69,8 +69,6 @@ public class MonitoringService {
 		return monitoringMapper.monitoringPacInpt(hashMap);
 	}
 
-
-
 	private HashMap mapMaker(String time, String flag) throws ParseException {
 		Date date = ISO8601Utils.parse(time, new ParsePosition(0));
 		HashMap<String, Object> hashMap = new HashMap<>();

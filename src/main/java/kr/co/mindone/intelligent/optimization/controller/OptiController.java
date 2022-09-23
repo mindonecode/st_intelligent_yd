@@ -81,4 +81,14 @@ public class OptiController extends BaseContoller {
 	public ResponseObject<OptiCntrCndtVo> getOptiCntrCndts(@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrCndts(startDate, endDate));
 	}
+	@ApiOperation(value = "모의  현황 실제 정보에 해당하는 데이터", notes = "모의 현황 실제 정보에 해당하는 데이터")
+	@GetMapping("mchnData/{startDate}/{endDate}/")
+	public ResponseObject<OptiMchnDataVo> getMchnData(@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getMchnData(startDate, endDate));
+	}
+	@ApiOperation(value = "전력 제어를 위한 테이블", notes = "유량에 따른 전력을 제어해야 하는 내용")
+	@GetMapping("cntrPacPump/")
+	public ResponseObject<List<OptiCntrPacPumpVo>> getOptiCntrPacPump(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrPacPump());
+	}
 }

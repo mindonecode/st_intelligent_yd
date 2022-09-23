@@ -22,6 +22,7 @@ public interface OptiMapper {
 	List<OptiCntrCndtVo> getOptiCntrCndts(HashMap<String, Object> params);
 	List<MonPacInptVo> getPacInpt(HashMap<String, Object> params);
 	List<OptiUseMlssVo> getOptiUseMlss();
-
+	List<OptiCntrPacPumpVo> getOptiCntrPacPump();
+	OptiMchnDataVo getMchnData(HashMap<String, Object> hashMap);
 
 }

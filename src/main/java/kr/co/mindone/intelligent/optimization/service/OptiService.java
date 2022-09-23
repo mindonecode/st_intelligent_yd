@@ -38,13 +38,7 @@ public class OptiService {
 	}
 
 	public List<AnlyPsbrStatVo> getPsbrStat(String startDate, String endDate, String flag) throws ParseException {
-		HashMap<String, Object> params = new HashMap<>();
-		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
-		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
-		params.put("startDate", start);
-		params.put("endDate", end);
-		params.put("flag", flag);
-		return optiMapper.getPsbrStat(params);
+		return optiMapper.getPsbrStat(mapMaker(startDate, endDate, flag));
 	}
 
 	public OptiDeniVo getOptiDenipho(){
@@ -54,13 +48,7 @@ public class OptiService {
 		return optiMapper.getOptiPsbr();
 	}
 	public List<OptiRtrnVo> getOptiRtrns(String startDate, String endDate, String flag)throws ParseException {
-		HashMap<String, Object> params = new HashMap<>();
-		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
-		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
-		params.put("startDate", start);
-		params.put("endDate", end);
-		params.put("flag", flag);
-		return optiMapper.getOptiRtrns(params);
+		return optiMapper.getOptiRtrns(mapMaker(startDate, endDate, flag));
 	}
 	public List<OptiUseMlssVo> getOptiUseMlss() {
 		return optiMapper.getOptiUseMlss();
@@ -77,12 +65,28 @@ public class OptiService {
 		return optiMapper.getOptiCntrCndts(params);
 	}
 	public List<MonPacInptVo> getPacInpt(String startDate, String endDate, String flag) throws ParseException {
-		HashMap<String, Object> params = new HashMap<>();
+		return optiMapper.getPacInpt(mapMaker(startDate, endDate, flag));
+	}
+
+	public List<OptiCntrPacPumpVo> getOptiCntrPacPump(){
+		return optiMapper.getOptiCntrPacPump();
+	}
+	public OptiMchnDataVo getMchnData(String startDate, String endDate) throws ParseException {
 		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
 		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
-		params.put("startDate", start);
-		params.put("endDate", end);
-		params.put("flag", flag);
-		return optiMapper.getPacInpt(params);
+		HashMap<String, Object> hashMap = new HashMap<>();
+		hashMap.put("startDate", start);
+		hashMap.put("endDate", end);
+		return optiMapper.getMchnData(hashMap);
+	}
+
+	private HashMap mapMaker(String startDate, String endDate, String flag) throws ParseException {
+		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
+		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
+		HashMap<String, Object> hashMap = new HashMap<>();
+		hashMap.put("startDate", start);
+		hashMap.put("endDate", end);
+		hashMap.put("flag", flag);
+		return hashMap;
 	}
 }
