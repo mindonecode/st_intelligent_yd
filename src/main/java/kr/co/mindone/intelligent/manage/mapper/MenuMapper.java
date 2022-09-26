@@ -9,6 +9,7 @@ public interface MenuMapper {
     List<MenuVo> getMenuList();
     List<MenuVo> getProgmList(String menu_cd);
     void setMenuList(MenuVo menuVO);
+    void updateMenuList(MenuVo menuVO);
     void setProgmList(MenuVo menuVO);
     int deleteMenuList(MenuVo menuVO);
     int deleteProgmList(MenuVo menuVO);

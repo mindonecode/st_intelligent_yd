@@ -34,15 +34,15 @@
         now(),
         #{regt_id}
         )
-        <!--        on conflict on constraint grp_cmnc_mngm_pkey-->
-        <!--        do update-->
-        <!--        set-->
-        <!--        grp_cd=#{grp_cd},-->
-        <!--        grp_cd_nm= #{grp_cd_nm},-->
-        <!--        use_yn=#{use_yn},-->
-        <!--        sort_ordr=#{sort_ordr},-->
-        <!--        updt_dt=now(),-->
-        <!--        updt_id=#{updt_id}-->
+                on conflict on constraint grp_cmnc_mngm_pkey
+                do update
+                set
+                grp_cd=#{grp_cd},
+                grp_cd_nm= #{grp_cd_nm},
+                use_yn=#{use_yn},
+                sort_ordr=#{sort_ordr},
+                updt_dt=now(),
+                updt_id=#{updt_id}
         ;
     </insert>
     <!-- 공통코드 상세정보 조회 -->
@@ -88,17 +88,17 @@
         #{regt_dt},
         #{regt_id}
         )
-        <!--        on conflict on constraint cmnc_mngm_pkey-->
-        <!--        do update-->
-        <!--        set-->
-        <!--        cmmn_cd=#{cmmn_cd},-->
-        <!--        cmmn_cd_nm=#{cmmn_cd_nm},-->
-        <!--        grp_cd=#{grp_cd},-->
-        <!--        use_yn=#{use_yn},-->
-        <!--        sort_ordr=#{sort_ordr},-->
-        <!--        updt_dt=#{updt_dt},-->
-        <!--        updt_id=#{updt_id},-->
-        <!--        remark=#{remark}-->
+                on conflict on constraint cmnc_mngm_pkey
+                do update
+                set
+                cmmn_cd=#{cmmn_cd},
+                cmmn_cd_nm=#{cmmn_cd_nm},
+                grp_cd=#{grp_cd},
+                use_yn=#{use_yn},
+                sort_ordr=#{sort_ordr},
+                updt_dt=#{updt_dt},
+                updt_id=#{updt_id},
+                remark=#{remark}
         ;
     </insert>
 

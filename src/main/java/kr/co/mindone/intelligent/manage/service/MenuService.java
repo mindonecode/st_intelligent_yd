@@ -21,6 +21,10 @@ public class MenuService {
         menuMapper.setMenuList(menuVo);
     }
 
+    public void updateMenuList(MenuVo menuVo) {
+        menuMapper.updateMenuList(menuVo);
+    }
+
     public void setProgmList(MenuVo menuVo) {
         menuMapper.setProgmList(menuVo);
     }
