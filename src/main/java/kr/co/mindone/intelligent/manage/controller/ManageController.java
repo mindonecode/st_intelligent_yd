@@ -129,7 +129,7 @@ public class ManageController extends BaseContoller {
             value = "메뉴 목록 수정",
             notes = "메뉴 목록 UPDATE"
     )
-    @PostMapping("/updateMenuList")
+    @PutMapping("/updateMenuList")
     public ResponseObject<String> updateMenuList(@RequestBody MenuVo menuVo){
         menuService.updateMenuList(menuVo);
         String menuListJson = new Gson().toJson(menuVo);
