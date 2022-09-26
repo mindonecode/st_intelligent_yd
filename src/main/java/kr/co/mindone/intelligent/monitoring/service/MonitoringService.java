@@ -13,9 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.text.ParseException;
 import java.text.ParsePosition;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 @Service
 @Slf4j
@@ -75,5 +73,22 @@ public class MonitoringService {
 		hashMap.put("time", date);
 		hashMap.put("flag", flag);
 		return hashMap;
+	}
+
+    public List<Map> getEnergyUsageHour(String startDate, String endDate) {
+		List<Map> list = monitoringMapper.getEnergyUsageHour(startDate, endDate);
+
+
+		return list;
+    }
+
+	public List<Map> getEnergyUsageWeek(String startDate, String endDate) {
+		List<Map> list = monitoringMapper.getEnergyUsageWeek(startDate, endDate);
+		return list;
+	}
+
+	public List<Map> getEnergyUsageSeason(String startDate, String endDate) {
+		List<Map> list = monitoringMapper.getEnergyUsageSeason(startDate, endDate);
+		return list;
 	}
 }
