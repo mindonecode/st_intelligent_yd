@@ -230,10 +230,10 @@
     <select id="getEnergyUsageSeason" parameterType="String" resultMap="EnergyUsageMap">
         select
             case
-                when date_part('MONTH',update_time) &gt;= 3 and date_part('MONTH',update_time) &lt;= 5 then 1
-                when date_part('MONTH',update_time) &gt;= 6 and date_part('MONTH',update_time) &lt;= 8 then 2
-                when date_part('MONTH',update_time) &gt;= 9 and date_part('MONTH',update_time) &lt;= 11 then 3
-                when date_part('MONTH',update_time) &gt;= 12 or date_part('MONTH',update_time) &lt;= 2 then 4 end as season,
+                when date_part('MONTH',update_time) &gt;= 3 and date_part('MONTH',update_time) &lt;= 5 then '1'
+                when date_part('MONTH',update_time) &gt;= 6 and date_part('MONTH',update_time) &lt;= 8 then '2'
+                when date_part('MONTH',update_time) &gt;= 9 and date_part('MONTH',update_time) &lt;= 11 then '3'
+                when date_part('MONTH',update_time) &gt;= 12 or date_part('MONTH',update_time) &lt;= 2 then '4' end as season,
             <include refid="getEnergyData"/>
         FROM prcs_anly_pwr
         where
@@ -241,6 +241,8 @@
         and
             update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
         group by
+            season
+        order by
             season
     </select>
 </mapper>
