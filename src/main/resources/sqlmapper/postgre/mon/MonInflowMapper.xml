@@ -39,7 +39,7 @@
         from prcs_anly_blow_vol
         where update_time &lt;= #{time}
         and flag=#{flag}
-        order by update_time
+        order by update_time desc
         limit 36;
     </select>
     <select id="monitoringReactionTank" parameterType="hashMap" resultType="MonReactionTankVo">

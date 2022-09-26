@@ -102,6 +102,24 @@ public class MonitoringController extends BaseContoller {
 	}
 
 	@ApiOperation(
+			value = "GIS 관로 정보",
+			notes = "모든 관로 정보를 출력"
+	)
+	@GetMapping("/getGisPipe")
+	public ResponseObject<List<GisPipeVo>> monGisPipe() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisPipe());
+	}
+
+	@ApiOperation(
+			value = "GIS 수용가 정보",
+			notes = "모든 수용가 정보를 출력"
+	)
+	@GetMapping("/getGisCustomer")
+	public ResponseObject<List<GisCustomerVo>> monGisCustomer() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisCustomer());
+	}
+
+	@ApiOperation(
 			value = "GIS 정보 엑셀 문서",
 			notes = "GIS 정보 엑셀 업로드"
 	)
