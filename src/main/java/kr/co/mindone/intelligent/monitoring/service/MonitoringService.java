@@ -6,6 +6,7 @@ import kr.co.mindone.intelligent.monitoring.vo.MonInflowVo;
 import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo;
 import kr.co.mindone.intelligent.monitoring.vo.MonSettlingTankVo;
+import kr.co.mindone.intelligent.monitoring.vo.MonVbrtVo;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -90,5 +91,10 @@ public class MonitoringService {
 	public List<Map> getEnergyUsageSeason(String startDate, String endDate) {
 		List<Map> list = monitoringMapper.getEnergyUsageSeason(startDate, endDate);
 		return list;
+	}
+
+	public List<MonVbrtVo> monitoringVbrt(String time, String flag) throws ParseException {
+		HashMap<String, Object> hashMap = mapMaker(time, flag);
+		return monitoringMapper.monitoringVbrt(hashMap);
 	}
 }

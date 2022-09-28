@@ -23,4 +23,5 @@ public interface MonitoringMapper {
 	List<Map> getEnergyUsageWeek(String startDate, String endDate);
 
 	List<Map> getEnergyUsageSeason(String startDate, String endDate);
+	List<MonVbrtVo> monitoringVbrt(HashMap map);
 }

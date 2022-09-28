@@ -35,6 +35,7 @@
         <typeAlias alias="MonReactionTankVo" type="kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo" />
         <typeAlias alias="MonSettlingTankVo" type="kr.co.mindone.intelligent.monitoring.vo.MonSettlingTankVo" />
         <typeAlias alias="MonPacInptVo" type="kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo" />
+        <typeAlias alias="MonVbrtVo" type="kr.co.mindone.intelligent.monitoring.vo.MonVbrtVo" />
         <typeAlias alias="WeatherCndVo" type="kr.co.mindone.intelligent.monitoring.vo.WeatherCndVo" />
         <typeAlias alias="GisManholeVo" type="kr.co.mindone.intelligent.monitoring.vo.GisManholeVo" />
         <typeAlias alias="GisPipeVo" type="kr.co.mindone.intelligent.monitoring.vo.GisPipeVo" />

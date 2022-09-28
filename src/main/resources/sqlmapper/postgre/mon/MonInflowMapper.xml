@@ -243,4 +243,88 @@
         group by
             season
     </select>
+    <resultMap id="VbrtMap" type="HashMap">
+        <id column="cur_m1002a" property="cur_m1002a"/>
+        <id column="cur_m1002b" property="cur_m1002b"/>
+        <id column="cur_m1007a" property="cur_m1007a"/>
+        <id column="cur_m1007b" property="cur_m1007b"/>
+        <id column="cur_m1201a" property="cur_m1201a"/>
+        <id column="cur_m1201b" property="cur_m1201b"/>
+        <id column="cur_m1207a" property="cur_m1207a"/>
+        <id column="cur_m1207b" property="cur_m1207b"/>
+        <id column="cur_m405a" property="cur_m405a"/>
+        <id column="cur_m405b" property="cur_m405b"/>
+        <id column="cur_m505a" property="cur_m505a"/>
+        <id column="cur_m505b" property="cur_m505b"/>
+        <id column="cur_m805a" property="cur_m805a"/>
+        <id column="cur_m805b" property="cur_m805b"/>
+        <id column="cur_m820a" property="cur_m820a"/>
+        <id column="cur_m820b" property="cur_m820b"/>
+        <id column="pre_m1002a" property="pre_m1002a"/>
+        <id column="pre_m1002b" property="pre_m1002b"/>
+        <id column="pre_m1007a" property="pre_m1007a"/>
+        <id column="pre_m1007b" property="pre_m1007b"/>
+        <id column="pre_m1201a" property="pre_m1201a"/>
+        <id column="pre_m1201b" property="pre_m1201b"/>
+        <id column="pre_m1207a" property="pre_m1207a"/>
+        <id column="pre_m1207b" property="pre_m1207b"/>
+        <id column="pre_m405a" property="pre_m405a"/>
+        <id column="pre_m405b" property="pre_m405b"/>
+        <id column="pre_m505a" property="pre_m505a"/>
+        <id column="pre_m505b" property="pre_m505b"/>
+        <id column="pre_m805a" property="pre_m805a"/>
+        <id column="pre_m805b" property="pre_m805b"/>
+        <id column="pre_m820a" property="pre_m820a"/>
+        <id column="pre_m820b" property="pre_m820b"/>
+    </resultMap>
+    <select id="monitoringVbrt" parameterType="hashMap" resultMap="VbrtMap">
+        select
+        <if test='flag == "cur"'>
+            m1002a_ai_kx as cur_m1002a,
+            m1002b_ai_kx as cur_m1002b,
+            m1007a_ai_kx as cur_m1007a,
+            m1007b_ai_kx as cur_m1007b,
+            m1201a_ai_kx as cur_m1201a,
+            m1201b_ai_kx as cur_m1201b,
+            m1207a_ai_kx as cur_m1207a,
+            m1207b_ai_kx as cur_m1207b,
+            m405a_ai_kx as cur_m405a,
+            m405b_ai_kx as cur_m405b,
+            m505a_ai_kx as cur_m505a,
+            m505b_ai_kx as cur_m505b,
+            m805a_ai_kx as cur_m805a,
+            m805b_ai_kx as cur_m805b,
+            m820a_ai_kx as cur_m820a,
+            m820b_ai_kx as cur_m820b
+        </if>
+        <if test='flag == "pre"'>
+            m1002a_ai_kx as pre_m1002a,
+            m1002b_ai_kx as pre_m1002b,
+            m1007a_ai_kx as pre_m1007a,
+            m1007b_ai_kx as pre_m1007b,
+            m1201a_ai_kx as pre_m1201a,
+            m1201b_ai_kx as pre_m1201b,
+            m1207a_ai_kx as pre_m1207a,
+            m1207b_ai_kx as pre_m1207b,
+            m405a_ai_kx as pre_m405a,
+            m405b_ai_kx as pre_m405b,
+            m505a_ai_kx as pre_m505a,
+            m505b_ai_kx as pre_m505b,
+            m805a_ai_kx as pre_m805a,
+            m805b_ai_kx as pre_m805b,
+            m820a_ai_kx as pre_m820a,
+            m820b_ai_kx as pre_m820b
+        </if>
+        from prcs_anly_vbrt
+        where update_time &lt;= #{time}
+        and flag=#{flag}
+        order by update_time desc
+        <if test='flag == "cur"'>
+            limit 24;
+        </if>
+        <if test='flag == "pre"'>
+            limit 12;
+        </if>
+
+    </select>
 </mapper>

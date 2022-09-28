@@ -158,4 +158,13 @@ public class MonitoringController extends BaseContoller {
 		List<Map> list = monitoringService.getEnergyUsageSeason(startDate, endDate);
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
+
+	@ApiOperation(
+			value = "진동데이터에 대한 데이터 지정날짜 12~24개 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonStVbrt//{select_date}/{flag}")
+	public ResponseObject<List<MonInflowVo>> getMonStVbrt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringVbrt(select_date, flag));
+	}
 }
