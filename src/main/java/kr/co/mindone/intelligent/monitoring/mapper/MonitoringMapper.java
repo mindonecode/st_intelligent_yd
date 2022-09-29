@@ -23,4 +23,8 @@ public interface MonitoringMapper {
 	List<Map> getEnergyUsageWeek(String startDate, String endDate);
 
 	List<Map> getEnergyUsageSeason(String startDate, String endDate);
+
+	List<Map> getEnergyDayActual(String selectTime);
+
+	List<Map> getEnergyPrdct(String selectTime);
 }

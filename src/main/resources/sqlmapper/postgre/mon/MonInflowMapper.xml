@@ -129,6 +129,7 @@
     </select>
 
     <resultMap id="EnergyUsageMap" type="HashMap">
+        <id column="date" property="date"/>
         <id column="hour" property="hour"/>
         <id column="week" property="week"/>
         <id column="season" property="season"/>
@@ -157,47 +158,59 @@
         <id column="rctr_result_w" property="rctr_result_w"/>
         <id column="rctr_result_wh" property="rctr_result_wh"/>
         <id column="rctr_result_per" property="rctr_result_per"/>
+        <id column="denipho_result_w" property="denipho_result_w"/>
+        <id column="denipho_result_wh" property="denipho_result_wh"/>
+        <id column="denipho_result_per" property="denipho_result_per"/>
+        <id column="psbr_result_w" property="psbr_result_w"/>
+        <id column="psbr_result_wh" property="psbr_result_wh"/>
+        <id column="psbr_result_per" property="psbr_result_per"/>
         <id column="sldg_result_w" property="sldg_result_w"/>
         <id column="sldg_result_wh" property="sldg_result_wh"/>
         <id column="sldg_result_per" property="sldg_result_per"/>
     </resultMap>
     <sql id="getEnergyData">
-        SUM(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w
+        AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w
         + m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w
         + m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w
         + m505a_ai_w + m505c_ai_w) as all_result_w,
-        SUM(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w) as all_infl_result_w,
-        SUM(m117a_ai_w) as infl_a_result_w,
-        SUM(m117b_ai_w) as infl_b_result_w,
-        SUM(m117c_ai_w) as infl_c_result_w,
-        SUM(m118_ai_w) as infl_d_result_w,
-        SUM(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) as rctr_result_w,
-        SUM(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w) as fnls_result_w,
-        SUM(m505a_ai_w + m505c_ai_w) as sldg_result_w,
-        SUM(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
+        AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w) as all_infl_result_w,
+        AVG(m117a_ai_w) as infl_a_result_w,
+        AVG(m117b_ai_w) as infl_b_result_w,
+        AVG(m117c_ai_w) as infl_c_result_w,
+        AVG(m118_ai_w) as infl_d_result_w,
+        AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) as rctr_result_w,
+        AVG(m405a_ai_w + m405b_ai_w) as denipho_result_w,
+        AVG(m1002a_ai_w + m1002b_ai_w) as psbr_result_w,
+        AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w) as sldg_result_w,
+        AVG(m505a_ai_w + m505c_ai_w) as fnls_result_w,
+        AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
         + m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
         + m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
         + m505a_ai_wh + m505c_ai_wh) as all_result_wh,
-        SUM(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
-        SUM(m117a_ai_wh) as infl_a_result_wh,
-        SUM(m117b_ai_wh) as infl_b_result_wh,
-        SUM(m117c_ai_wh) as infl_c_result_wh,
-        SUM(m118_ai_wh) as infl_d_result_wh,
-        SUM(m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as rctr_result_wh,
-        SUM(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as fnls_result_wh,
-        SUM(m505a_ai_wh + m505c_ai_wh) as sldg_result_wh,
-        SUM(m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per
+        AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+        AVG(m117a_ai_wh) as infl_a_result_wh,
+        AVG(m117b_ai_wh) as infl_b_result_wh,
+        AVG(m117c_ai_wh) as infl_c_result_wh,
+        AVG(m118_ai_wh) as infl_d_result_wh,
+        AVG(m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as rctr_result_wh,
+        AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+        AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+        AVG(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
+        AVG(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh,
+        AVG(m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per
         + m405a_ai_per + m405b_ai_per + m1002a_ai_per + m1002b_ai_per
         + m820a_ai_per + m820b_ai_per + m805a_ai_per + m805b_ai_per
         + m505a_ai_per + m505c_ai_per) as all_result_per,
-        SUM(m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per) as all_infl_result_per,
-        SUM(m117a_ai_per) as infl_a_result_per,
-        SUM(m117b_ai_per) as infl_b_result_per,
-        SUM(m117c_ai_per) as infl_c_result_per,
-        SUM(m118_ai_per) as infl_d_result_per,
-        SUM(m405a_ai_per + m405b_ai_per + m1002a_ai_per + m1002b_ai_per) as rctr_result_per,
-        SUM(m820a_ai_per + m820b_ai_per + m805a_ai_per + m805b_ai_per) as fnls_result_per,
-        SUM(m505a_ai_per + m505c_ai_per) as sldg_result_per
+        AVG(m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per) as all_infl_result_per,
+        AVG(m117a_ai_per) as infl_a_result_per,
+        AVG(m117b_ai_per) as infl_b_result_per,
+        AVG(m117c_ai_per) as infl_c_result_per,
+        AVG(m118_ai_per) as infl_d_result_per,
+        AVG(m405a_ai_per + m405b_ai_per + m1002a_ai_per + m1002b_ai_per) as rctr_result_per,
+        AVG(m405a_ai_per + m405b_ai_per) as denipho_result_per,
+        AVG(m1002a_ai_per + m1002b_ai_per) as psbr_result_per,
+        AVG(m820a_ai_per + m820b_ai_per + m805a_ai_per + m805b_ai_per) as sldg_result_per,
+        AVG(m505a_ai_per + m505c_ai_per) as fnls_result_per
     </sql>
     <select id="getEnergyUsageHour" parameterType="String" resultMap="EnergyUsageMap">
         select
@@ -244,5 +257,75 @@
             season
         order by
             season
+    </select>
+    <sql id="EnergyDefaultMap">
+        m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w
+        + m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w
+        + m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w
+        + m505a_ai_w + m505c_ai_w as all_result_w,
+        m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w as all_infl_result_w,
+        m117a_ai_w as infl_a_result_w,
+        m117b_ai_w as infl_b_result_w,
+        m117c_ai_w as infl_c_result_w,
+        m118_ai_w as infl_d_result_w,
+        m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w as rctr_result_w,
+        m405a_ai_w + m405b_ai_w as denipho_result_w,
+        m1002a_ai_w + m1002b_ai_w as psbr_result_w,
+        m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w as sldg_result_w,
+        m505a_ai_w + m505c_ai_w as fnls_result_w,
+        m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
+        + m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
+        + m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
+        + m505a_ai_wh + m505c_ai_wh as all_result_wh,
+        m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh as all_infl_result_wh,
+        m117a_ai_wh as infl_a_result_wh,
+        m117b_ai_wh as infl_b_result_wh,
+        m117c_ai_wh as infl_c_result_wh,
+        m118_ai_wh as infl_d_result_wh,
+        m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh as rctr_result_wh,
+        m405a_ai_wh + m405b_ai_wh as denipho_result_wh,
+        m1002a_ai_wh + m1002b_ai_wh as psbr_result_wh,
+        m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as sldg_result_wh,
+        m505a_ai_wh + m505c_ai_wh as fnls_result_wh,
+        m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per
+        + m405a_ai_per + m405b_ai_per + m1002a_ai_per + m1002b_ai_per
+        + m820a_ai_per + m820b_ai_per + m805a_ai_per + m805b_ai_per
+        + m505a_ai_per + m505c_ai_per as all_result_per,
+        m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per as all_infl_result_per,
+        m117a_ai_per as infl_a_result_per,
+        m117b_ai_per as infl_b_result_per,
+        m117c_ai_per as infl_c_result_per,
+        m118_ai_per as infl_d_result_per,
+        m405a_ai_per + m405b_ai_per + m1002a_ai_per + m1002b_ai_per as rctr_result_per,
+        m405a_ai_per + m405b_ai_per as denipho_result_per,
+        m1002a_ai_per + m1002b_ai_per as psbr_result_per,
+        m820a_ai_per + m820b_ai_per + m805a_ai_per + m805b_ai_per as sldg_result_per,
+        m505a_ai_per + m505c_ai_per as fnls_result_per
+    </sql>
+    <select id="getEnergyDayActual" parameterType="String" resultMap="EnergyUsageMap">
+        select
+            to_char(update_time, 'mm-dd hh24:00') as date,
+            <include refid="EnergyDefaultMap"/>
+            FROM prcs_anly_pwr
+        where
+            flag = 'avg'
+        and
+            update_time &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+        order by
+            date desc
+        limit 24;
+    </select>
+    <select id="getEnergyPrdct" parameterType="String" resultMap="EnergyUsageMap">
+        select
+            to_char(update_time, 'mm-dd hh24:00') as date,
+            <include refid="EnergyDefaultMap"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'avg' <!--이후 태그값 변경-->
+        and
+            update_time &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+        order by
+            date
+        limit 12;
     </select>
 </mapper>

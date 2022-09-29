@@ -91,4 +91,14 @@ public class MonitoringService {
 		List<Map> list = monitoringMapper.getEnergyUsageSeason(startDate, endDate);
 		return list;
 	}
+
+	public List<Map> getEnergyDayActual(String selectTime) {
+		List<Map> list = monitoringMapper.getEnergyDayActual(selectTime);
+		return list;
+	}
+
+	public List<Map> getEnergyPrdct(String selectTime) {
+		List<Map> list = monitoringMapper.getEnergyPrdct(selectTime);
+		return list;
+	}
 }
