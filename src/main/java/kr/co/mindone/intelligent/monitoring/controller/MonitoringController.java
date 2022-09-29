@@ -167,4 +167,12 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<MonInflowVo>> getMonStVbrt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringVbrt(select_date, flag));
 	}
+	@ApiOperation(
+			value = "진동데이터에 대한 상한값, 하한값 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonHighLowVbrt//{select_date}/{flag}")
+	public ResponseObject<List<MonInflowVo>> getMonHighLowVbrt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getMonHighLowVbrt(select_date, flag));
+	}
 }

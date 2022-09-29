@@ -97,4 +97,8 @@ public class MonitoringService {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
 		return monitoringMapper.monitoringVbrt(hashMap);
 	}
+	public List<MonVbrtVo> getMonHighLowVbrt(String time, String flag) throws ParseException {
+		HashMap<String, Object> hashMap = mapMaker(time, flag);
+		return monitoringMapper.getMonHighLowVbrt(hashMap);
+	}
 }
