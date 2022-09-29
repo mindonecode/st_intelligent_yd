@@ -258,7 +258,7 @@
         order by
             season
     </select>
-    <sql id="EnergyDefaultMap">
+    <sql id="energyDefaultSelect">
         m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w
         + m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w
         + m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w
@@ -304,8 +304,8 @@
     </sql>
     <select id="getEnergyDayActual" parameterType="String" resultMap="EnergyUsageMap">
         select
-            to_char(update_time, 'mm-dd hh24:00') as date,
-            <include refid="EnergyDefaultMap"/>
+            to_char(update_time, 'mm/dd hh24:00') as date,
+            <include refid="energyDefaultSelect"/>
             FROM prcs_anly_pwr
         where
             flag = 'avg'
@@ -317,8 +317,153 @@
     </select>
     <select id="getEnergyPrdct" parameterType="String" resultMap="EnergyUsageMap">
         select
-            to_char(update_time, 'mm-dd hh24:00') as date,
-            <include refid="EnergyDefaultMap"/>
+            to_char(update_time, 'mm/dd hh24:00') as date,
+            <include refid="energyDefaultSelect"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'avg' <!--이후 태그값 변경-->
+        and
+            update_time &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+        order by
+            date
+        limit 12;
+    </select>
+    <resultMap id="electricCurrentMap" type="HashMap">
+        <id property="date" column="date"/>
+        <id column="all_infl_result_ar" property="all_infl_result_ar"/>
+        <id column="all_infl_result_as" property="all_infl_result_as"/>
+        <id column="all_infl_result_at" property="all_infl_result_at"/>
+        <id column="infl_a_result_ar" property="infl_a_result_ar"/>
+        <id column="infl_a_result_as" property="infl_a_result_as"/>
+        <id column="infl_a_result_at" property="infl_a_result_at"/>
+        <id column="infl_b_result_ar" property="infl_b_result_ar"/>
+        <id column="infl_b_result_as" property="infl_b_result_as"/>
+        <id column="infl_b_result_at" property="infl_b_result_at"/>
+        <id column="infl_c_result_ar" property="infl_c_result_ar"/>
+        <id column="infl_c_result_as" property="infl_c_result_as"/>
+        <id column="infl_c_result_at" property="infl_c_result_at"/>
+        <id column="infl_d_result_ar" property="infl_d_result_ar"/>
+        <id column="infl_d_result_as" property="infl_d_result_as"/>
+        <id column="infl_d_result_at" property="infl_d_result_at"/>
+        <id column="fnls_result_ar" property="fnls_result_ar"/>
+        <id column="fnls_result_as" property="fnls_result_as"/>
+        <id column="fnls_result_at" property="fnls_result_at"/>
+        <id column="rctr_result_ar" property="rctr_result_ar"/>
+        <id column="rctr_result_as" property="rctr_result_as"/>
+        <id column="rctr_result_at" property="rctr_result_at"/>
+        <id column="denipho_result_ar" property="denipho_result_ar"/>
+        <id column="denipho_result_as" property="denipho_result_as"/>
+        <id column="denipho_result_at" property="denipho_result_at"/>
+        <id column="psbr_result_ar" property="psbr_result_ar"/>
+        <id column="psbr_result_as" property="psbr_result_as"/>
+        <id column="psbr_result_at" property="psbr_result_at"/>
+        <id column="sldg_result_ar" property="sldg_result_ar"/>
+        <id column="sldg_result_as" property="sldg_result_as"/>
+        <id column="sldg_result_at" property="sldg_result_at"/>
+        <id column="all_infl_result_uprl_ar" property="all_infl_result_uprl_ar"/>
+        <id column="all_infl_result_uprl_as" property="all_infl_result_uprl_as"/>
+        <id column="all_infl_result_uprl_at" property="all_infl_result_uprl_at"/>
+        <id column="infl_a_result_uprl_ar" property="infl_a_result_uprl_ar"/>
+        <id column="infl_a_result_uprl_as" property="infl_a_result_uprl_as"/>
+        <id column="infl_a_result_uprl_at" property="infl_a_result_uprl_at"/>
+        <id column="infl_b_result_uprl_ar" property="infl_b_result_uprl_ar"/>
+        <id column="infl_b_result_uprl_as" property="infl_b_result_uprl_as"/>
+        <id column="infl_b_result_uprl_at" property="infl_b_result_uprl_at"/>
+        <id column="infl_c_result_uprl_ar" property="infl_c_result_uprl_ar"/>
+        <id column="infl_c_result_uprl_as" property="infl_c_result_uprl_as"/>
+        <id column="infl_c_result_uprl_at" property="infl_c_result_uprl_at"/>
+        <id column="infl_d_result_uprl_ar" property="infl_d_result_uprl_ar"/>
+        <id column="infl_d_result_uprl_as" property="infl_d_result_uprl_as"/>
+        <id column="infl_d_result_uprl_at" property="infl_d_result_uprl_at"/>
+        <id column="fnls_result_uprl_ar" property="fnls_result_uprl_ar"/>
+        <id column="fnls_result_uprl_as" property="fnls_result_uprl_as"/>
+        <id column="fnls_result_uprl_at" property="fnls_result_uprl_at"/>
+        <id column="rctr_result_uprl_ar" property="rctr_result_uprl_ar"/>
+        <id column="rctr_result_uprl_as" property="rctr_result_uprl_as"/>
+        <id column="rctr_result_uprl_at" property="rctr_result_uprl_at"/>
+        <id column="denipho_result_uprl_ar" property="denipho_result_uprl_ar"/>
+        <id column="denipho_result_uprl_as" property="denipho_result_uprl_as"/>
+        <id column="denipho_result_uprl_at" property="denipho_result_uprl_at"/>
+        <id column="psbr_result_uprl_ar" property="psbr_result_uprl_ar"/>
+        <id column="psbr_result_uprl_as" property="psbr_result_uprl_as"/>
+        <id column="psbr_result_uprl_at" property="psbr_result_uprl_at"/>
+        <id column="sldg_result_uprl_ar" property="sldg_result_uprl_ar"/>
+        <id column="sldg_result_uprl_as" property="sldg_result_uprl_as"/>
+        <id column="sldg_result_uprl_at" property="sldg_result_uprl_at"/>
+        <id column="all_infl_result_lwrl_ar" property="all_infl_result_lwrl_ar"/>
+        <id column="all_infl_result_lwrl_as" property="all_infl_result_lwrl_as"/>
+        <id column="all_infl_result_lwrl_at" property="all_infl_result_lwrl_at"/>
+        <id column="infl_a_result_lwrl_ar" property="infl_a_result_lwrl_ar"/>
+        <id column="infl_a_result_lwrl_as" property="infl_a_result_lwrl_as"/>
+        <id column="infl_a_result_lwrl_at" property="infl_a_result_lwrl_at"/>
+        <id column="infl_b_result_lwrl_ar" property="infl_b_result_lwrl_ar"/>
+        <id column="infl_b_result_lwrl_as" property="infl_b_result_lwrl_as"/>
+        <id column="infl_b_result_lwrl_at" property="infl_b_result_lwrl_at"/>
+        <id column="infl_c_result_lwrl_ar" property="infl_c_result_lwrl_ar"/>
+        <id column="infl_c_result_lwrl_as" property="infl_c_result_lwrl_as"/>
+        <id column="infl_c_result_lwrl_at" property="infl_c_result_lwrl_at"/>
+        <id column="infl_d_result_lwrl_ar" property="infl_d_result_lwrl_ar"/>
+        <id column="infl_d_result_lwrl_as" property="infl_d_result_lwrl_as"/>
+        <id column="infl_d_result_lwrl_at" property="infl_d_result_lwrl_at"/>
+        <id column="fnls_result_lwrl_ar" property="fnls_result_lwrl_ar"/>
+        <id column="fnls_result_lwrl_as" property="fnls_result_lwrl_as"/>
+        <id column="fnls_result_lwrl_at" property="fnls_result_lwrl_at"/>
+        <id column="rctr_result_lwrl_ar" property="rctr_result_lwrl_ar"/>
+        <id column="rctr_result_lwrl_as" property="rctr_result_lwrl_as"/>
+        <id column="rctr_result_lwrl_at" property="rctr_result_lwrl_at"/>
+        <id column="denipho_result_lwrl_ar" property="denipho_result_lwrl_ar"/>
+        <id column="denipho_result_lwrl_as" property="denipho_result_lwrl_as"/>
+        <id column="denipho_result_lwrl_at" property="denipho_result_lwrl_at"/>
+        <id column="psbr_result_lwrl_ar" property="psbr_result_lwrl_ar"/>
+        <id column="psbr_result_lwrl_as" property="psbr_result_lwrl_as"/>
+        <id column="psbr_result_lwrl_at" property="psbr_result_lwrl_at"/>
+        <id column="sldg_result_lwrl_ar" property="sldg_result_lwrl_ar"/>
+        <id column="sldg_result_lwrl_as" property="sldg_result_lwrl_as"/>
+        <id column="sldg_result_lwrl_at" property="sldg_result_lwrl_at"/>
+    </resultMap>
+    <sql id="electricCurrentSelect">
+        m117a_ai_ar + m117b_ai_ar + m117c_ai_ar + m118_ai_ar as all_infl_result_ar,
+        m117a_ai_ar as infl_a_result_ar,
+        m117b_ai_ar as infl_b_result_ar,
+        m117c_ai_ar as infl_c_result_ar,
+        m118_ai_ar as infl_d_result_ar,
+        m405a_ai_ar + m405b_ai_ar + m1002a_ai_ar + m1002b_ai_ar as rctr_result_ar,
+        m820a_ai_ar + m820b_ai_ar + m805a_ai_ar + m805b_ai_ar as sldg_result_ar,
+        m505a_ai_ar + m505c_ai_ar as fnls_result_ar,
+        m117a_ai_as + m117b_ai_as + m117c_ai_as + m118_ai_as as all_infl_result_as,
+        m117a_ai_as as infl_a_result_as,
+        m117b_ai_as as infl_b_result_as,
+        m117c_ai_as as infl_c_result_as,
+        m118_ai_as as infl_d_result_as,
+        m405a_ai_as + m405b_ai_as + m1002a_ai_as + m1002b_ai_as as rctr_result_as,
+        m820a_ai_as + m820b_ai_as + m805a_ai_as + m805b_ai_as as sldg_result_as,
+        m505a_ai_as + m505c_ai_as as fnls_result_as,
+        m117a_ai_at + m117b_ai_at + m117c_ai_at + m118_ai_at as all_infl_result_at,
+        m117a_ai_at as infl_a_result_at,
+        m117b_ai_at as infl_b_result_at,
+        m117c_ai_at as infl_c_result_at,
+        m118_ai_at as infl_d_result_at,
+        m405a_ai_at + m405b_ai_at + m1002a_ai_at + m1002b_ai_at as rctr_result_at,
+        m820a_ai_at + m820b_ai_at + m805a_ai_at + m805b_ai_at as sldg_result_at,
+        m505a_ai_at + m505c_ai_at as fnls_result_at
+    </sql>
+    <select id="getElectricCurrentData" parameterType="String" resultMap="electricCurrentMap">
+        select
+            to_char(update_time, 'mm/dd hh24:00') as date,
+            <include refid="electricCurrentSelect"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'avg'
+        and
+            update_time &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+        order by
+            date desc
+        limit 24;
+    </select>
+    <select id="getElectricCurrentPrdct" parameterType="String" resultMap="electricCurrentMap">
+        select
+            to_char(update_time, 'mm/dd hh24:00') as date,
+            <include refid="electricCurrentSelect"/>
         FROM prcs_anly_pwr
         where
             flag = 'avg' <!--이후 태그값 변경-->

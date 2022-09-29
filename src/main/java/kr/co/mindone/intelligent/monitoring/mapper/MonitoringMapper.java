@@ -27,4 +27,8 @@ public interface MonitoringMapper {
 	List<Map> getEnergyDayActual(String selectTime);
 
 	List<Map> getEnergyPrdct(String selectTime);
+
+	List<Map> getElectricCurrentData(String selectTime);
+
+	List<Map> getElectricCurrentPrdct(String selectTime);
 }

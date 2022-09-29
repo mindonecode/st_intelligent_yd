@@ -177,5 +177,22 @@ public class MonitoringController extends BaseContoller {
 		List<Map> list = monitoringService.getEnergyPrdct(selectTime);
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
-
+	@ApiOperation(
+			value = "전류데이터 실측값 현재 시간 이전 24시간 데이터 출력",
+			notes = "R상, S상, T상 전류데이터 전체 출력"
+	)
+	@GetMapping("/getElectricCurrentData/{selectTime}")
+	public ResponseObject getElectricCurrentData(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getElectricCurrentData(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "전류데이터 예측값 현재 시간 이후 12시간 데이터 출력",
+			notes = "R상, S상, T상 전류데이터 전체 출력"
+	)
+	@GetMapping("/getElectricCurrentPrdct/{selectTime}")
+	public ResponseObject getElectricCurrentPrdct(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getElectricCurrentPrdct(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
 }
