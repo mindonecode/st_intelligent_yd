@@ -23,6 +23,17 @@ public interface MonitoringMapper {
 	List<Map> getEnergyUsageWeek(String startDate, String endDate);
 
 	List<Map> getEnergyUsageSeason(String startDate, String endDate);
+
 	List<MonVbrtVo> monitoringVbrt(HashMap map);
 	List<MonVbrtVo> getMonHighLowVbrt(HashMap map);
+
+
+	List<Map> getEnergyDayActual(String selectTime);
+
+	List<Map> getEnergyPrdct(String selectTime);
+
+	List<Map> getElectricCurrentData(String selectTime);
+
+	List<Map> getElectricCurrentPrdct(String selectTime);
+
 }

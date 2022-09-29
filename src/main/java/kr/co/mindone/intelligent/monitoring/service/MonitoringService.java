@@ -93,6 +93,7 @@ public class MonitoringService {
 		return list;
 	}
 
+
 	public List<MonVbrtVo> monitoringVbrt(String time, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
 		return monitoringMapper.monitoringVbrt(hashMap);
@@ -100,5 +101,25 @@ public class MonitoringService {
 	public List<MonVbrtVo> getMonHighLowVbrt(String time, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
 		return monitoringMapper.getMonHighLowVbrt(hashMap);
+
+	public List<Map> getEnergyDayActual(String selectTime) {
+		List<Map> list = monitoringMapper.getEnergyDayActual(selectTime);
+		return list;
+	}
+
+	public List<Map> getEnergyPrdct(String selectTime) {
+		List<Map> list = monitoringMapper.getEnergyPrdct(selectTime);
+		return list;
+	}
+
+	public List<Map> getElectricCurrentData(String selectTime) {
+		List<Map> list = monitoringMapper.getElectricCurrentData(selectTime);
+		return list;
+	}
+
+	public List<Map> getElectricCurrentPrdct(String selectTime) {
+		List<Map> list = monitoringMapper.getElectricCurrentPrdct(selectTime);
+		return list;
+
 	}
 }

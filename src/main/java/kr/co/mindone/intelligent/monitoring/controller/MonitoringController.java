@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.sql.Timestamp;
 import java.text.ParseException;
 import java.util.List;
 import java.util.Map;
@@ -159,6 +160,7 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
 
+
 	@ApiOperation(
 			value = "진동데이터에 대한 데이터 지정날짜 12~24개 출력",
 			notes = "문자열 형식 데이터 입력"
@@ -174,5 +176,42 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/getMonHighLowVbrt//{select_date}/{flag}")
 	public ResponseObject<List<MonInflowVo>> getMonHighLowVbrt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getMonHighLowVbrt(select_date, flag));
+
+	@ApiOperation(
+			value = "에너지 모니터링 실측값 시간 이전 24시간 데이터 출력",
+			notes = "유효전력, 유효전력량, 부하율 전체 출력"
+	)
+	@GetMapping("/getEnergyDayActual/{selectTime}")
+	public ResponseObject getEnergyDayActual(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getEnergyDayActual(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 예측값 시간 이후 12시간 데이터 출력",
+			notes = "유효전력, 유효전력량, 부하율 전체 출력"
+	)
+	@GetMapping("/getEnergyPrdct/{selectTime}")
+	public ResponseObject getEnergyPrdct(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getEnergyPrdct(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "전류데이터 실측값 현재 시간 이전 24시간 데이터 출력",
+			notes = "R상, S상, T상 전류데이터 전체 출력"
+	)
+	@GetMapping("/getElectricCurrentData/{selectTime}")
+	public ResponseObject getElectricCurrentData(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getElectricCurrentData(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "전류데이터 예측값 현재 시간 이후 12시간 데이터 출력",
+			notes = "R상, S상, T상 전류데이터 전체 출력"
+	)
+	@GetMapping("/getElectricCurrentPrdct/{selectTime}")
+	public ResponseObject getElectricCurrentPrdct(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getElectricCurrentPrdct(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+
 	}
 }
