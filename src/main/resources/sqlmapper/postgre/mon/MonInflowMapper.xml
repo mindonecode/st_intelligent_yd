@@ -559,6 +559,7 @@
     </select>
 
     <resultMap id="vbrtHighLowMap" type="HashMap">
+        <id column="time" property="'time"/>
         <id column="high_m1002a" property="high_m1002a"/>
         <id column="high_m1002b" property="high_m1002b"/>
         <id column="high_m1007a" property="high_m1007a"/>
@@ -593,7 +594,7 @@
         <id column="low_m820b" property="low_m820b"/>
     </resultMap>
 
-    <select id="getMonHighLowVbrt" parameterType="hashMap" resultMap="VbrtHighLowMap">
+    <select id="getMonHighLowVbrt" parameterType="String" resultMap="vbrtHighLowMap">
         select
             to_char(update_time,'yyyymmhh24') as basetime,
             avg(m1002a_ai_kx)+(3*stddev_pop(m1002a_ai_kx)) as high_m1002a,
@@ -604,13 +605,14 @@
             avg(m1201b_ai_kx)+(3*stddev_pop(m1201b_ai_kx)) as high_m1201b,
             avg(m1207a_ai_kx)+(3*stddev_pop(m1207a_ai_kx)) as high_m1207a,
             avg(m1207b_ai_kx)+(3*stddev_pop(m1207b_ai_kx)) as high_m1207b,
-            avg(m405a_ai_kx)+(3*stddev_pop(m405a_ai_kx)) as high_m405b,
+            avg(m405a_ai_kx)+(3*stddev_pop(m405a_ai_kx)) as high_m405a,
+            avg(m405b_ai_kx)+(3*stddev_pop(m405b_ai_kx)) as high_m405b,
             avg(m505a_ai_kx)+(3*stddev_pop(m505a_ai_kx)) as high_m505a,
             avg(m505b_ai_kx)+(3*stddev_pop(m505b_ai_kx)) as high_m505b,
             avg(m805a_ai_kx)+(3*stddev_pop(m805a_ai_kx)) as high_m805a,
             avg(m805b_ai_kx)+(3*stddev_pop(m805b_ai_kx)) as high_m805b,
             avg(m820a_ai_kx)+(3*stddev_pop(m820a_ai_kx)) as high_m820a,
-            avg(m820b_ai_kx)+(3*stddev_pop(m820b_ai_kx)) as high_m820b
+            avg(m820b_ai_kx)+(3*stddev_pop(m820b_ai_kx)) as high_m820b,
             avg(m1002a_ai_kx)-(3*stddev_pop(m1002a_ai_kx)) as low_m1002a,
             avg(m1002b_ai_kx)-(3*stddev_pop(m1002b_ai_kx)) as low_m1002b,
             avg(m1007a_ai_kx)-(3*stddev_pop(m1007a_ai_kx)) as low_m1007a,
@@ -619,7 +621,8 @@
             avg(m1201b_ai_kx)-(3*stddev_pop(m1201b_ai_kx)) as low_m1201b,
             avg(m1207a_ai_kx)-(3*stddev_pop(m1207a_ai_kx)) as low_m1207a,
             avg(m1207b_ai_kx)-(3*stddev_pop(m1207b_ai_kx)) as low_m1207b,
-            avg(m405a_ai_kx)-(3*stddev_pop(m405a_ai_kx)) as low_m405b,
+            avg(m405a_ai_kx)-(3*stddev_pop(m405a_ai_kx)) as low_m405a,
+            avg(m405b_ai_kx)-(3*stddev_pop(m405b_ai_kx)) as low_m405b,
             avg(m505a_ai_kx)-(3*stddev_pop(m505a_ai_kx)) as low_m505a,
             avg(m505b_ai_kx)-(3*stddev_pop(m505b_ai_kx)) as low_m505b,
             avg(m805a_ai_kx)-(3*stddev_pop(m805a_ai_kx)) as low_m805a,
@@ -627,7 +630,7 @@
             avg(m820a_ai_kx)-(3*stddev_pop(m820a_ai_kx)) as low_m820a,
             avg(m820b_ai_kx)-(3*stddev_pop(m820b_ai_kx)) as low_m820b
         from prcs_anly_vbrt
-        where to_CHAR(update_time,'YYYYMMDDHH24MM') LIKE #{time}
+        where update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
         and flag=#{flag}
         group by to_char(update_time,'yyyymmhh24')
         order by to_char(update_time,'yyyymmhh24')

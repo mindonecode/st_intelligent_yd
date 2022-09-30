@@ -76,6 +76,16 @@ public class MonitoringService {
 		return hashMap;
 	}
 
+	private HashMap mapMaker2(String startDate, String endDate, String flag) throws ParseException {
+		Date Sdate = ISO8601Utils.parse(startDate, new ParsePosition(0));
+		Date Edate = ISO8601Utils.parse(endDate, new ParsePosition(0));
+		HashMap<String, Object> hashMap = new HashMap<>();
+		hashMap.put("startDate", Sdate);
+		hashMap.put("endDate", Edate);
+		hashMap.put("flag", flag);
+		return hashMap;
+	}
+
     public List<Map> getEnergyUsageHour(String startDate, String endDate) {
 		List<Map> list = monitoringMapper.getEnergyUsageHour(startDate, endDate);
 
@@ -98,10 +108,11 @@ public class MonitoringService {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
 		return monitoringMapper.monitoringVbrt(hashMap);
 	}
-	public List<MonVbrtVo> getMonHighLowVbrt(String time, String flag) throws ParseException {
-		HashMap<String, Object> hashMap = mapMaker(time, flag);
-		return monitoringMapper.getMonHighLowVbrt(hashMap);
-
+	public List<Map> getMonHighLowVbrt(String startDate, String endDate, String flag) throws ParseException {
+		List<Map> list = monitoringMapper.getMonHighLowVbrt(startDate, endDate, flag);
+		//HashMap<String, Object> hashMap = mapMaker2();
+		return list;
+	}
 	public List<Map> getEnergyDayActual(String selectTime) {
 		List<Map> list = monitoringMapper.getEnergyDayActual(selectTime);
 		return list;
