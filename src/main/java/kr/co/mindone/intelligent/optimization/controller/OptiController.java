@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.optimization.controller;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Parameter;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
@@ -10,11 +11,12 @@ import kr.co.mindone.intelligent.optimization.service.OptiService;
 import kr.co.mindone.intelligent.optimization.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.text.ParseException;
 import java.util.List;
 
@@ -90,5 +92,19 @@ public class OptiController extends BaseContoller {
 	@GetMapping("cntrPacPump/")
 	public ResponseObject<List<OptiCntrPacPumpVo>> getOptiCntrPacPump(){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrPacPump());
+	}
+
+	@ApiOperation(
+			value = "hmi 엑셀 데이터 입력",
+			notes = "모의현황을 위한 샘플 데이터 입력."
+	)
+	@PostMapping(path="/postHmiSample/{dataType}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ResponseObject<Integer> setMchnHmiExcelData(
+			@Parameter(description = "multipart/form-data 형식의 이미지 리스트를 input으로 받습니다. 이때 key 값은 file 입니다.")
+			@RequestPart("file")
+			MultipartFile xlsxFile, @PathVariable String dataType) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+		if(dataType.equals("hmi"))
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnHmiExcelData(xlsxFile));
+		else return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnOptiExcelData(xlsxFile));
 	}
 }

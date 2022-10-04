@@ -231,6 +231,74 @@
     <insert id="putOptiPump" parameterType="OptiPumpVo">
         UPDATE st_intelligent_schema.prcs_anly_opti_pump
         SET infl_num=?, pump_a=?, pump_b=?, pump_c=?, pump_d=?
-        WHERE infl_num=;
+        WHERE infl_num=?;
+    </insert>
+    <insert id="insertHmi" parameterType="HmiMchnVo">
+        INSERT INTO prcs_mchn_hmi_samp (
+            lt101_ai_lev,
+            fi102_ai_fl,
+            lt201_ai_lev,
+            fi301_ai_fl,
+            ftn101_ai_fl,
+            ftn102_ai_fl,
+            fi201_ai_fl,
+            fte101_ai_fl,
+            fi1001_ai_fl,
+            fi402_ai_fl,
+            mchn_flag,
+            update_time
+        )
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.lt101_ai_lev},
+            #{item.fi102_ai_fl},
+            #{item.lt201_ai_lev},
+            #{item.fi301_ai_fl},
+            #{item.ftn101_ai_fl},
+            #{item.ftn102_ai_fl},
+            #{item.fi201_ai_fl},
+            #{item.fte101_ai_fl},
+            #{item.fi1001_ai_fl},
+            #{item.fi402_ai_fl},
+            'cur',
+            #{item.update_time}
+            )
+        </foreach>
+        ;
+    </insert>
+    <insert id="insertOptiHmi" parameterType="HmiMchnVo">
+        INSERT INTO prcs_mchn_hmi_samp (
+            lt101_ai_lev,
+            fi102_ai_fl,
+            lt201_ai_lev,
+            fi301_ai_fl,
+            ftn101_ai_fl,
+            ftn102_ai_fl,
+            fi201_ai_fl,
+            fte101_ai_fl,
+            fi1001_ai_fl,
+            fi402_ai_fl,
+            mchn_flag,
+            update_time
+        )
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.lt101_ai_lev},
+            #{item.fi102_ai_fl},
+            #{item.lt201_ai_lev},
+            #{item.fi301_ai_fl},
+            #{item.ftn101_ai_fl},
+            #{item.ftn102_ai_fl},
+            #{item.fi201_ai_fl},
+            #{item.fte101_ai_fl},
+            #{item.fi1001_ai_fl},
+            #{item.fi402_ai_fl},
+            'opti',
+            #{item.update_time}
+            )
+        </foreach>
+        ;
     </insert>
 </mapper>

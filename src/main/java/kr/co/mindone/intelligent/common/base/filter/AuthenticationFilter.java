@@ -43,6 +43,8 @@ public class AuthenticationFilter extends OncePerRequestFilter{
 		if(req.getServletPath().equals("/user/login")
 		|| req.getServletPath().startsWith("/swagger")
 		|| req.getServletPath().startsWith("/user/register")
+		|| req.getServletPath().startsWith("/opti/postHmiSample")
+		|| req.getServletPath().startsWith("/opti/postOptiHmiSample")
 		||req.getServletPath().endsWith("ico")
 		||req.getServletPath().startsWith("/v2")){
 			chain.doFilter(req, res);

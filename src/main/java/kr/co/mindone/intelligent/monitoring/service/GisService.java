@@ -41,10 +41,10 @@ public class GisService {
 
     private List<HashMap<String,Object>> xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException {
 
-        ArrayList<String> titleArrList = new ArrayList<>();
+        ArrayList<String> titleArrList;
         List<HashMap<String,Object>> rowDataList = new ArrayList<>();
         Workbook workbook = null;
-        HashMap<String,Object> cellDatasMap = new HashMap<>();
+        HashMap<String,Object> cellDatasMap;
 
         if (xlsxFile.getOriginalFilename().endsWith(".xls")) {
             workbook = new HSSFWorkbook(xlsxFile.getInputStream());
@@ -54,11 +54,10 @@ public class GisService {
             System.out.println("workbook = " + workbook);
             return rowDataList;
         }
-
         //첫번째 sheet를 선택
         //Sheet sheet = workbook.getSheetAt(0);
 
-        String sheetName = "";
+        String sheetName;
         for (Sheet sheet : workbook) {
 
             sheetName = sheet.getSheetName();
@@ -66,11 +65,9 @@ public class GisService {
             titleArrList = new ArrayList<>();
 
             for (Row row : sheet) {
-
-                if(row.getRowNum() == 0){  // row index가 0 : title을 의미
-                    Iterator<Cell> cellIterator = sheet.getRow(0).cellIterator();
-                    while (true) {
-                        if (!cellIterator.hasNext()) break;
+                if(row .getRowNum() == 0){  // row index가 0 : title을 의미
+                    Iterator<Cell> cellIterator = row.cellIterator();
+                    while (cellIterator.hasNext()) {
                         Cell cell = cellIterator.next();
                         switch (cell.getCellType()) {
                             case STRING: titleArrList.add(cell.getStringCellValue());  break;
@@ -120,7 +117,7 @@ public class GisService {
             case "맨홀":       gisMapper.inputGisManholeInfo(rowDataList);        break;
             case "관로":       gisMapper.inputGisPipeInfo(rowDataList);           break;
             case "수용가":     gisMapper.inputGisCustomerInfo(rowDataList);       break;
-            case "II분석결과":  ;                                                  break;
+            case "II분석결과":                                                     break;
         }
     }
 
