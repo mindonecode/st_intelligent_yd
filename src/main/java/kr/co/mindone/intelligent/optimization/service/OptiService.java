@@ -126,7 +126,7 @@ public class OptiService {
 		return hashMap;
 	}
 
-	public Object setMchnOptiExcelData(MultipartFile xlsxFile) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException, IOException {
+	public Integer setMchnOptiExcelData(MultipartFile xlsxFile) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException, IOException {
 		Workbook workbook = poiExcelParser.getWorkBook(xlsxFile);
 		HashMap<String, Integer> map = new HashMap<>();
 		map.put("update_time", 0);
