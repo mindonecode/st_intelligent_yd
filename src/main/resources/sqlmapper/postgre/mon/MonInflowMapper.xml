@@ -312,7 +312,7 @@
         and
             update_time &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
         order by
-            date
+            date desc
         limit 24;
     </select>
     <select id="getEnergyPrdct" parameterType="String" resultMap="EnergyUsageMap">
