@@ -312,7 +312,7 @@
         and
             update_time &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
         order by
-            date desc
+            date
         limit 24;
     </select>
     <select id="getEnergyPrdct" parameterType="String" resultMap="EnergyUsageMap">
@@ -321,7 +321,7 @@
             <include refid="energyDefaultSelect"/>
         FROM prcs_anly_pwr
         where
-            flag = 'avg' <!--이후 태그값 변경-->
+            flag = 'pre' <!--이후 태그값 변경-->
         and
             update_time &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
         order by
@@ -466,13 +466,14 @@
             <include refid="electricCurrentSelect"/>
         FROM prcs_anly_pwr
         where
-            flag = 'avg' <!--이후 태그값 변경-->
+            flag = 'pre' <!--이후 태그값 변경-->
         and
             update_time &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
         order by
             date
         limit 12;
     </select>
+
     <resultMap id="VbrtMap" type="HashMap">
         <id column="avg_m1002a" property="avg_m1002a"/>
         <id column="avg_m1002b" property="avg_m1002b"/>
@@ -634,6 +635,71 @@
         and flag=#{flag}
         group by to_char(update_time,'yyyymmhh24')
         order by to_char(update_time,'yyyymmhh24')
+    </select>
+
+    <sql id="electricPatternSelect">
+        AVG(m117a_ai_ar + m117b_ai_ar + m117c_ai_ar + m118_ai_ar) + (3 * stddev_pop(m117a_ai_ar + m117b_ai_ar + m117c_ai_ar + m118_ai_ar)) as all_infl_result_uprl_ar,
+        AVG(m117a_ai_ar + m117b_ai_ar + m117c_ai_ar + m118_ai_ar) - (3 * stddev_pop(m117a_ai_ar + m117b_ai_ar + m117c_ai_ar + m118_ai_ar)) as all_infl_result_lwrl_ar,
+        AVG(m117a_ai_ar) + (3 * stddev_pop(m117a_ai_ar)) as infl_a_result_uprl_ar,
+        AVG(m117a_ai_ar) - (3 * stddev_pop(m117a_ai_ar)) as infl_a_result_lwrl_ar,
+        AVG(m117b_ai_ar) + (3 * stddev_pop(m117b_ai_ar)) as infl_b_result_uprl_ar,
+        AVG(m117b_ai_ar) - (3 * stddev_pop(m117b_ai_ar)) as infl_b_result_lwrl_ar,
+        AVG(m117c_ai_ar) + (3 * stddev_pop(m117c_ai_ar)) as infl_c_result_uprl_ar,
+        AVG(m117c_ai_ar) - (3 * stddev_pop(m117c_ai_ar)) as infl_c_result_lwrl_ar,
+        AVG(m118_ai_ar) + (3 * stddev_pop(m118_ai_ar)) as infl_d_result_uprl_ar,
+        AVG(m118_ai_ar) - (3 * stddev_pop(m118_ai_ar)) as infl_d_result_lwrl_ar,
+        AVG(m405a_ai_ar + m405b_ai_ar + m1002a_ai_ar + m1002b_ai_ar) + (3 * stddev_pop(m405a_ai_ar + m405b_ai_ar + m1002a_ai_ar + m1002b_ai_ar)) as rctr_result_uprl_ar,
+        AVG(m405a_ai_ar + m405b_ai_ar + m1002a_ai_ar + m1002b_ai_ar) - (3 * stddev_pop(m405a_ai_ar + m405b_ai_ar + m1002a_ai_ar + m1002b_ai_ar)) as rctr_result_lwrl_ar,
+        AVG(m820a_ai_ar + m820b_ai_ar + m805a_ai_ar + m805b_ai_ar) + (3 * stddev_pop(m820a_ai_ar + m820b_ai_ar + m805a_ai_ar + m805b_ai_ar)) as sldg_result_uprl_ar,
+        AVG(m820a_ai_ar + m820b_ai_ar + m805a_ai_ar + m805b_ai_ar) - (3 * stddev_pop(m820a_ai_ar + m820b_ai_ar + m805a_ai_ar + m805b_ai_ar)) as sldg_result_lwrl_ar,
+        AVG(m505a_ai_ar + m505c_ai_ar) + (3 * stddev_pop(m505a_ai_ar + m505c_ai_ar)) as fnls_result_uprl_ar,
+        AVG(m505a_ai_ar + m505c_ai_ar) - (3 * stddev_pop(m505a_ai_ar + m505c_ai_ar)) as fnls_result_lwrl_ar,
+        AVG(m117a_ai_as + m117b_ai_as + m117c_ai_as + m118_ai_as) + (3 * stddev_pop(m117a_ai_as + m117b_ai_as + m117c_ai_as + m118_ai_as)) as all_infl_result_uprl_as,
+        AVG(m117a_ai_as + m117b_ai_as + m117c_ai_as + m118_ai_as) - (3 * stddev_pop(m117a_ai_as + m117b_ai_as + m117c_ai_as + m118_ai_as)) as all_infl_result_lwrl_as,
+        AVG(m117a_ai_as) + (3 * stddev_pop(m117a_ai_as)) as infl_a_result_uprl_as,
+        AVG(m117a_ai_as) - (3 * stddev_pop(m117a_ai_as)) as infl_a_result_lwrl_as,
+        AVG(m117b_ai_as) + (3 * stddev_pop(m117b_ai_as)) as infl_b_result_uprl_as,
+        AVG(m117b_ai_as) - (3 * stddev_pop(m117b_ai_as)) as infl_b_result_lwrl_as,
+        AVG(m117c_ai_as) + (3 * stddev_pop(m117c_ai_as)) as infl_c_result_uprl_as,
+        AVG(m117c_ai_as) - (3 * stddev_pop(m117c_ai_as)) as infl_c_result_lwrl_as,
+        AVG(m118_ai_as) + (3 * stddev_pop(m118_ai_as)) as infl_d_result_uprl_as,
+        AVG(m118_ai_as) - (3 * stddev_pop(m118_ai_as)) as infl_d_result_lwrl_as,
+        AVG(m405a_ai_as + m405b_ai_as + m1002a_ai_as + m1002b_ai_as) + (3 * stddev_pop(m405a_ai_as + m405b_ai_as + m1002a_ai_as + m1002b_ai_as)) as rctr_result_uprl_as,
+        AVG(m405a_ai_as + m405b_ai_as + m1002a_ai_as + m1002b_ai_as) - (3 * stddev_pop(m405a_ai_as + m405b_ai_as + m1002a_ai_as + m1002b_ai_as)) as rctr_result_lwrl_as,
+        AVG(m820a_ai_as + m820b_ai_as + m805a_ai_as + m805b_ai_as) + (3 * stddev_pop(m820a_ai_as + m820b_ai_as + m805a_ai_as + m805b_ai_as)) as sldg_result_uprl_as,
+        AVG(m820a_ai_as + m820b_ai_as + m805a_ai_as + m805b_ai_as) - (3 * stddev_pop(m820a_ai_as + m820b_ai_as + m805a_ai_as + m805b_ai_as)) as sldg_result_lwrl_as,
+        AVG(m505a_ai_as + m505c_ai_as) + (3 * stddev_pop(m505a_ai_as + m505c_ai_as)) as fnls_result_uprl_as,
+        AVG(m505a_ai_as + m505c_ai_as) - (3 * stddev_pop(m505a_ai_as + m505c_ai_as)) as fnls_result_lwrl_as,
+        AVG(m117a_ai_at + m117b_ai_at + m117c_ai_at + m118_ai_at) + (3 * stddev_pop(m117a_ai_at + m117b_ai_at + m117c_ai_at + m118_ai_at)) as all_infl_result_uprl_at,
+        AVG(m117a_ai_at + m117b_ai_at + m117c_ai_at + m118_ai_at) - (3 * stddev_pop(m117a_ai_at + m117b_ai_at + m117c_ai_at + m118_ai_at)) as all_infl_result_lwrl_at,
+        AVG(m117a_ai_at) + (3 * stddev_pop(m117a_ai_at)) as infl_a_result_uprl_at,
+        AVG(m117a_ai_at) - (3 * stddev_pop(m117a_ai_at)) as infl_a_result_lwrl_at,
+        AVG(m117b_ai_at) + (3 * stddev_pop(m117b_ai_at)) as infl_b_result_uprl_at,
+        AVG(m117b_ai_at) - (3 * stddev_pop(m117b_ai_at)) as infl_b_result_lwrl_at,
+        AVG(m117c_ai_at) + (3 * stddev_pop(m117c_ai_at)) as infl_c_result_uprl_at,
+        AVG(m117c_ai_at) - (3 * stddev_pop(m117c_ai_at)) as infl_c_result_lwrl_at,
+        AVG(m118_ai_at) + (3 * stddev_pop(m118_ai_at)) as infl_d_result_uprl_at,
+        AVG(m118_ai_at) - (3 * stddev_pop(m118_ai_at)) as infl_d_result_lwrl_at,
+        AVG(m405a_ai_at + m405b_ai_at + m1002a_ai_at + m1002b_ai_at) + (3 * stddev_pop(m405a_ai_at + m405b_ai_at + m1002a_ai_at + m1002b_ai_at)) as rctr_result_uprl_at,
+        AVG(m405a_ai_at + m405b_ai_at + m1002a_ai_at + m1002b_ai_at) - (3 * stddev_pop(m405a_ai_at + m405b_ai_at + m1002a_ai_at + m1002b_ai_at)) as rctr_result_lwrl_at,
+        AVG(m820a_ai_at + m820b_ai_at + m805a_ai_at + m805b_ai_at) + (3 * stddev_pop(m820a_ai_at + m820b_ai_at + m805a_ai_at + m805b_ai_at)) as sldg_result_uprl_at,
+        AVG(m820a_ai_at + m820b_ai_at + m805a_ai_at + m805b_ai_at) - (3 * stddev_pop(m820a_ai_at + m820b_ai_at + m805a_ai_at + m805b_ai_at)) as sldg_result_lwrl_at,
+        AVG(m505a_ai_at + m505c_ai_at) + (3 * stddev_pop(m505a_ai_at + m505c_ai_at)) as fnls_result_uprl_at,
+        AVG(m505a_ai_at + m505c_ai_at) - (3 * stddev_pop(m505a_ai_at + m505c_ai_at)) as fnls_result_lwrl_at
+    </sql>
+    <select id="getElectricPattern" parameterType="String" resultMap="electricCurrentMap">
+        select
+            date_part('hour',update_time) as date,
+            <include refid="electricPatternSelect"/>
+        from prcs_anly_pwr
+        where
+            flag = 'avg'
+        and
+            update_time between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as date), ' ', '00:00:00.000'),'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(concat((date_trunc('MONTH', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) + INTERVAL '1 MONTH - 1 day')::date, ' ','23:59:59.999'), 'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+            date
+        order by
+            date;
     </select>
 
 </mapper>

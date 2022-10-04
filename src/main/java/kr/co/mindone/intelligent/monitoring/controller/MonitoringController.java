@@ -214,4 +214,13 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 
 	}
+	@ApiOperation(
+			value = "전류데이터 상한값 및 하한값 시간 단위 출력",
+			notes = "R상, S상, T상 전류데이터 패턴 출력"
+	)
+	@GetMapping("/getElectricPattern/{selectTime}")
+	public ResponseObject getElectricPattern(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getElectricPattern(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
 }
