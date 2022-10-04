@@ -31,4 +31,6 @@ public interface MonitoringMapper {
 	List<Map> getElectricCurrentData(String selectTime);
 
 	List<Map> getElectricCurrentPrdct(String selectTime);
+
+	List<Map> getElectricPattern(String selectTime);
 }

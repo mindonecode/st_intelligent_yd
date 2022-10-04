@@ -111,4 +111,9 @@ public class MonitoringService {
 		List<Map> list = monitoringMapper.getElectricCurrentPrdct(selectTime);
 		return list;
 	}
+
+	public List<Map> getElectricPattern(String selectTime) {
+		List<Map> list = monitoringMapper.getElectricPattern(selectTime);
+		return list;
+	}
 }
