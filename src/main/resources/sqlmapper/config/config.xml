@@ -57,5 +57,6 @@
         <typeAlias alias="OptiCntrPacPumpVo" type="kr.co.mindone.intelligent.optimization.vo.OptiCntrPacPumpVo" />
         <typeAlias alias="OptiMchnDataVo" type="kr.co.mindone.intelligent.optimization.vo.OptiMchnDataVo" />
         <typeAlias alias="HmiMchnVo" type="kr.co.mindone.intelligent.optimization.vo.HmiMchnVo" />
+        <typeAlias alias="RprtVo" type="kr.co.mindone.intelligent.report.vo.RprtVo" />
     </typeAliases>
 </configuration>

@@ -1,0 +1,36 @@
+package kr.co.mindone.intelligent.report.controller;
+
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import kr.co.mindone.intelligent.report.service.RprtService;
+import kr.co.mindone.intelligent.report.vo.RprtVo;
+import kr.co.mindone.intelligent.common.base.BaseContoller;
+import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
+import kr.co.mindone.intelligent.common.config.response.ResponseObject;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@Api(tags="Report")
+@Slf4j
+@RequestMapping("rprt")
+@AllArgsConstructor
+@RestController
+public class RprtController extends BaseContoller {
+    RprtService rprtService;
+
+    @ApiOperation(
+   			value = "계측통계 보고서 그리드 출력 데이터",
+   			notes = "계측통계 보고서의 그리드를 표출하기 위한 데이터"
+   	)
+    @GetMapping("/getReportData/{startDate}/{endDate}")
+    public ResponseObject getReportData(@PathVariable String startDate, @PathVariable String endDate){
+        List<RprtVo> list = rprtService.getReportData(startDate,endDate);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
+}
