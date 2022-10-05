@@ -26,7 +26,7 @@ public interface MonitoringMapper {
 
 	List<MonVbrtVo> monitoringVbrt(HashMap map);
 
-	List<Map> getMonHighLowVbrt(String startDate, String endDate, String flag);
+	List<Map> getMonHighLowVbrt(String selectTime, String flag);
 
 	List<Map> getEnergyDayActual(String selectTime);
 

@@ -173,9 +173,9 @@ public class MonitoringController extends BaseContoller {
 			value = "진동데이터에 대한 상한값, 하한값 출력",
 			notes = "문자열 형식 데이터 입력"
 	)
-	@GetMapping("/getMonHighLowVbrt//{startDate}/{endDate}/{flag}")
-	public ResponseObject<List<MonInflowVo>> getMonHighLowVbrt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonHighLowVbrt(startDate, endDate, flag));
+	@GetMapping("/getMonHighLowVbrt//{selectTime}/{flag}")
+	public ResponseObject<List<MonInflowVo>> getMonHighLowVbrt(@PathVariable String selectTime, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonHighLowVbrt(selectTime, flag));
 	}
 	@ApiOperation(
 			value = "에너지 모니터링 실측값 시간 이전 24시간 데이터 출력",
