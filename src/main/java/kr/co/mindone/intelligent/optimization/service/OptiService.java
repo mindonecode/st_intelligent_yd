@@ -75,7 +75,9 @@ public class OptiService {
 		params.put("endDate", end);
 		return optiMapper.getOptiCntrCndts(params);
 	}
-
+	public List<HmiMchnVo> getOptiSample(String startDate, String endDate, String flag) throws ParseException {
+		return optiMapper.getHmiSample(mapMaker(startDate, endDate, flag));
+	}
 	public List<MonPacInptVo> getPacInpt(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getPacInpt(mapMaker(startDate, endDate, flag));
 	}

@@ -301,4 +301,12 @@
         </foreach>
         ;
     </insert>
+    <select id="getHmiSample" parameterType="HashMap" resultType="HmiMchnVo">
+        select *
+        from prcs_mchn_hmi_samp
+        where update_time &gt;= #{startDate}
+        and update_time &lt;= #{endDate}
+        and mchn_flag=#{flag}
+        order by update_time asc;
+    </select>
 </mapper>

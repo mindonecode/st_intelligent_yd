@@ -26,4 +26,6 @@ public interface OptiMapper {
 	OptiMchnDataVo getMchnData(HashMap<String, Object> hashMap);
 	int insertHmi(List<HmiMchnVo> hmiMchnVos);
 	int insertOptiHmi(List<HmiMchnVo> hmiMchnVos);
+
+	List<HmiMchnVo> getHmiSample(HashMap<String, Object> mapMaker);
 }
