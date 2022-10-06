@@ -9,8 +9,12 @@ public class RprtVo {
     public int grp;
     @ApiModelProperty(value = "세부번호")
     public int srt;
+    @ApiModelProperty(value = "설명")
+    public String expl;
     @ApiModelProperty(value = "태그 아이디")
     public String tag_id;
+    @ApiModelProperty(value = "단위")
+    public String unit;
     @ApiModelProperty(value = "수집 데이터(ea)")
     public double acqs_data;
     @ApiModelProperty(value = "이상 데이터(ea)")

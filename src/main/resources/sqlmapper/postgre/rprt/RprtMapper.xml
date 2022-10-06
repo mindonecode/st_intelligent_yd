@@ -3,7 +3,7 @@
 <mapper namespace="kr.co.mindone.intelligent.report.mapper.RprtMapper">
     <select id="getReportData" parameterType="String" resultType="RprtVo">
 	    select * from (
-	    	 select 1 as grp, 1 as srt, '영동군.영동하수.FI102.AI_FL' as tag_id
+	    	 select 1 as grp, 1 as srt, '유입하수 유량 순시(㎥/일)' as expl,'영동군.영동하수.FI102.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FI102_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -15,7 +15,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  2 as grp,  1 as srt, '영동군.영동하수.FI101.AI_FL' as tag_id
+	    	select  2 as grp,  1 as srt, '비상방류 하수량 순시(㎥/일)' as expl,'영동군.영동하수.FI101.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FI101_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -27,7 +27,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  2 as grp,  2 as srt, '영동군.영동하수.LT101.AI_LEV' as tag_id
+	    	select  2 as grp,  2 as srt,'유입펌프장 수위(m)' as expl, '영동군.영동하수.LT101.AI_LEV' as tag_id, 'm' as unit
 	    	        , count(LT101_AI_LEV) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -39,7 +39,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select   2 as grp,  3 as srt, '영동군.영동하수.LT201.AI_LEV' as tag_id
+	    	select   2 as grp,  3 as srt, '유량 조정조 수위(m)' as expl,'영동군.영동하수.LT201.AI_LEV' as tag_id, 'm' as unit
 	    	        , count(LT201_AI_LEV) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -51,7 +51,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select   2 as grp,  4 as srt, '영동군.영동하수.FTE101.AI_FL' as tag_id
+	    	select   2 as grp,  4 as srt, '유량조정조 유출유량(㎥/일)' as expl,'영동군.영동하수.FTE101.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FTE101_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -63,7 +63,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select   2 as grp,  5 as srt, '영동군.영동하수.지능화.계측기.SS201.AI_SS' as tag_id
+	    	select   2 as grp,  5 as srt, '유입분배조 SS(mg/L)' as expl,'영동군.영동하수.지능화.계측기.SS201.AI_SS' as tag_id, 'mg/L' as unit
 	    	        , count(SS201_AI_SS) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -75,7 +75,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  3 as grp,  1 as srt, '영동군.영동하수.FI301.AI_FL' as tag_id
+	    	select  3 as grp,  1 as srt, '최초침전지 유입하수 유량 순시(㎥/일)' as expl,'영동군.영동하수.FI301.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FI301_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -87,7 +87,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select   3 as grp,  2 as srt, '영동군.영동하수.FTN101.AI_FL' as tag_id
+	    	select   3 as grp,  2 as srt, 'BYPASS 유입 유량 순시(㎥/일)' as expl,'영동군.영동하수.FTN101.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FTN101_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -99,7 +99,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  3 as grp,  3 as srt, '영동군.영동하수.FTN102.AI_FL' as tag_id
+	    	select  3 as grp,  3 as srt, 'BYPASS 방류 유량 순시(㎥/일)' as expl,'영동군.영동하수.FTN102.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FTN102_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -111,7 +111,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  4 as grp,  1 as srt, '영동군.영동하수.FI402.AI_FL' as tag_id
+	    	select  4 as grp,  1 as srt, '포기용 송풍기 토출 공기량 순시(DeNiPho)(㎥/일)' as expl,'영동군.영동하수.FI402.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FI402_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -123,7 +123,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  4 as grp,  2 as srt, '영동군.영동하수.ORP402A.AI_ORP' as tag_id
+	    	select  4 as grp,  2 as srt, '접촉 산화조A ORP(mV)' as expl,'영동군.영동하수.ORP402A.AI_ORP' as tag_id, 'mV' as unit
 	    	        , count(ORP402A_AI_ORP) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -135,7 +135,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  4 as grp, 3 as srt, '영동군.영동하수.ORP402B.AI_ORP' as tag_id
+	    	select  4 as grp, 3 as srt, '접촉 산화조B ORP(mV)' as expl,'영동군.영동하수.ORP402B.AI_ORP' as tag_id, 'mV' as unit
 	    	        , count(ORP402B_AI_ORP) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -147,7 +147,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  4 as grp,  4 as srt, '영동군.영동하수.ORP402C.AI_ORP' as tag_id
+	    	select  4 as grp,  4 as srt, '접촉 산화조C ORP(mV)' as expl,'영동군.영동하수.ORP402C.AI_ORP' as tag_id, 'mV' as unit
 	    	        , count(ORP402C_AI_ORP) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -159,7 +159,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  4 as grp,  5 as srt, '영동군.영동하수.DO401A.AI_DO' as tag_id
+	    	select  4 as grp,  5 as srt, '접촉 산화조A DO(mg/L)' as expl,'영동군.영동하수.DO401A.AI_DO' as tag_id, 'mg/L' as unit
 	    	        , count(DO401A_AI_DO) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -171,7 +171,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  4 as grp,  6 as srt, '영동군.영동하수.DO401B.AI_DO' as tag_id
+	    	select  4 as grp,  6 as srt, '접촉 산화조B DO(mg/L)' as expl,'영동군.영동하수.DO401B.AI_DO' as tag_id, 'mg/L' as unit
 	    	        , count(DO401B_AI_DO) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -183,19 +183,19 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  4 as grp,  7 as srt, '영동군.영동하수.DO401B.AI_DO' as tag_id
-	    	        , count(DO401B_AI_DO) as acqs_data
+	    	select  4 as grp,  7 as srt, '접촉 산화조C DO(㎥/일)' as expl,'영동군.영동하수.DO401C.AI_DO' as tag_id, '㎥/일' as unit
+	    	        , count(DO401C_AI_DO) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
-	    			, AVG(DO401B_AI_DO) as avrg
-	    			, MAX(DO401B_AI_DO) as mxmm
-	    			, MIN(DO401B_AI_DO) as mnmm
-	    			, STDDEV(DO401B_AI_DO) as stnd_dvtn
+	    			, AVG(DO401C_AI_DO) as avrg
+	    			, MAX(DO401C_AI_DO) as mxmm
+	    			, MIN(DO401C_AI_DO) as mnmm
+	    			, STDDEV(DO401C_AI_DO) as stnd_dvtn
 	    		from st_intelligent_schema.prcs_anly_blow_vol
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	union
-	    	select  4 as grp,  8 as srt, '영동군.영동하수.DO401D.AI_DO' as tag_id
+	    	select  4 as grp,  8 as srt, '접촉 산화조D DO(mg/L)' as expl,'영동군.영동하수.DO401D.AI_DO' as tag_id, 'mg/L' as unit
 	    	        , count(DO401D_AI_DO) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -207,7 +207,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	union
-	    	select  4 as grp,  9 as srt, '영동군.영동하수.MLSS403A.AI_MLSS' as tag_id
+	    	select  4 as grp,  9 as srt, '접촉 산화조A MLSS(mg/L)' as expl,'영동군.영동하수.MLSS403A.AI_MLSS' as tag_id, 'mg/L' as unit
 	    	        , count(MLSS403A_AI_MLSS) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -219,7 +219,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	union
-	    	select  4 as grp,  10 as srt, '영동군.영동하수.MLSS403B.AI_MLSS' as tag_id
+	    	select  4 as grp,  10 as srt, '접촉 산화조B MLSS(mg/L)' as expl,'영동군.영동하수.MLSS403B.AI_MLSS' as tag_id, 'mg/L' as unit
 	    	        , count(MLSS403B_AI_MLSS) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -231,7 +231,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  4 as grp,  11 as srt, '영동군.영동하수.DT404.AI_PH' as tag_id
+	    	select  4 as grp,  11 as srt, '접촉 산화조 농도(pH)' as expl,'영동군.영동하수.DT404.AI_PH' as tag_id, '-' as unit
 	    	        , count(DT404_AI_PH	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -243,19 +243,19 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  4 as grp,  12 as srt, '영동군.영동하수.FI501.AI_FL' as tag_id
-	    	        , count(DT404_AI_PH	) as acqs_data
+	    	select  4 as grp,  12 as srt, '반송 슬러지량 순시(DeNiPho)(㎥/일)' as expl, '영동군.영동하수.FI501.AI_FL' as tag_id, '㎥/일' as unit
+	    	        , count(fi501_ai_fl	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
-	    			, AVG(DT404_AI_PH) as avrg
-	    			, MAX(DT404_AI_PH) as mxmm
-	    			, MIN(DT404_AI_PH) as mnmm
-	    			, STDDEV(DT404_AI_PH) as stnd_dvtn
-	    		from st_intelligent_schema.prcs_anly_blow_vol
+	    			, AVG(fi501_ai_fl) as avrg
+	    			, MAX(fi501_ai_fl) as mxmm
+	    			, MIN(fi501_ai_fl) as mnmm
+	    			, STDDEV(fi501_ai_fl) as stnd_dvtn
+	    		from st_intelligent_schema.prcs_anly_stng_tank
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  4 as grp,  13 as srt, '영동군.영동하수.FI502.AI_FL' as tag_id
+	    	select  4 as grp,  13 as srt, '반송잉여 슬러지량 순시(DeNiPho)(㎥/일)' as expl, '영동군.영동하수.FI502.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FI502_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -267,7 +267,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  4 as grp,  14 as srt, '영동군.영동하수.DT501.AI_PH' as tag_id
+	    	select  4 as grp,  14 as srt, '반송 슬러지 농도(DeNiPho)(mg/L)' as expl, '영동군.영동하수.DT501.AI_PH' as tag_id, 'mg/L' as unit
 	    	        , count(DT501_AI_PH) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -279,7 +279,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  4 as grp,  15 as srt, '영동군.영동하수.지능화.계측기.ORP402A.AI_ORP' as tag_id
+	    	select  4 as grp,  15 as srt, '접촉 산화조A ORP(mV)' as expl, '영동군.영동하수.지능화.계측기.ORP402A.AI_ORP' as tag_id, 'mV' as unit
 	    	        , count(ORP402A_AI_ORP	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -291,7 +291,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  4 as grp,  16 as srt, '영동군.영동하수.지능화.계측기.ORP402B.AI_ORP' as tag_id
+	    	select  4 as grp,  16 as srt, '접촉 산화조B ORP(mV)' as expl, '영동군.영동하수.지능화.계측기.ORP402B.AI_ORP' as tag_id, 'mV' as unit
 	    	        , count(ORP402B_AI_ORP	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -303,7 +303,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  4 as grp,  17 as srt, '영동군.영동하수.지능화.계측기.ORP402C.AI_ORP' as tag_id
+	    	select  4 as grp,  17 as srt, '접촉 산화조C ORP(mV)' as expl, '영동군.영동하수.지능화.계측기.ORP402C.AI_ORP' as tag_id, 'mV' as unit
 	    	        , count(ORP402C_AI_ORP	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -315,7 +315,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  5 as grp,  1 as srt, '영동군.영동하수.LT501.AI_LEV' as tag_id
+	    	select  5 as grp,  1 as srt, '최종침전지 분배조 수위(m)' as expl, '영동군.영동하수.LT501.AI_LEV' as tag_id, 'm' as unit
 	    	        , count(LT501_AI_LEV	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -327,7 +327,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  5 as grp,  2 as srt, '영동군.영동하수.지능화.계측기.TOC301.AI_TOC' as tag_id
+	    	select  5 as grp,  2 as srt, '월류수조 TOC(mg/L)' as expl, '영동군.영동하수.지능화.계측기.TOC301.AI_TOC' as tag_id, 'mg/L' as unit
 	    	        , count(TOC301_AI_TOC	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -339,7 +339,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  5 as grp,  3 as srt, '영동군.영동하수.지능화.계측기.SS501.AI_SS' as tag_id
+	    	select  5 as grp,  3 as srt, '(슬러지)분배조 SS(mg/L)' as expl, '영동군.영동하수.지능화.계측기.SS501.AI_SS' as tag_id, 'mg/L' as unit
 	    	        , count(SS501_AI_SS	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -351,7 +351,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  5 as grp,  4 as srt, '영동군.영동하수.지능화.계측기.SLT502A.AI_SLT' as tag_id
+	    	select  5 as grp,  4 as srt, '슬러지 수집기A SLT(㎥/일)' as expl, '영동군.영동하수.지능화.계측기.SLT502A.AI_SLT' as tag_id, '㎥/일' as unit
 	    	        , count(SLT502A_AI_SLT	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -363,7 +363,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  5 as grp,  5 as srt, '영동군.영동하수.지능화.계측기.SLT502B.AI_SLT' as tag_id
+	    	select  5 as grp,  5 as srt, '슬러지 수집기B SLT(㎥/일)' as expl, '영동군.영동하수.지능화.계측기.SLT502B.AI_SLT' as tag_id, '㎥/일' as unit
 	    	        , count(SLT502B_AI_SLT	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -375,7 +375,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  5 as grp,  6 as srt, '영동군.영동하수.지능화.계측기.SLT502C.AI_SLT' as tag_id
+	    	select  5 as grp,  6 as srt, '슬러지 수집기C SLT(㎥/일)' as expl, '영동군.영동하수.지능화.계측기.SLT502C.AI_SLT' as tag_id, '㎥/일' as unit
 	    	        , count(SLT502C_AI_SLT	) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -387,7 +387,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    		union
-	    	select  6 as grp,  1 as srt, '영동군.영동하수.PFI1001.AI_FL' as tag_id
+	    	select  6 as grp,  1 as srt, '원수조 토출 유량 순시(㎥/일)' as expl, '영동군.영동하수.PFI1001.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(PFI1001_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -399,7 +399,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	union
-	    	select  6 as grp,  2 as srt, '영동군.영동하수.PLT101.AI_LEV' as tag_id
+	    	select  6 as grp,  2 as srt, '원수저장소 수위(m)' as expl, '영동군.영동하수.PLT101.AI_LEV' as tag_id, 'm' as unit
 	    	        , count(PLT101_AI_LEV) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -411,7 +411,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	union
-	    	select  6 as grp,  3 as srt, '영동군.영동하수.PFI1003.AI_FL' as tag_id
+	    	select  6 as grp,  3 as srt, 'PAC 공급유량계 순시(㎥/일)' as expl, '영동군.영동하수.PFI1003.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(PFI1003_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -423,7 +423,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	union
-	    	select  7 as grp, 1 as srt, '영동군.영동하수.FI201.AI_FL' as tag_id
+	    	select  7 as grp, 1 as srt, '회분식반응조 하수 유량 순시(㎥/일)' as expl, '영동군.영동하수.FI201.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FI201_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -435,7 +435,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select 7 as grp, 2 as srt, '영동군.영동하수.LT1001.AI_LEV' as tag_id
+	    	select 7 as grp, 2 as srt, '회분식반응조 수위(m)' as expl, '영동군.영동하수.LT1001.AI_LEV' as tag_id, 'm' as unit
 	    	        , count(LT1001_AI_LEV) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -447,7 +447,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  3 as srt, '영동군.영동하수.ORP1002.AI_ORP' as tag_id
+	    	select  7 as grp,  3 as srt, '회분식 반응조 ORP(mV)' as expl, '영동군.영동하수.ORP1002.AI_ORP' as tag_id, 'mV' as unit
 	    	        , count(ORP1002_AI_ORP) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -459,7 +459,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  4 as srt, '영동군.영동하수.DO1001.AI_DO' as tag_id
+	    	select  7 as grp,  4 as srt, '회분식 반응조 DO(mg/L)' as expl, '영동군.영동하수.DO1001.AI_DO' as tag_id, 'mg/L' as unit
 	    	        , count(DO1001_AI_DO) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -471,7 +471,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  5 as srt, '영동군.영동하수.SLT1001.AI_PH' as tag_id
+	    	select  7 as grp,  5 as srt, '회분식 반응조 잉여슬러지 농도(mg/L)' as expl, '영동군.영동하수.SLT1001.AI_PH' as tag_id, 'mg/L' as unit
 	    	        , count(SLT1001_AI_PH) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -483,7 +483,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  6 as srt, '영동군.영동하수.MLSS1003.AI_MLSS' as tag_id
+	    	select  7 as grp,  6 as srt, '회분식 반응조 MLSS' as expl, '영동군.영동하수.MLSS1003.AI_MLSS' as tag_id, '㎥/일' as unit
 	    	        , count(MLSS1003_AI_MLSS) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -495,7 +495,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  7 as srt, '영동군.영동하수.FI1001.AI_FL' as tag_id
+	    	select  7 as grp,  7 as srt, '송풍기 토출 공기량 순시(PSBR)(㎥/일)' as expl, '영동군.영동하수.FI1001.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FI1001_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -507,7 +507,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  8 as srt, '영동군.영동하수.FI1003.AI_FL' as tag_id
+	    	select  7 as grp,  8 as srt, '잉여슬러지 인발량 순시(PSBR)(㎥/일)' as expl, '영동군.영동하수.FI1003.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FI1003_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -519,7 +519,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  9 as srt, '영동군.영동하수.FI1004.AI_FL' as tag_id
+	    	select  7 as grp,  9 as srt, '반송 슬러지량 순시(PSBR)(㎥/일)' as expl, '영동군.영동하수.FI1004.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FI1004_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -531,7 +531,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  10 as srt, '영동군.영동하수.FI1002.AI_FL' as tag_id
+	    	select  7 as grp,  10 as srt, '회분식반응조 처리수 배출 유량 순시(㎥/일)' as expl, '영동군.영동하수.FI1002.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(FI1002_AI_FL) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -543,7 +543,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  11 as srt, '영동군.영동하수.지능화.계측기.DO1002.AI_DO' as tag_id
+	    	select  7 as grp,  11 as srt, '분뇨(PSBR)저류조 DO(㎥/일)' as expl, '영동군.영동하수.지능화.계측기.DO1002.AI_DO' as tag_id, '㎥/일' as unit
 	    	        , count(DO1002_AI_DO) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -555,7 +555,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  12 as srt, '영동군.영동하수.지능화.계측기.NH1002.AI_NH4' as tag_id
+	    	select  7 as grp,  12 as srt, '분뇨(PSBR)저류조 NH4(mg/L)' as expl, '영동군.영동하수.지능화.계측기.NH1002.AI_NH4' as tag_id, 'mg/L' as unit
 	    	        , count(NH1002_AI_NH4) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -567,7 +567,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  13 as srt, '영동군.영동하수.지능화.계측기.NO1002.AI_NO3' as tag_id
+	    	select  7 as grp,  13 as srt, '분뇨(PSBR)저류조 NO3(mg/L)' as expl, '영동군.영동하수.지능화.계측기.NO1002.AI_NO3' as tag_id, 'mg/L' as unit
 	    	        , count(NO1002_AI_NO3) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -579,7 +579,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  7 as grp,  14 as srt, '영동군.영동하수.지능화.계측기.SS1002.AI_SS' as tag_id
+	    	select  7 as grp,  14 as srt, '분뇨(PSBR) 저류조 SS(mg/L)' as expl, '영동군.영동하수.지능화.계측기.SS1002.AI_SS' as tag_id, 'mg/L' as unit
 	    	        , count(SS1002_AI_SS) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
@@ -591,7 +591,7 @@
 	    			where flag='cur'
 	    			and update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 	    	 union
-	    	select  8 as grp,  1 as srt, '영동군.영동하수.FI601.AI_FL' as tag_id
+	    	select  8 as grp,  1 as srt, '방류 유량 순시(㎥/일)' as expl, '영동군.영동하수.FI601.AI_FL' as tag_id, '㎥/일' as unit
 	    	        , count(fi601_ai_fl) as acqs_data
 	    			, 0 as anml_data
 	    			, 0 as abnr_msrm
