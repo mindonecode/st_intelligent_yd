@@ -34,6 +34,13 @@
         on t1.row_number = t2.row_number
         order by t1.row_number desc;
     </select>
+    <select id="monitoringSum" parameterType="hashMap" resultType="MonInflowVo">
+        SELECT sum(fi301_ai_fl) fi301_ai_fl, sum(fi201_ai_fl) fi201_ai_fl, sum(fte101_ai_fl) fte101_ai_fl, flag FROM st_intelligent_schema.prcs_anly_infl
+        where flag=#{flag}
+        and update_time&gt;=#{time}
+        group by flag
+        limit 24;
+    </select>
     <select id="monitoringBlowVol" parameterType="hashMap" resultType="PreBlowVol">
         select *
         from prcs_anly_blow_vol

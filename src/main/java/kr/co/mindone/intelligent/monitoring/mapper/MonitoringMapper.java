@@ -11,13 +11,14 @@ import java.util.Map;
 public interface MonitoringMapper {
 	List<Map> getEnergyUsageHour(String startDate, String endDate);
 
-	List<MonInflowVo> monitoringInflow(HashMap map);
-	List<PreBlowVol> monitoringBlowVol(HashMap map);
-	List<MonReactionTankVo> monitoringReactionTank(HashMap map);
+	List<MonInflowVo> monitoringInflow(HashMap<String, Object> map);
+	List<MonInflowVo> monitoringSum(HashMap<String, Object> map);
+	List<PreBlowVol> monitoringBlowVol(HashMap<String, Object> map);
+	List<MonReactionTankVo> monitoringReactionTank(HashMap<String, Object> map);
 
-	List<MonSettlingTankVo> monitoringSettlingTank(HashMap map);
+	List<MonSettlingTankVo> monitoringSettlingTank(HashMap<String, Object> map);
 
-	List<MonPacInptVo> monitoringPacInpt(HashMap map);
+	List<MonPacInptVo> monitoringPacInpt(HashMap<String, Object> map);
 	MonInflowVo monitoringLastInflow(String flag);
 
 	List<Map> getEnergyUsageWeek(String startDate, String endDate);

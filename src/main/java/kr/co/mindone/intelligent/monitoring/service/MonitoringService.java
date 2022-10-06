@@ -24,20 +24,12 @@ public class MonitoringService {
 
 	public List<MonInflowVo> monitoringInflow(String time, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
-		return monitoringMapper.monitoringInflow(hashMap);
+		return monitoringMapper.monitoringSum(hashMap);
 	}
 	public List<MonReactionTankVo> monitoringReactionTank(String time, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
-		List<MonReactionTankVo> rtVos = monitoringMapper.monitoringReactionTank(hashMap);
 
-//		List<PreBlowVol> bVos = monitoringMapper.monitoringBlowVol(hashMap);
-//		List list = vos.size()<bVos.size() ?vos:bVos;
-//		for (int i = 0; i < list.size(); i++) {
-//			vos.get(i).do401a_ai_do = bVos.get(i).do401a_ai_do;
-//			vos.get(i).orp402c_ai_orp = bVos.get(i).orp402c_ai_orp;
-//			vos.get(i).mlss403a_ai_mlss = bVos.get(i).mlss403a_ai_mlss;
-//		}
-		return rtVos;
+		return monitoringMapper.monitoringReactionTank(hashMap);
 	}
 
 	public MonInflowVo monitoringLastInflow(String flag) {
@@ -46,15 +38,7 @@ public class MonitoringService {
 
 	public List<MonInflowVo> monitoringSTInflow(String date, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(date, flag);
-//		List<PreInflowVO> inflows=  preInflowMapper.getInflow(hashMap);
-		List<MonInflowVo> monInflows=  monitoringMapper.monitoringInflow(hashMap);
-
-		//		List minList = monInflows.size()<inflows.size()?monInflows:inflows;
-//		for (int i = 0; i < minList.size(); i++) {
-//			monInflows.get(i).fi102_ai_fl = inflows.get(i).fi102_ai_fl;
-//			monInflows.get(i).rain_fall = inflows.get(i).rain_fall;
-//		}
-		return monInflows;
+		return monitoringMapper.monitoringInflow(hashMap);
 	}
 
 	public List<MonSettlingTankVo> monitoringSettlingTank(String date, String flag) throws ParseException {
@@ -67,7 +51,7 @@ public class MonitoringService {
 		return monitoringMapper.monitoringPacInpt(hashMap);
 	}
 
-	private HashMap mapMaker(String time, String flag) throws ParseException {
+	private HashMap<String, Object> mapMaker(String time, String flag) throws ParseException {
 		Date date = ISO8601Utils.parse(time, new ParsePosition(0));
 		HashMap<String, Object> hashMap = new HashMap<>();
 		hashMap.put("time", date);
