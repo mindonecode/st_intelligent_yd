@@ -27,7 +27,7 @@ import java.util.List;
 public class OptiService {
 	OptiMapper optiMapper;
 	PreInflowMapper preInflowMapper;
-	PoiExcelParser poiExcelParser;
+	PoiExcelParser<HmiMchnVo> poiExcelParser;
 
 	public List<OptiPumpVo> getOptiPump() {
 		return optiMapper.getOptiPump();
@@ -110,11 +110,9 @@ public class OptiService {
 		map.put("fi1001_ai_fl", 13);
 		map.put("fi402_ai_fl", 14);
 
-		return poiExcelParser.insertData(workbook, map, 2, new OptiServiceInterface() {
-			public <T> int callBackInsert(List<HmiMchnVo> insertObjs) {
-				log.debug("insertObjs : "+insertObjs.size());
-				return optiMapper.insertHmi(insertObjs);
-			}
+		return poiExcelParser.insertData(HmiMchnVo.class, workbook, map, 2, insertObjs -> {
+			log.debug("insertObjs : "+insertObjs.size());
+			return optiMapper.insertHmi(insertObjs);
 		});
 	}
 
@@ -142,10 +140,9 @@ public class OptiService {
 		map.put("fte101_ai_fl", 35);
 		map.put("fi1001_ai_fl", 42);                                                                                
 		map.put("fi402_ai_fl", 43);
-		return poiExcelParser.insertData(workbook, map, 2, new OptiServiceInterface() {
-			public <T> int callBackInsert(List<HmiMchnVo> insertObjs) {
-				return optiMapper.insertOptiHmi(insertObjs);
-			}
+		return poiExcelParser.insertData(HmiMchnVo.class, workbook, map, 2, insertObjs -> {
+			log.debug("insertObjs : "+insertObjs.size());
+			return optiMapper.insertOptiHmi(insertObjs);
 		});
 	}
 }

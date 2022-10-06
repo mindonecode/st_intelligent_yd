@@ -1,7 +1,6 @@
 package kr.co.mindone.intelligent.common.util;
 
 import kr.co.mindone.intelligent.optimization.service.OptiServiceInterface;
-import kr.co.mindone.intelligent.optimization.vo.HmiMchnVo;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.*;
@@ -16,7 +15,7 @@ import java.util.*;
 
 @Component
 @Slf4j
-public class PoiExcelParser {
+public class PoiExcelParser<T> {
 	public Workbook getWorkBook(MultipartFile xlsxFile) throws IOException {
 		Workbook workbook;
 		if (Objects.requireNonNull(xlsxFile.getOriginalFilename()).endsWith(".xls")) {
@@ -39,13 +38,12 @@ public class PoiExcelParser {
 	 * @param startNum 시작 row 번호
 	 * @param endNum 끝 row 번호 (1000개 이상의 row를 가져갈 수 없음.
 	 * @return <Pre>List&lt;oClass&gt; 데이터 1000개만 반환.</Pre>
-	 * @param <T> oClass로 입혀진 매게변수 클래스
 	 * @throws NoSuchMethodException 리플랙션에 따른 함수 exception
 	 * @throws InvocationTargetException 리플랙션에 따른 invoke exception
 	 * @throws InstantiationException 리플랙션에 따른 instance exception
 	 * @throws IllegalAccessException 리플랙션에 따른 문법 exception
 	 */
-	public static <T> List<T> getRowValues(Class<T> oClass, Sheet sheet, HashMap<String, Integer> cellInfo, int startNum, int endNum) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+	public List<T> getRowValues(Class<T> oClass, Sheet sheet, HashMap<String, Integer> cellInfo, int startNum, int endNum) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
 		if(sheet.getLastRowNum() < endNum){
 			return null;
 		}
@@ -90,7 +88,7 @@ public class PoiExcelParser {
 		return list;
 	}
 
-	public int insertData(Workbook workbook, HashMap<String, Integer> map, int startNum, OptiServiceInterface optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+	public int insertData(Class<T> oClass , Workbook workbook, HashMap<String, Integer> map, int startNum, OptiServiceInterface<T> optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
 		int insertCnt = 0;
 		for (Sheet sheet : workbook) {
 			log.debug("sheet name : " + sheet.getSheetName());
@@ -98,7 +96,7 @@ public class PoiExcelParser {
 			for (int i = startNum; i < lastNum; i += 1000) {
 				int endNum = i + 1000;
 				if (lastNum < endNum) endNum = lastNum;
-				List<HmiMchnVo> hmiMchnVos = PoiExcelParser.getRowValues(HmiMchnVo.class, sheet, map, i, endNum);
+				List<T> hmiMchnVos = getRowValues(oClass , sheet, map, i, endNum);
 				insertCnt += optiServiceInterface.callBackInsert(hmiMchnVos);
 				log.debug("insertCnt : " + insertCnt);
 			}
