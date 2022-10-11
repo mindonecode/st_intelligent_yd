@@ -2,10 +2,8 @@ package kr.co.mindone.intelligent.monitoring.service;
 
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper;
-import kr.co.mindone.intelligent.monitoring.vo.MonInflowVo;
-import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
-import kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo;
-import kr.co.mindone.intelligent.monitoring.vo.MonSettlingTankVo;
+import kr.co.mindone.intelligent.monitoring.vo.*;
+import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -40,10 +38,23 @@ public class MonitoringService {
 		HashMap<String, Object> hashMap = mapMaker(date, flag);
 		return monitoringMapper.monitoringInflow(hashMap);
 	}
+	public MonMainVo mainWhKx(String date, String flag) throws ParseException {
+		HashMap<String, Object> hashMap = mapMaker(date, flag);
+		return monitoringMapper.mainWhKx(hashMap);
+	}
 
 	public List<MonSettlingTankVo> monitoringSettlingTank(String date, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(date, flag);
 		return monitoringMapper.monitoringSettlingTank(hashMap);
+	}
+	public List<AnlyPsbrStatVo> getNh4Percent(){
+		HashMap<String, Object> hashMap = new HashMap<>();
+		Calendar calendar = GregorianCalendar.getInstance();
+		calendar.set(GregorianCalendar.HOUR, calendar.get(Calendar.HOUR_OF_DAY) - 11);
+		Date date = calendar.getTime();
+		hashMap.put("time", date);
+		hashMap.put("flag", "avg");
+		return monitoringMapper.getNh4Percent(hashMap);
 	}
 
 	public List<MonPacInptVo> monitoringPacInpt(String date, String flag) throws ParseException {
@@ -59,20 +70,15 @@ public class MonitoringService {
 		return hashMap;
 	}
 
-    public List<Map> getEnergyUsageHour(String startDate, String endDate) {
-		List<Map> list = monitoringMapper.getEnergyUsageHour(startDate, endDate);
-
-
-		return list;
+    public List<HashMap<String, Object>> getEnergyUsageHour(String startDate, String endDate) {
+		return monitoringMapper.getEnergyUsageHour(startDate, endDate);
     }
 
-	public List<Map> getEnergyUsageWeek(String startDate, String endDate) {
-		List<Map> list = monitoringMapper.getEnergyUsageWeek(startDate, endDate);
-		return list;
+	public List<HashMap<String, Object>> getEnergyUsageWeek(String startDate, String endDate) {
+		return monitoringMapper.getEnergyUsageWeek(startDate, endDate);
 	}
 
-	public List<Map> getEnergyUsageSeason(String startDate, String endDate) {
-		List<Map> list = monitoringMapper.getEnergyUsageSeason(startDate, endDate);
-		return list;
+	public List<HashMap<String, Object>> getEnergyUsageSeason(String startDate, String endDate) {
+		return monitoringMapper.getEnergyUsageSeason(startDate, endDate);
 	}
 }

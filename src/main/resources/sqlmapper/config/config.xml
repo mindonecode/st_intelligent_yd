@@ -23,7 +23,9 @@
         <typeAlias alias="AuthInfo" type="kr.co.mindone.intelligent.user.vo.AuthInfo" />
         <typeAlias alias="AuthMenu" type="kr.co.mindone.intelligent.user.vo.AuthMenuInfo" />
         <typeAlias alias="LoginHist" type="kr.co.mindone.intelligent.user.vo.LoginHist" />
+
         <typeAlias alias="ErrorHist" type="kr.co.mindone.intelligent.exception.vo.ErrorHIst" />
+
         <typeAlias alias="PreBlowVol" type="kr.co.mindone.intelligent.prediction.vo.PreBlowVol" />
         <typeAlias alias="PreInflowVO" type="kr.co.mindone.intelligent.prediction.vo.PreInflowVO" />
         <typeAlias alias="PrePacInputVO" type="kr.co.mindone.intelligent.prediction.vo.PrePacInputVO" />
@@ -31,6 +33,7 @@
         <typeAlias alias="PreFlowAdjVO" type="kr.co.mindone.intelligent.prediction.vo.PreFlowAdjVO" />
         <typeAlias alias="PreSettling" type="kr.co.mindone.intelligent.prediction.vo.PreSettling" />
         <typeAlias alias="PreRgstDataVO" type="kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO" />
+
         <typeAlias alias="MonInflowVo" type="kr.co.mindone.intelligent.monitoring.vo.MonInflowVo" />
         <typeAlias alias="MonReactionTankVo" type="kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo" />
         <typeAlias alias="MonSettlingTankVo" type="kr.co.mindone.intelligent.monitoring.vo.MonSettlingTankVo" />
@@ -39,9 +42,12 @@
         <typeAlias alias="GisManholeVo" type="kr.co.mindone.intelligent.monitoring.vo.GisManholeVo" />
         <typeAlias alias="GisPipeVo" type="kr.co.mindone.intelligent.monitoring.vo.GisPipeVo" />
         <typeAlias alias="GisCustomerVo" type="kr.co.mindone.intelligent.monitoring.vo.GisCustomerVo" />
+        <typeAlias alias="MonMainVo" type="kr.co.mindone.intelligent.monitoring.vo.MonMainVo" />
+
         <typeAlias alias="CodeInfo" type="kr.co.mindone.intelligent.manage.vo.CodeInfo" />
         <typeAlias alias="MenuVo" type="kr.co.mindone.intelligent.manage.vo.MenuVo" />
-<!--        <typeAlias alias="moMap" type="kr.co.mo.wam.common.util.MoMap" />-->
+
+        <!--        <typeAlias alias="moMap" type="kr.co.mo.wam.common.util.MoMap" />-->
         <!--        <typeAlias alias="usrVo" type="kr.co.mo.wam.system.vo.UsrVO" />-->
         <!--        <typeAlias alias="cmLayerVO" type="kr.co.mo.wam.gis.vo.CmLayerVO" />-->
         <!--        <typeAlias alias="fileManageVo" type="kr.co.mo.wam.common.vo.FileManageVO" />-->

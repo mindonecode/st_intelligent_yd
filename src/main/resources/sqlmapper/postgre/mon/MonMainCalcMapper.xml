@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper">
+    <select id="mainWhKx" parameterType="hashMap" resultType="MonMainVo">
+        select A.*, B.*
+        from (
+        select
+            sum(m117a_ai_wh+m117b_ai_wh+m117c_ai_wh+m118_ai_wh) pump_ai_wh,
+            sum(m820a_ai_wh+m820b_ai_wh+m805a_ai_wh+m805b_ai_wh) ss_ai_wh,
+            sum(m405a_ai_wh+m405b_ai_wh+m505a_ai_wh+m505c_ai_wh) denipho_ai_wh,
+            sum(m1002a_ai_wh+m1002b_ai_wh) psbr_ai_wh,
+            flag
+        from prcs_anly_pwr
+        where update_time&gt;=#{time}
+        and flag=#{flag}
+        group by flag
+        ) as A
+        join (
+        select
+            sum(m1201a_ai_kx+m1201b_ai_kx+m1207a_ai_kx+m1207b_ai_kx) manu_ai_kx,
+            sum(m805a_ai_kx+m805b_ai_kx+m820a_ai_kx+m820b_ai_kx) ss_ai_kx,
+            sum(m405a_ai_kx+m405b_ai_kx+m505a_ai_kx+m505b_ai_kx) denipho_ai_kx,
+            sum(m1002a_ai_kx+m1002b_ai_kx+m1007a_ai_kx+m1007b_ai_kx) psbr_ai_kx,
+            flag
+        from prcs_anly_vbrt
+        where update_time&gt;=#{time}
+        and flag=#{flag}
+        group by flag) as B
+        on A.flag=B.flag
+    </select>
+    <select id="getNh4Percent" parameterType="hashMap" resultType="AnlyPsbrStatVo">
+        SELECT max(nh1002_ai_nh4), min(nh1002_ai_nh4), flag FROM st_intelligent_schema.prcs_anly_new_fclt
+        where flag=#{flag}
+        and update_time&gt;=#{time}
+        group by flag
+        order by update_time asc
+    </select>
+</mapper>

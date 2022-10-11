@@ -9,6 +9,7 @@ import kr.co.mindone.intelligent.monitoring.service.GisService;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import kr.co.mindone.intelligent.monitoring.vo.*;
+import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.text.ParseException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -54,6 +56,14 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<MonReactionTankVo>> monReactionTank(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringReactionTank(select_date, flag));
 	}
+	@ApiOperation(
+			value = "nh4 지정날짜 이후 값 가져오기",
+			notes = "nh4 정보만 전달."
+	)
+	@GetMapping("/getNh4Percent/")
+	public ResponseObject<List<AnlyPsbrStatVo>> getNh4Percent() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getNh4Percent());
+	}
 
 	@ApiOperation(
 			value = "monitoring inflow 지정날짜 36개 데이터 출력",
@@ -62,6 +72,14 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/lastInflow/{flag}")
 	public ResponseObject<MonInflowVo> lastInflow(@PathVariable String flag) {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringLastInflow(flag));
+	}
+	@ApiOperation(
+			value = "메인화면 전력량 합계 및 진동센서 합계",
+			notes = "메인화면에 나올 전력량 합계 및 진동센서 합계 정보"
+	)
+	@GetMapping("/getMainWhKx/{select_date}/{flag}")
+	public ResponseObject<MonMainVo> mainWhKx(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.mainWhKx(select_date, flag));
 	}
 
 	@ApiOperation(
@@ -134,8 +152,8 @@ public class MonitoringController extends BaseContoller {
 			notes = "유효전력, 유효전력량, 부하율 분기 전체 출력"
 	)
 	@GetMapping("/getEnergeUsageHour/{startDate}/{endDate}")
-	public ResponseObject getEnergyUsageHour(@PathVariable String startDate, @PathVariable String endDate){
-		List<Map> list = monitoringService.getEnergyUsageHour(startDate, endDate);
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageHour(@PathVariable String startDate, @PathVariable String endDate){
+		List<HashMap<String, Object>> list = monitoringService.getEnergyUsageHour(startDate, endDate);
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
 
@@ -144,8 +162,8 @@ public class MonitoringController extends BaseContoller {
 			notes = "유효전력, 유효전력량, 부하율 분기 전체 출력"
 	)
 	@GetMapping("/getEnergyUsageWeek/{startDate}/{endDate}")
-	public ResponseObject getEnergyUsageWeek(@PathVariable String startDate, @PathVariable String endDate){
-		List<Map> list = monitoringService.getEnergyUsageWeek(startDate, endDate);
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageWeek(@PathVariable String startDate, @PathVariable String endDate){
+		List<HashMap<String, Object>> list = monitoringService.getEnergyUsageWeek(startDate, endDate);
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
 
@@ -154,8 +172,8 @@ public class MonitoringController extends BaseContoller {
 			notes = "유효전력, 유효전력량, 부하율 분기 전체 출력"
 	)
 	@GetMapping("/getEnergyUsageSeason/{startDate}/{endDate}")
-	public ResponseObject getEnergyUsageSeason(@PathVariable String startDate, @PathVariable String endDate){
-		List<Map> list = monitoringService.getEnergyUsageSeason(startDate, endDate);
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageSeason(@PathVariable String startDate, @PathVariable String endDate){
+		List<HashMap<String, Object>> list = monitoringService.getEnergyUsageSeason(startDate, endDate);
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
 }

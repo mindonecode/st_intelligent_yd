@@ -25,6 +25,8 @@ public class MonPacInptVo {
 	public String pfi1003_ai_fl;
 	@ApiModelProperty(value = "원수조 수심")
 	public float plt101_ai_lev;
+	@ApiModelProperty(value = "SS 농도")
+	public float ss201_ai_ss;
 	@ApiModelProperty(value = "SBR처리수 유입유량")
 	public float fi1002_ai_fl;
 }
