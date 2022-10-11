@@ -107,9 +107,15 @@ public class UserController extends BaseContoller {
     }
 
     @DeleteMapping("delete")
-    public @ResponseBody ResponseObject<String> delete(@RequestBody UserInfo userInfo) throws NullPointerException, UserPrincipalNotFoundException {
-        int insertCnt = loginService.deleteUserInfo(userInfo);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "delete complete");
+    public @ResponseBody ResponseObject<String> delete(@RequestHeader HttpHeaders req, @RequestBody UserInfo userInfo) throws NullPointerException, UserPrincipalNotFoundException {
+        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+        if(headers!=null&&headers.size()>0){
+            String token = headers.get(0);
+            loginService.deleteUserInfo(userInfo,token);
+            return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
+        }else{
+            throw new JwtException(ResponseMessage.UNAUTHORIZED);
+        }
     }
 
     @GetMapping("refreshToken")
