@@ -5,6 +5,8 @@ import io.swagger.annotations.ApiModelProperty;
 
 @ApiModel(value = "공정제어 계측통계 보고서", description = "통계보고서 그리드 VO")
 public class RprtVo {
+    @ApiModelProperty(value = "시간정보")
+    public int date;
     @ApiModelProperty(value = "그룹번호")
     public int grp;
     @ApiModelProperty(value = "세부번호")

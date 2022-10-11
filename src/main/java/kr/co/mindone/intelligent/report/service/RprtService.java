@@ -18,4 +18,9 @@ public class RprtService {
         List<RprtVo> list = rprtMapper.getReportData(startDate,endDate);
         return list;
     }
+
+    public List<RprtVo> getReportChartData(String startDate, String endDate, String type) {
+        List<RprtVo> list = rprtMapper.getReportChartData(startDate,endDate,type);
+        return list;
+    }
 }

@@ -33,4 +33,13 @@ public class RprtController extends BaseContoller {
         List<RprtVo> list = rprtService.getReportData(startDate,endDate);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
+    @ApiOperation(
+   			value = "계측통계 보고서 차트 출력 데이터",
+   			notes = "타입에 따른 시간, 요일, 월별 데이터 출력"
+   	)
+    @GetMapping("/getReportChartData/{startDate}/{endDate}/{type}")
+    public ResponseObject getReportChartData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String type){
+        List<RprtVo> list = rprtService.getReportChartData(startDate,endDate,type);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
 }
