@@ -72,7 +72,8 @@ public class UserController extends BaseContoller {
     @GetMapping("users")
     public ResponseObject<List<UserInfo>> getUsers() {
         log.debug("users");
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, loginService.getUsers());
+            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, loginService.getUsers());
+
     }
 
     @ApiOperation(
@@ -80,10 +81,11 @@ public class UserController extends BaseContoller {
             notes = "관리자가 유저 정보를 직접 입력해서 넣을때 사용하는 API로 유저에 대한 기본 정보는 꼭 입력해야 한다."
     )
     @PostMapping("register")
-    public ResponseObject<String> register(@RequestBody UserInfo userInfo) throws SQLException, NullPointerException, PasswordIncorrectException, AlreadyUserException {
-        int insertCnt = loginService.saveUserInfo(userInfo);
-        log.debug("register : "+insertCnt);
-        if(insertCnt>0){
+    public ResponseObject<String> register(@RequestHeader HttpHeaders req, @RequestBody UserInfo userInfo) throws SQLException, NullPointerException, PasswordIncorrectException, AlreadyUserException {
+        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+        String token = headers.get(0);
+        if(headers!=null && headers.size()>0){
+            loginService.saveUserInfo(userInfo,token);
             userInfo.user_pwd = null;
             userInfo.salt_key = null;
             String userJson = new Gson().toJson(userInfo);
@@ -99,11 +101,16 @@ public class UserController extends BaseContoller {
             notes = "유저에 대한 정보가 수정 될때 사용하는 API"
     )
     @PutMapping("user")
-    public @ResponseBody ResponseObject<String> update(@RequestBody UserInfo userInfo) throws NullPointerException, UserPrincipalNotFoundException {
-        log.debug("userInfoStr : "+new Gson().toJson(userInfo));
-        int insertCnt = loginService.updateUserInfo(userInfo);
-        log.debug("register : "+insertCnt);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "update complete");
+    public @ResponseBody ResponseObject<String> update(@RequestHeader HttpHeaders req, @RequestBody UserInfo userInfo) throws NullPointerException, UserPrincipalNotFoundException {
+        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+        if(headers!=null&&headers.size()>0){
+            String token = headers.get(0);
+            loginService.updateUserInfo(userInfo,token);
+            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "update complete");
+        }
+        else{
+            throw new JwtException(ResponseMessage.UNAUTHORIZED);
+        }
     }
 
     @DeleteMapping("delete")

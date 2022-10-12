@@ -170,19 +170,6 @@ public class ManageController extends BaseContoller {
     }
     //메뉴관리 끝
 
-    //로그인 아이디 구하기
-   JWTSecret jwtSecret;
-    @GetMapping("/username/{user_id}")
-    public ResponseObject<List<UserInfo>> getUserInfo(@RequestHeader HttpHeaders req){
-        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
-        if(headers!=null&&headers.size()>0){
-            String token = headers.get(0);
-            UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
-            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, userService.getUserInfo(token,userInfo.user_id));
-        }else{
-            throw new JwtException(ResponseMessage.UNAUTHORIZED);
-        }
-    }
 
     @ApiOperation(
             value = "설비조치사항 목록 출력",
