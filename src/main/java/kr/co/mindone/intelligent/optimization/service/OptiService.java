@@ -75,9 +75,11 @@ public class OptiService {
 		params.put("endDate", end);
 		return optiMapper.getOptiCntrCndts(params);
 	}
+
 	public List<HmiMchnVo> getOptiSample(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getHmiSample(mapMaker(startDate, endDate, flag));
 	}
+
 	public List<MonPacInptVo> getPacInpt(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getPacInpt(mapMaker(startDate, endDate, flag));
 	}
@@ -96,7 +98,6 @@ public class OptiService {
 	}
 
 	public int setMchnHmiExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-		Workbook workbook = poiExcelParser.getWorkBook(xlsxFile);
 		HashMap<String, Integer> map = new HashMap<>();
 		map.put("update_time", 0);
 		map.put("lt101_ai_lev", 1);
@@ -110,8 +111,8 @@ public class OptiService {
 		map.put("fi1001_ai_fl", 13);
 		map.put("fi402_ai_fl", 14);
 
-		return poiExcelParser.insertData(HmiMchnVo.class, workbook, map, 2, insertObjs -> {
-			log.debug("insertObjs : "+insertObjs.size());
+		return poiExcelParser.insertData(HmiMchnVo.class, poiExcelParser.getWorkBook(xlsxFile), map, 2, (insertObjs, sheetName) -> {
+			log.debug("insertObjs : " + insertObjs.size());
 			return optiMapper.insertHmi(insertObjs);
 		});
 	}
@@ -138,10 +139,10 @@ public class OptiService {
 		map.put("ftn102_ai_fl", 27);
 		map.put("fi201_ai_fl", 34);
 		map.put("fte101_ai_fl", 35);
-		map.put("fi1001_ai_fl", 42);                                                                                
+		map.put("fi1001_ai_fl", 42);
 		map.put("fi402_ai_fl", 43);
-		return poiExcelParser.insertData(HmiMchnVo.class, workbook, map, 2, insertObjs -> {
-			log.debug("insertObjs : "+insertObjs.size());
+		return poiExcelParser.insertData(HmiMchnVo.class, workbook, map, 2, (insertObjs, sheetName) -> {
+			log.debug("insertObjs : " + insertObjs.size());
 			return optiMapper.insertOptiHmi(insertObjs);
 		});
 	}
