@@ -70,10 +70,15 @@ public class UserController extends BaseContoller {
             notes = "auth 코드를 알려주어 회원가입 및 회원정보 수정에서 사용할 수 있도록 정보 전달."
     )
     @GetMapping("users")
-    public ResponseObject<List<UserInfo>> getUsers() {
+    public ResponseObject<List<UserInfo>> getUsers(@RequestHeader HttpHeaders req) {
+        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
         log.debug("users");
-            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, loginService.getUsers());
-
+        if(headers!=null && headers.size()>0){
+            String token = headers.get(0);
+            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, loginService.getUsers(token));
+        }else{
+            throw new JwtException(ResponseMessage.UNAUTHORIZED);
+        }
     }
 
     @ApiOperation(
@@ -83,8 +88,8 @@ public class UserController extends BaseContoller {
     @PostMapping("register")
     public ResponseObject<String> register(@RequestHeader HttpHeaders req, @RequestBody UserInfo userInfo) throws SQLException, NullPointerException, PasswordIncorrectException, AlreadyUserException {
         List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
-        String token = headers.get(0);
         if(headers!=null && headers.size()>0){
+            String token = headers.get(0);
             loginService.saveUserInfo(userInfo,token);
             userInfo.user_pwd = null;
             userInfo.salt_key = null;

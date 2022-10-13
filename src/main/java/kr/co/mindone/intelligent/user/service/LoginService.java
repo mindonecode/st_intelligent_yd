@@ -31,8 +31,15 @@ public class LoginService {
     JWTSecret jwtSecret;
     private static final String MENU_CODE = "FN-CU-003";
 
-    public List<UserInfo> getUsers(){
-        return loginMapper.getUsers();
+    public List<UserInfo> getUsers(String token){
+        UserInfo loginUser = jwtSecret.getUserInfoFromToken(token);
+        AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(loginUser.auth_cd, MENU_CODE);
+        if(loginUser !=null && authMenuInfo.select_yn.equals("y")){
+            return loginMapper.getUsers();
+        }else {
+            //throw new UserPrincipalNotFoundException(userInfo.user_id);
+            throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
+        }
     }
 
     public List<AuthInfo> getAuth(){
