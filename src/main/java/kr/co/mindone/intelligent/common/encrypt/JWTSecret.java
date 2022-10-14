@@ -6,6 +6,7 @@ import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.Charset;
 import java.security.Key;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -95,20 +96,20 @@ public class JWTSecret {
     public String refreshToken(String token){
         parseJwtToken(token);
         String[] tokens = token.split("\\.");
-        UserInfo userInfo = new Gson().fromJson(new String(Base64.getUrlDecoder().decode(tokens[1])), UserInfo.class);
+        UserInfo userInfo = new Gson().fromJson(new String(Base64.getUrlDecoder().decode(tokens[1]), Charset.defaultCharset()), UserInfo.class);
         return makeJwtToken(userInfo);
     }
 
     /**
      * 토큰에 해당하는 유저 정보 가지고 오는 함수
-     * @param token
+     * @param token 토큰 정보
      * @return
      * 유저의 auth_cd, user_id 를 반환.
      */
     public UserInfo getUserInfoFromToken(String token){
         String[] tokens = token.split("\\.");
         if(tokens.length==3) {
-            return new Gson().fromJson(new String(Base64.getUrlDecoder().decode(tokens[1])), UserInfo.class);
+            return new Gson().fromJson(new String(Base64.getUrlDecoder().decode(tokens[1]), Charset.defaultCharset()), UserInfo.class);
         }else{
             return null;
         }

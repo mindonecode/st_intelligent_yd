@@ -1,4 +1,5 @@
 plugins {
+	id "com.github.spotbugs" version '4.7.2'
 	id 'org.springframework.boot' version '2.7.2'
 	id 'io.spring.dependency-management' version '1.0.11.RELEASE'
 	id 'java'
@@ -18,21 +19,25 @@ repositories {
 	mavenLocal()
 	maven {
 		url = uri('https://repo.osgeo.org/repository/release/')
-	}
-
-	maven {
 		url = uri('https://repo.maven.apache.org/maven2/')
+		url = uri("https://plugins.gradle.org/m2/")
 	}
 }
-
+spotbugs{
+	toolVersion = '4.7.2'
+	reportsDir = file("$buildDir/reports/spotbugs")
+	ignoreFailures = true
+	effort = 'max'
+	showProgress = true
+	showStackTraces = true
+}
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-websocket'
-	implementation 'org.jetbrains:annotations:20.1.0'
-	implementation 'org.jetbrains:annotations:20.1.0'
+	implementation 'org.jetbrains:annotations:23.0.0'
 	providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
 //	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	implementation 'org.springframework.boot:spring-boot-starter-aop'
-	implementation 'org.springframework:spring-websocket:5.3.22'
+	implementation 'org.springframework:spring-websocket:5.3.23'
 	implementation 'org.projectlombok:lombok:1.18.24'
 	implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
 //	implementation 'io.jsonwebtoken:jjwt-impl:0.11.5'
@@ -41,7 +46,7 @@ dependencies {
 	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
 //	providedRuntime 'io.jsonwebtoken:jjwt-impl:0.11.5'
 	annotationProcessor 'org.projectlombok:lombok:1.18.24'
-	implementation 'org.postgresql:postgresql:42.3.6'
+	implementation 'org.postgresql:postgresql:42.5.0'
 	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:2.2.2'
 	implementation 'org.bgee.log4jdbc-log4j2:log4jdbc-log4j2-jdbc4:1.16'
 	implementation 'ch.qos.logback:logback-core:1.2.11'
@@ -49,10 +54,10 @@ dependencies {
 	implementation "io.springfox:springfox-boot-starter:3.0.0"
 	implementation 'io.springfox:springfox-swagger-ui:3.0.0'
 	implementation 'io.springfox:springfox-swagger2:3.0.0'
-	implementation 'org.apache.poi:poi:4.1.2' 	    // xls  엑셀 파일 읽기 쓰기
-	implementation 'org.apache.poi:poi-ooxml:4.1.2' // xlsx 엑셀 파일 읽기 쓰기
+	implementation 'org.apache.poi:poi:5.2.2'        // xls  엑셀 파일 읽기 쓰기
+	implementation 'org.apache.poi:poi-ooxml:5.2.2' // xlsx 엑셀 파일 읽기 쓰기
+	spotbugs 'com.github.spotbugs:spotbugs:4.7.2'
 }
-
 //tasks.named('test') {
 //	useJUnitPlatform()
 //}

@@ -34,7 +34,8 @@ public class GisService {
     }
 
     public String inputGisInfo(MultipartFile xlsxFile) throws IOException {
-        List<HashMap<String,Object>> DBInputList = xlsxFileToObject(xlsxFile);
+        List<HashMap<String, Object>> list = xlsxFileToObject(xlsxFile);
+        System.out.println(list.size());
 //        gisMapper.inputGisInfo(DBInputList);
         return "";
     }
@@ -46,9 +47,9 @@ public class GisService {
         Workbook workbook = null;
         HashMap<String,Object> cellDatasMap;
 
-        if (xlsxFile.getOriginalFilename().endsWith(".xls")) {
+        if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith(".xls")) {
             workbook = new HSSFWorkbook(xlsxFile.getInputStream());
-        } else if (xlsxFile.getOriginalFilename().endsWith("xlsx")) {
+        } else if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith("xlsx")) {
             workbook = new XSSFWorkbook(xlsxFile.getInputStream());
         } else {
             System.out.println("workbook = " + workbook);
@@ -69,9 +70,8 @@ public class GisService {
                     Iterator<Cell> cellIterator = row.cellIterator();
                     while (cellIterator.hasNext()) {
                         Cell cell = cellIterator.next();
-                        switch (cell.getCellType()) {
-                            case STRING: titleArrList.add(cell.getStringCellValue());  break;
-                            default:                                                   break;
+                        if (cell.getCellType() == CellType.STRING) {
+                            titleArrList.add(cell.getStringCellValue());
                         }
                     }
                 }

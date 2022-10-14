@@ -18,9 +18,9 @@ import java.util.*;
 public class PoiExcelParser<T> {
 	public Workbook getWorkBook(MultipartFile xlsxFile) throws IOException {
 		Workbook workbook;
-		if (Objects.requireNonNull(xlsxFile.getOriginalFilename()).endsWith(".xls")) {
+		if (xlsxFile!=null&&xlsxFile.getOriginalFilename()!=null&&xlsxFile.getOriginalFilename().endsWith(".xls")) {
 			workbook =  new HSSFWorkbook(xlsxFile.getInputStream());
-		} else if (xlsxFile.getOriginalFilename().endsWith("xlsx")) {
+		} else if (xlsxFile != null && xlsxFile.getOriginalFilename()!=null&& xlsxFile.getOriginalFilename().endsWith("xlsx")) {
 			workbook =  new XSSFWorkbook(xlsxFile.getInputStream());
 		} else {
 			return null;

@@ -6,7 +6,7 @@
         t1 as (
             select row_number() over (), *
             from (
-                select *
+                select *, (fi102_ai_fl - fi301_ai_fl) as psbr_ai_fl
                 from prcs_anly_infl
                 where update_time &lt;= #{time}
                 and flag=#{flag}
@@ -123,7 +123,7 @@
         t2 as (
             select row_number() over (), *
             from (
-                select ss201_ai_ss
+                select ss201_ai_ss, toc301_ai_toc, nh1002_ai_nh4, no1002_ai_no3
                 from prcs_anly_new_fclt
                 where update_time &lt;= #{time}
                 and flag=#{flag}
@@ -136,6 +136,15 @@
         inner join t2
         on t1.row_number = t2.row_number
         order by t1.row_number desc;
+    </select>
+    <select id="psbrStat" parameterType="hashMap" resultType="AnlyPsbrStatVo">
+        select A.*
+        from (SELECT *
+        FROM st_intelligent_schema.prcs_anly_psbr_stat
+        where
+        flag=#{flag}
+        order by update_time desc limit 36) A
+        order by update_time asc;
     </select>
 
 

@@ -25,14 +25,107 @@
         from prcs_anly_vbrt
         where update_time&gt;=#{time}
         and flag=#{flag}
-        group by flag) as B
+        group by flag
+        ) as B
         on A.flag=B.flag
     </select>
     <select id="getNh4Percent" parameterType="hashMap" resultType="AnlyPsbrStatVo">
-        SELECT max(nh1002_ai_nh4), min(nh1002_ai_nh4), flag FROM st_intelligent_schema.prcs_anly_new_fclt
+        SELECT max(nh1002_ai_nh4) nh1002_ai_nh4, min(nh1002_ai_nh4) nh1002_ai_nh4, flag FROM st_intelligent_schema.prcs_anly_new_fclt
         where flag=#{flag}
         and update_time&gt;=#{time}
         group by flag
         order by update_time asc
+    </select>
+    <select id="getTimeRating" resultType="hashMap">
+        select
+        (select fi102_ai_fl from prcs_anly_infl
+        where flag='cur'
+        order by update_time desc limit 1) fi102_ai_fl,
+        (select fi102_ai_fl from prcs_anly_infl
+        where update_time &gt;= now() - interval '1 hour'
+        and flag='cur' limit 1) as fi102_ai_fl_hour,
+        (select fi102_ai_fl from prcs_anly_infl
+        where update_time &gt;= now() - interval '1 day'
+        and flag='cur' limit 1) as fi102_ai_fl_day,
+        (select fi102_ai_fl from prcs_anly_infl
+        where update_time &gt;= now() - interval '1 month'
+        and flag='cur' limit 1) as fi102_ai_fl_month,
+        (select ss201_ai_ss from st_intelligent_schema.prcs_anly_new_fclt
+        where flag='cur' order by update_time desc limit 1) ss201_ai_ss,
+        (select ss201_ai_ss from st_intelligent_schema.prcs_anly_new_fclt
+        where update_time &gt;= now() - interval '1 hour'
+        and flag='cur' limit 1) as ss201_ai_ss_hour,
+        (select ss201_ai_ss from st_intelligent_schema.prcs_anly_new_fclt
+        where update_time &gt;= now() - interval '1 day'
+        and flag='cur' limit 1) as ss201_ai_ss_day,
+        (select ss201_ai_ss from st_intelligent_schema.prcs_anly_new_fclt
+        where update_time &gt;= now() - interval '1 month'
+        and flag='cur' limit 1) as ss201_ai_ss_month
+    </select>
+    <select id="getGraph2Data" resultType="HashMap">
+        select
+        (SELECT fi301_ai_fl
+        FROM prcs_anly_infl
+        where flag='cur'
+        order by update_time desc limit 1) fi301_ai_fl,
+        (SELECT sum(fi301_ai_fl)/60
+        FROM prcs_anly_infl
+        where flag='cur'
+        and update_time&gt;=now() - interval '1 day'
+        group by flag) fi301_ai_fl_sum,
+        (SELECT fi102_ai_fl-fi301_ai_fl
+        FROM prcs_anly_infl
+        where flag='cur'
+        order by update_time desc limit 1) infl_tank,
+        (SELECT sum(fi102_ai_fl-fi301_ai_fl)/60
+        FROM prcs_anly_infl
+        where flag='cur'
+        and update_time&gt;=now() - interval '1 day'
+        group by flag) infl_tank_sum,
+        (
+        ((SELECT fi301_ai_fl
+        FROM st_intelligent_schema.prcs_anly_infl
+        where flag='cur'
+        order by update_time desc limit 1) -
+        (select ss201_ai_ss from st_intelligent_schema.prcs_anly_new_fclt
+        where flag='cur' order by update_time desc limit 1)
+        )/1000) as first_sedi,
+
+        (((SELECT sum(fi301_ai_fl)
+        FROM st_intelligent_schema.prcs_anly_infl
+        where flag='cur'
+        and update_time&gt;=now() - interval '1 day'
+        group by flag
+        ) *
+        (select sum(ss201_ai_ss) from st_intelligent_schema.prcs_anly_new_fclt
+        where flag='cur'
+        and update_time&gt;=now() - interval '1 day'
+        group by flag
+        ))/60/1000) first_sedi_day,
+        ai.*
+        from (select lt201_ai_lev, fi201_ai_fl, fte101_ai_fl
+        FROM prcs_anly_infl
+        where flag='cur'
+        order by update_time desc limit 1) ai
+    </select>
+    <select id="nh4no3Info" resultType="HashMap">
+        SELECT min(no1002_ai_no3) no1002_ai_no3_min,
+        max(no1002_ai_no3) no1002_ai_no3_max,
+        min(nh1002_ai_nh4) nh1002_ai_nh4_min,
+        max(nh1002_ai_nh4) nh1002_ai_nh4_max,
+        (select no1002_ai_no3
+        from st_intelligent_schema.prcs_anly_psbr_stat
+        where flag='avg'
+        order by update_time desc limit 1) no_1002_ai_no3,
+        (select nh1002_ai_nh4
+        from st_intelligent_schema.prcs_anly_psbr_stat
+        where flag='avg'
+        order by update_time desc limit 1) nh1002_ai_nh4
+
+        FROM st_intelligent_schema.prcs_anly_psbr_stat
+        where flag='avg'
+        and update_time>=now() - interval '1 day'
+        group by flag
+
     </select>
 </mapper>

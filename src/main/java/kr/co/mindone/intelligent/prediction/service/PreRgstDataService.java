@@ -16,21 +16,19 @@ public class PreRgstDataService {
     PreRgstDataMapper preRgstDataMapper;
 
     public List<PreRgstDataVO> getPreRgstData(String startDate, String endDate, String orderParam) {
-        List<PreRgstDataVO> list = preRgstDataMapper.getPreRgstData(startDate, endDate, orderParam);
-        return list;
+        return preRgstDataMapper.getPreRgstData(startDate, endDate, orderParam);
     }
 
     public List<PreRgstDataVO> getRgstSelectData(String startDate, String endDate, String flag) {
-        List<PreRgstDataVO> list = preRgstDataMapper.getRgstSelectData(startDate, endDate, flag);
-        return list;
+        return preRgstDataMapper.getRgstSelectData(startDate, endDate, flag);
     }
 
-    public List<Map> getRgstNormalizaion(String startDate, String endDate, String flag, String kind) {
+    public List<HashMap<String, Object>> getRgstNormalizaion(String startDate, String endDate, String flag, String kind) {
         List<PreRgstDataVO> rgstNormalizaionList = preRgstDataMapper.getRgstNormalizaion(startDate, endDate, flag);
-        Map<String, Object> normalMap = new HashMap<>();
-        Map<String, Object> clstAnlyMap = new HashMap<>();
-        List<Map> normalList = new LinkedList<>();
-        List<Map> clstAnlyList = new LinkedList<>();
+        HashMap<String, Object> normalMap;
+        HashMap<String, Object> clstAnlyMap;
+        List<HashMap<String, Object>> normalList = new LinkedList<>();
+        List<HashMap<String, Object>> clstAnlyList = new LinkedList<>();
         if (flag.equals("DeNiPho")) {
             for (PreRgstDataVO rgstDataVO : rgstNormalizaionList) {
                 normalMap = preRgstDataMapper.getRgstDeNiPhoMainIngr(rgstDataVO);
@@ -48,8 +46,8 @@ public class PreRgstDataService {
                 clstAnlyList.add(clstAnlyMap);
             }
         }
-        normalList = normalList.stream().sorted((o1, o2) -> o1.get("date").toString().compareTo(o2.get("date").toString())).collect(Collectors.toList());
-        clstAnlyList = clstAnlyList.stream().sorted((o1, o2) -> o1.get("date").toString().compareTo(o2.get("date").toString())).collect(Collectors.toList());
+        normalList = normalList.stream().sorted(Comparator.comparing(o -> o.get("date").toString())).collect(Collectors.toList());
+        clstAnlyList = clstAnlyList.stream().sorted(Comparator.comparing(o -> o.get("date").toString())).collect(Collectors.toList());
         if (kind.equals("normal")) {
             return normalList;
         } else {
@@ -59,7 +57,7 @@ public class PreRgstDataService {
     }
 
     public Map<String, Object> rgstDgnsClstAnly(Map<String, Object> clstMap) {
-        Map<String, Object> map = new HashMap<String, Object>();
+        Map<String, Object> map;
         map = preRgstDataMapper.rgstDgnsClstAnly(clstMap);
 
 
@@ -67,16 +65,15 @@ public class PreRgstDataService {
     }
 
     public List<PreRgstDataVO> getPrdcRgstSelectData(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag) {
-        List<PreRgstDataVO> list = preRgstDataMapper.getPrdcRgstSelectData(startDate, endDate, prdcStartDate, prdcEndDate, flag);
-        return list;
+        return preRgstDataMapper.getPrdcRgstSelectData(startDate, endDate, prdcStartDate, prdcEndDate, flag);
     }
 
-    public List<Map> getPrdcRgstNormalizaion(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag, String kind) {
+    public List<HashMap<String, Object>> getPrdcRgstNormalizaion(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag, String kind) {
         List<PreRgstDataVO> rgstNormalizaionList = preRgstDataMapper.getPrdcRgstNormalizaion(startDate, endDate,prdcStartDate,prdcEndDate, flag);
-        Map<String, Object> normalMap = new HashMap<>();
-        Map<String, Object> clstAnlyMap = new HashMap<>();
-        List<Map> normalList = new LinkedList<>();
-        List<Map> clstAnlyList = new LinkedList<>();
+        HashMap<String, Object> normalMap;
+        HashMap<String, Object> clstAnlyMap;
+        List<HashMap<String, Object>> normalList = new LinkedList<>();
+        List<HashMap<String, Object>> clstAnlyList = new LinkedList<>();
         if (flag.equals("DeNiPho")) {
             for (PreRgstDataVO rgstDataVO : rgstNormalizaionList) {
                 normalMap = preRgstDataMapper.getRgstDeNiPhoMainIngr(rgstDataVO);
@@ -89,13 +86,13 @@ public class PreRgstDataService {
             }
         }
         if (kind.equals("clstAnly")) {
-            for (Map<String, Object> clstMap : normalList) {
+            for (HashMap<String, Object> clstMap : normalList) {
                 clstAnlyMap = preRgstDataMapper.rgstDgnsClstAnly(clstMap);
                 clstAnlyList.add(clstAnlyMap);
             }
         }
-        normalList = normalList.stream().sorted((o1, o2) -> o1.get("date").toString().compareTo(o2.get("date").toString())).collect(Collectors.toList());
-        clstAnlyList = clstAnlyList.stream().sorted((o1, o2) -> o1.get("date").toString().compareTo(o2.get("date").toString())).collect(Collectors.toList());
+        normalList = normalList.stream().sorted(Comparator.comparing(o -> o.get("date").toString())).collect(Collectors.toList());
+        clstAnlyList = clstAnlyList.stream().sorted(Comparator.comparing(o -> o.get("date").toString())).collect(Collectors.toList());
         if (kind.equals("normal")) {
             return normalList;
         } else {

@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.common.encrypt;
 
 import lombok.extern.slf4j.Slf4j;
 
+import java.nio.charset.Charset;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
@@ -24,7 +25,7 @@ public class EncryptUtil {
             messageDigest.reset();
             // 비밀번호 입력
             messageDigest.update(digit);
-            byte[] stringBytes = messageDigest.digest(password.getBytes());
+            byte[] stringBytes = messageDigest.digest(password.getBytes(Charset.defaultCharset()));
 
             StringBuilder sb = new StringBuilder();
             for (byte stringByte : stringBytes) {

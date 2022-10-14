@@ -47,7 +47,7 @@ public class MonitoringService {
 		HashMap<String, Object> hashMap = mapMaker(date, flag);
 		return monitoringMapper.monitoringSettlingTank(hashMap);
 	}
-	public List<AnlyPsbrStatVo> getNh4Percent(){
+	public AnlyPsbrStatVo getNh4Percent(){
 		HashMap<String, Object> hashMap = new HashMap<>();
 		Calendar calendar = GregorianCalendar.getInstance();
 		calendar.set(GregorianCalendar.HOUR, calendar.get(Calendar.HOUR_OF_DAY) - 11);
@@ -55,6 +55,11 @@ public class MonitoringService {
 		hashMap.put("time", date);
 		hashMap.put("flag", "avg");
 		return monitoringMapper.getNh4Percent(hashMap);
+	}
+
+	public List<AnlyPsbrStatVo> psbrStat(String date, String flag) throws ParseException {
+		HashMap<String, Object> hashMap = mapMaker(date, flag);
+		return monitoringMapper.psbrStat(hashMap);
 	}
 
 	public List<MonPacInptVo> monitoringPacInpt(String date, String flag) throws ParseException {
@@ -80,5 +85,15 @@ public class MonitoringService {
 
 	public List<HashMap<String, Object>> getEnergyUsageSeason(String startDate, String endDate) {
 		return monitoringMapper.getEnergyUsageSeason(startDate, endDate);
+	}
+
+	public HashMap<String, Double> getTimeRating() {
+		return monitoringMapper.getTimeRating();
+	}
+	public HashMap<String, Double> getGraph2Data() {
+		return monitoringMapper.getGraph2Data();
+	}
+	public HashMap<String, Double> nh4no3Info() {
+		return monitoringMapper.nh4no3Info();
 	}
 }

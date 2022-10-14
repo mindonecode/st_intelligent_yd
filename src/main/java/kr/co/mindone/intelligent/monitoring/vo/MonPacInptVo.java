@@ -29,4 +29,10 @@ public class MonPacInptVo {
 	public float ss201_ai_ss;
 	@ApiModelProperty(value = "SBR처리수 유입유량")
 	public float fi1002_ai_fl;
+	@ApiModelProperty(value = "Denipho toc 상태")
+	public float toc301_ai_toc;
+	@ApiModelProperty(value = "PSBR NH4 상태")
+	public float nh1002_ai_nh4;
+	@ApiModelProperty(value = "PSBR No3 상태")
+	public float no1002_ai_no3;
 }

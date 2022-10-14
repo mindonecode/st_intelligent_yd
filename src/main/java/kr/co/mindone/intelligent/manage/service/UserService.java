@@ -17,7 +17,7 @@ public class UserService {
     UserMapper userMapper;
 
     public List<UserInfo> getUserInfo(String token,String user_id){
-        UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
-            return userMapper.getUserInfo(user_id);
+        jwtSecret.getUserInfoFromToken(token);
+        return userMapper.getUserInfo(user_id);
     }
 }

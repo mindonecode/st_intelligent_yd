@@ -19,7 +19,6 @@ import java.io.IOException;
 import java.text.ParseException;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @AllArgsConstructor
 @Slf4j
@@ -29,9 +28,7 @@ import java.util.Map;
 public class MonitoringController extends BaseContoller {
 	MonitoringService monitoringService;
 	WeatherService weatherService;
-
 	GisService gisService;
-
 	@ApiOperation(
 			value = "유입하수 모니터링 테이블만의 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
@@ -61,10 +58,25 @@ public class MonitoringController extends BaseContoller {
 			notes = "nh4 정보만 전달."
 	)
 	@GetMapping("/getNh4Percent/")
-	public ResponseObject<List<AnlyPsbrStatVo>> getNh4Percent() {
+	public ResponseObject<AnlyPsbrStatVo> getNh4Percent() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getNh4Percent());
 	}
-
+	@ApiOperation(
+			value = "nh4 지정날짜 이후 값 가져오기",
+			notes = "nh4 정보만 전달."
+	)
+	@GetMapping("/psbrStat/{select_date}/{flag}")
+	public ResponseObject<List<AnlyPsbrStatVo>> psbrStat(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.psbrStat(select_date, flag));
+	}
+	@ApiOperation(
+			value = "nh4 no3 최대 최소값 가져오는 API",
+			notes = "nh4 no3 최대 최소값 가져오는 API"
+	)
+	@GetMapping("/nh4no3Info/")
+	public ResponseObject<HashMap<String, Double>> nh4no3Info(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.nh4no3Info());
+	}
 	@ApiOperation(
 			value = "monitoring inflow 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
@@ -81,7 +93,6 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<MonMainVo> mainWhKx(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.mainWhKx(select_date, flag));
 	}
-
 	@ApiOperation(
 			value = "2차 침전지 감시에 대한 데이터 지정날짜 36개 출력",
 			notes = "문자열 형식 데이터 입력"
@@ -101,7 +112,22 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<MonPacInptVo>> monPacInpt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringPacInpt(select_date, flag));
 	}
-
+	@ApiOperation(
+			value = "유입유량 시간별 비율",
+			notes = "유입유량 시간별 비율"
+	)
+	@GetMapping("/getTimeRating/")
+	public ResponseObject<HashMap<String, Double>> getInflTimeRating() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getTimeRating());
+	}
+	@ApiOperation(
+			value = "그래프2 관련 데이터만 가져오는 API",
+			notes = "그래프2 관련 데이터만 가져오는 API"
+	)
+	@GetMapping("/getGraph2Data/")
+	public ResponseObject<HashMap<String, Double>> getGraph2Data() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getGraph2Data());
+	}
 	@ApiOperation(
 			value = "최근 날씨 정보",
 			notes = "가장 최근에 들어온 날씨 정보를 출력"

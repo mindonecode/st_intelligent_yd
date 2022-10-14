@@ -79,7 +79,7 @@ public class ManageController extends BaseContoller {
     )
     @DeleteMapping("/deleteCommonCode")
     public @ResponseBody ResponseObject<String> deleteCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
-        int insertCnt = codeService.deleteCommonCode(codeInfo);
+        codeService.deleteCommonCode(codeInfo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
     @ApiOperation(
@@ -88,7 +88,7 @@ public class ManageController extends BaseContoller {
     )
     @DeleteMapping("/deleteDetailCommonCode")
     public @ResponseBody ResponseObject<String> deleteDetailCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
-        int insertCnt = codeService.deleteDetailCommonCode(codeInfo);
+        codeService.deleteDetailCommonCode(codeInfo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
     //코드관리 끝
@@ -153,7 +153,7 @@ public class ManageController extends BaseContoller {
     )
     @DeleteMapping("/deleteMenuList")
     public @ResponseBody ResponseObject<String> deleteMenuList(@RequestBody MenuVo menuVo) throws NullPointerException {
-        int insertCnt = menuService.deleteMenuList(menuVo);
+        menuService.deleteMenuList(menuVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
     @ApiOperation(
@@ -162,7 +162,7 @@ public class ManageController extends BaseContoller {
     )
     @DeleteMapping("/deleteProgmList")
     public @ResponseBody ResponseObject<String> deleteProgmList(@RequestBody MenuVo menuVo) throws NullPointerException {
-        int insertCnt = menuService.deleteProgmList(menuVo);
+        menuService.deleteProgmList(menuVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
     //메뉴관리 끝
