@@ -223,4 +223,31 @@ public class MonitoringController extends BaseContoller {
 		List<Map> list = monitoringService.getElectricPattern(selectTime);
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
+	@ApiOperation(
+			value = "에너지 모니터링 기간내 시간별 데이터 출력",
+			notes = "mm/dd hh24:00 형식으로 출력"
+	)
+	@GetMapping("/getEnergyHourActual/{startDate}/{endDate}")
+	public ResponseObject getEnergyHourActual(@PathVariable String startDate, @PathVariable String endDate){
+		List<Map> list = monitoringService.getEnergyHourActual(startDate, endDate);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 기간내 일별 데이터 출력",
+			notes = "mm/dd 형식으로 출력"
+	)
+	@GetMapping("/getEnergyDateActual/{startDate}/{endDate}")
+	public ResponseObject getEnergyDateActual(@PathVariable String startDate, @PathVariable String endDate){
+		List<Map> list = monitoringService.getEnergyDateActual(startDate, endDate);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 기간내 시간별 평균 데이터 출력",
+			notes = "hh24:00 형식으로 출력"
+	)
+	@GetMapping("/getEnergyHourAvg/{startDate}/{endDate}")
+	public ResponseObject getEnergyHourAvg(@PathVariable String startDate, @PathVariable String endDate){
+		List<Map> list = monitoringService.getEnergyHourAvg(startDate, endDate);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
 }
