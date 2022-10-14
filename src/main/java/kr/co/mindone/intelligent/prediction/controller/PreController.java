@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 
 @Slf4j
@@ -219,7 +219,7 @@ public class PreController extends BaseContoller {
             notes = "그리드 출력용 데이터"
     )
     @GetMapping("/getRgstSelectData/{startDate}/{endDate}/{flag}")
-    public ResponseObject getRgstSelectData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag){
+    public ResponseObject<List<PreRgstDataVO>> getRgstSelectData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag){
         List<PreRgstDataVO> list = preRgstDataService.getRgstSelectData(startDate, endDate, flag);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
@@ -228,8 +228,8 @@ public class PreController extends BaseContoller {
             notes = "리스트 형식 데이터 출력"
     )
     @GetMapping("/getRgstNormalizaion/{startDate}/{endDate}/{flag}/{kind}")
-    public ResponseObject getRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag, @PathVariable String kind){
-        List<Map> list = preRgstDataService.getRgstNormalizaion(startDate, endDate, flag, kind);
+    public ResponseObject<List<HashMap<String, Object>>> getRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag, @PathVariable String kind){
+        List<HashMap<String, Object>> list = preRgstDataService.getRgstNormalizaion(startDate, endDate, flag, kind);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
     @ApiOperation(
@@ -237,8 +237,8 @@ public class PreController extends BaseContoller {
             notes = "날짜, 타입, 그룹번호 출력"
     )
     @PostMapping("/rgstDgnsClstAnly")
-    public ResponseObject rgstDgnsClstAnly(@RequestBody Map<String, Object> clstMap){
-        Map<String, Object> map = preRgstDataService.rgstDgnsClstAnly(clstMap);
+    public ResponseObject<HashMap<String, Object>> rgstDgnsClstAnly(@RequestBody HashMap<String, Object> clstMap){
+        HashMap<String, Object> map = preRgstDataService.rgstDgnsClstAnly(clstMap);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, map);
     }
 
@@ -248,7 +248,7 @@ public class PreController extends BaseContoller {
             notes = "그리드 출력용 데이터"
     )
     @GetMapping("/getPrdcRgstSelectData/{startDate}/{endDate}/{prdcStartDate}/{prdcEndDate}/{flag}")
-    public ResponseObject getPrdcRgstSelectData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String prdcStartDate,@PathVariable String prdcEndDate, @PathVariable String flag){
+    public ResponseObject<List<PreRgstDataVO>> getPrdcRgstSelectData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String prdcStartDate,@PathVariable String prdcEndDate, @PathVariable String flag){
         List<PreRgstDataVO> list = preRgstDataService.getPrdcRgstSelectData(startDate, endDate,prdcStartDate, prdcEndDate, flag);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 }
@@ -257,8 +257,8 @@ public class PreController extends BaseContoller {
             notes = "리스트 형식 데이터 출력"
     )
     @GetMapping("/getPrdcRgstNormalizaion/{startDate}/{endDate}/{prdcStartDate}/{prdcEndDate}/{flag}/{kind}")
-    public ResponseObject getPrdcRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String prdcStartDate,@PathVariable String prdcEndDate, @PathVariable String flag, @PathVariable String kind){
-        List<Map> list = preRgstDataService.getPrdcRgstNormalizaion(startDate, endDate,prdcStartDate, prdcEndDate, flag, kind);
+    public ResponseObject<List<HashMap<String, Object>>> getPrdcRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String prdcStartDate,@PathVariable String prdcEndDate, @PathVariable String flag, @PathVariable String kind){
+        List<HashMap<String, Object>> list = preRgstDataService.getPrdcRgstNormalizaion(startDate, endDate,prdcStartDate, prdcEndDate, flag, kind);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
 }

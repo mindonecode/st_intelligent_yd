@@ -6,7 +6,10 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
@@ -41,7 +44,7 @@ public class PreRgstDataService {
             }
         }
         if (kind.equals("clstAnly")) {
-            for (Map<String, Object> clstMap : normalList) {
+            for (HashMap<String, Object> clstMap : normalList) {
                 clstAnlyMap = preRgstDataMapper.rgstDgnsClstAnly(clstMap);
                 clstAnlyList.add(clstAnlyMap);
             }
@@ -56,8 +59,8 @@ public class PreRgstDataService {
 
     }
 
-    public Map<String, Object> rgstDgnsClstAnly(Map<String, Object> clstMap) {
-        Map<String, Object> map;
+    public HashMap<String, Object> rgstDgnsClstAnly(HashMap<String, Object> clstMap) {
+        HashMap<String, Object> map;
         map = preRgstDataMapper.rgstDgnsClstAnly(clstMap);
 
 
