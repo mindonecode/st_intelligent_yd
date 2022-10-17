@@ -38,4 +38,9 @@ public interface MonitoringMapper {
 
 	List<Map> getElectricPattern(String selectTime);
 
+    List<Map> getEnergyHourActual(String startDate, String endDate);
+
+	List<Map> getEnergyDateActual(String startDate, String endDate);
+
+	List<Map> getEnergyHourAvg(String startDate, String endDate);
 }

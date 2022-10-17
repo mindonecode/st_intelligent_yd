@@ -10,6 +10,7 @@ import kr.co.mindone.intelligent.monitoring.vo.MonVbrtVo;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.ss.formula.functions.Na;
 import org.springframework.stereotype.Service;
 
 import java.text.ParseException;
@@ -124,6 +125,21 @@ public class MonitoringService {
 
 	public List<Map> getElectricPattern(String selectTime) {
 		List<Map> list = monitoringMapper.getElectricPattern(selectTime);
+		return list;
+	}
+
+	public List<Map> getEnergyHourActual(String startDate, String endDate) {
+		List<Map> list = monitoringMapper.getEnergyHourActual(startDate, endDate);
+		return list;
+	}
+
+	public List<Map> getEnergyDateActual(String startDate, String endDate) {
+		List<Map> list = monitoringMapper.getEnergyDateActual(startDate, endDate);
+		return list;
+	}
+
+	public List<Map> getEnergyHourAvg(String startDate, String endDate) {
+		List<Map> list = monitoringMapper.getEnergyHourAvg(startDate, endDate);
 		return list;
 	}
 }
