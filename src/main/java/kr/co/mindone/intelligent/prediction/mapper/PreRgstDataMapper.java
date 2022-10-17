@@ -25,4 +25,5 @@ public interface PreRgstDataMapper {
 
     List<PreRgstDataVO> getPrdcRgstNormalizaion(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag);
 
+    int insertRgstExcel(List<PreRgstDataVO> insertObjs);
 }
