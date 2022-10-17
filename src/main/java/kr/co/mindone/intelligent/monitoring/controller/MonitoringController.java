@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.sql.Timestamp;
 import java.text.ParseException;
 import java.util.HashMap;
 import java.util.List;
@@ -223,6 +224,97 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/getEnergyUsageSeason/{startDate}/{endDate}")
 	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageSeason(@PathVariable String startDate, @PathVariable String endDate){
 		List<HashMap<String, Object>> list = monitoringService.getEnergyUsageSeason(startDate, endDate);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+
+
+	@ApiOperation(
+			value = "진동데이터에 대한 데이터 지정날짜 12~24개 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonStVbrt//{select_date}/{flag}")
+	public ResponseObject<List<MonInflowVo>> getMonStVbrt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringVbrt(select_date, flag));
+	}
+	@ApiOperation(
+			value = "진동데이터에 대한 상한값, 하한값 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonHighLowVbrt//{selectTime}/{flag}")
+	public ResponseObject<List<MonInflowVo>> getMonHighLowVbrt(@PathVariable String selectTime, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonHighLowVbrt(selectTime, flag));
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 실측값 시간 이전 24시간 데이터 출력",
+			notes = "유효전력, 유효전력량, 부하율 전체 출력"
+	)
+	@GetMapping("/getEnergyDayActual/{selectTime}")
+	public ResponseObject getEnergyDayActual(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getEnergyDayActual(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 예측값 시간 이후 12시간 데이터 출력",
+			notes = "유효전력, 유효전력량, 부하율 전체 출력"
+	)
+	@GetMapping("/getEnergyPrdct/{selectTime}")
+	public ResponseObject getEnergyPrdct(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getEnergyPrdct(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "전류데이터 실측값 현재 시간 이전 24시간 데이터 출력",
+			notes = "R상, S상, T상 전류데이터 전체 출력"
+	)
+	@GetMapping("/getElectricCurrentData/{selectTime}")
+	public ResponseObject getElectricCurrentData(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getElectricCurrentData(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "전류데이터 예측값 현재 시간 이후 12시간 데이터 출력",
+			notes = "R상, S상, T상 전류데이터 전체 출력"
+	)
+	@GetMapping("/getElectricCurrentPrdct/{selectTime}")
+	public ResponseObject getElectricCurrentPrdct(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getElectricCurrentPrdct(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+
+	}
+	@ApiOperation(
+			value = "전류데이터 상한값 및 하한값 시간 단위 출력",
+			notes = "R상, S상, T상 전류데이터 패턴 출력"
+	)
+	@GetMapping("/getElectricPattern/{selectTime}")
+	public ResponseObject getElectricPattern(@PathVariable String selectTime){
+		List<Map> list = monitoringService.getElectricPattern(selectTime);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 기간내 시간별 데이터 출력",
+			notes = "mm/dd hh24:00 형식으로 출력"
+	)
+	@GetMapping("/getEnergyHourActual/{startDate}/{endDate}")
+	public ResponseObject getEnergyHourActual(@PathVariable String startDate, @PathVariable String endDate){
+		List<Map> list = monitoringService.getEnergyHourActual(startDate, endDate);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 기간내 일별 데이터 출력",
+			notes = "mm/dd 형식으로 출력"
+	)
+	@GetMapping("/getEnergyDateActual/{startDate}/{endDate}")
+	public ResponseObject getEnergyDateActual(@PathVariable String startDate, @PathVariable String endDate){
+		List<Map> list = monitoringService.getEnergyDateActual(startDate, endDate);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 기간내 시간별 평균 데이터 출력",
+			notes = "hh24:00 형식으로 출력"
+	)
+	@GetMapping("/getEnergyHourAvg/{startDate}/{endDate}")
+	public ResponseObject getEnergyHourAvg(@PathVariable String startDate, @PathVariable String endDate){
+		List<Map> list = monitoringService.getEnergyHourAvg(startDate, endDate);
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
 }

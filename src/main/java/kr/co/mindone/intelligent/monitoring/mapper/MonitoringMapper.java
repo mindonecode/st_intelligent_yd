@@ -32,4 +32,25 @@ public interface MonitoringMapper {
 
 	HashMap<String, Double> getGraph2Data();
 	HashMap<String, Double> nh4no3Info();
+	List<Map> getEnergyUsageSeason(String startDate, String endDate);
+
+	List<MonVbrtVo> monitoringVbrt(HashMap map);
+
+	List<Map> getMonHighLowVbrt(String selectTime, String flag);
+
+	List<Map> getEnergyDayActual(String selectTime);
+
+	List<Map> getEnergyPrdct(String selectTime);
+
+	List<Map> getElectricCurrentData(String selectTime);
+
+	List<Map> getElectricCurrentPrdct(String selectTime);
+
+	List<Map> getElectricPattern(String selectTime);
+
+    List<Map> getEnergyHourActual(String startDate, String endDate);
+
+	List<Map> getEnergyDateActual(String startDate, String endDate);
+
+	List<Map> getEnergyHourAvg(String startDate, String endDate);
 }

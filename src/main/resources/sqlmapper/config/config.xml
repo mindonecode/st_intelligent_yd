@@ -24,6 +24,7 @@
         <typeAlias alias="AuthMenu" type="kr.co.mindone.intelligent.user.vo.AuthMenuInfo" />
         <typeAlias alias="LoginHist" type="kr.co.mindone.intelligent.user.vo.LoginHist" />
 
+
         <typeAlias alias="ErrorHist" type="kr.co.mindone.intelligent.exception.vo.ErrorHIst" />
 
         <typeAlias alias="PreBlowVol" type="kr.co.mindone.intelligent.prediction.vo.PreBlowVol" />
@@ -64,6 +65,18 @@
         <typeAlias alias="AnlyPsbrStatVo" type="kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo" />
         <typeAlias alias="OptiCntrPacPumpVo" type="kr.co.mindone.intelligent.optimization.vo.OptiCntrPacPumpVo" />
         <typeAlias alias="OptiMchnDataVo" type="kr.co.mindone.intelligent.optimization.vo.OptiMchnDataVo" />
+        <typeAlias alias="HmiMchnVo" type="kr.co.mindone.intelligent.optimization.vo.HmiMchnVo" />
+
+
+        <typeAlias alias="MonVbrtVo" type="kr.co.mindone.intelligent.monitoring.vo.MonVbrtVo" />
+        <typeAlias alias="GisChartRequestVo" type="kr.co.mindone.intelligent.monitoring.vo.GisChartRequestVo" />
+        <typeAlias alias="GisAddrListVo" type="kr.co.mindone.intelligent.monitoring.vo.GisAddrListVo" />
+        <typeAlias alias="MonMainVo" type="kr.co.mindone.intelligent.monitoring.vo.MonMainVo" />
+
+        <typeAlias alias="FcltyVo" type="kr.co.mindone.intelligent.manage.vo.FcltyVo" />
+<!--        <typeAlias alias="moMap" type="kr.co.mo.wam.common.util.MoMap" />-->
+
+        <!--        <typeAlias alias="moMap" type="kr.co.mo.wam.common.util.MoMap" />-->
         <typeAlias alias="HmiMchnVo" type="kr.co.mindone.intelligent.optimization.vo.HmiMchnVo" />
     </typeAliases>
 </configuration>
