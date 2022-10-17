@@ -18,8 +18,8 @@
                       ON pipe.outletnode = endM.manh_id;
     </select>
     <select id="getGisCustomer" resultType="GisCustomerVo">
-    SELECT *
-    FROM gis_customer_info;
+        SELECT *
+        FROM gis_customer_info;
     </select>
     <insert id="inputGisManholeInfo" parameterType="java.util.List">
 
@@ -49,4 +49,32 @@
         ON CONFLICT (dmnd_no)
         DO NOTHING;
     </insert>
+    <select id="inputGisChartInfo" parameterType="GisChartRequestVo" resultType="java.util.HashMap">
+            <if test="elementType == 'ManHole'">
+                SELECT *
+                FROM gis_manh_anly_res
+                WHERE update_time = #{date}
+                AND id = #{id}
+            </if>
+            <if test="elementType == 'Pipe'">
+                SELECT *
+                FROM gis_pipe_anly_res
+                WHERE update_time = #{date}
+                AND id = #{id}
+            </if>
+            <if test="elementType == 'Customer'">
+                SELECT *
+                FROM gis_customer_anly_res
+                WHERE update_time = #{date}
+                AND id = #{id}
+            </if>
+    </select>
+
+    <select id="GisAddrList" parameterType="GisAddrListVo" resultType="java.util.HashMap">
+        select *
+        from gis_customer_info
+        where dmnd_addr like '%${inputAddr}%'
+            limit 100;
+    </select>
+
 </mapper>

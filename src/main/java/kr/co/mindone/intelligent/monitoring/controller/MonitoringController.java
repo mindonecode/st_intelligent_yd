@@ -19,6 +19,8 @@ import java.io.IOException;
 import java.text.ParseException;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 
 @AllArgsConstructor
 @Slf4j
@@ -171,6 +173,27 @@ public class MonitoringController extends BaseContoller {
 	@PostMapping("/postGisInfo")
 	public ResponseObject<String> monPostGisInfo(@RequestParam("file") MultipartFile xlsxFile) throws IOException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisInfo(xlsxFile));
+	}
+
+	@ApiOperation(
+			value = "GIS 정보 엑셀 문서",
+			notes = "GIS 정보 엑셀 업로드"
+	)
+	@PostMapping("/ajaxGisChartInfo")
+	public ResponseObject<List<Map<String, Object>>> monPostGisChartInfo(@RequestBody GisChartRequestVo gisChartRequestVo) throws IOException {
+
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisChartInfo(gisChartRequestVo));
+	}
+
+	@ApiOperation(
+			value = "GIS 주소 정보 조회",
+			notes = "GIS 주소 정보 조회"
+	)
+	@PostMapping("/ajaxGisAddrList")
+	public ResponseObject<List<Map<String, Object>>> monPostGisAddrList(@RequestBody GisAddrListVo gisAddrListVo) throws IOException {
+
+		System.out.println("gisAddrListVo.inputAddr = " + gisAddrListVo.inputAddr);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.GisAddrList(gisAddrListVo));
 	}
 
 	@ApiOperation(

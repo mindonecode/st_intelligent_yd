@@ -1,9 +1,7 @@
 package kr.co.mindone.intelligent.monitoring.service;
 
 import kr.co.mindone.intelligent.monitoring.mapper.GisMapper;
-import kr.co.mindone.intelligent.monitoring.vo.GisCustomerVo;
-import kr.co.mindone.intelligent.monitoring.vo.GisManholeVo;
-import kr.co.mindone.intelligent.monitoring.vo.GisPipeVo;
+import kr.co.mindone.intelligent.monitoring.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
@@ -36,8 +34,16 @@ public class GisService {
     public String inputGisInfo(MultipartFile xlsxFile) throws IOException {
         List<HashMap<String, Object>> list = xlsxFileToObject(xlsxFile);
         System.out.println(list.size());
-//        gisMapper.inputGisInfo(DBInputList);
+
         return "";
+    }
+
+    public List<Map<String, Object>> inputGisChartInfo(GisChartRequestVo gisChartRequestVo) throws IOException {
+        return gisMapper.inputGisChartInfo(gisChartRequestVo);
+    }
+
+    public List<Map<String, Object>> GisAddrList(GisAddrListVo gisAddrListVo) throws IOException {
+        return gisMapper.GisAddrList(gisAddrListVo);
     }
 
     private List<HashMap<String,Object>> xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException {
