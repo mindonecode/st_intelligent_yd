@@ -32,25 +32,23 @@ public interface MonitoringMapper {
 
 	HashMap<String, Double> getGraph2Data();
 	HashMap<String, Double> nh4no3Info();
-	List<Map> getEnergyUsageSeason(String startDate, String endDate);
+	List<MonVbrtVo> monitoringVbrt(HashMap<String, Object> map);
 
-	List<MonVbrtVo> monitoringVbrt(HashMap map);
+	List<HashMap<String, Object>> getMonHighLowVbrt(String selectTime, String flag);
 
-	List<Map> getMonHighLowVbrt(String selectTime, String flag);
+	List<HashMap<String, Object>> getEnergyDayActual(String selectTime);
 
-	List<Map> getEnergyDayActual(String selectTime);
+	List<HashMap<String, Object>> getEnergyPrdct(String selectTime);
 
-	List<Map> getEnergyPrdct(String selectTime);
+	List<HashMap<String, Object>> getElectricCurrentData(String selectTime);
 
-	List<Map> getElectricCurrentData(String selectTime);
+	List<HashMap<String, Object>> getElectricCurrentPrdct(String selectTime);
 
-	List<Map> getElectricCurrentPrdct(String selectTime);
+	List<HashMap<String, Object>> getElectricPattern(String selectTime);
 
-	List<Map> getElectricPattern(String selectTime);
+    List<HashMap<String, Object>> getEnergyHourActual(String startDate, String endDate);
 
-    List<Map> getEnergyHourActual(String startDate, String endDate);
+	List<HashMap<String, Object>> getEnergyDateActual(String startDate, String endDate);
 
-	List<Map> getEnergyDateActual(String startDate, String endDate);
-
-	List<Map> getEnergyHourAvg(String startDate, String endDate);
+	List<HashMap<String, Object>> getEnergyHourAvg(String startDate, String endDate);
 }

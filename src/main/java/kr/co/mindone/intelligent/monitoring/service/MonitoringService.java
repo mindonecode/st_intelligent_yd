@@ -4,15 +4,9 @@ import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper;
 import kr.co.mindone.intelligent.monitoring.vo.*;
 import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
-import kr.co.mindone.intelligent.monitoring.vo.MonInflowVo;
-import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
-import kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo;
-import kr.co.mindone.intelligent.monitoring.vo.MonSettlingTankVo;
-import kr.co.mindone.intelligent.monitoring.vo.MonVbrtVo;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.poi.ss.formula.functions.Na;
 import org.springframework.stereotype.Service;
 
 import java.text.ParseException;
@@ -108,47 +102,39 @@ public class MonitoringService {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
 		return monitoringMapper.monitoringVbrt(hashMap);
 	}
-	public List<Map> getMonHighLowVbrt(String selectTime, String flag) throws ParseException {
-		List<Map> list = monitoringMapper.getMonHighLowVbrt(selectTime, flag);
-		return list;
-	}	public List<Map> getEnergyDayActual(String selectTime) {
-		List<Map> list = monitoringMapper.getEnergyDayActual(selectTime);
-		return list;
+	public List<HashMap<String, Object>> getMonHighLowVbrt(String selectTime, String flag) {
+		return monitoringMapper.getMonHighLowVbrt(selectTime, flag);
+	}
+	public List<HashMap<String, Object>> getEnergyDayActual(String selectTime) {
+		return monitoringMapper.getEnergyDayActual(selectTime);
 	}
 
-	public List<Map> getEnergyPrdct(String selectTime) {
-		List<Map> list = monitoringMapper.getEnergyPrdct(selectTime);
-		return list;
+	public List<HashMap<String, Object>> getEnergyPrdct(String selectTime) {
+		return monitoringMapper.getEnergyPrdct(selectTime);
 	}
 
-	public List<Map> getElectricCurrentData(String selectTime) {
-		List<Map> list = monitoringMapper.getElectricCurrentData(selectTime);
-		return list;
+	public List<HashMap<String, Object>> getElectricCurrentData(String selectTime) {
+		return monitoringMapper.getElectricCurrentData(selectTime);
 	}
 
-	public List<Map> getElectricCurrentPrdct(String selectTime) {
-		List<Map> list = monitoringMapper.getElectricCurrentPrdct(selectTime);
-		return list;
+	public List<HashMap<String, Object>> getElectricCurrentPrdct(String selectTime) {
+		return monitoringMapper.getElectricCurrentPrdct(selectTime);
 
 	}
 
-	public List<Map> getElectricPattern(String selectTime) {
-		List<Map> list = monitoringMapper.getElectricPattern(selectTime);
-		return list;
+	public List<HashMap<String, Object>> getElectricPattern(String selectTime) {
+		return monitoringMapper.getElectricPattern(selectTime);
 	}
 
-	public List<Map> getEnergyHourActual(String startDate, String endDate) {
-		List<Map> list = monitoringMapper.getEnergyHourActual(startDate, endDate);
-		return list;
+	public List<HashMap<String, Object>> getEnergyHourActual(String startDate, String endDate) {
+		return monitoringMapper.getEnergyHourActual(startDate, endDate);
 	}
 
-	public List<Map> getEnergyDateActual(String startDate, String endDate) {
-		List<Map> list = monitoringMapper.getEnergyDateActual(startDate, endDate);
-		return list;
+	public List<HashMap<String, Object>> getEnergyDateActual(String startDate, String endDate) {
+		return monitoringMapper.getEnergyDateActual(startDate, endDate);
 	}
 
-	public List<Map> getEnergyHourAvg(String startDate, String endDate) {
-		List<Map> list = monitoringMapper.getEnergyHourAvg(startDate, endDate);
-		return list;
+	public List<HashMap<String, Object>> getEnergyHourAvg(String startDate, String endDate) {
+		return monitoringMapper.getEnergyHourAvg(startDate, endDate);
 	}
 }
