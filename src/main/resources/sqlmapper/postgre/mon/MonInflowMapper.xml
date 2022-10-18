@@ -165,7 +165,7 @@
         <!--<id column="energy_type" property="energy_type"/>-->
         <id column="all_result_w" property="all_result_w"/>
         <id column="all_result_wh" property="all_result_wh"/>
-        <id column="all_result_pre" property="all_result_per"/>
+        <id column="all_result_per" property="all_result_per"/>
         <id column="all_infl_result_w" property="all_infl_result_w"/>
         <id column="all_infl_result_wh" property="all_infl_result_wh"/>
         <id column="all_infl_result_per" property="all_infl_result_per"/>
@@ -334,6 +334,48 @@
             season
         order by
             season
+    </select>
+    <select id="getEnergyUsageDay" parameterType="String" resultMap="EnergyUsageMap">
+        select
+            to_char(update_time, 'mm/dd') as date,
+            <include refid="getEnergyData"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'avg'
+        and
+            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+            date
+        order by
+            date
+    </select>
+    <select id="getEnergyUsageMonth" parameterType="String" resultMap="EnergyUsageMap">
+        select
+            date_part('MONTH',update_time) as date,
+            <include refid="getEnergyData"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'avg'
+        and
+            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+            date
+        order by
+            date
+    </select>
+    <select id="getEnergyUsageYear" parameterType="String" resultMap="EnergyUsageMap">
+        select
+            date_part('year',update_time) as date,
+            <include refid="getEnergyData"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'avg'
+        and
+            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+            date
+        order by
+            date
     </select>
     <sql id="energyDefaultSelect">
         m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w

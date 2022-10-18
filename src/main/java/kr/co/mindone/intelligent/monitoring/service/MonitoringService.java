@@ -137,4 +137,16 @@ public class MonitoringService {
 	public List<HashMap<String, Object>> getEnergyHourAvg(String startDate, String endDate) {
 		return monitoringMapper.getEnergyHourAvg(startDate, endDate);
 	}
+
+	public List<HashMap<String, Object>> getEnergyUsageDay(String startDate, String endDate) {
+		return monitoringMapper.getEnergyUsageDay(startDate, endDate);
+	}
+
+	public List<HashMap<String, Object>> getEnergyUsageMonth(String startDate, String endDate) {
+		return monitoringMapper.getEnergyUsageMonth(startDate, endDate);
+	}
+
+	public List<HashMap<String, Object>> getEnergyUsageYear(String startDate, String endDate) {
+		return monitoringMapper.getEnergyUsageYear(startDate, endDate);
+	}
 }

@@ -308,4 +308,28 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<HashMap<String, Object>>> getEnergyHourAvg(@PathVariable String startDate, @PathVariable String endDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyHourAvg(startDate, endDate));
 	}
+	@ApiOperation(
+			value = "에너지 사용량 기간내 일별 평균 데이터 출력",
+			notes = "mm/dd hh24:00 형식 출력"
+	)
+	@GetMapping("/getEnergyUsageDay/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageDay(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyUsageDay(startDate, endDate));
+	}
+	@ApiOperation(
+			value = "에너지 사용량 기간내 월별 평균 데이터 출력",
+			notes = "m 형식 출력"
+	)
+	@GetMapping("/getEnergyUsageMonth/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageMonth(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyUsageMonth(startDate, endDate));
+	}
+	@ApiOperation(
+			value = "에너지 사용량 기간내 연별 평균 데이터 출력",
+			notes = "yyyy 형식 출력"
+	)
+	@GetMapping("/getEnergyUsageYear/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageYear(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyUsageYear(startDate, endDate));
+	}
 }
