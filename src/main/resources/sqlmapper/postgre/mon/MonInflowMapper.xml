@@ -459,7 +459,7 @@
         select
             case
                 when date_part('hour',update_time) &lt; 10 then concat('0',date_part('hour',update_time),':00')
-     			when date_part('hour',update_time) &gt;= 10 then concat(date_part('hour',update_time),':00') end as hour,
+     			when date_part('hour',update_time) &gt;= 10 then concat(date_part('hour',update_time),':00') end as date,
             <include refid="getEnergyData"/>
             FROM prcs_anly_pwr
         where
@@ -467,9 +467,9 @@
         and
             update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
         group by
-        	hour
+        	date
         order by
-            hour asc;
+            date asc;
     </select>
     <select id="" parameterType="String" resultMap="EnergyUsageMap">
         select
