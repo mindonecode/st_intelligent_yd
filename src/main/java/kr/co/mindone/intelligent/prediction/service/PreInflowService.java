@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.prediction.service;
 
 
 import com.google.gson.internal.bind.util.ISO8601Utils;
+import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,7 +22,7 @@ import java.util.TimeZone;
 @Service
 @Slf4j
 @AllArgsConstructor
-public class PreInflowService {
+public class PreInflowService extends BaseService {
     PreInflowMapper preInflowMapper;
 
     public List<PreInflowVO> getInflow(String time, String flag) throws ParseException {
@@ -31,6 +32,9 @@ public class PreInflowService {
         hashMap.put("time", date);
         hashMap.put("flag", flag);
         return preInflowMapper.getInflow(hashMap);
+    }
+    public List<PreInflowVO> getInflowAll(String startDate, String endDate, String flag) throws ParseException {
+        return preInflowMapper.getInflowAll(mapMaker(startDate, endDate, flag));
     }
     public PreInflowVO getLastInflow(String flag) {
         return preInflowMapper.getLastInflow(flag);

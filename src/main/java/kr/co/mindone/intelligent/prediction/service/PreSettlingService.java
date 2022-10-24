@@ -15,8 +15,7 @@ public class PreSettlingService {
     PreSettlingMapper preSettlingMapper;
 
     public List<PreSettling> getSettlingData(String select_date) {
-        List<PreSettling> list = preSettlingMapper.getSettlingData(select_date);
-        return list;
+        return preSettlingMapper.getSettlingData(select_date);
     }
 
     public void setSettlingData(PreSettling preSettling) {
@@ -24,7 +23,6 @@ public class PreSettlingService {
     }
 
     public List<PreSettling> settlingFind(String startDate, String endDate, String orderParam) {
-        List<PreSettling> list = preSettlingMapper.settlingFind(startDate, endDate, orderParam);
-        return list;
+        return preSettlingMapper.settlingFind(startDate, endDate, orderParam);
     }
 }

@@ -35,4 +35,12 @@ public class MonPacInptVo {
 	public float nh1002_ai_nh4;
 	@ApiModelProperty(value = "PSBR No3 상태")
 	public float no1002_ai_no3;
+	@ApiModelProperty(value = "슬러지 분배조 ss")
+	public float ss501_ai_ss;
+	@ApiModelProperty(value = "슬러지수집기ASLT")
+	public float slt502a_ai_slt;
+	@ApiModelProperty(value = "슬러지수집기BSLT")
+	public float slt502b_ai_slt;
+	@ApiModelProperty(value = "슬러지수집기CSLT")
+	public float slt502c_ai_slt;
 }

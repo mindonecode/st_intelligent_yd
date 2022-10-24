@@ -9,6 +9,14 @@
         order by update_time
         limit 1000;
     </select>
+    <select id="getInflowAll" parameterType="hashMap" resultType="PreInflowVO">
+        select update_time, lt101_ai_lev, fi102_ai_fl
+        from prcs_anly_infl
+        where update_time &lt;= #{endDate}
+        and update_time &gt;= #{startDate}
+        and flag=#{flag}
+        order by update_time desc;
+    </select>
     <select id="getLastInflow" parameterType="string" resultType="PreInflowVO">
         select *
         from prcs_anly_infl

@@ -1,6 +1,7 @@
 package kr.co.mindone.intelligent.optimization.service;
 
 import com.google.gson.internal.bind.util.ISO8601Utils;
+import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.optimization.mapper.OptiMapper;
@@ -24,7 +25,7 @@ import java.util.List;
 @Slf4j
 @Service
 @AllArgsConstructor
-public class OptiService {
+public class OptiService extends BaseService {
 	OptiMapper optiMapper;
 	PreInflowMapper preInflowMapper;
 	PoiExcelParser<HmiMchnVo> poiExcelParser;
@@ -34,13 +35,7 @@ public class OptiService {
 	}
 
 	public List<OptiWattVo> getOptiWatt(String startDate, String endDate, String flag) throws ParseException {
-		HashMap<String, Object> params = new HashMap<>();
-		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
-		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
-		params.put("startDate", start);
-		params.put("endDate", end);
-		params.put("flag", flag);
-		return optiMapper.getOptiWatt(params);
+		return optiMapper.getOptiWatt(mapMaker(startDate, endDate, flag));
 	}
 
 	public List<AnlyPsbrStatVo> getPsbrStat(String startDate, String endDate, String flag) throws ParseException {
@@ -115,16 +110,6 @@ public class OptiService {
 			log.debug("insertObjs : " + insertObjs.size());
 			return optiMapper.insertHmi(insertObjs);
 		});
-	}
-
-	private HashMap<String, Object> mapMaker(String startDate, String endDate, String flag) throws ParseException {
-		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
-		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
-		HashMap<String, Object> hashMap = new HashMap<>();
-		hashMap.put("startDate", start);
-		hashMap.put("endDate", end);
-		hashMap.put("flag", flag);
-		return hashMap;
 	}
 
 	public Integer setMchnOptiExcelData(MultipartFile xlsxFile) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException, IOException {

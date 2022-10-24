@@ -134,6 +134,15 @@ public class PreController extends BaseContoller {
         List<PreSettling> list = preSettlingService.settlingFind(startDate, endDate, orderParam);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
+    @ApiOperation(
+            value = "지정 날짜 Inflow 데이터 출력",
+            notes = "지정 날짜 사이의 태그 값 전부를 출력"
+    )
+    @GetMapping("/getInflowAll/{startDate}/{endDate}/{orderParam}")
+    public ResponseObject<List<PreInflowVO>> getInflowAll(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String orderParam) throws ParseException {
+        List<PreInflowVO> list = preinflowService.getInflowAll(startDate, endDate, orderParam);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
 
     @ApiOperation(
             value = "지정 날짜 일자료 등록항목 출력",
