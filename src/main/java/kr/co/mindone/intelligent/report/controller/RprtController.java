@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@Api(tags="Report")
+@Api(tags = "Report")
 @Slf4j
 @RequestMapping("rprt")
 @AllArgsConstructor
@@ -25,21 +25,20 @@ public class RprtController extends BaseContoller {
     RprtService rprtService;
 
     @ApiOperation(
-   			value = "계측통계 보고서 그리드 출력 데이터",
-   			notes = "계측통계 보고서의 그리드를 표출하기 위한 데이터"
-   	)
+            value = "계측통계 보고서 그리드 출력 데이터",
+            notes = "계측통계 보고서의 그리드를 표출하기 위한 데이터"
+    )
     @GetMapping("/getReportData/{startDate}/{endDate}")
-    public ResponseObject getReportData(@PathVariable String startDate, @PathVariable String endDate){
-        List<RprtVo> list = rprtService.getReportData(startDate,endDate);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    public ResponseObject<List<RprtVo>> getReportData(@PathVariable String startDate, @PathVariable String endDate) {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, rprtService.getReportData(startDate, endDate));
     }
+
     @ApiOperation(
-   			value = "계측통계 보고서 차트 출력 데이터",
-   			notes = "타입에 따른 시간, 요일, 월별 데이터 출력"
-   	)
+            value = "계측통계 보고서 차트 출력 데이터",
+            notes = "타입에 따른 시간, 요일, 월별 데이터 출력"
+    )
     @GetMapping("/getReportChartData/{startDate}/{endDate}/{type}")
-    public ResponseObject getReportChartData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String type){
-        List<RprtVo> list = rprtService.getReportChartData(startDate,endDate,type);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    public ResponseObject<List<RprtVo>> getReportChartData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String type) {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, rprtService.getReportChartData(startDate, endDate, type));
     }
 }

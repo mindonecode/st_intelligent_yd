@@ -76,15 +76,24 @@ public class MonitoringService {
 	}
 
     public List<HashMap<String, Object>> getEnergyUsageHour(String startDate, String endDate) {
-		return monitoringMapper.getEnergyUsageHour(startDate, endDate);
+		String dateKey = "hour";
+		List<HashMap<String, Object>> list1 = monitoringMapper.getEnergyUsageHour(startDate, endDate);
+		List<HashMap<String, Object>> list2 = monitoringMapper.getEnergyUnitLvl(startDate, endDate, "hour");
+		return listSumTool(list1, list2, dateKey);
     }
 
 	public List<HashMap<String, Object>> getEnergyUsageWeek(String startDate, String endDate) {
-		return monitoringMapper.getEnergyUsageWeek(startDate, endDate);
+		String dateKey = "week";
+		List<HashMap<String, Object>> list1 = monitoringMapper.getEnergyUsageWeek(startDate, endDate);
+		List<HashMap<String, Object>> list2 = monitoringMapper.getEnergyUnitLvl(startDate, endDate, "week");
+		return listSumTool(list1, list2, dateKey);
 	}
 
 	public List<HashMap<String, Object>> getEnergyUsageSeason(String startDate, String endDate) {
-		return monitoringMapper.getEnergyUsageSeason(startDate, endDate);
+		String dateKey = "season";
+		List<HashMap<String, Object>> list1 = monitoringMapper.getEnergyUsageSeason(startDate, endDate);
+		List<HashMap<String, Object>> list2 = monitoringMapper.getEnergyUnitLvl(startDate, endDate, "season");
+		return listSumTool(list1, list2, dateKey);
 	}
 
 	public HashMap<String, Double> getTimeRating() {
@@ -139,14 +148,35 @@ public class MonitoringService {
 	}
 
 	public List<HashMap<String, Object>> getEnergyUsageDay(String startDate, String endDate) {
-		return monitoringMapper.getEnergyUsageDay(startDate, endDate);
+		String dateKey = "date";
+		List<HashMap<String, Object>> list1 = monitoringMapper.getEnergyUsageDay(startDate, endDate);
+		List<HashMap<String, Object>> list2 = monitoringMapper.getEnergyUnitLvl(startDate, endDate, "day");
+		return listSumTool(list1, list2, dateKey);
 	}
 
 	public List<HashMap<String, Object>> getEnergyUsageMonth(String startDate, String endDate) {
-		return monitoringMapper.getEnergyUsageMonth(startDate, endDate);
+		String dateKey = "date";
+		List<HashMap<String, Object>> list1 = monitoringMapper.getEnergyUsageMonth(startDate, endDate);
+		List<HashMap<String, Object>> list2 = monitoringMapper.getEnergyUnitLvl(startDate, endDate, "month");
+		return listSumTool(list1, list2, dateKey);
 	}
 
 	public List<HashMap<String, Object>> getEnergyUsageYear(String startDate, String endDate) {
-		return monitoringMapper.getEnergyUsageYear(startDate, endDate);
+		String dateKey = "date";
+		List<HashMap<String, Object>> list1 = monitoringMapper.getEnergyUsageYear(startDate, endDate);
+		List<HashMap<String, Object>> list2 = monitoringMapper.getEnergyUnitLvl(startDate, endDate, "year");
+		return listSumTool(list1, list2, dateKey);
+	}
+
+	public List<HashMap<String, Object>> listSumTool(List<HashMap<String, Object>> list1, List<HashMap<String, Object>> list2, String dateKey){
+		for(int i=0;i<list1.size();i++){
+			for(int j=0;j<list2.size();j++){
+				if(list1.get(i).get(dateKey).equals(list2.get(j).get(dateKey))){
+					list1.get(i).putAll(list2.get(j));
+				}
+
+			}
+		}
+		return list1;
 	}
 }

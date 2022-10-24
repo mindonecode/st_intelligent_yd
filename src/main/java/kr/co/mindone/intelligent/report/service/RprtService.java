@@ -15,12 +15,10 @@ public class RprtService {
     RprtMapper rprtMapper;
 
     public List<RprtVo> getReportData(String startDate, String endDate) {
-        List<RprtVo> list = rprtMapper.getReportData(startDate,endDate);
-        return list;
+        return rprtMapper.getReportData(startDate,endDate);
     }
 
     public List<RprtVo> getReportChartData(String startDate, String endDate, String type) {
-        List<RprtVo> list = rprtMapper.getReportChartData(startDate,endDate,type);
-        return list;
+        return rprtMapper.getReportChartData(startDate,endDate,type);
     }
 }

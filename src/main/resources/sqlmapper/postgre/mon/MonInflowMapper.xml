@@ -220,6 +220,25 @@
         <id column="dhyd_b_result_w" property="dhyd_b_result_w"/>
         <id column="dhyd_b_result_wh" property="dhyd_b_result_wh"/>
         <id column="dhyd_b_result_per" property="dhyd_b_result_per"/>
+        <id column="all_result_unitLvl" property="all_result_unitLvl"/>
+        <id column="all_infl_result_unitLvl" property="all_infl_result_unitLvl"/>
+        <id column="infl_a_result_unitLvl" property="infl_a_result_unitLvl"/>
+        <id column="infl_b_result_unitLvl" property="infl_b_result_unitLvl"/>
+        <id column="infl_c_result_unitLvl" property="infl_c_result_unitLvl"/>
+        <id column="infl_d_result_unitLvl" property="infl_d_result_unitLvl"/>
+        <id column="rctr_result_unitLvl" property="rctr_result_unitLvl"/>
+        <id column="denipho_result_unitLvl" property="denipho_result_unitLvl"/>
+        <id column="psbr_result_unitLvl" property="psbr_result_unitLvl"/>
+        <id column="sldg_result_unitLvl" property="sldg_result_unitLvl"/>
+        <id column="all_cncn_result_unitLvl" property="all_cncn_result_unitLvl"/>
+        <id column="all_dhyd_result_unitLvl" property="all_dhyd_result_unitLvl"/>
+        <id column="cncn_a_result_unitLvl" property="cncn_a_result_unitLvl"/>
+        <id column="cncn_b_result_unitLvl" property="cncn_b_result_unitLvl"/>
+        <id column="dhyd_a_result_unitLvl" property="dhyd_a_result_unitLvl"/>
+        <id column="dhyd_b_result_unitLvl" property="dhyd_b_result_unitLvl"/>
+        <id column="fnls_result_unitLvl" property="fnls_result_unitLvl"/>
+        <id column="fnls_a_result_unitLvl" property="fnls_a_result_unitLvl"/>
+        <id column="fnls_b_result_unitLvl" property="fnls_b_result_unitLvl"/>
     </resultMap>
     <sql id="getEnergyData">
         AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w
@@ -289,7 +308,8 @@
         AVG(m505a_ai_per) as fnls_a_result_per,
         AVG(m505c_ai_per) as fnls_b_result_per
     </sql>
-    <select id="getEnergyUsageHour" parameterType="String" resultMap="EnergyUsageMap">
+
+    <sql id="setEnergyUsageHour">
         select
             date_part('hour',update_time) as hour,
             <include refid="getEnergyData"/>
@@ -302,8 +322,9 @@
             hour
         order by
             hour
-    </select>
-    <select id="getEnergyUsageWeek" parameterType="String" resultMap="EnergyUsageMap">
+    </sql>
+
+    <sql id="setEnergyUsageWeek">
         select
             date_part('dow',update_time) as week,
             <include refid="getEnergyData"/>
@@ -316,8 +337,9 @@
             week
         order by
             week
-    </select>
-    <select id="getEnergyUsageSeason" parameterType="String" resultMap="EnergyUsageMap">
+    </sql>
+
+    <sql id="setEnergyUsageSeason">
         select
             case
                 when date_part('MONTH',update_time) &gt;= 3 and date_part('MONTH',update_time) &lt;= 5 then '1'
@@ -334,8 +356,9 @@
             season
         order by
             season
-    </select>
-    <select id="getEnergyUsageDay" parameterType="String" resultMap="EnergyUsageMap">
+    </sql>
+
+    <sql id="setEnergyUsageDay">
         select
             to_char(update_time, 'mm/dd') as date,
             <include refid="getEnergyData"/>
@@ -348,8 +371,9 @@
             date
         order by
             date
-    </select>
-    <select id="getEnergyUsageMonth" parameterType="String" resultMap="EnergyUsageMap">
+    </sql>
+
+    <sql id="setEnergyUsageMonth">
         select
             date_part('MONTH',update_time) as date,
             <include refid="getEnergyData"/>
@@ -362,8 +386,9 @@
             date
         order by
             date
-    </select>
-    <select id="getEnergyUsageYear" parameterType="String" resultMap="EnergyUsageMap">
+    </sql>
+
+    <sql id="setEnergyUsageYear">
         select
             date_part('year',update_time) as date,
             <include refid="getEnergyData"/>
@@ -376,7 +401,158 @@
             date
         order by
             date
+    </sql>
+
+    <select id="getEnergyUsageHour" parameterType="String" resultMap="EnergyUsageMap">
+        <include refid="setEnergyUsageHour"/>
     </select>
+
+    <select id="getEnergyUsageWeek" parameterType="String" resultMap="EnergyUsageMap">
+        <include refid="setEnergyUsageWeek"/>
+    </select>
+
+    <select id="getEnergyUsageSeason" parameterType="String" resultMap="EnergyUsageMap">
+        <include refid="setEnergyUsageSeason"/>
+    </select>
+
+    <select id="getEnergyUsageDay" parameterType="String" resultMap="EnergyUsageMap">
+        <include refid="setEnergyUsageDay"/>
+    </select>
+
+    <select id="getEnergyUsageMonth" parameterType="String" resultMap="EnergyUsageMap">
+        <include refid="setEnergyUsageMonth"/>
+    </select>
+
+    <select id="getEnergyUsageYear" parameterType="String" resultMap="EnergyUsageMap">
+        <include refid="setEnergyUsageYear"/>
+    </select>
+
+    <sql id="getTypeData">
+        <if test='type == "hour"'><include refid="setEnergyUsageHour"/></if>
+        <if test='type == "day"'><include refid="setEnergyUsageDay"/></if>
+        <if test='type == "season"'><include refid="setEnergyUsageSeason"/></if>
+        <if test='type == "week"'><include refid="setEnergyUsageWeek"/></if>
+        <if test='type == "month"'><include refid="setEnergyUsageMonth"/></if>
+        <if test='type == "year"'><include refid="setEnergyUsageYear"/></if>
+    </sql>
+
+    <sql id="getThroughput">
+        select
+            <if test='type == "hour"'>
+                date_part('hour',update_time) as hour,
+            </if>
+            <if test='type == "day"'>
+                to_char(update_time,'mm-dd hh24:00') as date,
+            </if>
+            <if test='type == "month"'>
+                date_part('MONTH',update_time) as date,
+            </if>
+            <if test='type == "year"'>
+                date_part('year',update_time) as date,
+            </if>
+            <if test='type == "week"'>
+                date_part('dow',update_time) as week,
+            </if>
+            <if test='type == "season"'>
+                case
+                    when date_part('MONTH',update_time) &gt;= 3 and date_part('MONTH',update_time) &lt;= 5 then '1'
+                    when date_part('MONTH',update_time) &gt;= 6 and date_part('MONTH',update_time) &lt;= 8 then '2'
+                    when date_part('MONTH',update_time) &gt;= 9 and date_part('MONTH',update_time) &lt;= 11 then '3'
+                    when date_part('MONTH',update_time) &gt;= 12 or date_part('MONTH',update_time) &lt;= 2 then '4' end as season,
+            </if>
+        	case
+        		when AVG(fi601_ai_fl) = 0.0 then 1
+        		when AVG(fi601_ai_fl) != 0.0 then AVG(fi601_ai_fl) end as day_cnt
+        FROM prcs_anly_infl
+        where
+        flag = 'avg'
+        and
+        update_time between to_timestamp('2022-09-01','yyyy-mm-dd') and to_timestamp(concat('2022-10-13',' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+        <if test='type == "hour"'>hour</if>
+        <if test='type == "day"'>date</if>
+        <if test='type == "month"'>date</if>
+        <if test='type == "year"'>date</if>
+        <if test='type == "week"'>week</if>
+        <if test='type == "season"'>season</if>
+    </sql>
+
+    <sql id="dateSelect">
+        <if test='type == "hour"'>
+            a.hour
+        </if>
+        <if test='type == "day"'>
+            a.date
+        </if>
+        <if test='type == "week"'>
+            a.week
+        </if>
+        <if test='type == "month"'>
+            a.date
+        </if>
+        <if test='type == "year"'>
+            a.date
+        </if>
+        <if test='type == "season"'>
+            a.season
+        </if>
+    </sql>
+
+
+    <select id="getEnergyUnitLvl" parameterType="String" resultMap="EnergyUsageMap">
+        select
+            <include refid="dateSelect"/>,
+            a.all_result_wh / b.day_cnt as all_result_unitLvl,
+            a.all_infl_result_wh / b.day_cnt as all_infl_result_unitLvl,
+            a.infl_a_result_wh / b.day_cnt as infl_a_result_unitLvl,
+            a.infl_b_result_wh / b.day_cnt as infl_b_result_unitLvl,
+            a.infl_c_result_wh / b.day_cnt as infl_c_result_unitLvl,
+            a.infl_d_result_wh / b.day_cnt as infl_d_result_unitLvl,
+            a.rctr_result_wh / b.day_cnt as rctr_result_unitLvl,
+            a.denipho_result_wh / b.day_cnt as denipho_result_unitLvl,
+            a.psbr_result_wh / b.day_cnt as psbr_result_unitLvl,
+            a.sldg_result_wh / b.day_cnt as sldg_result_unitLvl,
+            a.all_cncn_result_wh / b.day_cnt as all_cncn_result_unitLvl,
+            a.all_dhyd_result_wh / b.day_cnt as all_dhyd_result_unitLvl,
+            a.cncn_a_result_wh / b.day_cnt as cncn_a_result_unitLvl,
+            a.cncn_b_result_wh / b.day_cnt as cncn_b_result_unitLvl,
+            a.dhyd_a_result_wh / b.day_cnt as dhyd_a_result_unitLvl,
+            a.dhyd_b_result_wh / b.day_cnt as dhyd_b_result_unitLvl,
+            a.fnls_result_wh / b.day_cnt as fnls_result_unitLvl,
+            a.fnls_a_result_wh / b.day_cnt as fnls_a_result_unitLvl,
+            a.fnls_b_result_wh / b.day_cnt as fnls_b_result_unitLvl
+        from
+            (<include refid="getTypeData"/>) a,
+            (<include refid="getThroughput"/>) b
+        group by
+        <if test='type == "hour"'>a.hour,</if>
+        <if test='type == "day"'>a.date,</if>
+        <if test='type == "month"'>a.date,</if>
+        <if test='type == "year"'>a.date,</if>
+        <if test='type == "week"'>a.week,</if>
+        <if test='type == "season"'>a.season,</if>
+        all_infl_result_unitLvl,
+        all_result_unitLvl,
+        all_infl_result_unitLvl,
+        infl_a_result_unitLvl,
+        infl_b_result_unitLvl,
+        infl_c_result_unitLvl,
+        infl_d_result_unitLvl,
+        rctr_result_unitLvl,
+        denipho_result_unitLvl,
+        psbr_result_unitLvl,
+        sldg_result_unitLvl,
+        all_cncn_result_unitLvl,
+        all_dhyd_result_unitLvl,
+        cncn_a_result_unitLvl,
+        cncn_b_result_unitLvl,
+        dhyd_a_result_unitLvl,
+        dhyd_b_result_unitLvl,
+        fnls_result_unitLvl,
+        fnls_a_result_unitLvl,
+        fnls_b_result_unitLvl
+    </select>
+
     <sql id="energyDefaultSelect">
         m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w
         + m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w
@@ -515,7 +691,7 @@
     </select>
     <select id="" parameterType="String" resultMap="EnergyUsageMap">
         select
-            to_char(update_time, 'mm/dd hh24:00') as date,
+            to_char(update_time, 'mm/dd') as date,
             <include refid="energyDefaultSelect"/>
             FROM prcs_anly_pwr
         where

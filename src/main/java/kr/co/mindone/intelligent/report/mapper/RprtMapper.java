@@ -7,7 +7,8 @@ import java.util.List;
 
 @Mapper
 public interface RprtMapper {
+    List<RprtVo> getReportChartData(String startDate, String endDate, String type);
+
     List<RprtVo> getReportData(String startDate, String endDate);
 
-    List<RprtVo> getReportChartData(String startDate, String endDate, String type);
 }
