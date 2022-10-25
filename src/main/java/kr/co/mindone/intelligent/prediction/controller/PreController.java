@@ -37,6 +37,8 @@ public class PreController extends BaseContoller {
     PreSettlingService preSettlingService;
     PreFlowAdjService preFlowAdjService;
     PreRgstDataService preRgstDataService;
+    PreAnlyTagService preAnlyTagService;
+
     @ApiOperation(
             value = "preStBlowVolume 지정날짜 이하의 1,000개 데이터 출력",
             notes = "문자열 형식 데이터 입력"
@@ -285,4 +287,10 @@ public class PreController extends BaseContoller {
 
    		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.setRgstExcelData(xlsxFile));
    	}
+
+    @GetMapping("/getPreAnlyTag/{time}/{flag}")
+    public ResponseObject<List<PreAnlyTagVo>> getPreAnlyTag(@PathVariable String time, @PathVariable String flag) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preAnlyTagService.getPreAnlyTag(time, flag));
+    }
+
 }
