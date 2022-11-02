@@ -1113,10 +1113,9 @@
         where
             flag = 'cur'
         and
-            update_time &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+            update_time &gt;= to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
         order by
-            date desc
-        limit 1440;
+            date
     </select>
     <select id="getElectricMinutePattern" parameterType="String" resultMap="electricCurrentMap">
         select
