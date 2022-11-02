@@ -59,4 +59,12 @@ public interface MonitoringMapper {
 	List<HashMap<String, Object>> getEnergyUsageYear(String startDate, String endDate);
 
     List<HashMap<String, Object>> getEnergyUnitLvl(String startDate, String endDate, String type);
+
+	List<HashMap<String, Object>> getEnergyUsageMinute(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyMinuteActual(String startDate, String endDate);
+
+    List<HashMap<String, Object>> getElectricMinuteCurrentData(String selectTime);
+
+	List<HashMap<String, Object>> getElectricMinutePattern(String selectTime);
 }
