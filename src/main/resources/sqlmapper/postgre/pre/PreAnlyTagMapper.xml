@@ -4,59 +4,59 @@
     <select id="getPreAnlyTag" parameterType="hashMap" resultType="PreAnlyTagVo">
         with
         t1 AS (
-        select row_number() over (), *
-        from (
-        select pfi1003_ai_fl
-        from prcs_anly_pac_inpt
-        where update_time &lt;= #{time}
-        and flag=#{flag}
-        order by update_time desc
-        limit 12
-        )as temp
+            select row_number() over (), *
+            from (
+                select pfi1003_ai_fl
+                from prcs_anly_pac_inpt
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 12
+            )as temp
         ),
         t2 as (
-        select row_number() over (), *
-        from (
-        select ss201_ai_ss
-        from prcs_anly_new_fclt
-        where update_time &lt;= #{time}
-        and flag=#{flag}
-        order by update_time desc
-        limit 12
+            select row_number() over (), *
+            from (
+                select ss201_ai_ss
+                from prcs_anly_new_fclt
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 12
         )as temp
         ),
         t3 as (
-        select row_number() over (), *
-        from (
-        select fi102_ai_fl, lt201_ai_lev, fi301_ai_fl
-        from prcs_anly_infl
-        where update_time &lt;= #{time}
-        and flag=#{flag}
-        order by update_time desc
-        limit 12
-        )as temp
+            select row_number() over (), *
+            from (
+                select fi102_ai_fl, lt201_ai_lev, fi301_ai_fl
+                from prcs_anly_infl
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 12
+            )as temp
         ),
         t4 as (
-        select row_number() over (), *
-        from (
-        select p_fi1001_ai_fl,p_fi402_ai_fl,fi401a_ai_fl,fi1001_ai_fl
-        from prcs_anly_blow_vol
-        where update_time &lt;= #{time}
-        and flag=#{flag}
-        order by update_time desc
-        limit 12
-        )as temp
+            select row_number() over (), *
+            from (
+                select p_fi1001_ai_fl,p_fi402_ai_fl,fi401a_ai_fl,fi1001_ai_fl
+                from prcs_anly_blow_vol
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 12
+            )as temp
         ),
         t5 as (
-        select row_number() over (), *
-        from (
-        select dt501_ai_ph, fi501_al_fl
-        from prcs_anly_stng_tank
-        where update_time &lt;= #{time}
-        and flag=#{flag}
-        order by update_time desc
-        limit 12
-        )as temp
+            select row_number() over (), *
+            from (
+                select dt501_ai_ph, fi501_al_fl
+                from prcs_anly_stng_tank
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 12
+            )as temp
         )
         select *
         from t1
