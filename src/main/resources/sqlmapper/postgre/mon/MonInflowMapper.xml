@@ -950,6 +950,9 @@
             m820a_ai_kx as pre_m820a,
             m820b_ai_kx as pre_m820b
         </if>
+        <if test='flag == "cur"'>
+            *
+        </if>
         from prcs_anly_vbrt
         where update_time &lt;= #{time}
         and flag=#{flag}
@@ -960,7 +963,9 @@
         <if test='flag == "pre"'>
             limit 12;
         </if>
-
+        <if test='flag == "cur"'>
+            limit 1440;
+        </if>
     </select>
 
     <resultMap id="vbrtHighLowMap" type="HashMap">
