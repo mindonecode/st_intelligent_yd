@@ -1044,4 +1044,106 @@
         </if>
         ;
     </select>
+    <insert id="insertRgstExcel" parameterType="PreRgstDataVO">
+        <foreach collection="list" item="item" separator=";">
+        INSERT
+        INTO prcs_dgns_dlyd_rgst(
+            "date",
+            flag,
+            inlt_rain_fall,
+            inlt_infl_flow,
+            inlt_bod,
+            inlt_toc,
+            inlt_ss,
+            inlt_tn,
+            inlt_tp,
+            inlt_esch_coli,
+            rctn_drvn_fctr_bod_vlmt_load,
+            rctn_drvn_fctr_srt,
+            rctn_drvn_fctr_bnc_rate,
+            rctn_drvn_fctr_wtr_tmpr,
+            rctn_drvn_fctr_do,
+            rctn_drvn_fctr_svi,
+            rctn_drvn_fctr_mlss,
+            rctn_drvn_fctr_for_artn_air_vlm,
+            otlt_bod,
+            otlt_toc,
+            otlt_ss,
+            otlt_tn,
+            otlt_tp,
+            otlt_esch_coli,
+            sldg_drwn_rtrn_cncn,
+            sldg_drwn_rtrn_vlm,
+            sldg_drwn_srpl_sldg_pull_out,
+            regt_id,
+            regt_dt,
+            updt_id,
+            updt_dt
+        )
+        VALUES
+            (
+            #{item.date},
+            #{item.flag},
+            #{item.inlt_rain_fall},
+            #{item.inlt_infl_flow},
+            #{item.inlt_bod},
+            #{item.inlt_toc},
+            #{item.inlt_ss},
+            #{item.inlt_tn},
+            #{item.inlt_tp},
+            #{item.inlt_esch_coli},
+            #{item.rctn_drvn_fctr_bod_vlmt_load},
+            #{item.rctn_drvn_fctr_srt},
+            #{item.rctn_drvn_fctr_bnc_rate},
+            #{item.rctn_drvn_fctr_wtr_tmpr},
+            #{item.rctn_drvn_fctr_do},
+            #{item.rctn_drvn_fctr_svi},
+            #{item.rctn_drvn_fctr_mlss},
+            #{item.rctn_drvn_fctr_for_artn_air_vlm},
+            #{item.otlt_bod},
+            #{item.otlt_toc},
+            #{item.otlt_ss},
+            #{item.otlt_tn},
+            #{item.otlt_tp},
+            #{item.otlt_esch_coli},
+            #{item.sldg_drwn_rtrn_cncn},
+            #{item.sldg_drwn_rtrn_vlm},
+            #{item.sldg_drwn_srpl_sldg_pull_out},
+            'admin',
+            now(),
+            null,
+            null
+            )
+            ON CONFLICT ON CONSTRAINT prcs_dgns_dlyd_rgst_un
+            DO UPDATE
+            SET
+                inlt_rain_fall = #{item.inlt_rain_fall},
+                inlt_infl_flow = #{item.inlt_infl_flow},
+                inlt_bod = #{item.inlt_bod},
+                inlt_toc = #{item.inlt_toc},
+                inlt_ss = #{item.inlt_ss},
+                inlt_tn = #{item.inlt_tn},
+                inlt_tp = #{item.inlt_tp},
+                inlt_esch_coli = #{item.inlt_esch_coli},
+                rctn_drvn_fctr_bod_vlmt_load = #{item.rctn_drvn_fctr_bod_vlmt_load},
+                rctn_drvn_fctr_srt = #{item.rctn_drvn_fctr_srt},
+                rctn_drvn_fctr_bnc_rate = #{item.rctn_drvn_fctr_bnc_rate},
+                rctn_drvn_fctr_wtr_tmpr = #{item.rctn_drvn_fctr_wtr_tmpr},
+                rctn_drvn_fctr_do = #{item.rctn_drvn_fctr_do},
+                rctn_drvn_fctr_svi = #{item.rctn_drvn_fctr_svi},
+                rctn_drvn_fctr_mlss = #{item.rctn_drvn_fctr_mlss},
+                rctn_drvn_fctr_for_artn_air_vlm = #{item.rctn_drvn_fctr_for_artn_air_vlm},
+                otlt_bod = #{item.otlt_bod},
+                otlt_toc = #{item.otlt_toc},
+                otlt_ss = #{item.otlt_ss},
+                otlt_tn = #{item.otlt_tn},
+                otlt_tp = #{item.otlt_tp},
+                otlt_esch_coli = #{item.otlt_esch_coli},
+                sldg_drwn_rtrn_cncn = #{item.sldg_drwn_rtrn_cncn},
+                sldg_drwn_rtrn_vlm = #{item.sldg_drwn_rtrn_vlm},
+                sldg_drwn_srpl_sldg_pull_out = #{item.sldg_drwn_srpl_sldg_pull_out},
+                updt_id = 'admin',
+                updt_dt = now()
+        </foreach>
+    </insert>
 </mapper>

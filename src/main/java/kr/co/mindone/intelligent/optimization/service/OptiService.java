@@ -1,6 +1,7 @@
 package kr.co.mindone.intelligent.optimization.service;
 
 import com.google.gson.internal.bind.util.ISO8601Utils;
+import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.optimization.mapper.OptiMapper;
@@ -24,7 +25,7 @@ import java.util.List;
 @Slf4j
 @Service
 @AllArgsConstructor
-public class OptiService {
+public class OptiService extends BaseService {
 	OptiMapper optiMapper;
 	PreInflowMapper preInflowMapper;
 	PoiExcelParser<HmiMchnVo> poiExcelParser;
@@ -34,13 +35,7 @@ public class OptiService {
 	}
 
 	public List<OptiWattVo> getOptiWatt(String startDate, String endDate, String flag) throws ParseException {
-		HashMap<String, Object> params = new HashMap<>();
-		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
-		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
-		params.put("startDate", start);
-		params.put("endDate", end);
-		params.put("flag", flag);
-		return optiMapper.getOptiWatt(params);
+		return optiMapper.getOptiWatt(mapMaker(startDate, endDate, flag));
 	}
 
 	public List<AnlyPsbrStatVo> getPsbrStat(String startDate, String endDate, String flag) throws ParseException {
@@ -75,9 +70,11 @@ public class OptiService {
 		params.put("endDate", end);
 		return optiMapper.getOptiCntrCndts(params);
 	}
+
 	public List<HmiMchnVo> getOptiSample(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getHmiSample(mapMaker(startDate, endDate, flag));
 	}
+
 	public List<MonPacInptVo> getPacInpt(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getPacInpt(mapMaker(startDate, endDate, flag));
 	}
@@ -96,7 +93,6 @@ public class OptiService {
 	}
 
 	public int setMchnHmiExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-		Workbook workbook = poiExcelParser.getWorkBook(xlsxFile);
 		HashMap<String, Integer> map = new HashMap<>();
 		map.put("update_time", 0);
 		map.put("lt101_ai_lev", 1);
@@ -110,20 +106,10 @@ public class OptiService {
 		map.put("fi1001_ai_fl", 13);
 		map.put("fi402_ai_fl", 14);
 
-		return poiExcelParser.insertData(HmiMchnVo.class, workbook, map, 2, insertObjs -> {
-			log.debug("insertObjs : "+insertObjs.size());
+		return poiExcelParser.insertData(HmiMchnVo.class, poiExcelParser.getWorkBook(xlsxFile), map, 2, (insertObjs, sheetName) -> {
+			log.debug("insertObjs : " + insertObjs.size());
 			return optiMapper.insertHmi(insertObjs);
 		});
-	}
-
-	private HashMap<String, Object> mapMaker(String startDate, String endDate, String flag) throws ParseException {
-		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
-		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
-		HashMap<String, Object> hashMap = new HashMap<>();
-		hashMap.put("startDate", start);
-		hashMap.put("endDate", end);
-		hashMap.put("flag", flag);
-		return hashMap;
 	}
 
 	public Integer setMchnOptiExcelData(MultipartFile xlsxFile) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException, IOException {
@@ -138,10 +124,10 @@ public class OptiService {
 		map.put("ftn102_ai_fl", 27);
 		map.put("fi201_ai_fl", 34);
 		map.put("fte101_ai_fl", 35);
-		map.put("fi1001_ai_fl", 42);                                                                                
+		map.put("fi1001_ai_fl", 42);
 		map.put("fi402_ai_fl", 43);
-		return poiExcelParser.insertData(HmiMchnVo.class, workbook, map, 2, insertObjs -> {
-			log.debug("insertObjs : "+insertObjs.size());
+		return poiExcelParser.insertData(HmiMchnVo.class, workbook, map, 2, (insertObjs, sheetName) -> {
+			log.debug("insertObjs : " + insertObjs.size());
 			return optiMapper.insertOptiHmi(insertObjs);
 		});
 	}

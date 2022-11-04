@@ -10,6 +10,7 @@ import java.util.List;
 @Mapper
 public interface PreInflowMapper {
     List<PreInflowVO> getInflow(HashMap hashMap);
+    List<PreInflowVO> getInflowAll(HashMap hashMap);
     int setInflow(PreInflowVO preInflowVO);
 
     List<PreInflowVO> inflowFind(String startDate, String endDate);

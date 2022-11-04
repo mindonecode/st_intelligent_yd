@@ -59,8 +59,10 @@ public class PoiExcelParser<T> {
 			for (Field field : oClass.getDeclaredFields()) {
 				field.setAccessible(true);
 				if(cellInfo.get(field.getName())==null){
-					log.debug("field.getName() : "+field.getName());
+					log.debug("field.getName() null : "+field.getName());
 					continue;
+				}else{
+					log.debug("field.getName() : "+field.getName());
 				}
 				int cellNum = cellInfo.get(field.getName());
 				Cell cell = row.getCell(cellNum);
@@ -91,13 +93,14 @@ public class PoiExcelParser<T> {
 	public int insertData(Class<T> oClass , Workbook workbook, HashMap<String, Integer> map, int startNum, OptiServiceInterface<T> optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
 		int insertCnt = 0;
 		for (Sheet sheet : workbook) {
+			String sheetName = sheet.getSheetName();
 			log.debug("sheet name : " + sheet.getSheetName());
 			int lastNum = sheet.getLastRowNum() - 1;
 			for (int i = startNum; i < lastNum; i += 1000) {
 				int endNum = i + 1000;
 				if (lastNum < endNum) endNum = lastNum;
 				List<T> hmiMchnVos = getRowValues(oClass , sheet, map, i, endNum);
-				insertCnt += optiServiceInterface.callBackInsert(hmiMchnVos);
+				insertCnt += optiServiceInterface.callBackInsert(hmiMchnVos, sheetName);
 				log.debug("insertCnt : " + insertCnt);
 			}
 		}

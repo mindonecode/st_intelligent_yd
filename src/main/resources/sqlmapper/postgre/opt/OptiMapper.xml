@@ -121,7 +121,7 @@
             select row_number() over (), *
             from (
                 SELECT do1002_ai_do
-                FROM st_intelligent_schema.prcs_anly_psbr_stat order by update_time desc limit 1
+                FROM st_intelligent_schema.prcs_anly_new_fclt order by update_time desc limit 1
             ) as temp
         )
         select *
@@ -135,7 +135,7 @@
             select row_number() over (), *
             from (
                 SELECT *
-                FROM st_intelligent_schema.prcs_anly_psbr_stat
+                FROM st_intelligent_schema.prcs_anly_new_fclt
                 where update_time &gt;= #{startDate}
                 and update_time &lt;= #{endDate}
                 and flag=#{flag}

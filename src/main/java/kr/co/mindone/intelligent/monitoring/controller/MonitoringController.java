@@ -243,4 +243,111 @@ public class MonitoringController extends BaseContoller {
 		List<HashMap<String, Object>> list = monitoringService.getEnergyUsageSeason(startDate, endDate);
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
+
+
+	@ApiOperation(
+			value = "진동데이터에 대한 데이터 지정날짜 12~24개 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonStVbrt/{select_date}/{flag}")
+	public ResponseObject<List<MonVbrtVo>> getMonStVbrt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringVbrt(select_date, flag));
+	}
+	@ApiOperation(
+			value = "진동데이터에 대한 상한값, 하한값 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonHighLowVbrt//{selectTime}/{flag}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonHighLowVbrt(@PathVariable String selectTime, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonHighLowVbrt(selectTime, flag));
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 실측값 시간 이전 24시간 데이터 출력",
+			notes = "유효전력, 유효전력량, 부하율 전체 출력"
+	)
+	@GetMapping("/getEnergyDayActual/{selectTime}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyDayActual(@PathVariable String selectTime){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyDayActual(selectTime));
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 예측값 시간 이후 12시간 데이터 출력",
+			notes = "유효전력, 유효전력량, 부하율 전체 출력"
+	)
+	@GetMapping("/getEnergyPrdct/{selectTime}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyPrdct(@PathVariable String selectTime){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyPrdct(selectTime));
+	}
+	@ApiOperation(
+			value = "전류데이터 실측값 현재 시간 이전 24시간 데이터 출력",
+			notes = "R상, S상, T상 전류데이터 전체 출력"
+	)
+	@GetMapping("/getElectricCurrentData/{selectTime}")
+	public ResponseObject<List<HashMap<String, Object>>> getElectricCurrentData(@PathVariable String selectTime){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getElectricCurrentData(selectTime));
+	}
+	@ApiOperation(
+			value = "전류데이터 예측값 현재 시간 이후 12시간 데이터 출력",
+			notes = "R상, S상, T상 전류데이터 전체 출력"
+	)
+	@GetMapping("/getElectricCurrentPrdct/{selectTime}")
+	public ResponseObject<List<HashMap<String, Object>>> getElectricCurrentPrdct(@PathVariable String selectTime){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getElectricCurrentPrdct(selectTime));
+
+	}
+	@ApiOperation(
+			value = "전류데이터 상한값 및 하한값 시간 단위 출력",
+			notes = "R상, S상, T상 전류데이터 패턴 출력"
+	)
+	@GetMapping("/getElectricPattern/{selectTime}")
+	public ResponseObject<List<HashMap<String, Object>>> getElectricPattern(@PathVariable String selectTime){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getElectricPattern(selectTime));
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 기간내 시간별 데이터 출력",
+			notes = "mm/dd hh24:00 형식으로 출력"
+	)
+	@GetMapping("/getEnergyHourActual/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyHourActual(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyHourActual(startDate, endDate));
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 기간내 일별 데이터 출력",
+			notes = "mm/dd 형식으로 출력"
+	)
+	@GetMapping("/getEnergyDateActual/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyDateActual(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyDateActual(startDate, endDate));
+	}
+	@ApiOperation(
+			value = "에너지 모니터링 기간내 시간별 평균 데이터 출력",
+			notes = "hh24:00 형식으로 출력"
+	)
+	@GetMapping("/getEnergyHourAvg/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyHourAvg(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyHourAvg(startDate, endDate));
+	}
+	@ApiOperation(
+			value = "에너지 사용량 기간내 일별 평균 데이터 출력",
+			notes = "mm/dd hh24:00 형식 출력"
+	)
+	@GetMapping("/getEnergyUsageDay/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageDay(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyUsageDay(startDate, endDate));
+	}
+	@ApiOperation(
+			value = "에너지 사용량 기간내 월별 평균 데이터 출력",
+			notes = "m 형식 출력"
+	)
+	@GetMapping("/getEnergyUsageMonth/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageMonth(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyUsageMonth(startDate, endDate));
+	}
+	@ApiOperation(
+			value = "에너지 사용량 기간내 연별 평균 데이터 출력",
+			notes = "yyyy 형식 출력"
+	)
+	@GetMapping("/getEnergyUsageYear/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageYear(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyUsageYear(startDate, endDate));
+	}
 }

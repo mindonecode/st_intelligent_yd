@@ -3,6 +3,7 @@ package kr.co.mindone.intelligent.prediction.controller;
 import com.google.gson.Gson;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Parameter;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
@@ -10,8 +11,12 @@ import kr.co.mindone.intelligent.prediction.service.*;
 import kr.co.mindone.intelligent.prediction.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.util.HashMap;
@@ -127,6 +132,15 @@ public class PreController extends BaseContoller {
     @GetMapping("/settlingFind/{startDate}/{endDate}/{orderParam}")
     public ResponseObject<List<PreSettling>> settlingFindList(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String orderParam) {
         List<PreSettling> list = preSettlingService.settlingFind(startDate, endDate, orderParam);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+    }
+    @ApiOperation(
+            value = "지정 날짜 Inflow 데이터 출력",
+            notes = "지정 날짜 사이의 태그 값 전부를 출력"
+    )
+    @GetMapping("/getInflowAll/{startDate}/{endDate}/{orderParam}")
+    public ResponseObject<List<PreInflowVO>> getInflowAll(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String orderParam) throws ParseException {
+        List<PreInflowVO> list = preinflowService.getInflowAll(startDate, endDate, orderParam);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
 
@@ -261,4 +275,14 @@ public class PreController extends BaseContoller {
         List<HashMap<String, Object>> list = preRgstDataService.getPrdcRgstNormalizaion(startDate, endDate,prdcStartDate, prdcEndDate, flag, kind);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
+
+    @ApiOperation(
+   			value = "일자료 등록 현황 엑셀 데이터 입력",
+   			notes = "DB 등록을 위한 자료 등록."
+   	)
+   	@PostMapping(path="/postDgnsDlydRgstData", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+   	public ResponseObject<Integer> setRgstExcelData(@Parameter(description = "multipart/form-data 형식의 이미지 리스트를 input으로 받습니다. 이때 key 값은 file 입니다.") @RequestPart("file") MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+
+   		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.setRgstExcelData(xlsxFile));
+   	}
 }

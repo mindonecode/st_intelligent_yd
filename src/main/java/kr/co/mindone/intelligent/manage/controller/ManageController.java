@@ -10,8 +10,10 @@ import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.manage.service.CodeService;
 import kr.co.mindone.intelligent.manage.service.MenuService;
 import kr.co.mindone.intelligent.manage.service.UserService;
+import kr.co.mindone.intelligent.manage.service.FcltyService;
 import kr.co.mindone.intelligent.manage.vo.CodeInfo;
 import kr.co.mindone.intelligent.manage.vo.MenuVo;
+import kr.co.mindone.intelligent.manage.vo.FcltyVo;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,6 +31,7 @@ public class ManageController extends BaseContoller {
     CodeService codeService;
     MenuService menuService;
     UserService userService;
+    FcltyService fcltyService;
 //    코드관리 시작
     @ApiOperation(
             value = "그룹코드 출력",
@@ -167,17 +170,15 @@ public class ManageController extends BaseContoller {
     }
     //메뉴관리 끝
 
-    //로그인 아이디 구하기
-   JWTSecret jwtSecret;
-    @GetMapping("/username/{user_id}")
-    public ResponseObject<List<UserInfo>> getUserInfo(@RequestHeader HttpHeaders req){
-        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
-        if(headers!=null&&headers.size()>0){
-            String token = headers.get(0);
-            UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
-            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, userService.getUserInfo(token,userInfo.user_id));
-        }else{
-            throw new JwtException(ResponseMessage.UNAUTHORIZED);
-        }
+
+    @ApiOperation(
+            value = "설비조치사항 목록 출력",
+            notes = "설비조치사항 목록 관리"
+    )
+    @GetMapping("/getFcltyHistory/{select_time}/{fclty_name}")
+    public ResponseObject<List<FcltyVo>> getFcltyHistory(@PathVariable String select_time, @PathVariable String fclty_name){
+        List<FcltyVo> list = fcltyService.getFcltyHistory(select_time, fclty_name);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
+
 }
