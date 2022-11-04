@@ -77,4 +77,115 @@
             limit 100;
     </select>
 
+
+    <insert id="inputGisCmdResultManholeInfo" parameterType="java.util.List">
+        INSERT INTO gis_manh_anly_res (update_time, id, hour01, hour02, hour03, hour04, hour05, hour06, hour07, hour08, hour09,
+        hour10, hour11, hour12, hour13, hour14, hour15, hour16, hour17, hour18, hour19, hour20,
+        hour21, hour22, hour23, hour24)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.update_time},
+            #{item.id},
+            #{item.hour1},
+            #{item.hour2},
+            #{item.hour3},
+            #{item.hour4},
+            #{item.hour5},
+            #{item.hour6},
+            #{item.hour7},
+            #{item.hour8},
+            #{item.hour9},
+            #{item.hour10},
+            #{item.hour11},
+            #{item.hour12},
+            #{item.hour13},
+            #{item.hour14},
+            #{item.hour15},
+            #{item.hour16},
+            #{item.hour17},
+            #{item.hour18},
+            #{item.hour19},
+            #{item.hour20},
+            #{item.hour21},
+            #{item.hour22},
+            #{item.hour23},
+            #{item.hour24}
+            )
+        </foreach>
+        ON CONFLICT (update_time, id)
+        DO NOTHING;
+    </insert>
+
+    <insert id="inputGisCmdResultPipeInfo" parameterType="java.util.List">
+        INSERT INTO gis_pipe_anly_res (update_time, id, hour01, hour02, hour03, hour04, hour05, hour06, hour07, hour08, hour09,
+        hour10, hour11, hour12, hour13, hour14, hour15, hour16, hour17, hour18, hour19, hour20,
+        hour21, hour22, hour23, hour24)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.update_time},
+            #{item.id},
+            #{item.hour1},
+            #{item.hour2},
+            #{item.hour3},
+            #{item.hour4},
+            #{item.hour5},
+            #{item.hour6},
+            #{item.hour7},
+            #{item.hour8},
+            #{item.hour9},
+            #{item.hour10},
+            #{item.hour11},
+            #{item.hour12},
+            #{item.hour13},
+            #{item.hour14},
+            #{item.hour15},
+            #{item.hour16},
+            #{item.hour17},
+            #{item.hour18},
+            #{item.hour19},
+            #{item.hour20},
+            #{item.hour21},
+            #{item.hour22},
+            #{item.hour23},
+            #{item.hour24}
+            )
+        </foreach>
+        ON CONFLICT (update_time, id)
+        DO NOTHING;
+    </insert>
+
+    <select id="inputGisCmdResultCustomerInfo" parameterType="java.util.List" resultType="java.util.HashMap">
+        WITH input_table as (
+            <foreach collection="list" item="item" separator="union all">
+               SELECT
+#{item.update_time} as update_time,
+#{item.dmnd_no} as dmnd_no,
+${item.month_value} as ${column_name}
+            </foreach>
+        )
+        , insert_result as (
+            INSERT
+            INTO gis_customer_anly_res (update_time, id, ${column_name})
+            SELECT it.update_time, it.dmnd_no, it.${column_name}
+                FROM gis_customer_info gci
+                JOIN input_table it on gci.dmnd_no = it.dmnd_no
+                ON CONFLICT (update_time, id)
+            DO UPDATE
+            SET ${column_name} = EXCLUDED.${column_name}
+            RETURNING update_time, id, ${column_name}
+        )
+        select manh_id, sum(${column_name})
+        from insert_result ir
+        join  gis_customer_info gi
+        on ir.id = gi.dmnd_no
+        group by manh_id;
+    </select>
+
+    <select id="getGisCustomerIdList" resultType="java.util.HashMap">
+        SELECT DISTINCT dmnd_no
+        FROM gis_customer_info;
+    </select>
+
 </mapper>
