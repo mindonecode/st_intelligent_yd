@@ -11,7 +11,7 @@
                 where update_time &lt;= #{time}
                 and flag=#{flag}
                 order by update_time desc
-                limit 36
+                limit 36*60
             ) as temp
         ),
         t2 as (
@@ -19,19 +19,19 @@
             from(
                 SELECT
                 TIMESTAMP WITHOUT TIME ZONE 'epoch' +
-                INTERVAL '1 second' * round(extract('epoch' from clct_dt) / 3600) * 3600 as clctdt,
+                INTERVAL '1 second' * round(extract('epoch' from clct_dt) / 60) * 60 as clctdt,
                 AVG(rn1::float) as rain_fall
                 FROM st_intelligent_schema.godt_wthr_cnd
                 where clct_dt &lt;= #{time}
                 GROUP BY
-                round(extract('epoch' from clct_dt) / 3600)
-                ORDER BY clctdt DESC limit 36
+                round(extract('epoch' from clct_dt) / 60)
+                ORDER BY clctdt DESC limit 36*60
             ) as temp
         )
         select *
         from t1
-        inner join t2
-        on t1.row_number = t2.row_number
+        left join t2
+        on t1.update_time = t2.clctdt
         order by t1.row_number desc;
     </select>
     <select id="monitoringSum" parameterType="hashMap" resultType="MonInflowVo">
@@ -47,7 +47,7 @@
         where update_time &lt;= #{time}
         and flag=#{flag}
         order by update_time desc
-        limit 36;
+        limit 36*60;
     </select>
     <select id="monitoringReactionTank" parameterType="hashMap" resultType="MonReactionTankVo">
         with
@@ -59,7 +59,7 @@
                 where update_time &lt;= #{time}
                 and flag=#{flag}
                 order by update_time desc
-                limit 36
+                limit 36*60
             )as temp
         ),t2 as (
             select row_number() over (), *
@@ -69,7 +69,7 @@
                 where update_time &lt;= #{time}
                 and flag=#{flag}
                 order by update_time desc
-                limit 36
+                limit 36*60
                 ) as temp
         )
         select *
@@ -88,7 +88,7 @@
                 where update_time &lt;= #{time}
                 and flag=#{flag}
                 order by update_time desc
-                limit 36
+                limit 36*60
             )as temp
         ), t3 as (
             select row_number() over (), *
@@ -98,7 +98,7 @@
                 where update_time &lt;= #{time}
                 and flag=#{flag}
                 order by update_time desc
-                limit 36
+                limit 36*60
             ) as temp
         )
         select *
@@ -117,18 +117,18 @@
                 where update_time &lt;= #{time}
                 and flag=#{flag}
                 order by update_time desc
-                limit 36
+                limit 36*60
             )as temp
         ),
         t2 as (
             select row_number() over (), *
             from (
-                select ss201_ai_ss, toc301_ai_toc, nh1002_ai_nh4, no1002_ai_no3, ss501_ai_ss, slt502a_ai_slt, slt502b_ai_slt, slt502c_ai_slt
+                select ss201_ai_ss, toc301_ai_toc, nh1002_ai_nh4, no1002_ai_no3, ss501_ai_ss, slt502a_ai_slt, slt502b_ai_slt, slt502c_ai_slt, do1002_ai_do
                 from prcs_anly_new_fclt
                 where update_time &lt;= #{time}
                 and flag=#{flag}
                 order by update_time desc
-                limit 36
+                limit 36*60
             )as temp
         )
         select *
@@ -143,7 +143,7 @@
         FROM st_intelligent_schema.prcs_anly_psbr_stat
         where
         flag=#{flag}
-        order by update_time desc limit 36) A
+        order by update_time desc limit 36*60) A
         order by update_time asc;
     </select>
 

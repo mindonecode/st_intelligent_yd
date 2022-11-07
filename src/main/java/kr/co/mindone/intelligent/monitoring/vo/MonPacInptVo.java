@@ -43,4 +43,6 @@ public class MonPacInptVo {
 	public float slt502b_ai_slt;
 	@ApiModelProperty(value = "슬러지수집기CSLT")
 	public float slt502c_ai_slt;
+	@ApiModelProperty(value = "DO 농도")
+	public float do1002_ai_do;
 }

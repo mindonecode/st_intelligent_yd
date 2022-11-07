@@ -6,8 +6,10 @@
         from (
         select
             sum(m117a_ai_wh+m117b_ai_wh+m117c_ai_wh+m118_ai_wh) pump_ai_wh,
-            sum(m820a_ai_wh+m820b_ai_wh+m805a_ai_wh+m805b_ai_wh) ss_ai_wh,
-            sum(m405a_ai_wh+m405b_ai_wh+m505a_ai_wh+m505c_ai_wh) denipho_ai_wh,
+            sum(m820a_ai_wh+m820b_ai_wh) rotary_concent,
+            sum(m805a_ai_wh+m805b_ai_wh) rotary_dehy,
+            sum(m505a_ai_wh+m505c_ai_wh) return_sludge,
+            sum(m405a_ai_wh+m405b_ai_wh) denipho_ai_wh,
             sum(m1002a_ai_wh+m1002b_ai_wh) psbr_ai_wh,
             flag
         from prcs_anly_pwr

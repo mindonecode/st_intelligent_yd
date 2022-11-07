@@ -13,6 +13,12 @@ public class MonMainVo {
 	public double denipho_ai_wh;
 	@ApiModelProperty(value = "PSBR 전력량 합계")
 	public double psbr_ai_wh;
+	@ApiModelProperty(value = "반송슬러지 전력량 합계")
+	public double return_sludge;
+	@ApiModelProperty(value = "원심 농축기 전력량 합계")
+	public double rotary_concent;
+	@ApiModelProperty(value = "원심 탈수기 전력량 합계")
+	public double rotary_dehy;
 	@ApiModelProperty(value = "분뇨처리 진동센서")
 	public double manu_ai_kx;
 	@ApiModelProperty(value = "슬러지 진동센서")
