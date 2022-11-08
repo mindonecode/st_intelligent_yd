@@ -1006,7 +1006,7 @@
 
     <select id="getMonHighLowVbrt" parameterType="String" resultMap="vbrtHighLowMap">
         select
-            to_char(update_time,'yyyymmhh24') as basetime,
+            to_char(update_time,'yyyymmhh24:mi') as basetime,
             avg(m1002a_ai_kx)+(3*stddev_pop(m1002a_ai_kx)) as high_m1002a,
             avg(m1002b_ai_kx)+(3*stddev_pop(m1002b_ai_kx)) as high_m1002b,
             avg(m1007a_ai_kx)+(3*stddev_pop(m1007a_ai_kx)) as high_m1007a,
@@ -1042,8 +1042,8 @@
         from prcs_anly_vbrt
         where update_time between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as date), ' ', '00:00:00.000'),'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(concat((date_trunc('MONTH', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) + INTERVAL '1 MONTH - 1 day')::date, ' ','23:59:59.999'), 'yyyy-mm-dd hh24:mi:ss.ms')
         and flag=#{flag}
-        group by to_char(update_time,'yyyymmhh24')
-        order by to_char(update_time,'yyyymmhh24')
+        group by to_char(update_time,'yyyymmhh24:mi')
+        order by to_char(update_time,'yyyymmhh24:mi')
     </select>
 
     <sql id="electricPatternSelect">
