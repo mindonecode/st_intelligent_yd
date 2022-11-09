@@ -7,10 +7,8 @@ import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
-import kr.co.mindone.intelligent.manage.service.CodeService;
-import kr.co.mindone.intelligent.manage.service.MenuService;
-import kr.co.mindone.intelligent.manage.service.UserService;
-import kr.co.mindone.intelligent.manage.service.FcltyService;
+import kr.co.mindone.intelligent.manage.service.*;
+import kr.co.mindone.intelligent.manage.vo.AlarmVo;
 import kr.co.mindone.intelligent.manage.vo.CodeInfo;
 import kr.co.mindone.intelligent.manage.vo.MenuVo;
 import kr.co.mindone.intelligent.manage.vo.FcltyVo;
@@ -32,6 +30,8 @@ public class ManageController extends BaseContoller {
     MenuService menuService;
     UserService userService;
     FcltyService fcltyService;
+    AlarmService alarmService;
+
 //    코드관리 시작
     @ApiOperation(
             value = "그룹코드 출력",
@@ -180,5 +180,44 @@ public class ManageController extends BaseContoller {
         List<FcltyVo> list = fcltyService.getFcltyHistory(select_time, fclty_name);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
+
+
+    @ApiOperation(
+            value = "알람 전체 히스토리",
+            notes = "알람 전체 히스토리"
+    )
+    @GetMapping("/getAlrmHistory")
+    public ResponseObject<List<AlarmVo>> getAlrmHistory(){
+        List<AlarmVo> list = alarmService.getAlrmHistory();
+        System.out.println(list);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
+    }
+
+    @ApiOperation(
+            value = "알람 검색 히스토리",
+            notes = "알람 검색 히스토리"
+    )
+    @PostMapping("/getSearchAlrmHistory")
+    public ResponseObject<List<AlarmVo>> getSearchAlrmHistory(@RequestBody AlarmVo alarmVo){
+
+        System.out.println("alarmVo = " + alarmVo.toString());
+        List<AlarmVo> list = alarmService.getSearchAlrmHistory(alarmVo);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
+    }
+
+    @ApiOperation(
+            value = "알람 update",
+            notes = "알람 update"
+    )
+    @PostMapping("/updateAlrm")
+    public ResponseObject<String> updateAlrm(@RequestBody AlarmVo alarmVo){
+
+        System.out.println("alarmVo = " + alarmVo);
+        alarmService.updateAlrm(alarmVo);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,"");
+    }
+
+
+
 
 }

@@ -54,6 +54,7 @@ public class JWTSecret {
                 .setExpiration(new Date(now.getTime() + Duration.ofMinutes(MINUTES).toMillis())) // (4)
                 .claim("user_id", userInfo.user_id) // (5)
                 .claim("auth_cd", userInfo.auth_cd)
+                .claim("user_name", userInfo.user_name)
                 .signWith(privateKey, SignatureAlgorithm.RS256) // (6)
                 .compact();
     }
