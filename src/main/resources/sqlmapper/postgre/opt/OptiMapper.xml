@@ -144,7 +144,7 @@
         ), t2 as(
             select row_number() over (), *
             from (
-                SELECT fi1001_ai_fl
+                SELECT fi1001_ai_fl, update_time
                 FROM st_intelligent_schema.prcs_anly_blow_vol
                 where update_time &gt;= #{startDate}
                 and update_time &lt;= #{endDate}
@@ -155,7 +155,7 @@
         select *
         from t2
         right outer join t1
-        on t1.row_number = t2.update_time
+        on t1.update_time = t2.update_time
         order by t1.update_time desc;
     </select>
     <select id="getOptiRtrns" parameterType="HashMap" resultType="OptiRtrnVo">
