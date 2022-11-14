@@ -162,7 +162,6 @@
         <id column="hour" property="hour"/>
         <id column="week" property="week"/>
         <id column="season" property="season"/>
-        <!--<id column="energy_type" property="energy_type"/>-->
         <id column="all_result_w" property="all_result_w"/>
         <id column="all_result_wh" property="all_result_wh"/>
         <id column="all_result_per" property="all_result_per"/>
@@ -309,6 +308,21 @@
         AVG(m505c_ai_per) as fnls_b_result_per
     </sql>
 
+    <sql id="setEnergyUsageMinute">
+        select
+            to_char(update_time, 'mm/dd hh24:mi') as date,
+            <include refid="getEnergyData"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'cur'
+        and
+            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+            date
+        order by
+            date
+    </sql>
+
     <sql id="setEnergyUsageHour">
         select
             date_part('hour',update_time) as hour,
@@ -403,6 +417,10 @@
             date
     </sql>
 
+    <select id="getEnergyUsageMinute" parameterType="String" resultMap="EnergyUsageMap">
+        <include refid="setEnergyUsageMinute"/>
+    </select>
+
     <select id="getEnergyUsageHour" parameterType="String" resultMap="EnergyUsageMap">
         <include refid="setEnergyUsageHour"/>
     </select>
@@ -428,6 +446,7 @@
     </select>
 
     <sql id="getTypeData">
+        <if test='type == "minute"'><include refid="setEnergyUsageMinute"/></if>
         <if test='type == "hour"'><include refid="setEnergyUsageHour"/></if>
         <if test='type == "day"'><include refid="setEnergyUsageDay"/></if>
         <if test='type == "season"'><include refid="setEnergyUsageSeason"/></if>
@@ -438,6 +457,9 @@
 
     <sql id="getThroughput">
         select
+            <if test='type == "minute"'>
+                to_char(update_time, 'mm/dd hh24:mi') as date,
+            </if>
             <if test='type == "hour"'>
                 date_part('hour',update_time) as hour,
             </if>
@@ -465,10 +487,16 @@
         		when AVG(fi601_ai_fl) != 0.0 then AVG(fi601_ai_fl) end as day_cnt
         FROM prcs_anly_infl
         where
-        flag = 'avg'
+        <if test='type == "minute"'>
+            flag = 'cur'
+        </if>
+        <if test='type != "minute"'>
+            flag = 'avg'
+        </if>
         and
-        update_time between to_timestamp('2022-09-01','yyyy-mm-dd') and to_timestamp(concat('2022-10-13',' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
         group by
+        <if test='type == "minute"'>date</if>
         <if test='type == "hour"'>hour</if>
         <if test='type == "day"'>date</if>
         <if test='type == "month"'>date</if>
@@ -478,6 +506,9 @@
     </sql>
 
     <sql id="dateSelect">
+        <if test='type == "minute"'>
+            a.date
+        </if>
         <if test='type == "hour"'>
             a.hour
         </if>
@@ -499,7 +530,7 @@
     </sql>
 
 
-    <select id="getEnergyUnitLvl" parameterType="String" resultMap="EnergyUsageMap">
+    <select id="getEnergyUnitLvl" parameterType="String" resultMap="EnergyUsageMap" fetchSize="1000">
         select
             <include refid="dateSelect"/>,
             a.all_result_wh / b.day_cnt as all_result_unitLvl,
@@ -525,32 +556,29 @@
             (<include refid="getTypeData"/>) a,
             (<include refid="getThroughput"/>) b
         group by
-        <if test='type == "hour"'>a.hour,</if>
-        <if test='type == "day"'>a.date,</if>
-        <if test='type == "month"'>a.date,</if>
-        <if test='type == "year"'>a.date,</if>
-        <if test='type == "week"'>a.week,</if>
-        <if test='type == "season"'>a.season,</if>
-        all_infl_result_unitLvl,
-        all_result_unitLvl,
-        all_infl_result_unitLvl,
-        infl_a_result_unitLvl,
-        infl_b_result_unitLvl,
-        infl_c_result_unitLvl,
-        infl_d_result_unitLvl,
-        rctr_result_unitLvl,
-        denipho_result_unitLvl,
-        psbr_result_unitLvl,
-        sldg_result_unitLvl,
-        all_cncn_result_unitLvl,
-        all_dhyd_result_unitLvl,
-        cncn_a_result_unitLvl,
-        cncn_b_result_unitLvl,
-        dhyd_a_result_unitLvl,
-        dhyd_b_result_unitLvl,
-        fnls_result_unitLvl,
-        fnls_a_result_unitLvl,
-        fnls_b_result_unitLvl
+            <include refid="dateSelect"/>,
+            all_infl_result_unitLvl,
+            all_result_unitLvl,
+            all_infl_result_unitLvl,
+            infl_a_result_unitLvl,
+            infl_b_result_unitLvl,
+            infl_c_result_unitLvl,
+            infl_d_result_unitLvl,
+            rctr_result_unitLvl,
+            denipho_result_unitLvl,
+            psbr_result_unitLvl,
+            sldg_result_unitLvl,
+            all_cncn_result_unitLvl,
+            all_dhyd_result_unitLvl,
+            cncn_a_result_unitLvl,
+            cncn_b_result_unitLvl,
+            dhyd_a_result_unitLvl,
+            dhyd_b_result_unitLvl,
+            fnls_result_unitLvl,
+            fnls_a_result_unitLvl,
+            fnls_b_result_unitLvl
+        order by
+            <include refid="dateSelect"/>
     </select>
 
     <sql id="energyDefaultSelect">
@@ -673,6 +701,20 @@
         order by
             date asc;
     </select>
+
+    <select id="getEnergyMinuteActual" parameterType="String" resultMap="EnergyUsageMap">
+        select
+            to_char(update_time, 'mm/dd hh24:mi') as date,
+            <include refid="energyDefaultSelect"/>
+            FROM prcs_anly_pwr
+        where
+            flag = 'cur'
+        and
+            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        order by
+            date asc;
+    </select>
+
     <select id="getEnergyHourAvg" parameterType="String" resultMap="EnergyUsageMap">
         select
             case
@@ -689,18 +731,7 @@
         order by
             date asc;
     </select>
-    <select id="" parameterType="String" resultMap="EnergyUsageMap">
-        select
-            to_char(update_time, 'mm/dd') as date,
-            <include refid="energyDefaultSelect"/>
-            FROM prcs_anly_pwr
-        where
-            flag = 'avg'
-        and
-            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        order by
-            date asc;
-    </select>
+
     <resultMap id="electricCurrentMap" type="HashMap">
         <id property="date" column="date"/>
         <id column="all_infl_result_ar" property="all_infl_result_ar"/>
@@ -919,6 +950,9 @@
             m820a_ai_kx as pre_m820a,
             m820b_ai_kx as pre_m820b
         </if>
+        <if test='flag == "cur"'>
+            *
+        </if>
         from prcs_anly_vbrt
         where update_time &lt;= #{time}
         and flag=#{flag}
@@ -929,7 +963,9 @@
         <if test='flag == "pre"'>
             limit 12;
         </if>
-
+        <if test='flag == "cur"'>
+            limit 1440;
+        </if>
     </select>
 
     <resultMap id="vbrtHighLowMap" type="HashMap">
@@ -970,7 +1006,7 @@
 
     <select id="getMonHighLowVbrt" parameterType="String" resultMap="vbrtHighLowMap">
         select
-            to_char(update_time,'yyyymmhh24') as basetime,
+            to_char(update_time,'yyyymmhh24:mi') as basetime,
             avg(m1002a_ai_kx)+(3*stddev_pop(m1002a_ai_kx)) as high_m1002a,
             avg(m1002b_ai_kx)+(3*stddev_pop(m1002b_ai_kx)) as high_m1002b,
             avg(m1007a_ai_kx)+(3*stddev_pop(m1007a_ai_kx)) as high_m1007a,
@@ -1006,8 +1042,8 @@
         from prcs_anly_vbrt
         where update_time between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as date), ' ', '00:00:00.000'),'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(concat((date_trunc('MONTH', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) + INTERVAL '1 MONTH - 1 day')::date, ' ','23:59:59.999'), 'yyyy-mm-dd hh24:mi:ss.ms')
         and flag=#{flag}
-        group by to_char(update_time,'yyyymmhh24')
-        order by to_char(update_time,'yyyymmhh24')
+        group by to_char(update_time,'yyyymmhh24:mi')
+        order by to_char(update_time,'yyyymmhh24:mi')
     </select>
 
     <sql id="electricPatternSelect">
@@ -1074,5 +1110,31 @@
         order by
             date;
     </select>
-
+    <select id="getElectricMinuteCurrentData" parameterType="String" resultMap="electricCurrentMap">
+        select
+        	to_char(update_time, 'mm/dd hh24:mi') as date,
+            <include refid="electricCurrentSelect"/>
+        FROM prcs_anly_pwr
+        where
+            flag = 'cur'
+        and
+            update_time &gt;= to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+        order by
+            date
+    </select>
+    <select id="getElectricMinutePattern" parameterType="String" resultMap="electricCurrentMap">
+        select
+        	date_part('minute',update_time)  as date,
+            <include refid="electricPatternSelect"/>
+        from
+        	prcs_anly_pwr
+        where
+        	flag = 'cur'
+        	and
+                update_time between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as date), ' ', '00:00:00.000'), 'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(concat((date_trunc('MONTH', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) + interval '1 MONTH - 1 day')::date, ' ', '23:59:59.999'), 'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+        	date
+        order by
+        	date;
+    </select>
 </mapper>

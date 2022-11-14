@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreAnlyTagMapper">
+    <select id="getPreAnlyTag" parameterType="hashMap" resultType="PreAnlyTagVo">
+        with
+        t1 AS (
+            select row_number() over (), *
+            from (
+                select pfi1003_ai_fl
+                from prcs_anly_pac_inpt
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 12
+            )as temp
+        ),
+        t2 as (
+            select row_number() over (), *
+            from (
+                select ss201_ai_ss
+                from prcs_anly_new_fclt
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 12
+        )as temp
+        ),
+        t3 as (
+            select row_number() over (), *
+            from (
+                select fi102_ai_fl, lt201_ai_lev, fi301_ai_fl
+                from prcs_anly_infl
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 12
+            )as temp
+        ),
+        t4 as (
+            select row_number() over (), *
+            from (
+                select p_fi1001_ai_fl,p_fi402_ai_fl,fi401a_ai_fl,fi1001_ai_fl
+                from prcs_anly_blow_vol
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 12
+            )as temp
+        ),
+        t5 as (
+            select row_number() over (), *
+            from (
+                select dt501_ai_ph, fi501_al_fl
+                from prcs_anly_stng_tank
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 12
+            )as temp
+        )
+        select *
+        from t1
+        full outer join t2
+        on t1.row_number = t2.row_number
+        full outer join t3
+        on t1.row_number = t3.row_number
+        full outer join t4
+        on t1.row_number = t4.row_number
+        full outer join t5
+        on t1.row_number = t5.row_number
+        order by t1.row_number desc;
+    </select>
+
+</mapper>

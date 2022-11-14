@@ -174,9 +174,31 @@ public class MonitoringService {
 				if(list1.get(i).get(dateKey).equals(list2.get(j).get(dateKey))){
 					list1.get(i).putAll(list2.get(j));
 				}
-
 			}
 		}
 		return list1;
+	}
+
+	public List<HashMap<String, Object>> getEnergyUsageMinute(String startDate, String endDate) {
+		List<HashMap<String, Object>> list1 = monitoringMapper.getEnergyUsageMinute(startDate, endDate);
+		List<HashMap<String, Object>> list2 = monitoringMapper.getEnergyUnitLvl(startDate, endDate, "minute");
+		return listSumTool(list1, list2, "date");
+		//return monitoringMapper.getEnergyUsageMinute(startDate, endDate);
+	}
+
+	public List<HashMap<String, Object>> getEnergyUnitLvlMinute(String startDate, String endDate) {
+		return monitoringMapper.getEnergyUnitLvl(startDate, endDate, "minute");
+	}
+
+	public List<HashMap<String, Object>> getEnergyMinuteActual(String startDate, String endDate) {
+		return monitoringMapper.getEnergyMinuteActual(startDate, endDate);
+	}
+
+	public List<HashMap<String, Object>> getElectricMinuteCurrentData(String selectTime) {
+		return monitoringMapper.getElectricMinuteCurrentData(selectTime);
+	}
+
+	public List<HashMap<String, Object>> getElectricMinutePattern(String selectTime) {
+		return monitoringMapper.getElectricMinutePattern(selectTime);
 	}
 }
