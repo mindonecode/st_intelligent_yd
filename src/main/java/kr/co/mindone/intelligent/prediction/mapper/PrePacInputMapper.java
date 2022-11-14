@@ -1,6 +1,5 @@
 package kr.co.mindone.intelligent.prediction.mapper;
 
-import kr.co.mindone.intelligent.prediction.vo.PreInflowVO;
 import kr.co.mindone.intelligent.prediction.vo.PrePacInputVO;
 import org.apache.ibatis.annotations.Mapper;
 

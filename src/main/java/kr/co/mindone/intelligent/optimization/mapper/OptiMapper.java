@@ -10,11 +10,8 @@ import java.util.List;
 @Mapper
 public interface OptiMapper {
 	List<OptiPumpVo> getOptiPump();
-
 	List<OptiWattVo> getOptiWatt(HashMap<String, Object> params);
-
 	OptiDeniVo getOptiDenipho();
-
 	List<AnlyPsbrStatVo> getPsbrStat(HashMap<String, Object> params);
 	OptiPsbrVo getOptiPsbr();
 	List<OptiRtrnVo> getOptiRtrns(HashMap<String, Object> params);
@@ -26,6 +23,6 @@ public interface OptiMapper {
 	OptiMchnDataVo getMchnData(HashMap<String, Object> hashMap);
 	int insertHmi(List<HmiMchnVo> hmiMchnVos);
 	int insertOptiHmi(List<HmiMchnVo> hmiMchnVos);
-
 	List<HmiMchnVo> getHmiSample(HashMap<String, Object> mapMaker);
+	List<OptiCntrDeniphoVo> getCntrDeniphoVo(HashMap<String, Object> mapMaker);
 }

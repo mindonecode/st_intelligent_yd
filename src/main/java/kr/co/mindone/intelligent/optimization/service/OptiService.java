@@ -34,6 +34,10 @@ public class OptiService extends BaseService {
 		return optiMapper.getOptiPump();
 	}
 
+	public List<OptiCntrDeniphoVo> getCntrDeniphoVo(String startDate, String endDate, String flag) throws ParseException {
+		return optiMapper.getCntrDeniphoVo(mapMaker(startDate, endDate, flag));
+	}
+
 	public List<OptiWattVo> getOptiWatt(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getOptiWatt(mapMaker(startDate, endDate, flag));
 	}
@@ -131,4 +135,5 @@ public class OptiService extends BaseService {
 			return optiMapper.insertOptiHmi(insertObjs);
 		});
 	}
+
 }

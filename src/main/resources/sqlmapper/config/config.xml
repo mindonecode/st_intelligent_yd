@@ -26,7 +26,7 @@
 
 
         <typeAlias alias="ErrorHist" type="kr.co.mindone.intelligent.exception.vo.ErrorHIst" />
-
+        <typeAlias alias="OptiCntrDeniphoVo" type="kr.co.mindone.intelligent.optimization.vo.OptiCntrDeniphoVo" />
         <typeAlias alias="PreBlowVol" type="kr.co.mindone.intelligent.prediction.vo.PreBlowVol" />
         <typeAlias alias="PreInflowVO" type="kr.co.mindone.intelligent.prediction.vo.PreInflowVO" />
         <typeAlias alias="PrePacInputVO" type="kr.co.mindone.intelligent.prediction.vo.PrePacInputVO" />
@@ -35,7 +35,6 @@
         <typeAlias alias="PreSettling" type="kr.co.mindone.intelligent.prediction.vo.PreSettling" />
         <typeAlias alias="PreRgstDataVO" type="kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO" />
         <typeAlias alias="PreAnlyTagVo" type="kr.co.mindone.intelligent.prediction.vo.PreAnlyTagVo" />
-
         <typeAlias alias="MonInflowVo" type="kr.co.mindone.intelligent.monitoring.vo.MonInflowVo" />
         <typeAlias alias="MonReactionTankVo" type="kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo" />
         <typeAlias alias="MonSettlingTankVo" type="kr.co.mindone.intelligent.monitoring.vo.MonSettlingTankVo" />

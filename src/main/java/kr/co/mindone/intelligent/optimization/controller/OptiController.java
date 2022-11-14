@@ -42,6 +42,11 @@ public class OptiController extends BaseContoller {
 	public ResponseObject<List<OptiWattVo>> getOptiWatt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiWatt(startDate, endDate, flag));
 	}
+	@ApiOperation(value = "제어화면에서 필요한 데이터 추가", notes = "제어화면에서 필요한 데이터만 불러오는 정보.")
+	@GetMapping("cntrDenipho/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<OptiCntrDeniphoVo>> getCntrDeniphoVo(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getCntrDeniphoVo(startDate, endDate, flag));
+	}
 	@ApiOperation(value = "PSBR 수질 현황", notes = "PSBR 수질 현황 추이")
 	@GetMapping("psbrStat/{startDate}/{endDate}/{flag}")
 	public ResponseObject<List<AnlyPsbrStatVo>> getPsbrStat(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
