@@ -169,10 +169,10 @@ public class MonitoringService {
 	}
 
 	public List<HashMap<String, Object>> listSumTool(List<HashMap<String, Object>> list1, List<HashMap<String, Object>> list2, String dateKey){
-		for(int i=0;i<list1.size();i++){
-			for(int j=0;j<list2.size();j++){
-				if(list1.get(i).get(dateKey).equals(list2.get(j).get(dateKey))){
-					list1.get(i).putAll(list2.get(j));
+		for (HashMap<String, Object> objectHashMap : list1) {
+			for (HashMap<String, Object> stringObjectHashMap : list2) {
+				if (objectHashMap.get(dateKey).equals(stringObjectHashMap.get(dateKey))) {
+					objectHashMap.putAll(stringObjectHashMap);
 				}
 			}
 		}

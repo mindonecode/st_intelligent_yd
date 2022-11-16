@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.report.mapper.RprtMapper">
+	<sql id="dateSelect">
+		<if test='type == "hour"'>
+            date_part('hour',update_time) as date
+        </if>
+        <if test='type == "week"'>
+            date_part('dow',update_time) as date
+        </if>
+        <if test='type == "month"'>
+            date_part('month',update_time) as date
+        </if>
+	</sql>
     <select id="getReportData" parameterType="String" resultType="RprtVo">
 	    select * from (
 	    	 select 1 as grp, 1 as srt, '유입하수 유량 순시(㎥/일)' as expl,'영동군.영동하수.FI102.AI_FL' as tag_id, '㎥/일' as unit
@@ -605,17 +616,7 @@
 	    ) tag
 	    order by grp, srt;
     </select>
-	<sql id="dateSelect">
-		<if test='type == "hour"'>
-            date_part('hour',update_time) as date
-        </if>
-        <if test='type == "week"'>
-            date_part('dow',update_time) as date
-        </if>
-        <if test='type == "month"'>
-            date_part('month',update_time) as date
-        </if>
-	</sql>
+
 	<select id="getReportChartData" parameterType="String" resultType="RprtVo">
 		select * from (
 			    	 select 1 as grp, 1 as srt, '유입하수 유량 순시(㎥/일)' as expl,'영동군.영동하수.FI102.AI_FL' as tag_id, '㎥/일' as unit,

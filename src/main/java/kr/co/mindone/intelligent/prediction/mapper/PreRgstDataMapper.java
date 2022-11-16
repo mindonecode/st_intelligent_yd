@@ -1,6 +1,8 @@
 package kr.co.mindone.intelligent.prediction.mapper;
 
 
+import kr.co.mindone.intelligent.prediction.vo.PreDeniphoRgstVO;
+import kr.co.mindone.intelligent.prediction.vo.PrePsbrRgstVO;
 import kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -26,4 +28,13 @@ public interface PreRgstDataMapper {
     List<PreRgstDataVO> getPrdcRgstNormalizaion(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag);
 
     int insertRgstExcel(List<PreRgstDataVO> insertObjs);
+    int insertDeniphoExcel(List<PreDeniphoRgstVO> insertObjs);
+
+    int insertDeniphoExcelSheet1(List<PreDeniphoRgstVO> insertObjs);
+
+    int insertDeniphoExcelSheet2(List<PreDeniphoRgstVO> insertObjs);
+
+    int insertPsbrExcelSheet1(List<PrePsbrRgstVO> insertObjs);
+
+    int insertPsbrExcelSheet2(List<PrePsbrRgstVO> insertObjs);
 }

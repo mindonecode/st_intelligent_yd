@@ -293,4 +293,14 @@ public class PreController extends BaseContoller {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,preAnlyTagService.getPreAnlyTag(time, flag));
     }
 
+    @ApiOperation(
+   			value = "공정진단 운영데이터 엑셀 데이터 업로드",
+   			notes = "DB 등록을 위한 자료 등록."
+   	)
+   	@PostMapping(path="/postExcelRgstData", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+   	public ResponseObject<Integer> setPreExcelData(@Parameter(description = "multipart/form-data 형식의 이미지 리스트를 input으로 받습니다. 이때 key 값은 file 입니다.") @RequestPart("file") MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+
+   		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.setPreRgstExcelData(xlsxFile));
+   	}
+
 }

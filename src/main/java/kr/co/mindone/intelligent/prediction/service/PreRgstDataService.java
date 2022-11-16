@@ -2,9 +2,12 @@ package kr.co.mindone.intelligent.prediction.service;
 
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.prediction.mapper.PreRgstDataMapper;
+import kr.co.mindone.intelligent.prediction.vo.PreDeniphoRgstVO;
+import kr.co.mindone.intelligent.prediction.vo.PrePsbrRgstVO;
 import kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.openxml4j.util.ZipSecureFile;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
@@ -25,6 +28,9 @@ public class PreRgstDataService {
     PreRgstDataMapper preRgstDataMapper;
 
     PoiExcelParser<PreRgstDataVO> poiExcelParser;
+    PoiExcelParser<PreDeniphoRgstVO> poiExcelParserDenipho;
+    PoiExcelParser<PrePsbrRgstVO> poiExcelParserPsbr;
+
     public List<PreRgstDataVO> getPreRgstData(String startDate, String endDate, String orderParam) {
         return preRgstDataMapper.getPreRgstData(startDate, endDate, orderParam);
     }
@@ -78,7 +84,7 @@ public class PreRgstDataService {
     }
 
     public List<HashMap<String, Object>> getPrdcRgstNormalizaion(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag, String kind) {
-        List<PreRgstDataVO> rgstNormalizaionList = preRgstDataMapper.getPrdcRgstNormalizaion(startDate, endDate,prdcStartDate,prdcEndDate, flag);
+        List<PreRgstDataVO> rgstNormalizaionList = preRgstDataMapper.getPrdcRgstNormalizaion(startDate, endDate, prdcStartDate, prdcEndDate, flag);
         HashMap<String, Object> normalMap;
         HashMap<String, Object> clstAnlyMap;
         List<HashMap<String, Object>> normalList = new LinkedList<>();
@@ -113,39 +119,123 @@ public class PreRgstDataService {
     public int setRgstExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         Workbook workbook = poiExcelParser.getWorkBook(xlsxFile);
         HashMap<String, Integer> map = new HashMap<>();
-        map.put("date",0);
-        map.put("inlt_rain_fall",1);
-        map.put("inlt_infl_flow",2);
-        map.put("inlt_bod",3);
-        map.put("inlt_toc",4);
-        map.put("inlt_ss",5);
-        map.put("inlt_tn",6);
-        map.put("inlt_tp",7);
-        map.put("inlt_esch_coli",8);
-        map.put("rctn_drvn_fctr_bod_vlmt_load",9);
-        map.put("rctn_drvn_fctr_srt",10);
-        map.put("rctn_drvn_fctr_bnc_rate",11);
-        map.put("rctn_drvn_fctr_wtr_tmpr",12);
-        map.put("rctn_drvn_fctr_do",13);
-        map.put("rctn_drvn_fctr_svi",14);
-        map.put("rctn_drvn_fctr_mlss",15);
-        map.put("rctn_drvn_fctr_for_artn_air_vlm",16);
-        map.put("otlt_bod",17);
-        map.put("otlt_toc",18);
-        map.put("otlt_ss",19);
-        map.put("otlt_tn",20);
-        map.put("otlt_tp",21);
-        map.put("otlt_esch_coli",22);
-        map.put("sldg_drwn_rtrn_cncn",23);
-        map.put("sldg_drwn_rtrn_vlm",24);
-        map.put("sldg_drwn_srpl_sldg_pull_out",25);
-        return poiExcelParser.insertData(PreRgstDataVO.class, workbook, map, 3, (insertObjs, sheetName) -> {
+        map.put("date", 0);
+        map.put("inlt_rain_fall", 1);
+        map.put("inlt_infl_flow", 2);
+        map.put("inlt_bod", 3);
+        map.put("inlt_toc", 4);
+        map.put("inlt_ss", 5);
+        map.put("inlt_tn", 6);
+        map.put("inlt_tp", 7);
+        map.put("inlt_esch_coli", 8);
+        map.put("rctn_drvn_fctr_bod_vlmt_load", 9);
+        map.put("rctn_drvn_fctr_srt", 10);
+        map.put("rctn_drvn_fctr_bnc_rate", 11);
+        map.put("rctn_drvn_fctr_wtr_tmpr", 12);
+        map.put("rctn_drvn_fctr_do", 13);
+        map.put("rctn_drvn_fctr_svi", 14);
+        map.put("rctn_drvn_fctr_mlss", 15);
+        map.put("rctn_drvn_fctr_for_artn_air_vlm", 16);
+        map.put("otlt_bod", 17);
+        map.put("otlt_toc", 18);
+        map.put("otlt_ss", 19);
+        map.put("otlt_tn", 20);
+        map.put("otlt_tp", 21);
+        map.put("otlt_esch_coli", 22);
+        map.put("sldg_drwn_rtrn_cncn", 23);
+        map.put("sldg_drwn_rtrn_vlm", 24);
+        map.put("sldg_drwn_srpl_sldg_pull_out", 25);
+        return poiExcelParser.insertData(PreRgstDataVO.class, workbook, map, 4, (insertObjs, sheetName) -> {
             for (PreRgstDataVO insertObj : insertObjs) {
-                insertObj.flag=sheetName.split("_")[1];
+                insertObj.flag = sheetName.split("_")[1];
             }
             log.debug("insertObjs : " + insertObjs.size());
             return preRgstDataMapper.insertRgstExcel(insertObjs);
         });
 
     }
+
+    public int setPreRgstExcelData(MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+        return setDeNiPhoExcelData(xlsxFile)+setPsbrExcelData(xlsxFile);
+    }
+
+    public int setDeNiPhoExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+        ZipSecureFile.setMinInflateRatio(0);
+        Workbook workbook = poiExcelParserDenipho.getWorkBook(xlsxFile);
+        HashMap<String, Integer> map1 = new HashMap<>();
+        HashMap<String, Integer> map2 = new HashMap<>();
+        map1.put("update_time", 0);
+        map1.put("inlt_rain_fall", 3);
+        map1.put("rctn_drvn_fctr_wtr_tmpr", 15);
+        map1.put("inlt_toc", 18);
+        map1.put("inlt_ss", 19);
+        map1.put("inlt_tn", 20);
+        map1.put("inlt_tp", 21);
+        map1.put("otlt_toc", 40);
+        map1.put("otlt_ss", 41);
+        map1.put("otlt_tn", 42);
+        map1.put("otlt_tp", 43);
+        map1.put("rctn_drvn_fctr_srt", 111);
+        map1.put("rctn_drvn_fctr_bnc_rate", 112);
+        map1.put("rctn_drvn_fctr_do", 116);
+        map1.put("rctn_drvn_fctr_svi", 118);
+        map1.put("rctn_drvn_fctr_mlss", 119);
+        map2.put("update_time", 0);
+        map2.put("inlt_infl_flow", 7);
+        map2.put("sldg_drwn_rtrn_cncn", 33);
+        map2.put("sldg_drwn_rtrn_vlm", 34);
+        map2.put("sldg_drwn_srpl_sldg_pull_out", 35);
+
+        int result1 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
+            log.debug("insertObjs : " + insertObjs.size());
+            return preRgstDataMapper.insertDeniphoExcelSheet1(insertObjs);
+        });
+        int result2 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(1), map2, 3, (insertObjs, sheetName) -> {
+            log.debug("insertObjs : " + insertObjs.size());
+            return preRgstDataMapper.insertDeniphoExcelSheet2(insertObjs);
+        });
+
+
+        return result1+result2;
+    }
+    public int setPsbrExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+        ZipSecureFile.setMinInflateRatio(0);
+        Workbook workbook = poiExcelParserPsbr.getWorkBook(xlsxFile);
+        HashMap<String, Integer> map1 = new HashMap<>();
+        HashMap<String, Integer> map2 = new HashMap<>();
+        map1.put("update_time", 0);
+        map1.put("inlt_rain_fall", 3);
+        map1.put("rctn_drvn_fctr_wtr_tmpr", 51);
+        map1.put("inlt_toc", 54);
+        map1.put("inlt_ss", 55);
+        map1.put("inlt_tn", 56);
+        map1.put("inlt_tp", 57);
+        map1.put("otlt_toc", 62);
+        map1.put("otlt_ss", 63);
+        map1.put("otlt_tn", 64);
+        map1.put("otlt_tp", 65);
+        map1.put("rctn_drvn_fctr_srt", 143);
+        map1.put("rctn_drvn_fctr_do", 147);
+        map1.put("rctn_drvn_fctr_svi", 149);
+        map1.put("rctn_drvn_fctr_mlss", 150);
+        map2.put("update_time", 0);
+        map2.put("inlt_infl_flow", 8);
+        map2.put("trtd_dsch", 10);
+        map2.put("ttlp_fclt", 11);
+        map2.put("fnl_dsch", 12);
+
+        int result1 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
+            log.debug("insertObjs : " + insertObjs.size());
+            return preRgstDataMapper.insertPsbrExcelSheet1(insertObjs);
+        });
+        int result2 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(1), map2, 3, (insertObjs, sheetName) -> {
+            log.debug("insertObjs : " + insertObjs.size());
+            return preRgstDataMapper.insertPsbrExcelSheet2(insertObjs);
+        });
+
+
+        return result1+result2;
+    }
+
+
 }
