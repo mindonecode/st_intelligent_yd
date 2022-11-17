@@ -217,6 +217,16 @@ public class ManageController extends BaseContoller {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,"");
     }
 
+    @ApiOperation(
+            value = "알람 update",
+            notes = "알람 update"
+    )
+    @GetMapping("/getAlrmHistoryForPopup")
+    public ResponseObject<List<AlarmVo>> getAlrmHistoryForPopup(){
+
+        List<AlarmVo> list = alarmService.getAlrmHistoryForPopup();
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
+    }
 
 
 

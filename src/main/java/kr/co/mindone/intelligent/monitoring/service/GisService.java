@@ -77,10 +77,12 @@ public class GisService {
         String line;
 
         gisUploadingPercent = 40;
-        while (true) {
-            line = r.readLine();
-            if (line == null) { break; }
-            System.out.println(line);
+
+        int rc = 0;
+        try {
+            rc = p.waitFor();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
 
         gisUploadingPercent = 60;
@@ -143,7 +145,7 @@ public class GisService {
             String[] DataParts = fileLineText.split("\\s+");
 
             datasMap.put("update_time", DataParts[1].substring(6,10) + "-" +  DataParts[1].substring(0,2)); // 01/01/2021 01:00:00
-            datasMap.put("hour" + (i+1), parseFloat(DataParts[selectDataIndex]));
+            datasMap.put("hour" + (i+1), (parseFloat(DataParts[selectDataIndex])* 3.6));
         }
         resultDataList.add(datasMap);
     }
@@ -349,10 +351,10 @@ public class GisService {
                 StringBuilder makedText = new StringBuilder();
                 String tempString ="";
 
-                //수식 : (멘홀 물사용량 * 오수전환률) / 일수 * 86.4 = baseline 값
+                //수식 : (멘홀 물사용량 * 오수전환률) / (일수 * 86.4) = baseline 값
                 for (Map<String, Object> stringObjectMap : returnResult) {
                     DecimalFormat df = new DecimalFormat("#.#########");
-                    double calculateResult = Double.valueOf(String.valueOf(stringObjectMap.get("sum"))) * dirtyWaterTurnRate / dayOfMonth * 86.4;
+                    double calculateResult = (Double.valueOf(String.valueOf(stringObjectMap.get("sum"))) * dirtyWaterTurnRate) / (dayOfMonth * 86.4);
                     tempString = String.valueOf(stringObjectMap.get("manh_id")) + "\tFLOW\t\t\t\t" +  df.format(calculateResult) + "\tYD_hrly\n";
                     makedText.append(tempString);
                 }

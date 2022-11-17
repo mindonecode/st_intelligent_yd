@@ -9,6 +9,7 @@ import java.util.List;
 public interface AlarmMapper {
 
     List<AlarmVo> getAllAlarmHistory();
+    List<AlarmVo> getAlrmHistoryForPopup();
     List<AlarmVo> getSearchAlrmHistory(AlarmVo alarmVo);
     void updateAlrm(AlarmVo alarmVo);
 }

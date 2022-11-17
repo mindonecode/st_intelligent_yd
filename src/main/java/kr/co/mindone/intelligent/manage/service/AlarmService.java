@@ -24,6 +24,11 @@ public class AlarmService {
     public List<AlarmVo> getSearchAlrmHistory(AlarmVo alarmVo) {
         return alarmMapper.getSearchAlrmHistory(alarmVo);
     }
+
+    public List<AlarmVo> getAlrmHistoryForPopup() {
+        return alarmMapper.getAlrmHistoryForPopup();
+    }
+
     public void updateAlrm(AlarmVo alarmVo) {
         alarmMapper.updateAlrm(alarmVo);
     }

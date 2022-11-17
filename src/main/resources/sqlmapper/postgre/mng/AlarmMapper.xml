@@ -7,6 +7,14 @@
         ORDER BY action_flag ASC, update_time DESC;
     </select>
 
+    <select id="getAlrmHistoryForPopup" resultType="AlarmVo">
+        SELECT *, (SELECT count(*) FROM syst_mngm_alrm_hist WHERE action_flag=false) AS alarm_count
+        FROM syst_mngm_alrm_hist
+        WHERE action_flag = false
+        ORDER BY action_flag ASC, update_time DESC
+--         LIMIT 5;
+    </select>
+
     <select id="getSearchAlrmHistory" parameterType="AlarmVo" resultType="AlarmVo">
         SELECT *
         FROM syst_mngm_alrm_hist
@@ -39,7 +47,6 @@
             confirm_time = #{confirm_time},
             action_details = #{action_details}
         WHERE alarm_id = ${alarm_id};
-
     </update>
 
 </mapper>
