@@ -10,6 +10,15 @@ public class OptiCntrCndtVo {
 	@ApiModelProperty(value = "반응조 운전인자 SRT")
 	public double rctn_drvn_fctr_srt;
 
+	@ApiModelProperty(value = "실제 MLSS 농도")
+	public double rctn_drvn_fctr_mlss;
+
+	@ApiModelProperty(value = "최종방류량")
+	public double fnl_dsch;
+
+	@ApiModelProperty(value = "PSBR 처리량")
+	public double trtd_dsch;
+
 	@ApiModelProperty(value = "반응조 운전인자 반송율")
 	public double rctn_drvn_fctr_bnc_rate;
 
@@ -23,5 +32,5 @@ public class OptiCntrCndtVo {
 	public double sldg_drwn_rtrn_cncn;
 
 	@ApiModelProperty(value = "등록된 날짜")
-	public Date date;
+	public Date update_time;
 }

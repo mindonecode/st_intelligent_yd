@@ -18,9 +18,7 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.text.ParseException;
 import java.text.ParsePosition;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 @Slf4j
 @Service
@@ -66,10 +64,13 @@ public class OptiService extends BaseService {
 		return optiMapper.getOptiCntrCndt();
 	}
 
-	public List<OptiCntrCndtVo> getOptiCntrCndts(String startDate, String endDate) throws ParseException {
+	public List<OptiCntrCndtVo> getOptiCntrCndts(String endDate) throws ParseException {
 		HashMap<String, Object> params = new HashMap<>();
-		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
 		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
+		Calendar calendar = GregorianCalendar.getInstance();
+		calendar.setTime(end);
+		calendar.set(GregorianCalendar.DAY_OF_MONTH, 1);
+		Date start = calendar.getTime();
 		params.put("startDate", start);
 		params.put("endDate", end);
 		return optiMapper.getOptiCntrCndts(params);

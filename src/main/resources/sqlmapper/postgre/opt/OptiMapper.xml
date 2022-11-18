@@ -68,19 +68,21 @@
         where update_time &lt;= #{endDate}
         and update_time &gt;= #{startDate}
         and flag = #{flag}
-        order by update_time desc;
+        order by update_time asc;
     </select>
     <select id="getOptiCntrCndts" parameterType="HashMap" resultType="OptiCntrCndtVo">
-        select rctn_drvn_fctr_srt, rctn_drvn_fctr_bnc_rate, sldg_drwn_rtrn_vlm, sldg_drwn_srpl_sldg_pull_out, sldg_drwn_rtrn_cncn
-        from prcs_dgns_dlyd_rgst
-        where date &lt;= #{endDate}
-        and date &gt;= #{startDate}
-        order by date
+        select rctn_drvn_fctr_srt, sldg_drwn_srpl_sldg_pull_out, update_time
+        from prcs_dgns_denipho_rgst
+        where update_time &lt;= #{endDate}
+        and update_time &gt;= #{startDate}
+        order by update_time
     </select>
     <select id="getOptiCntrCndt" resultType="OptiCntrCndtVo">
-        select rctn_drvn_fctr_srt, rctn_drvn_fctr_bnc_rate, sldg_drwn_rtrn_vlm, sldg_drwn_srpl_sldg_pull_out, sldg_drwn_rtrn_cncn, date
-        from prcs_dgns_dlyd_rgst
-        order by date desc limit 1
+        SELECT denipho.rctn_drvn_fctr_mlss, denipho.sldg_drwn_rtrn_cncn, denipho.sldg_drwn_srpl_sldg_pull_out, denipho.sldg_drwn_rtrn_vlm,
+        psbr.fnl_dsch, psbr.trtd_dsch, denipho.rctn_drvn_fctr_srt, denipho.rctn_drvn_fctr_bnc_rate, denipho.update_time
+        FROM st_intelligent_schema.prcs_dgns_denipho_rgst as denipho
+        join st_intelligent_schema.prcs_dgns_psbr_rgst psbr on denipho.update_time = psbr.update_time
+        order by denipho.update_time desc limit 1
     </select>
     <select id="getOptiPump" resultType="OptiPumpVo">
         select
@@ -156,7 +158,7 @@
         from t2
         right outer join t1
         on t1.update_time = t2.update_time
-        order by t1.update_time desc;
+        order by t1.update_time asc;
     </select>
     <select id="getOptiRtrns" parameterType="HashMap" resultType="OptiRtrnVo">
     with
@@ -226,7 +228,7 @@
         from t1
         inner join t2
         on t1.update_time = t2.update_time
-        order by t1.update_time desc;
+        order by t1.update_time asc;
     </select>
     <insert id="putOptiPump" parameterType="OptiPumpVo">
         UPDATE st_intelligent_schema.prcs_anly_opti_pump
@@ -318,7 +320,7 @@
                 where update_time &gt;= #{startDate}
                 and update_time &lt;= #{endDate}
                 and flag=#{flag}
-                ORDER BY update_time desc
+                ORDER BY update_time asc
             ) as temp
         ), t2 as(
             select row_number() over (), *
@@ -327,7 +329,7 @@
                 where update_time &gt;= #{startDate}
                 and update_time &lt;= #{endDate}
                 and flag=#{flag}
-                order by update_time desc
+                order by update_time asc
             ) as temp
         ), t3 as(
             select row_number() over (), *
@@ -336,7 +338,7 @@
                 where update_time &gt;= #{startDate}
                 and update_time &lt;= #{endDate}
                 and flag=#{flag}
-                order by update_time desc
+                order by update_time asc
             ) as temp
         )
         select *
@@ -345,7 +347,7 @@
         on t1.update_time = t2.update_time
         inner join t3
         on t1.update_time = t3.update_time
-        order by t1.update_time desc;
+        order by t1.update_time asc;
 
     </select>
 
