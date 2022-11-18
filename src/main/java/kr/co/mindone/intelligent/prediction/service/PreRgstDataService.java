@@ -15,10 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -156,7 +153,7 @@ public class PreRgstDataService {
     }
 
     public int setPreRgstExcelData(MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-        return setDeNiPhoExcelData(xlsxFile)+setPsbrExcelData(xlsxFile);
+        return setDeNiPhoExcelData(xlsxFile) + setPsbrExcelData(xlsxFile);
     }
 
     public int setDeNiPhoExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
@@ -182,9 +179,9 @@ public class PreRgstDataService {
         map1.put("rctn_drvn_fctr_mlss", 119);
         map2.put("update_time", 0);
         map2.put("inlt_infl_flow", 7);
-        map2.put("sldg_drwn_rtrn_cncn", 33);
-        map2.put("sldg_drwn_rtrn_vlm", 34);
-        map2.put("sldg_drwn_srpl_sldg_pull_out", 35);
+        map2.put("sldg_drwn_rtrn_cncn", 16);
+        map2.put("sldg_drwn_rtrn_vlm", 17);
+        map2.put("sldg_drwn_srpl_sldg_pull_out", 18);
 
         int result1 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
             log.debug("insertObjs : " + insertObjs.size());
@@ -196,8 +193,9 @@ public class PreRgstDataService {
         });
 
 
-        return result1+result2;
+        return result1 + result2;
     }
+
     public int setPsbrExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         ZipSecureFile.setMinInflateRatio(0);
         Workbook workbook = poiExcelParserPsbr.getWorkBook(xlsxFile);
@@ -220,9 +218,9 @@ public class PreRgstDataService {
         map1.put("rctn_drvn_fctr_mlss", 150);
         map2.put("update_time", 0);
         map2.put("inlt_infl_flow", 8);
-        map2.put("trtd_dsch", 10);
-        map2.put("ttlp_fclt", 11);
-        map2.put("fnl_dsch", 12);
+        map2.put("trtd_dsch", 9);
+        map2.put("ttlp_fclt", 10);
+        map2.put("fnl_dsch", 11);
 
         int result1 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
             log.debug("insertObjs : " + insertObjs.size());
@@ -234,8 +232,71 @@ public class PreRgstDataService {
         });
 
 
-        return result1+result2;
+        return result1 + result2;
     }
 
 
+    public List<PrePsbrRgstVO> getPsbrSelectData(String startDate, String endDate) {
+        return preRgstDataMapper.getPsbrSelectData(startDate, endDate);
+    }
+
+    public List<PreDeniphoRgstVO> getDeniphoSelectData(String startDate, String endDate) {
+        return preRgstDataMapper.getDeniphoSelectData(startDate, endDate);
+    }
+
+    public List<Map<String, Object>> getPsbrMtrx(String startDate, String endDate) {
+        List<PrePsbrRgstVO> psbrNormalizaionList = preRgstDataMapper.getPsbrNormalizaion(startDate, endDate);
+        List<Map<String, Object>> psbrMtrxList = new ArrayList<>();
+        for (PrePsbrRgstVO psbrNormalizaion : psbrNormalizaionList) {
+            Map<String, Object> psbrMtrxMap;
+            psbrMtrxMap = preRgstDataMapper.getPsbrMtrx(psbrNormalizaion);
+            psbrMtrxList.add(psbrMtrxMap);
+        }
+        psbrMtrxList = psbrMtrxList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        return psbrMtrxList;
+    }
+
+    public List<Map<String, Object>> getDeniphoMtrx(String startDate, String endDate) {
+        List<PreDeniphoRgstVO> deniphoNormalizaionList = preRgstDataMapper.getDeniphoNormalizaion(startDate, endDate);
+        List<Map<String, Object>> deniphoMtrxList = new ArrayList<>();
+        for (PreDeniphoRgstVO deniphoNormalizaion : deniphoNormalizaionList) {
+            Map<String, Object> deniphoMtrxMap;
+            deniphoMtrxMap = preRgstDataMapper.getDeniphoMtrx(deniphoNormalizaion);
+            deniphoMtrxList.add(deniphoMtrxMap);
+        }
+        deniphoMtrxList = deniphoMtrxList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        return deniphoMtrxList;
+    }
+
+    public List<Map<String, Object>> getDeniphoCmnt(String startDate, String endDate) {
+        List<PreDeniphoRgstVO> deniphoNormalizaionList = preRgstDataMapper.getDeniphoNormalizaion(startDate, endDate);
+        List<Map<String, Object>> deniphoCmntList = new ArrayList<>();
+        for (PreDeniphoRgstVO deniphoNormalizaion : deniphoNormalizaionList) {
+            Map<String, Object> deniphoMtrxMap;
+            Map<String, Object> deniphoCmntMap;
+            deniphoMtrxMap = preRgstDataMapper.getDeniphoMtrx(deniphoNormalizaion);
+            deniphoCmntMap = preRgstDataMapper.getDeniphoCmnt(deniphoMtrxMap);
+            deniphoCmntList.add(deniphoCmntMap);
+        }
+        deniphoCmntList = deniphoCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        return deniphoCmntList;
+    }
+
+    public List<Map<String, Object>> getPsbrCmnt(String startDate, String endDate) {
+        List<PrePsbrRgstVO> psbrNormalizaionList = preRgstDataMapper.getPsbrNormalizaion(startDate, endDate);
+        List<Map<String, Object>> psbrCmntList = new ArrayList<>();
+        for (PrePsbrRgstVO psbrNormalizaion : psbrNormalizaionList) {
+            Map<String, Object> psbrMtrxMap;
+            Map<String, Object> psbrCmntMap;
+            psbrMtrxMap = preRgstDataMapper.getPsbrMtrx(psbrNormalizaion);
+            psbrCmntMap = preRgstDataMapper.getPsbrCmnt(psbrMtrxMap);
+            psbrCmntList.add(psbrCmntMap);
+        }
+        psbrCmntList = psbrCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        return psbrCmntList;
+    }
+
+    public List<Map<String, Object>> getFnlcCntr() {
+        return preRgstDataMapper.getFnlcCntr();
+    }
 }

@@ -8,6 +8,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface PreRgstDataMapper {
@@ -37,4 +38,22 @@ public interface PreRgstDataMapper {
     int insertPsbrExcelSheet1(List<PrePsbrRgstVO> insertObjs);
 
     int insertPsbrExcelSheet2(List<PrePsbrRgstVO> insertObjs);
+
+    List<PrePsbrRgstVO> getPsbrSelectData(String startDate, String endDate);
+
+    List<PreDeniphoRgstVO> getDeniphoSelectData(String startDate, String endDate);
+
+    List<PrePsbrRgstVO> getPsbrNormalizaion(String startDate, String endDate);
+
+    List<PreDeniphoRgstVO> getDeniphoNormalizaion(String startDate, String endDate);
+    
+    Map<String, Object> getPsbrMtrx(PrePsbrRgstVO psbrNormalizaion);
+
+    Map<String, Object> getDeniphoMtrx(PreDeniphoRgstVO deniphoNormalizaion);
+
+    Map<String, Object> getDeniphoCmnt(Map<String, Object> deniphoMtrxMap);
+
+    Map<String, Object> getPsbrCmnt(Map<String, Object> psbrMtrxMap);
+
+    List<Map<String, Object>> getFnlcCntr();
 }
