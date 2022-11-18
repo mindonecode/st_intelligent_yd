@@ -89,9 +89,9 @@ public class OptiController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrCndt());
 	}
 	@ApiOperation(value = "엑셀로 입력된 운전조건 정보", notes = "실제 운전조건에 해당하는 정보")
-	@GetMapping("cntrCndt/{startDate}/{endDate}/")
-	public ResponseObject<List<OptiCntrCndtVo>> getOptiCntrCndts(@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrCndts(startDate, endDate));
+	@GetMapping("cntrCndts/{endDate}/")
+	public ResponseObject<List<OptiCntrCndtVo>> getOptiCntrCndts(@PathVariable String endDate) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrCndts(endDate));
 	}
 	@ApiOperation(value = "모의  현황 실제 정보에 해당하는 데이터", notes = "모의 현황 실제 정보에 해당하는 데이터")
 	@GetMapping("mchnData/{startDate}/{endDate}/")
