@@ -16,6 +16,8 @@ public class MonReactionTankVo {
 	public String flag;
 	@ApiModelProperty(value = "송풍기 토출량 순시")
 	public float fi1001_ai_fl;
+	@ApiModelProperty(value = "반송 슬러지 량")
+	public float fi1004_ai_fl;
 	@ApiModelProperty(value = "포기용 송풍기 토출량 순시")
 	public float fi402_ai_fl;
 	@ApiModelProperty(value = "접촉산화조 공기 공급량 A순시")

@@ -37,6 +37,8 @@ public class MonPacInptVo {
 	public float no1002_ai_no3;
 	@ApiModelProperty(value = "슬러지 분배조 ss")
 	public float ss501_ai_ss;
+	@ApiModelProperty(value = "MLSS 농도")
+	public float ss1002_ai_ss;
 	@ApiModelProperty(value = "슬러지수집기ASLT")
 	public float slt502a_ai_slt;
 	@ApiModelProperty(value = "슬러지수집기BSLT")

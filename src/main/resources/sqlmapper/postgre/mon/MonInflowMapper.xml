@@ -123,7 +123,7 @@
         t2 as (
             select row_number() over (), *
             from (
-                select ss201_ai_ss, toc301_ai_toc, nh1002_ai_nh4, no1002_ai_no3, ss501_ai_ss, slt502a_ai_slt, slt502b_ai_slt, slt502c_ai_slt, do1002_ai_do
+                select ss201_ai_ss, ss1002_ai_ss, toc301_ai_toc, nh1002_ai_nh4, no1002_ai_no3, ss501_ai_ss, slt502a_ai_slt, slt502b_ai_slt, slt502c_ai_slt, do1002_ai_do
                 from prcs_anly_new_fclt
                 where update_time &lt;= #{time}
                 and flag=#{flag}
