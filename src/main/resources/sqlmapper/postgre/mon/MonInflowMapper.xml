@@ -961,7 +961,7 @@
             limit 24;
         </if>
         <if test='flag == "pre"'>
-            limit 12;
+            limit 36;
         </if>
         <if test='flag == "cur"'>
             limit 1440;
