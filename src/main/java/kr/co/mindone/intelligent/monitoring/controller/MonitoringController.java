@@ -158,12 +158,30 @@ public class MonitoringController extends BaseContoller {
 	}
 
 	@ApiOperation(
+			value = "GIS 업로드 상태",
+			notes = "GIS 업로드 상태 출력"
+	)
+	@GetMapping("/getGisUploadState")
+	public ResponseObject<HashMap<String, Object>> monGisUploadState() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisUploadState());
+	}
+
+	@ApiOperation(
 			value = "GIS 수용가 정보",
 			notes = "모든 수용가 정보를 출력"
 	)
 	@GetMapping("/getGisCustomer")
 	public ResponseObject<List<GisCustomerVo>> monGisCustomer() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisCustomer());
+	}
+
+	@ApiOperation(
+			value = "GIS 사용량 정보 엑셀 문서",
+			notes = "GIS 사용량 정보 엑셀 업로드"
+	)
+	@PostMapping("/postGisUsedInfo")
+	public ResponseObject<String> monPostGisUsedInfo(@RequestParam("file") MultipartFile xlsxFile) throws IOException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisUsedInfo(xlsxFile));
 	}
 
 	@ApiOperation(

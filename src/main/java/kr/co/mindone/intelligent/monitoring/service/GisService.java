@@ -7,14 +7,17 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.*;
 
+import org.apache.poi.util.StringUtil;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.apache.tomcat.util.codec.binary.StringUtils;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
+import java.io.*;
+import java.text.DecimalFormat;
 import java.util.*;
-
+import static java.lang.Float.parseFloat;
 
 @Service
 @Slf4j
@@ -23,20 +26,128 @@ public class GisService {
 
     GisMapper gisMapper;
 
+    static boolean gisUploadingFlag = false;
+    static int gisUploadingPercent = 0;
+
+
     public List<GisManholeVo> gisManhole() {  return gisMapper.getGisManHole();  }
     public List<GisPipeVo> gisPipe() {
         return gisMapper.getGisPipe();
     }
+
+    public HashMap<String, Object> gisUploadState() {
+        HashMap<String,Object> uploadSateMap = new HashMap<String, Object>();
+        uploadSateMap.put("flag", gisUploadingFlag);
+        uploadSateMap.put("percent", gisUploadingPercent);
+        return uploadSateMap;
+    }
+
     public List<GisCustomerVo> gisCustomer() {
         return gisMapper.getGisCustomer();
     }
 
     public String inputGisInfo(MultipartFile xlsxFile) throws IOException {
         List<HashMap<String, Object>> list = xlsxFileToObject(xlsxFile);
-        System.out.println(list.size());
-
         return "";
     }
+
+    public String inputGisUsedInfo(MultipartFile xlsxFile) throws IOException {
+
+        if(gisUploadingFlag == false){
+
+            gisUploadingFlag = true;
+
+            // 1. 엑셀 > .inp 작업
+            xlsxFileToObjectForGisUsed(xlsxFile);
+            // 2. inp > 프로그램 > rpt 작업
+            runWindowCmdProcess();
+            // 3. .rpt > text 추출 작업 (배열)
+            applyDBFromResultText();
+
+            gisUploadingFlag = false;
+        }
+        return "";
+    }
+
+    private void runWindowCmdProcess() throws IOException {
+        ProcessBuilder builder = new ProcessBuilder("cmd.exe", "/c", "cd \"C:\\giscmd\" && runswmm.exe yd.inp yd.rpt");
+        builder.redirectErrorStream(true);
+        Process p = builder.start();
+        BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
+        String line;
+
+        gisUploadingPercent = 40;
+        while (true) {
+            line = r.readLine();
+            if (line == null) { break; }
+            System.out.println(line);
+        }
+
+        gisUploadingPercent = 60;
+    }
+
+    private void applyDBFromResultText() throws IOException {
+
+        gisUploadingPercent = 85;
+
+        BufferedReader bufferedReader = new BufferedReader(new FileReader("C:\\giscmd\\yd.rpt"));
+        String fileLineText;
+
+        List<HashMap<String, Object>> resultDataList = new ArrayList<>();
+        HashMap<String, Object> datasMap;
+
+        boolean firstLinkCase = true;
+
+        while ((fileLineText = bufferedReader.readLine()) != null) {
+
+            datasMap = new HashMap<>();
+            if(fileLineText.contains("<<< Node")){    //manhole
+//                System.out.println("fileLineText = " + fileLineText);
+                getFileDataList(bufferedReader, fileLineText, resultDataList, datasMap, 5);
+            }
+            else if(fileLineText.contains("<<< Link")){ //pipe
+//                System.out.println("fileLineText = " + fileLineText);
+                if(firstLinkCase == true){
+                    firstLinkCase = false;
+                    gisMapper.inputGisCmdResultManholeInfo(resultDataList);  //멘홀 DB insert 진행
+                    resultDataList = new ArrayList<>();      //초기화
+                }
+                getFileDataList(bufferedReader, fileLineText, resultDataList, datasMap, 3);
+            }
+        }
+
+        if(resultDataList.size() != 0){
+            // 4. 배열/객체 DB insert/update 작업
+            //관로 DB insert 진행
+            gisMapper.inputGisCmdResultPipeInfo(resultDataList);
+        }
+
+        bufferedReader.close();
+
+        gisUploadingPercent = 100;
+
+    }
+
+    private static void getFileDataList(BufferedReader bufferedReader, String fileLineText, List<HashMap<String, Object>> resultDataList, HashMap<String, Object> datasMap, int selectDataIndex) throws IOException {
+        //Id 추출
+        String[] IdParts = fileLineText.split(" ");
+        datasMap.put("id", IdParts[4]);
+
+        bufferedReader.readLine();  bufferedReader.readLine();  bufferedReader.readLine();  bufferedReader.readLine();
+
+        for (int i = 0; i < 24; i++) {
+            // 결과 Data
+            fileLineText = bufferedReader.readLine();
+            if(fileLineText.trim().length() == 0) break;
+
+            String[] DataParts = fileLineText.split("\\s+");
+
+            datasMap.put("update_time", DataParts[1].substring(6,10) + "-" +  DataParts[1].substring(0,2)); // 01/01/2021 01:00:00
+            datasMap.put("hour" + (i+1), parseFloat(DataParts[selectDataIndex]));
+        }
+        resultDataList.add(datasMap);
+    }
+
 
     public List<Map<String, Object>> inputGisChartInfo(GisChartRequestVo gisChartRequestVo) throws IOException {
         return gisMapper.inputGisChartInfo(gisChartRequestVo);
@@ -116,6 +227,153 @@ public class GisService {
 
         //row 별로 진행
         return rowDataList;
+    }
+
+    private void xlsxFileToObjectForGisUsed(@NotNull MultipartFile xlsxFile) throws IOException {
+
+        gisUploadingPercent = 0;
+
+        ArrayList<String> titleArrList;
+        List<Map<String,Object>> returnResult = new ArrayList<>();
+        List<HashMap<String,Object>> rowDataList = new ArrayList<>();
+        HashMap<String,Object> cellDatasMap = new HashMap<>();
+        Workbook workbook = null;
+        double dirtyWaterTurnRate = 0;
+        int dayOfMonth = 0;
+        String usedMonth = "";
+        String usedYear = "";
+        Calendar calendar = Calendar.getInstance();
+
+        List<Map<String,String>> customerIdList = gisMapper.getGisCustomerIdList();
+
+
+        if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith(".xls")) {
+            workbook = new HSSFWorkbook(xlsxFile.getInputStream());
+        } else if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith("xlsx")) {
+            workbook = new XSSFWorkbook(xlsxFile.getInputStream());
+        } else {
+            System.out.println("workbook = " + workbook);
+        }
+        //첫번째 sheet를 선택
+        //Sheet sheet = workbook.getSheetAt(0);
+
+        for (Sheet sheet : workbook) {
+
+            String columnName = "";
+
+            titleArrList = new ArrayList<>();
+            titleArrList.add("dmnd_no");
+            titleArrList.add("month_value");
+            for (Row row : sheet) {
+                if(row .getRowNum() == 0){
+                    dirtyWaterTurnRate = row.getCell(4).getNumericCellValue();
+                    calendar.setTime(row.getCell(6).getDateCellValue());
+                    usedYear  = String.valueOf(calendar.get(Calendar.YEAR));
+                    usedMonth = String.valueOf(calendar.get(Calendar.MONTH)+1);
+                    dayOfMonth = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
+
+                    if(usedMonth.length() == 1) { usedMonth = "0" + usedMonth; }
+
+                    columnName = "month" + usedMonth;
+                }
+                else{     // row index가 1이상
+                    //초기화
+                    cellDatasMap = new HashMap<>();
+                    cellDatasMap.put("update_time", usedYear);
+                    boolean existFlag = false;
+
+                    for (int i = 0; i < 2; i++) {
+                        Cell cell = row.getCell(i);
+
+                        if (cell == null) {
+                            cellDatasMap.put(titleArrList.get(i), "");
+                        } else {
+                            switch (cell.getCellType()) {
+                                case STRING:  cellDatasMap.put(titleArrList.get(i), cell.getStringCellValue());  break;
+                                case NUMERIC: cellDatasMap.put(titleArrList.get(i), cell.getNumericCellValue()); break;
+                                case BLANK:   cellDatasMap.put(titleArrList.get(i), "");                         break;
+                                default:      System.out.println("cell.getCellType() = " + cell.getCellType());  break;
+                            }
+
+                            if(i == 0){   //수용가 번호 존재하는지 확인
+                                String dmndNo = String.valueOf(cellDatasMap.get(titleArrList.get(0)));
+
+                                for (Map<String, String> customerId : customerIdList) {
+                                    if(dmndNo.equals(customerId.get("dmnd_no"))){
+                                        existFlag = true;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if(existFlag){
+                        rowDataList.add(cellDatasMap);
+                    }
+                }
+
+            } //end row for
+
+            gisUploadingPercent = 10;
+
+            if(rowDataList.size() > 0)
+            {
+                returnResult =  gisMapper.inputGisCmdResultCustomerInfo(rowDataList, columnName);
+            }
+        }  // end sheet for
+
+
+        gisUploadingPercent = 20;
+        modifyTextFIleForGis(returnResult, dirtyWaterTurnRate, dayOfMonth, usedMonth, usedYear);
+    }
+
+    private void modifyTextFIleForGis(List<Map<String, Object>> returnResult, double dirtyWaterTurnRate, int dayOfMonth, String usedMonth, String usedYear) throws IOException {
+        BufferedReader br = new BufferedReader(new FileReader("C:\\giscmd\\yd_temp.inp"));
+        BufferedWriter bw = new BufferedWriter(new FileWriter("C:\\giscmd\\yd.inp", false));
+
+        String fileLineText;
+        boolean skipFlag = false;
+
+        while ((fileLineText = br.readLine()) != null) {
+
+            if     (fileLineText.startsWith("START_DATE")){        bw.write(String.format("START_DATE          \t%s/01/%s\n", usedMonth, usedYear));   }
+            else if(fileLineText.startsWith("REPORT_START_DATE")){   bw.write(String.format("REPORT_START_DATE   \t%s/01/%s\n", usedMonth, usedYear));   }
+            else if(fileLineText.startsWith("END_DATE")){            bw.write(String.format("END_DATE            \t%s/02/%s\n", usedMonth, usedYear));   }
+            else if(fileLineText.contains("[DWF]")){    //manhole
+
+                bw.write(fileLineText + "\n");
+                bw.write(";;Node          \tConstituent     \tBaseline  \tPatterns  \n");
+                bw.write(";;--------------\t----------------\t----------\t----------\n");
+
+                StringBuilder makedText = new StringBuilder();
+                String tempString ="";
+
+                //수식 : (멘홀 물사용량 * 오수전환률) / 일수 * 86.4 = baseline 값
+                for (Map<String, Object> stringObjectMap : returnResult) {
+                    DecimalFormat df = new DecimalFormat("#.#########");
+                    double calculateResult = Double.valueOf(String.valueOf(stringObjectMap.get("sum"))) * dirtyWaterTurnRate / dayOfMonth * 86.4;
+                    tempString = String.valueOf(stringObjectMap.get("manh_id")) + "\tFLOW\t\t\t\t" +  df.format(calculateResult) + "\tYD_hrly\n";
+                    makedText.append(tempString);
+                }
+                bw.write(makedText.toString());
+                bw.newLine();
+                bw.flush();
+                skipFlag = true;
+
+            }else{
+                if(skipFlag == true){
+                    if(fileLineText.contains("[CURVES]")){
+                        skipFlag = false;
+                        bw.write(fileLineText + "\n");
+                    }
+                }else{
+                    bw.write(fileLineText + "\n");
+                    bw.flush();
+                }
+            }
+        }
+
     }
 
     private void insertDataList(List<HashMap<String, Object>> rowDataList, String sheetName) {

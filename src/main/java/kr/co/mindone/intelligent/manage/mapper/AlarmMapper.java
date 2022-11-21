@@ -1,0 +1,14 @@
+package kr.co.mindone.intelligent.manage.mapper;
+
+import kr.co.mindone.intelligent.manage.vo.AlarmVo;
+import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
+
+@Mapper
+public interface AlarmMapper {
+
+    List<AlarmVo> getAllAlarmHistory();
+    List<AlarmVo> getSearchAlrmHistory(AlarmVo alarmVo);
+    void updateAlrm(AlarmVo alarmVo);
+}

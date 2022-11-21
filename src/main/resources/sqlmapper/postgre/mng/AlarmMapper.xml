@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.manage.mapper.AlarmMapper">
+    <select id="getAllAlarmHistory" resultType="AlarmVo">
+        SELECT *
+        FROM syst_mngm_alrm_hist
+        ORDER BY action_flag ASC, update_time DESC;
+    </select>
+
+    <select id="getSearchAlrmHistory" parameterType="AlarmVo" resultType="AlarmVo">
+        SELECT *
+        FROM syst_mngm_alrm_hist
+        WHERE 1 =1
+        <if test="action_flag != ''">
+            AND  action_flag = ${action_flag}
+        </if>
+        <if test="alrm_level != ''">
+            AND  alrm_level = #{alrm_level}
+        </if>
+        <if test="category != ''">
+            AND  category = #{category}
+        </if>
+        <if test="content != ''">
+            AND  content like '%${content}%'
+        </if>
+        <if test="confirmor_name != ''">
+            AND  confirmor_name like '%${confirmor_name}%'
+        </if>
+        <if test="start_time != ''">
+            AND  update_time BETWEEN #{start_time}::timestamp AND #{end_time}::timestamp
+        </if>
+        ORDER BY action_flag ASC, update_time DESC;
+    </select>
+
+    <update id="updateAlrm" parameterType="AlarmVo">
+        UPDATE syst_mngm_alrm_hist
+        SET confirmor_name = #{confirmor_name},
+            action_flag = true,
+            confirm_time = #{confirm_time},
+            action_details = #{action_details}
+        WHERE alarm_id = ${alarm_id};
+
+    </update>
+
+</mapper>

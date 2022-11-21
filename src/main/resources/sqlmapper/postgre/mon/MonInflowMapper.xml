@@ -316,7 +316,7 @@
         where
             flag = 'cur'
         and
-            update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+            update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
         group by
             date
         order by
@@ -482,9 +482,16 @@
                     when date_part('MONTH',update_time) &gt;= 9 and date_part('MONTH',update_time) &lt;= 11 then '3'
                     when date_part('MONTH',update_time) &gt;= 12 or date_part('MONTH',update_time) &lt;= 2 then '4' end as season,
             </if>
-        	case
-        		when AVG(fi601_ai_fl) = 0.0 then 1
-        		when AVG(fi601_ai_fl) != 0.0 then AVG(fi601_ai_fl) end as day_cnt
+            <if test='type == "minute"'>
+                case
+                    when fi601_ai_fl = 0.0 then 1
+                    when fi601_ai_fl != 0.0 then fi601_ai_fl end as day_cnt
+            </if>
+            <if test='type != "minute"'>
+                case
+               		when AVG(fi601_ai_fl) = 0.0 then 1
+               		when AVG(fi601_ai_fl) != 0.0 then AVG(fi601_ai_fl) end as day_cnt
+            </if>
         FROM prcs_anly_infl
         where
         <if test='type == "minute"'>
@@ -494,9 +501,11 @@
             flag = 'avg'
         </if>
         and
-        update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+            update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
         group by
-        <if test='type == "minute"'>date</if>
+        <if test='type == "minute"'>
+            date, day_cnt
+        </if>
         <if test='type == "hour"'>hour</if>
         <if test='type == "day"'>date</if>
         <if test='type == "month"'>date</if>
@@ -540,24 +549,43 @@
             a.infl_c_result_wh / b.day_cnt as infl_c_result_unitLvl,
             a.infl_d_result_wh / b.day_cnt as infl_d_result_unitLvl,
             a.rctr_result_wh / b.day_cnt as rctr_result_unitLvl,
-            a.denipho_result_wh / b.day_cnt as denipho_result_unitLvl,
-            a.psbr_result_wh / b.day_cnt as psbr_result_unitLvl,
             a.sldg_result_wh / b.day_cnt as sldg_result_unitLvl,
-            a.all_cncn_result_wh / b.day_cnt as all_cncn_result_unitLvl,
-            a.all_dhyd_result_wh / b.day_cnt as all_dhyd_result_unitLvl,
-            a.cncn_a_result_wh / b.day_cnt as cncn_a_result_unitLvl,
-            a.cncn_b_result_wh / b.day_cnt as cncn_b_result_unitLvl,
-            a.dhyd_a_result_wh / b.day_cnt as dhyd_a_result_unitLvl,
-            a.dhyd_b_result_wh / b.day_cnt as dhyd_b_result_unitLvl,
-            a.fnls_result_wh / b.day_cnt as fnls_result_unitLvl,
-            a.fnls_a_result_wh / b.day_cnt as fnls_a_result_unitLvl,
-            a.fnls_b_result_wh / b.day_cnt as fnls_b_result_unitLvl
+            a.fnls_result_wh / b.day_cnt as fnls_result_unitLvl
         from
-            (<include refid="getTypeData"/>) a,
+            (
+                <if test='type == "minute"'>
+                    select
+          		            to_char(update_time, 'mm/dd hh24:mi') as date,
+          			        m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
+          			        + m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
+          			        + m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
+          			        + m505a_ai_wh + m505c_ai_wh as all_result_wh,
+          			        m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh as all_infl_result_wh,
+          			        m117a_ai_wh as infl_a_result_wh,
+          			        m117b_ai_wh as infl_b_result_wh,
+          			        m117c_ai_wh as infl_c_result_wh,
+          			        m118_ai_wh as infl_d_result_wh,
+          			        m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh as rctr_result_wh,
+          			        m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as sldg_result_wh,
+          			        m505a_ai_wh + m505c_ai_wh as fnls_result_wh
+          		        FROM prcs_anly_pwr
+          		        where
+          		            flag = 'cur'
+          		        and
+                            update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
+          		        group by
+          		            date, all_result_wh, all_infl_result_wh, infl_a_result_wh, infl_b_result_wh, infl_c_result_wh, infl_d_result_wh,
+          		            rctr_result_wh, sldg_result_wh, fnls_result_wh
+          		        order by
+          		            date
+                </if>
+                <if test='type != "minute"'>
+                    <include refid="getTypeData"/>
+                </if>
+            ) a,
             (<include refid="getThroughput"/>) b
         group by
             <include refid="dateSelect"/>,
-            all_infl_result_unitLvl,
             all_result_unitLvl,
             all_infl_result_unitLvl,
             infl_a_result_unitLvl,
@@ -565,18 +593,8 @@
             infl_c_result_unitLvl,
             infl_d_result_unitLvl,
             rctr_result_unitLvl,
-            denipho_result_unitLvl,
-            psbr_result_unitLvl,
             sldg_result_unitLvl,
-            all_cncn_result_unitLvl,
-            all_dhyd_result_unitLvl,
-            cncn_a_result_unitLvl,
-            cncn_b_result_unitLvl,
-            dhyd_a_result_unitLvl,
-            dhyd_b_result_unitLvl,
-            fnls_result_unitLvl,
-            fnls_a_result_unitLvl,
-            fnls_b_result_unitLvl
+            fnls_result_unitLvl
         order by
             <include refid="dateSelect"/>
     </select>
