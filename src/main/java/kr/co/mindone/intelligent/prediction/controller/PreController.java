@@ -371,4 +371,58 @@ public class PreController extends BaseContoller {
     public ResponseObject<List<Map<String, Object>>> getFnlcCntr(){
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getFnlcCntr());
     }
+
+    @ApiOperation(
+            value = "공정진단 PSBR 예측데이터 기간내 출력",
+            notes = "진단에 필요 데이터 0이 아닌 경우의 데이터만 출력"
+    )
+    @GetMapping("/getPrdcPsbrSelectData/{startDate}/{endDate}/{startPrdcDate}/{endPrdcDate}")
+    public ResponseObject<List<PrePsbrRgstVO>> getPrdcPsbrSelectData(@PathVariable String startDate, @PathVariable String endDate,@PathVariable String startPrdcDate, @PathVariable String endPrdcDate) {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getPrdcPsbrSelectData(startDate, endDate, startPrdcDate, endPrdcDate));
+    }
+
+    @ApiOperation(
+            value = "공정진단 Denipho 예측데이터 기간내 출력",
+            notes = "진단에 필요 데이터 0이 아닌 경우의 데이터만 출력"
+    )
+    @GetMapping("/getPrdcDeniphoSelectData/{startDate}/{endDate}/{startPrdcDate}/{endPrdcDate}")
+    public ResponseObject<List<PreDeniphoRgstVO>> getPrdcDeniphoSelectData(@PathVariable String startDate, @PathVariable String endDate,@PathVariable String startPrdcDate, @PathVariable String endPrdcDate) {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getPrdcDeniphoSelectData(startDate, endDate, startPrdcDate, endPrdcDate));
+    }
+
+    @ApiOperation(
+            value = "공정진단 PSBR 성분행렬 계수와 예측데이터 기간내 전처리된 데이터 계산 뒤 출력",
+            notes = "pc1 ~ pc4까지 일자 별 출력"
+    )
+    @GetMapping("/getPrdcPsbrMtrx/{startDate}/{endDate}")
+    public ResponseObject<List<Map<String, Object>>> getPrdcPsbrMtrx(@PathVariable String startDate, @PathVariable String endDate) {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getPrdcPsbrMtrx(startDate, endDate));
+    }
+
+    @ApiOperation(
+            value = "공정진단 Denipho 성분행렬 계수와 예측데이터 기간내 전처리된 데이터 계산 뒤 출력",
+            notes = "pc1 ~ pc5까지 일자 별 출력"
+    )
+    @GetMapping("/getPrdcDeniphoMtrx/{startDate}/{endDate}")
+    public ResponseObject<List<Map<String, Object>>> getPrdcDeniphoMtrx(@PathVariable String startDate, @PathVariable String endDate) {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getPrdcDeniphoMtrx(startDate, endDate));
+    }
+
+    @ApiOperation(
+            value = "공정진단 Denipho 예측데이터 군집 분류 함수 계수 계산 뒤 출력",
+            notes = "군집 계산 뒤 일자 별 출력"
+    )
+    @GetMapping("/getPrdcDeniphoCmnt/{startDate}/{endDate}")
+    public ResponseObject<List<Map<String, Object>>> getPrdcDeniphoCmnt(@PathVariable String startDate, @PathVariable String endDate) {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getPrdcDeniphoCmnt(startDate, endDate));
+    }
+
+    @ApiOperation(
+            value = "공정진단 PSBR 예측데이터 군집 분류 함수 계수 계산 뒤 출력",
+            notes = "군집 계산 뒤 일자 별 출력"
+    )
+    @GetMapping("/getPrdcPsbrCmnt/{startDate}/{endDate}")
+    public ResponseObject<List<Map<String, Object>>> getPrdcPsbrCmnt(@PathVariable String startDate, @PathVariable String endDate) {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getPrdcPsbrCmnt(startDate, endDate));
+    }
 }

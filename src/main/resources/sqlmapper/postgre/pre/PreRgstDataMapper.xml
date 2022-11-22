@@ -2221,4 +2221,319 @@
 		where
 		clst_type = 2;
 	</select>
+<!--	예측진단 수정-->
+	<sql id="getPrdcPsbrData">
+		select * from
+		(
+		select
+		to_char(update_time, 'yyyy-mm-dd') as update_time,
+		inlt_rain_fall,
+		inlt_infl_flow,
+		inlt_toc,
+		inlt_ss,
+		inlt_tn,
+		inlt_tp,
+		rctn_drvn_fctr_srt,
+		rctn_drvn_fctr_wtr_tmpr,
+		rctn_drvn_fctr_do,
+		rctn_drvn_fctr_svi,
+		rctn_drvn_fctr_mlss,
+		otlt_toc,
+		otlt_ss,
+		otlt_tn,
+		otlt_tp
+		from
+		prcs_dgns_prdc_psbr_rgst
+		where
+		update_time between to_date(#{startPrdcDate}, 'yyyy-mm-dd') and to_date(#{endPrdcDate}, 'yyyy-mm-dd')
+		and
+		inlt_rain_fall != 0
+		and
+		inlt_infl_flow != 0
+		and
+		inlt_toc != 0
+		and
+		inlt_ss != 0
+		and
+		inlt_tn != 0
+		and
+		inlt_tp != 0
+		and
+		rctn_drvn_fctr_srt != 0
+		and
+		rctn_drvn_fctr_wtr_tmpr != 0
+		and
+		rctn_drvn_fctr_do != 0
+		and
+		rctn_drvn_fctr_svi != 0
+		and
+		rctn_drvn_fctr_mlss != 0
+		and
+		otlt_toc != 0
+		and
+		otlt_ss != 0
+		and
+		otlt_tn != 0
+		and
+		otlt_tp != 0
+		UNION
+		select
+		to_char(update_time, 'yyyy-mm-dd') as update_time,
+		inlt_rain_fall,
+		inlt_infl_flow,
+		inlt_toc,
+		inlt_ss,
+		inlt_tn,
+		inlt_tp,
+		rctn_drvn_fctr_srt,
+		rctn_drvn_fctr_wtr_tmpr,
+		rctn_drvn_fctr_do,
+		rctn_drvn_fctr_svi,
+		rctn_drvn_fctr_mlss,
+		otlt_toc,
+		otlt_ss,
+		otlt_tn,
+		otlt_tp
+		from
+		prcs_dgns_psbr_rgst
+		where
+		update_time between to_date(#{startDate}, 'yyyy-mm-dd') and to_date(#{endDate}, 'yyyy-mm-dd')
+		and
+		inlt_rain_fall != 0
+		and
+		inlt_infl_flow != 0
+		and
+		inlt_toc != 0
+		and
+		inlt_ss != 0
+		and
+		inlt_tn != 0
+		and
+		inlt_tp != 0
+		and
+		rctn_drvn_fctr_srt != 0
+		and
+		rctn_drvn_fctr_wtr_tmpr != 0
+		and
+		rctn_drvn_fctr_do != 0
+		and
+		rctn_drvn_fctr_svi != 0
+		and
+		rctn_drvn_fctr_mlss != 0
+		and
+		otlt_toc != 0
+		and
+		otlt_ss != 0
+		and
+		otlt_tn != 0
+		and
+		otlt_tp != 0
+		)as A
+		order by A.update_time desc
+	</sql>
+	<select id="getPrdcPsbrSelectData" resultType="PrePsbrRgstVO" parameterType="String">
+		<include refid="getPrdcPsbrData"/>;
+	</select>
+	<select id="getPrdcPsbrNormalizaion" resultType="PrePsbrRgstVO" parameterType="string">
+		select
+		a.update_time as update_time,
+		(a.inlt_rain_fall - avg(b.inlt_rain_fall))/stddev_pop(b.inlt_rain_fall) as inlt_rain_fall,
+		(a.inlt_infl_flow - avg(b.inlt_infl_flow))/stddev_pop(b.inlt_infl_flow) as inlt_infl_flow,
+		(a.inlt_toc - avg(b.inlt_toc))/stddev_pop(b.inlt_toc) as inlt_toc,
+		(a.inlt_ss - avg(b.inlt_ss))/stddev_pop(b.inlt_ss) as inlt_ss,
+		(a.inlt_tn - avg(b.inlt_tn))/stddev_pop(b.inlt_tn) as inlt_tn,
+		(a.inlt_tp - avg(b.inlt_tp))/stddev_pop(b.inlt_tp) as inlt_tp,
+		(a.rctn_drvn_fctr_srt - avg(b.rctn_drvn_fctr_srt))/stddev_pop(b.rctn_drvn_fctr_srt) as rctn_drvn_fctr_srt,
+		(a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr))/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) as
+		rctn_drvn_fctr_wtr_tmpr,
+		(a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do))/stddev_pop(b.rctn_drvn_fctr_do) as rctn_drvn_fctr_do,
+		(a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi))/stddev_pop(b.rctn_drvn_fctr_svi) as rctn_drvn_fctr_svi,
+		(a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss))/stddev_pop(b.rctn_drvn_fctr_mlss) as rctn_drvn_fctr_mlss,
+		(a.otlt_toc - avg(b.otlt_toc))/stddev_pop(b.otlt_toc) as otlt_toc,
+		(a.otlt_ss - avg(b.otlt_ss))/stddev_pop(b.otlt_ss) as otlt_ss,
+		(a.otlt_tn - avg(b.otlt_tn))/stddev_pop(b.otlt_tn) as otlt_tn,
+		(a.otlt_tp - avg(b.otlt_tp))/stddev_pop(b.otlt_tp) as otlt_tp
+		from
+		(<include refid="getPrdcPsbrData"/>)a,
+		(<include refid="getPrdcPsbrData"/>)b
+		group by
+		a.update_time,
+		a.inlt_rain_fall,
+		a.inlt_infl_flow,
+		a.inlt_toc,
+		a.inlt_ss,
+		a.inlt_tn,
+		a.inlt_tp,
+		a.rctn_drvn_fctr_srt,
+		a.rctn_drvn_fctr_wtr_tmpr,
+		a.rctn_drvn_fctr_do,
+		a.rctn_drvn_fctr_svi,
+		a.rctn_drvn_fctr_mlss,
+		a.otlt_toc,
+		a.otlt_ss,
+		a.otlt_tn,
+		a.otlt_tp;
+	</select>
+	<sql id="getPrdcDeniphoData">
+		select * from
+		(
+		select
+		to_char(update_time, 'yyyy-mm-dd') as update_time,
+		inlt_rain_fall,
+		inlt_infl_flow,
+		inlt_toc,
+		inlt_ss,
+		inlt_tn,
+		inlt_tp,
+		rctn_drvn_fctr_srt,
+		rctn_drvn_fctr_wtr_tmpr,
+		rctn_drvn_fctr_do,
+		rctn_drvn_fctr_svi,
+		rctn_drvn_fctr_mlss,
+		rctn_drvn_fctr_bnc_rate,
+		otlt_toc,
+		otlt_ss,
+		otlt_tn,
+		otlt_tp
+		from
+		prcs_dgns_prdc_denipho_rgst
+		where
+		update_time between to_date(#{startPrdcDate}, 'yyyy-mm-dd') and to_date(#{endPrdcDate}, 'yyyy-mm-dd')
+		and
+		inlt_rain_fall != 0
+		and
+		inlt_infl_flow != 0
+		and
+		inlt_toc != 0
+		and
+		inlt_ss != 0
+		and
+		inlt_tn != 0
+		and
+		inlt_tp != 0
+		and
+		rctn_drvn_fctr_srt != 0
+		and
+		rctn_drvn_fctr_wtr_tmpr != 0
+		and
+		rctn_drvn_fctr_do != 0
+		and
+		rctn_drvn_fctr_svi != 0
+		and
+		rctn_drvn_fctr_mlss != 0
+		and
+		rctn_drvn_fctr_bnc_rate != 0
+		and
+		otlt_toc != 0
+		and
+		otlt_ss != 0
+		and
+		otlt_tn != 0
+		and
+		otlt_tp != 0
+		UNION
+		select
+		to_char(update_time, 'yyyy-mm-dd') as update_time,
+		inlt_rain_fall,
+		inlt_infl_flow,
+		inlt_toc,
+		inlt_ss,
+		inlt_tn,
+		inlt_tp,
+		rctn_drvn_fctr_srt,
+		rctn_drvn_fctr_wtr_tmpr,
+		rctn_drvn_fctr_do,
+		rctn_drvn_fctr_svi,
+		rctn_drvn_fctr_mlss,
+		rctn_drvn_fctr_bnc_rate,
+		otlt_toc,
+		otlt_ss,
+		otlt_tn,
+		otlt_tp
+		from
+		prcs_dgns_denipho_rgst
+		where
+		update_time between to_date(#{startDate}, 'yyyy-mm-dd') and to_date(#{endDate}, 'yyyy-mm-dd')
+		and
+		inlt_rain_fall != 0
+		and
+		inlt_infl_flow != 0
+		and
+		inlt_toc != 0
+		and
+		inlt_ss != 0
+		and
+		inlt_tn != 0
+		and
+		inlt_tp != 0
+		and
+		rctn_drvn_fctr_srt != 0
+		and
+		rctn_drvn_fctr_wtr_tmpr != 0
+		and
+		rctn_drvn_fctr_do != 0
+		and
+		rctn_drvn_fctr_svi != 0
+		and
+		rctn_drvn_fctr_mlss != 0
+		and
+		rctn_drvn_fctr_bnc_rate != 0
+		and
+		otlt_toc != 0
+		and
+		otlt_ss != 0
+		and
+		otlt_tn != 0
+		and
+		otlt_tp != 0
+		)as A
+		order by A.update_time desc
+	</sql>
+	<select id="getPrdcDeniphoSelectData" resultType="PreDeniphoRgstVO" parameterType="String">
+		<include refid="getPrdcDeniphoData"/>;
+	</select>
+	<select id="getPrdcDeniphoNormalizaion" resultType="PreDeniphoRgstVO" parameterType="string">
+		select
+		a.update_time as update_time,
+		(a.inlt_rain_fall - avg(b.inlt_rain_fall))/stddev_pop(b.inlt_rain_fall) as inlt_rain_fall,
+		(a.inlt_infl_flow - avg(b.inlt_infl_flow))/stddev_pop(b.inlt_infl_flow) as inlt_infl_flow,
+		(a.inlt_toc - avg(b.inlt_toc))/stddev_pop(b.inlt_toc) as inlt_toc,
+		(a.inlt_ss - avg(b.inlt_ss))/stddev_pop(b.inlt_ss) as inlt_ss,
+		(a.inlt_tn - avg(b.inlt_tn))/stddev_pop(b.inlt_tn) as inlt_tn,
+		(a.inlt_tp - avg(b.inlt_tp))/stddev_pop(b.inlt_tp) as inlt_tp,
+		(a.rctn_drvn_fctr_srt - avg(b.rctn_drvn_fctr_srt))/stddev_pop(b.rctn_drvn_fctr_srt) as rctn_drvn_fctr_srt,
+		(a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr))/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) as
+		rctn_drvn_fctr_wtr_tmpr,
+		(a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do))/stddev_pop(b.rctn_drvn_fctr_do) as rctn_drvn_fctr_do,
+		(a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi))/stddev_pop(b.rctn_drvn_fctr_svi) as rctn_drvn_fctr_svi,
+		(a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss))/stddev_pop(b.rctn_drvn_fctr_mlss) as rctn_drvn_fctr_mlss,
+		(a.rctn_drvn_fctr_bnc_rate - avg(b.rctn_drvn_fctr_bnc_rate))/stddev_pop(b.rctn_drvn_fctr_bnc_rate) as
+		rctn_drvn_fctr_bnc_rate,
+		(a.otlt_toc - avg(b.otlt_toc))/stddev_pop(b.otlt_toc) as otlt_toc,
+		(a.otlt_ss - avg(b.otlt_ss))/stddev_pop(b.otlt_ss) as otlt_ss,
+		(a.otlt_tn - avg(b.otlt_tn))/stddev_pop(b.otlt_tn) as otlt_tn,
+		(a.otlt_tp - avg(b.otlt_tp))/stddev_pop(b.otlt_tp) as otlt_tp
+		from
+		(<include refid="getPrdcDeniphoData"/>)a,
+		(<include refid="getPrdcDeniphoData"/>)b
+		group by
+		a.update_time,
+		a.inlt_rain_fall,
+		a.inlt_infl_flow,
+		a.inlt_toc,
+		a.inlt_ss,
+		a.inlt_tn,
+		a.inlt_tp,
+		a.rctn_drvn_fctr_srt,
+		a.rctn_drvn_fctr_wtr_tmpr,
+		a.rctn_drvn_fctr_do,
+		a.rctn_drvn_fctr_svi,
+		a.rctn_drvn_fctr_mlss,
+		a.rctn_drvn_fctr_bnc_rate,
+		a.otlt_toc,
+		a.otlt_ss,
+		a.otlt_tn,
+		a.otlt_tp;
+	</select>
+
 </mapper>
