@@ -110,7 +110,7 @@ public class OptiController extends BaseContoller {
 	)
 	@PostMapping(path="/postHmiSample/{dataType}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	public ResponseObject<Integer> setMchnHmiExcelData(
-			@Parameter(description = "multipart/form-data 형식의 이미지 리스트를 input으로 받습니다. 이때 key 값은 file 입니다.")
+			@Parameter(description = "multipart/form-data hmi 샘플 정보 xls 파일")
 			@RequestPart("file")
 			MultipartFile xlsxFile, @PathVariable String dataType) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
 		if(dataType.equals("hmi"))

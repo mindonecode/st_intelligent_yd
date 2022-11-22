@@ -67,4 +67,6 @@ public interface MonitoringMapper {
     List<HashMap<String, Object>> getElectricMinuteCurrentData(String selectTime);
 
 	List<HashMap<String, Object>> getElectricMinutePattern(String selectTime);
+
+	int insertTms(List<TmsVo> insertObjs);
 }

@@ -83,5 +83,6 @@
         <!--        <typeAlias alias="moMap" type="kr.co.mo.wam.common.util.MoMap" />-->
         <typeAlias alias="HmiMchnVo" type="kr.co.mindone.intelligent.optimization.vo.HmiMchnVo" />
         <typeAlias alias="RprtVo" type="kr.co.mindone.intelligent.report.vo.RprtVo" />
+        <typeAlias alias="TmsVo" type="kr.co.mindone.intelligent.monitoring.vo.TmsVo" />
     </typeAliases>
 </configuration>

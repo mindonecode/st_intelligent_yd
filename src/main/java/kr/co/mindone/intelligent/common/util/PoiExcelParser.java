@@ -58,30 +58,32 @@ public class PoiExcelParser<T> {
 			Row row = sheet.getRow(i);
 			for (Field field : oClass.getDeclaredFields()) {
 				field.setAccessible(true);
-				if(cellInfo.get(field.getName())==null){
-					log.debug("field.getName() null : "+field.getName());
+				if (cellInfo.get(field.getName()) == null) {
+					log.debug("field.getName() null : " + field.getName());
 					continue;
-				}else{
-					log.debug("field.getName() : "+field.getName());
+				} else {
+					log.debug("field.getName() : " + field.getName());
 				}
 				int cellNum = cellInfo.get(field.getName());
 				Cell cell = row.getCell(cellNum);
-				if(cell==null) {
+				if (cell == null) {
 					break rowLoop;
 				}
 				CellType cellType = cell.getCellType();
-				if(cellType.equals(CellType._NONE)||cellType.equals(CellType.BLANK)||cellType.equals(CellType.ERROR)){
-					log.debug("cellType : "+cellType);
+				if (cellType.equals(CellType._NONE) || cellType.equals(CellType.BLANK) || cellType.equals(CellType.ERROR)) {
+					log.debug("cellType : " + cellType);
 					break rowLoop;
 				}
-				if(cellType.equals(CellType.NUMERIC)) {
+				if (cellType.equals(CellType.NUMERIC)) {
 					if (field.getType().getSimpleName().equals("Date")) {
 						Date date = DateUtil.getJavaCalendar(cell.getNumericCellValue()).getTime();
 						field.set(o, date);
 					} else {
 						field.set(o, cell.getNumericCellValue());
 					}
-				} else {
+				}else if(cellType.equals(CellType.STRING)){
+					field.set(o, cell.getStringCellValue());
+				}else {
 					break;
 				}
 			}

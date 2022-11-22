@@ -26,6 +26,8 @@ public class MonSettlingTankVo {
 	public float fq1003_ai_flsm;
 	@ApiModelProperty(value = "잉여슬러지순시")
 	public float fi1003_ai_fl;
+	@ApiModelProperty(value = "반송 슬러지 량")
+	public float fi1004_ai_fl;
 	@ApiModelProperty(value = "잉여슬러지공식")
 	public float fq1003_ai_flsm03;
 	@ApiModelProperty(value = "(예정)하수원수수질")

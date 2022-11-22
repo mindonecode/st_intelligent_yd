@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.monitoring.controller;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Parameter;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
@@ -12,10 +13,12 @@ import kr.co.mindone.intelligent.monitoring.vo.*;
 import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.text.ParseException;
 import java.util.HashMap;
 import java.util.List;
@@ -392,6 +395,14 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/getElectricMinutePattern/{selectTime}")
 	public ResponseObject<List<HashMap<String, Object>>> getElectricMinutePattern(@PathVariable String selectTime){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getElectricMinutePattern(selectTime));
+	}
+
+	@PostMapping(path="/setTmsInfo/", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ResponseObject<Integer> setMchnHmiExcelData(
+			@Parameter(description = "multipart/form-data ")
+			@RequestPart("file")
+			MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.setExcelTms(xlsxFile));
 	}
 
 }

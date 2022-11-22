@@ -1,6 +1,8 @@
 package kr.co.mindone.intelligent.monitoring.service;
 
+import com.google.gson.Gson;
 import com.google.gson.internal.bind.util.ISO8601Utils;
+import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper;
 import kr.co.mindone.intelligent.monitoring.vo.*;
 import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
@@ -8,7 +10,10 @@ import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.text.ParseException;
 import java.text.ParsePosition;
 import java.util.*;
@@ -19,6 +24,7 @@ import java.util.*;
 public class MonitoringService {
 	MonitoringMapper monitoringMapper;
 	PreInflowMapper preInflowMapper;
+	private PoiExcelParser<TmsVo> poiExcelParser;
 
 	public List<MonInflowVo> monitoringInflow(String time, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
@@ -200,5 +206,29 @@ public class MonitoringService {
 
 	public List<HashMap<String, Object>> getElectricMinutePattern(String selectTime) {
 		return monitoringMapper.getElectricMinutePattern(selectTime);
+	}
+
+	public int setExcelTms(MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+		HashMap<String, Integer> map = new HashMap<>();
+		map.put("year",0);
+		map.put("month",1);
+		map.put("day",2);
+		map.put("time",3);
+		map.put("tmsSS",4);
+		map.put("tmsToc",5);
+		map.put("tmsTn",6);
+		map.put("tmsTp",7);
+		return poiExcelParser.insertData(TmsVo.class, poiExcelParser.getWorkBook(xlsxFile), map, 1, (insertObjs, sheetName) -> {
+			insertObjs.forEach(tmsVo -> {
+				log.debug(new Gson().toJson(tmsVo));
+				try {
+					tmsVo.updateTime = ISO8601Utils.parse(tmsVo.year+"-"+tmsVo.month+"-"+tmsVo.day+"T"+tmsVo.time+":00+0900", new ParsePosition(0));
+				} catch (ParseException e) {
+					throw new RuntimeException(e);
+				}
+			});
+			log.debug("insertObjs : " + insertObjs.size());
+			return monitoringMapper.insertTms(insertObjs);
+		});
 	}
 }

@@ -128,6 +128,12 @@
         where flag='avg'
         and update_time>=now() - interval '1 day'
         group by flag
-
     </select>
+    <insert id="insertTms" parameterType="TmsVo">
+        insert into prcs_tms(update_time, tms_ss, tms_toc, tms_tn, tms_tp)
+        values
+        <foreach collection="list" item="item" separator=",">
+        ( #{item.updateTime}, #{item.tmsSS}, #{item.tmsToc}, #{item.tmsTn}, #{item.tmsTp})
+        </foreach>
+    </insert>
 </mapper>
