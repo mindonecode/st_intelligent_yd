@@ -61,9 +61,9 @@ public interface PreRgstDataMapper {
 
     List<PreDeniphoRgstVO> getPrdcDeniphoSelectData(String startDate, String endDate, String startPrdcDate, String endPrdcDate);
 
-    List<PrePsbrRgstVO> getPrdcPsbrNormalizaion(String startDate, String endDate);
+    List<PrePsbrRgstVO> getPrdcPsbrNormalizaion(String startDate, String endDate, String startPrdcDate, String endPrdcDate);
 
-    List<PreDeniphoRgstVO> getPrdcDeniphoNormalizaion(String startDate, String endDate);
+    List<PreDeniphoRgstVO> getPrdcDeniphoNormalizaion(String startDate, String endDate, String startPrdcDate, String endPrdcDate);
 
     Map<String, Object> getPrdcPsbrMtrx(PrePsbrRgstVO psbrNormalizaion);
 

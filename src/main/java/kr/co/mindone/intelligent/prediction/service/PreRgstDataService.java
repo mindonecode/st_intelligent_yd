@@ -302,8 +302,8 @@ public class PreRgstDataService {
         psbrCmntList = psbrCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
         return psbrCmntList;
     }
-    public List<Map<String, Object>> getPrdcPsbrMtrx(String startDate, String endDate) {
-        List<PrePsbrRgstVO> psbrNormalizaionList = preRgstDataMapper.getPrdcPsbrNormalizaion(startDate, endDate);
+    public List<Map<String, Object>> getPrdcPsbrMtrx(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
+        List<PrePsbrRgstVO> psbrNormalizaionList = preRgstDataMapper.getPrdcPsbrNormalizaion(startDate, endDate, startPrdcDate, endPrdcDate);
         List<Map<String, Object>> psbrMtrxList = new ArrayList<>();
         for (PrePsbrRgstVO psbrNormalizaion : psbrNormalizaionList) {
             Map<String, Object> psbrMtrxMap;
@@ -314,8 +314,8 @@ public class PreRgstDataService {
         return psbrMtrxList;
     }
 
-    public List<Map<String, Object>> getPrdcDeniphoMtrx(String startDate, String endDate) {
-        List<PreDeniphoRgstVO> deniphoNormalizaionList = preRgstDataMapper.getDeniphoNormalizaion(startDate, endDate);
+    public List<Map<String, Object>> getPrdcDeniphoMtrx(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
+        List<PreDeniphoRgstVO> deniphoNormalizaionList = preRgstDataMapper.getPrdcDeniphoNormalizaion(startDate, endDate, startPrdcDate, endPrdcDate);
         List<Map<String, Object>> deniphoMtrxList = new ArrayList<>();
         for (PreDeniphoRgstVO deniphoNormalizaion : deniphoNormalizaionList) {
             Map<String, Object> deniphoMtrxMap;
@@ -326,8 +326,8 @@ public class PreRgstDataService {
         return deniphoMtrxList;
     }
 
-    public List<Map<String, Object>> getPrdcDeniphoCmnt(String startDate, String endDate) {
-        List<PreDeniphoRgstVO> deniphoNormalizaionList = preRgstDataMapper.getPrdcDeniphoNormalizaion(startDate, endDate);
+    public List<Map<String, Object>> getPrdcDeniphoCmnt(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
+        List<PreDeniphoRgstVO> deniphoNormalizaionList = preRgstDataMapper.getPrdcDeniphoNormalizaion(startDate, endDate, startPrdcDate, endPrdcDate);
         List<Map<String, Object>> deniphoCmntList = new ArrayList<>();
         for (PreDeniphoRgstVO deniphoNormalizaion : deniphoNormalizaionList) {
             Map<String, Object> deniphoMtrxMap;
@@ -340,8 +340,8 @@ public class PreRgstDataService {
         return deniphoCmntList;
     }
 
-    public List<Map<String, Object>> getPrdcPsbrCmnt(String startDate, String endDate) {
-        List<PrePsbrRgstVO> psbrNormalizaionList = preRgstDataMapper.getPrdcPsbrNormalizaion(startDate, endDate);
+    public List<Map<String, Object>> getPrdcPsbrCmnt(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
+        List<PrePsbrRgstVO> psbrNormalizaionList = preRgstDataMapper.getPrdcPsbrNormalizaion(startDate, endDate, startPrdcDate, endPrdcDate);
         List<Map<String, Object>> psbrCmntList = new ArrayList<>();
         for (PrePsbrRgstVO psbrNormalizaion : psbrNormalizaionList) {
             Map<String, Object> psbrMtrxMap;
