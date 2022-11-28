@@ -46,6 +46,8 @@ public class AuthenticationFilter extends OncePerRequestFilter{
 		|| req.getServletPath().startsWith("/opti/postHmiSample")
 		|| req.getServletPath().startsWith("/opti/postOptiHmiSample")
 		|| req.getServletPath().startsWith("/mon/setTmsInfo")
+		|| req.getServletPath().startsWith("/mon/setMonInflow")
+		|| req.getServletPath().startsWith("/mon/setExcelRainFall")
 		||req.getServletPath().endsWith("ico")
 		||req.getServletPath().startsWith("/v2")){
 			chain.doFilter(req, res);

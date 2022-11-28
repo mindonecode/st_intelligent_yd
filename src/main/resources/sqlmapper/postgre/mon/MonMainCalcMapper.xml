@@ -66,38 +66,38 @@
     </select>
     <select id="getGraph2Data" resultType="HashMap">
         select
-        (SELECT fi301_ai_fl
-        FROM prcs_anly_infl
-        where flag='cur'
-        order by update_time desc limit 1) fi301_ai_fl,
-        (SELECT sum(fi301_ai_fl)/60
-        FROM prcs_anly_infl
-        where flag='cur'
-        and update_time&gt;=now() - interval '1 day'
-        group by flag) fi301_ai_fl_sum,
-        (SELECT fi102_ai_fl-fi301_ai_fl
-        FROM prcs_anly_infl
-        where flag='cur'
-        order by update_time desc limit 1) infl_tank,
-        (SELECT sum(fi102_ai_fl-fi301_ai_fl)/60
-        FROM prcs_anly_infl
-        where flag='cur'
-        and update_time&gt;=now() - interval '1 day'
-        group by flag) infl_tank_sum,
+            (SELECT fi301_ai_fl
+            FROM prcs_anly_infl
+            where flag='cur'
+            order by update_time desc limit 1) fi301_ai_fl,
+            (SELECT sum(fi301_ai_fl)/60
+            FROM prcs_anly_infl
+            where flag='cur'
+            and update_time&gt;=now() - interval '1 day'
+            group by flag) fi301_ai_fl_sum,
+            (SELECT fi102_ai_fl-fi301_ai_fl
+            FROM prcs_anly_infl
+            where flag='cur'
+            order by update_time desc limit 1) infl_tank,
+            (SELECT sum(fi102_ai_fl-fi301_ai_fl)/60
+            FROM prcs_anly_infl
+            where flag='cur'
+            and update_time&gt;=now() - interval '1 day'
+            group by flag) infl_tank_sum,
         (
-        ((SELECT fi301_ai_fl
-        FROM st_intelligent_schema.prcs_anly_infl
-        where flag='cur'
-        order by update_time desc limit 1) -
-        (select ss201_ai_ss from st_intelligent_schema.prcs_anly_new_fclt
-        where flag='cur' order by update_time desc limit 1)
+        (   (SELECT fi301_ai_fl
+            FROM st_intelligent_schema.prcs_anly_infl
+            where flag='cur'
+            order by update_time desc limit 1) -
+            (select ss201_ai_ss from st_intelligent_schema.prcs_anly_new_fclt
+            where flag='cur' order by update_time desc limit 1)
         )/1000) as first_sedi,
 
-        (((SELECT sum(fi301_ai_fl)
-        FROM st_intelligent_schema.prcs_anly_infl
-        where flag='cur'
-        and update_time&gt;=now() - interval '1 day'
-        group by flag
+        ((  (SELECT sum(fi301_ai_fl)
+            FROM st_intelligent_schema.prcs_anly_infl
+            where flag='cur'
+            and update_time&gt;=now() - interval '1 day'
+            group by flag
         ) *
         (select sum(ss201_ai_ss) from st_intelligent_schema.prcs_anly_new_fclt
         where flag='cur'
@@ -123,7 +123,6 @@
         from st_intelligent_schema.prcs_anly_psbr_stat
         where flag='avg'
         order by update_time desc limit 1) nh1002_ai_nh4
-
         FROM st_intelligent_schema.prcs_anly_psbr_stat
         where flag='avg'
         and update_time>=now() - interval '1 day'
@@ -136,4 +135,45 @@
         ( #{item.updateTime}, #{item.tmsSS}, #{item.tmsToc}, #{item.tmsTn}, #{item.tmsTp})
         </foreach>
     </insert>
+    <insert id="insertInflow" parameterType="MonInflowVo">
+        insert into prcs_anly_infl(update_time, fi102_ai_fl, fi301_ai_fl, flag)
+        values
+        <foreach collection="list" item="item" separator=",">
+        ( #{item.update_time}, #{item.fi102_ai_fl}, #{item.fi301_ai_fl}, #{item.flag})
+        </foreach>
+    </insert>
+    <insert id="insertRainFall" parameterType="RainFallVo">
+        insert into godt_wthr_cnd(clct_dt, rgn_area_cd, rn1)
+        values
+        <foreach collection="list" item="item" separator=",">
+        ( #{item.clct_dt}, #{item.rgn_area_cd}, #{item.rn1})
+        </foreach>
+    </insert>
+    <select id="getTmsInfo" resultType="TmsVo" parameterType="HashMap">
+        select * from prcs_tms where update_time &gt;= #{startDate}
+        and update_time &lt;= #{endDate}
+    </select>
+    <select id="getHoursAvg" resultType="RainFallVo" parameterType="HashMap">
+        select
+        TO_CHAR(infl.update_time, 'hh24') hour_time,
+        avg(infl.fi102_ai_fl) fi102_ai_fl,
+        avg(infl.fi301_ai_fl) fi301_ai_fl
+        from prcs_anly_infl infl
+        join godt_wthr_cnd wthr
+        on wthr.clct_dt = infl.update_time
+        where
+        infl.update_time &gt;= #{startDate}
+        and infl.update_time &lt;= #{endDate}
+        and infl.flag = #{flag}
+        <if test="isRain  != null ">
+            <if test="isRain == true">
+                and wthr.rn1 != '0'
+            </if>
+            <if test="isRain == false">
+                and wthr.rn1 = '0'
+            </if>
+        </if>
+        group by TO_CHAR(infl.update_time, 'hh24')
+        order by hour_time asc
+    </select>
 </mapper>

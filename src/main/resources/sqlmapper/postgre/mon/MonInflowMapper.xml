@@ -6,7 +6,7 @@
         t1 as (
             select row_number() over (), *
             from (
-                select *, (fi102_ai_fl - fi301_ai_fl) as psbr_ai_fl
+                select *, (fi102_ai_fl - fi301_ai_fl) as psbr_ai_fl, (fi301_ai_fl - fi701_ai_fl) as denipho_ai_fl
                 from prcs_anly_infl
                 where update_time &lt;= #{time}
                 and flag=#{flag}
@@ -1154,5 +1154,12 @@
         	date
         order by
         	date;
+    </select>
+    <select id="getMonthInflow" resultType="MonInflowVo" parameterType="HashMap">
+        select *, (fi102_ai_fl - fi301_ai_fl) as psbr_ai_fl
+        from prcs_anly_infl
+        where update_time &lt;= #{endDate}
+        and update_time &gt;= #{startDate}
+        and flag=#{flag}
     </select>
 </mapper>

@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.text.ParseException;
 import java.text.ParsePosition;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 @Service
@@ -24,7 +25,6 @@ import java.util.*;
 public class MonitoringService {
 	MonitoringMapper monitoringMapper;
 	PreInflowMapper preInflowMapper;
-	private PoiExcelParser<TmsVo> poiExcelParser;
 
 	public List<MonInflowVo> monitoringInflow(String time, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(time, flag);
@@ -214,15 +214,16 @@ public class MonitoringService {
 		map.put("month",1);
 		map.put("day",2);
 		map.put("time",3);
-		map.put("tmsSS",4);
-		map.put("tmsToc",5);
-		map.put("tmsTn",6);
-		map.put("tmsTp",7);
+		map.put("tms_ss",4);
+		map.put("tms_toc",5);
+		map.put("tms_tn",6);
+		map.put("tms_tp",7);
+		PoiExcelParser<TmsVo> poiExcelParser = new PoiExcelParser<>();
 		return poiExcelParser.insertData(TmsVo.class, poiExcelParser.getWorkBook(xlsxFile), map, 1, (insertObjs, sheetName) -> {
 			insertObjs.forEach(tmsVo -> {
 				log.debug(new Gson().toJson(tmsVo));
 				try {
-					tmsVo.updateTime = ISO8601Utils.parse(tmsVo.year+"-"+tmsVo.month+"-"+tmsVo.day+"T"+tmsVo.time+":00+0900", new ParsePosition(0));
+					tmsVo.update_time = ISO8601Utils.parse(tmsVo.year+"-"+tmsVo.month+"-"+tmsVo.day+"T"+tmsVo.time+":00+0900", new ParsePosition(0));
 				} catch (ParseException e) {
 					throw new RuntimeException(e);
 				}
@@ -230,5 +231,67 @@ public class MonitoringService {
 			log.debug("insertObjs : " + insertObjs.size());
 			return monitoringMapper.insertTms(insertObjs);
 		});
+	}
+	public int setExcelInflow(MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+		HashMap<String, Integer> map = new HashMap<>();
+		map.put("update_time",0);
+		map.put("fi102_ai_fl",1);
+		map.put("fi301_ai_fl",2);
+		map.put("flag",3);
+		PoiExcelParser<MonInflowVo> poiExcelParser = new PoiExcelParser<>();
+		return poiExcelParser.insertData(MonInflowVo.class, poiExcelParser.getWorkBook(xlsxFile), map, 1,
+				(insertObjs, sheetName) -> monitoringMapper.insertInflow(insertObjs));
+	}
+	public int setExcelRainFall(MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+		HashMap<String, Integer> map = new HashMap<>();
+		map.put("clct_dt",0);
+		map.put("rgn_area_cd",1);
+		map.put("rn1",2);
+		PoiExcelParser<RainFallVo> poiExcelParser = new PoiExcelParser<>();
+		return poiExcelParser.insertData(RainFallVo.class, poiExcelParser.getWorkBook(xlsxFile), map, 1,
+				(insertObjs, sheetName) -> monitoringMapper.insertRainFall(insertObjs));
+	}
+
+	public List<TmsVo> getTmsInfo(String selectDate) throws ParseException {
+		HashMap<String, Date> dateMap = makeMonthDate(selectDate);
+		return monitoringMapper.getTmsInfo(dateMap);
+	}
+	public List<MonInflowVo> getMonthInflow(String selectDate, String flag) throws ParseException {
+		HashMap<String, Object> dateMap = makeMonthDate(selectDate);
+		dateMap.put("flag", flag);
+		return monitoringMapper.getMonthInflow(dateMap);
+	}
+	public List<RainFallVo> getHoursAvg(String startDate, String endDate, String flag) throws ParseException {
+		HashMap<String, Object> dateMap = new HashMap<>();
+		dateMap.put("startDate", ISO8601Utils.parse(startDate, new ParsePosition(0)));
+		dateMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+		dateMap.put("flag", flag);
+		return monitoringMapper.getHoursAvg(dateMap);
+	}
+	public List<RainFallVo> getHoursAvgWithRain(String startDate, String endDate, String flag, boolean isRain) throws ParseException {
+		HashMap<String, Object> dateMap = new HashMap<>();
+		dateMap.put("startDate", ISO8601Utils.parse(startDate, new ParsePosition(0)));
+		dateMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+		dateMap.put("flag", flag);
+		dateMap.put("isRain", isRain);
+		log.debug(new Gson().toJson(dateMap));
+		return monitoringMapper.getHoursAvg(dateMap);
+	}
+
+	public <T> HashMap<String, T> makeMonthDate(String selectDate) throws ParseException {
+		SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+		Date startDate = format.parse(selectDate);
+		Calendar calendar = GregorianCalendar.getInstance();
+		calendar.setTime(startDate);
+		calendar.set(Calendar.DAY_OF_MONTH,1);
+		startDate = calendar.getTime();
+		Calendar gregorianCalendar = GregorianCalendar.getInstance();
+		gregorianCalendar.setTime(startDate);
+		gregorianCalendar.set(Calendar.MONTH, gregorianCalendar.get(Calendar.MONTH)+1);
+		Date endDate = gregorianCalendar.getTime();
+		HashMap<String, T> dateMap = new HashMap<>();
+		dateMap.put("startDate", (T) startDate);
+		dateMap.put("endDate", (T) endDate);
+		return dateMap;
 	}
 }

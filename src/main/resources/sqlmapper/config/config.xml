@@ -84,5 +84,6 @@
         <typeAlias alias="HmiMchnVo" type="kr.co.mindone.intelligent.optimization.vo.HmiMchnVo" />
         <typeAlias alias="RprtVo" type="kr.co.mindone.intelligent.report.vo.RprtVo" />
         <typeAlias alias="TmsVo" type="kr.co.mindone.intelligent.monitoring.vo.TmsVo" />
+        <typeAlias alias="RainFallVo" type="kr.co.mindone.intelligent.monitoring.vo.RainFallVo" />
     </typeAliases>
 </configuration>

@@ -3,6 +3,7 @@ import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
 import kr.co.mindone.intelligent.monitoring.vo.*;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
@@ -69,4 +70,13 @@ public interface MonitoringMapper {
 	List<HashMap<String, Object>> getElectricMinutePattern(String selectTime);
 
 	int insertTms(List<TmsVo> insertObjs);
+
+	List<TmsVo> getTmsInfo(HashMap<String, Date> dateMap);
+
+	List<MonInflowVo> getMonthInflow(HashMap<String, Object> dateMap);
+
+	int insertInflow(List<MonInflowVo> insertObjs);
+
+	int insertRainFall(List<RainFallVo> insertObjs);
+	List<RainFallVo> getHoursAvg(HashMap<String, Object> dateMap);
 }
