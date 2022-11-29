@@ -79,4 +79,6 @@ public interface MonitoringMapper {
 
 	int insertRainFall(List<RainFallVo> insertObjs);
 	List<RainFallVo> getHoursAvg(HashMap<String, Object> dateMap);
+
+	List<RainFallVo> getAvg(HashMap<String, Object> dateMap);
 }

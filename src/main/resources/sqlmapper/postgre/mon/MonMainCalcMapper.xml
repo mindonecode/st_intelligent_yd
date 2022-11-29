@@ -176,4 +176,17 @@
         group by TO_CHAR(infl.update_time, 'hh24')
         order by hour_time asc
     </select>
+    <select id="getAvg" resultType="RainFallVo" parameterType="HashMap">
+        select
+            date_part(#{dateType},update_time) hour_time,
+            avg(fi102_ai_fl) fi102_ai_fl,
+            avg(fi301_ai_fl) fi301_ai_fl
+        from prcs_anly_infl
+        where
+            update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag = #{flag}
+        group by hour_time
+        order by hour_time asc
+    </select>
 </mapper>

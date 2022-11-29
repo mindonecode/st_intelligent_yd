@@ -413,6 +413,10 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<RainFallVo>> getHoursAvg(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag, @PathVariable boolean isRain) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getHoursAvgWithRain(startDate, endDate, flag, isRain));
 	}
+	@GetMapping("/getAvg/{startDate}/{endDate}/{flag}/{dateType}")
+	public ResponseObject<List<RainFallVo>> getAvg(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag, @PathVariable String dateType) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getAvg(startDate, endDate, flag, dateType));
+	}
 
 	@PostMapping(path="/setTmsInfo/", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	public ResponseObject<Integer> setMchnHmiExcelData(

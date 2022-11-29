@@ -261,6 +261,14 @@ public class MonitoringService {
 		dateMap.put("flag", flag);
 		return monitoringMapper.getMonthInflow(dateMap);
 	}
+	public List<RainFallVo> getAvg(String startDate, String endDate, String flag, String dateType) throws ParseException {
+		HashMap<String, Object> dateMap = new HashMap<>();
+		dateMap.put("startDate", ISO8601Utils.parse(startDate, new ParsePosition(0)));
+		dateMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+		dateMap.put("flag", flag);
+		dateMap.put("dateType", dateType);
+		return monitoringMapper.getAvg(dateMap);
+	}
 	public List<RainFallVo> getHoursAvg(String startDate, String endDate, String flag) throws ParseException {
 		HashMap<String, Object> dateMap = new HashMap<>();
 		dateMap.put("startDate", ISO8601Utils.parse(startDate, new ParsePosition(0)));
@@ -294,4 +302,5 @@ public class MonitoringService {
 		dateMap.put("endDate", (T) endDate);
 		return dateMap;
 	}
+
 }
