@@ -264,4 +264,12 @@ public class MonitoringService {
     public List<HashMap<String, Object>> getElectricMinutePattern(String selectTime) {
         return monitoringMapper.getElectricMinutePattern(selectTime);
     }
+
+    public HashMap<String, Object> getEnergyPrcnDataW(String startDate, String endDate) {
+        return monitoringMapper.getEnergyPrcnDataW(startDate, endDate);
+    }
+
+    public HashMap<String, Object> getEnergyPrcnDataWh(String startDate, String endDate) {
+        return monitoringMapper.getEnergyPrcnDataWh(startDate, endDate);
+    }
 }

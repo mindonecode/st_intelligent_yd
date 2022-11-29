@@ -772,7 +772,18 @@
 			<include refid="setEnergyUsageYearWh"/>
 		</if>
 	</sql>
-
+	<sql id="getAvgThroughput">
+		select
+			avg(pfi1001_ai_fl) / 60
+		from
+			st_intelligent_schema.prcs_anly_pac_inpt
+			where
+			flag='cur'
+			and
+			pfi1001_ai_fl != 0
+			and
+			update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
+	</sql>
 	<sql id="getThroughput">
 		select
 		<if test='type == "minute"'>
@@ -803,21 +814,20 @@
 		</if>
 		<if test='type == "minute"'>
 			case
-			when pfi1001_ai_fl = 0.0 then 1
+			when pfi1001_ai_fl = 0.0 or pfi1001_ai_fl &lt; 10 then (<include refid="getAvgThroughput"/>)
 			when pfi1001_ai_fl != 0.0 then pfi1001_ai_fl/60 end as day_cnt
 		</if>
 		<if test='type == "hour"'>
 			case
-			when avg(pfi1001_ai_fl) = 0.0 then 1
+			when avg(pfi1001_ai_fl) = 0.0 then (<include refid="getAvgThroughput"/>)
 			when avg(pfi1001_ai_fl) != 0.0 then avg(pfi1001_ai_fl) end as day_cnt
 		</if>
 		<if test='type != "minute" and type != "hour"'>
 			case
-			when sum(pfi1001_ai_fl) = 0.0 then 1
-			when sum(pfi1001_ai_fl) != 0.0 then avg(pfi1001_ai_fl) end as day_cnt
+			when sum(pfi1001_ai_fl) = 0.0 then (<include refid="getAvgThroughput"/>)
+			when sum(pfi1001_ai_fl) != 0.0 then sum(pfi1001_ai_fl) end as day_cnt
 		</if>
 		FROM prcs_anly_pac_inpt
-
 		where
 		<if test='type == "minute"'>
 			flag = 'cur'
@@ -1015,8 +1025,7 @@
 		where
 		flag = 'cur'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
 		order by
 		date asc;
 	</select>
@@ -1063,8 +1072,7 @@
 		where
 		flag = 'cur'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
 		order by
@@ -1087,6 +1095,43 @@
 		order by
 		date asc;
 	</select>
+
+	<select id="getEnergyPrcnDataW" parameterType="String" resultMap="EnergyUsageMap">
+		select
+		avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 as all_infl_result_w,
+		avg(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
+		avg(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
+		avg(m820a_ai_w)/1000 as cncn_a_result_w,
+		avg(m820b_ai_w)/1000 as cncn_b_result_w,
+		avg(m805a_ai_w)/1000 as dhyd_a_result_w,
+		avg(m805b_ai_w)/1000 as dhyd_b_result_w,
+		avg(m505a_ai_w)/1000 as fnls_a_result_w,
+		avg(m505c_ai_w)/1000 as fnls_b_result_w
+		FROM st_intelligent_schema.prcs_anly_pwr
+		where
+		flag = 'cur'
+		and
+		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
+	</select>
+
+	<select id="getEnergyPrcnDataWh" parameterType="String" resultMap="EnergyUsageMap">
+		select
+		avg(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+		avg(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+		avg(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+		avg(m820a_ai_wh) as cncn_a_result_wh,
+		avg(m820b_ai_wh) as cncn_b_result_wh,
+		avg(m805a_ai_wh) as dhyd_a_result_wh,
+		avg(m805b_ai_wh) as dhyd_b_result_wh,
+		avg(m505a_ai_wh) as fnls_a_result_wh,
+		avg(m505c_ai_wh) as fnls_b_result_wh
+		FROM st_intelligent_schema.prcs_anly_pwr
+		where
+		flag = 'avg'
+		and
+		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
+	</select>
+
 	<resultMap id="electricCurrentMap" type="HashMap">
 		<id property="date" column="date"/>
 		<id column="all_infl_result_ar" property="all_infl_result_ar"/>
