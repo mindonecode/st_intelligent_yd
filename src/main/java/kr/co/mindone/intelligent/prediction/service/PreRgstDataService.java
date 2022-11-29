@@ -244,6 +244,13 @@ public class PreRgstDataService {
         return preRgstDataMapper.getDeniphoSelectData(startDate, endDate);
     }
 
+    public List<PrePsbrRgstVO> getPrdcPsbrSelectData(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
+        return preRgstDataMapper.getPrdcPsbrSelectData(startDate, endDate, startPrdcDate, endPrdcDate);
+    }
+
+    public List<PreDeniphoRgstVO> getPrdcDeniphoSelectData(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
+        return preRgstDataMapper.getPrdcDeniphoSelectData(startDate, endDate, startPrdcDate, endPrdcDate);
+    }
     public List<Map<String, Object>> getPsbrMtrx(String startDate, String endDate) {
         List<PrePsbrRgstVO> psbrNormalizaionList = preRgstDataMapper.getPsbrNormalizaion(startDate, endDate);
         List<Map<String, Object>> psbrMtrxList = new ArrayList<>();
@@ -295,7 +302,57 @@ public class PreRgstDataService {
         psbrCmntList = psbrCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
         return psbrCmntList;
     }
+    public List<Map<String, Object>> getPrdcPsbrMtrx(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
+        List<PrePsbrRgstVO> psbrNormalizaionList = preRgstDataMapper.getPrdcPsbrNormalizaion(startDate, endDate, startPrdcDate, endPrdcDate);
+        List<Map<String, Object>> psbrMtrxList = new ArrayList<>();
+        for (PrePsbrRgstVO psbrNormalizaion : psbrNormalizaionList) {
+            Map<String, Object> psbrMtrxMap;
+            psbrMtrxMap = preRgstDataMapper.getPsbrMtrx(psbrNormalizaion);
+            psbrMtrxList.add(psbrMtrxMap);
+        }
+        psbrMtrxList = psbrMtrxList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        return psbrMtrxList;
+    }
 
+    public List<Map<String, Object>> getPrdcDeniphoMtrx(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
+        List<PreDeniphoRgstVO> deniphoNormalizaionList = preRgstDataMapper.getPrdcDeniphoNormalizaion(startDate, endDate, startPrdcDate, endPrdcDate);
+        List<Map<String, Object>> deniphoMtrxList = new ArrayList<>();
+        for (PreDeniphoRgstVO deniphoNormalizaion : deniphoNormalizaionList) {
+            Map<String, Object> deniphoMtrxMap;
+            deniphoMtrxMap = preRgstDataMapper.getDeniphoMtrx(deniphoNormalizaion);
+            deniphoMtrxList.add(deniphoMtrxMap);
+        }
+        deniphoMtrxList = deniphoMtrxList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        return deniphoMtrxList;
+    }
+
+    public List<Map<String, Object>> getPrdcDeniphoCmnt(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
+        List<PreDeniphoRgstVO> deniphoNormalizaionList = preRgstDataMapper.getPrdcDeniphoNormalizaion(startDate, endDate, startPrdcDate, endPrdcDate);
+        List<Map<String, Object>> deniphoCmntList = new ArrayList<>();
+        for (PreDeniphoRgstVO deniphoNormalizaion : deniphoNormalizaionList) {
+            Map<String, Object> deniphoMtrxMap;
+            Map<String, Object> deniphoCmntMap;
+            deniphoMtrxMap = preRgstDataMapper.getDeniphoMtrx(deniphoNormalizaion);
+            deniphoCmntMap = preRgstDataMapper.getDeniphoCmnt(deniphoMtrxMap);
+            deniphoCmntList.add(deniphoCmntMap);
+        }
+        deniphoCmntList = deniphoCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        return deniphoCmntList;
+    }
+
+    public List<Map<String, Object>> getPrdcPsbrCmnt(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
+        List<PrePsbrRgstVO> psbrNormalizaionList = preRgstDataMapper.getPrdcPsbrNormalizaion(startDate, endDate, startPrdcDate, endPrdcDate);
+        List<Map<String, Object>> psbrCmntList = new ArrayList<>();
+        for (PrePsbrRgstVO psbrNormalizaion : psbrNormalizaionList) {
+            Map<String, Object> psbrMtrxMap;
+            Map<String, Object> psbrCmntMap;
+            psbrMtrxMap = preRgstDataMapper.getPsbrMtrx(psbrNormalizaion);
+            psbrCmntMap = preRgstDataMapper.getPsbrCmnt(psbrMtrxMap);
+            psbrCmntList.add(psbrCmntMap);
+        }
+        psbrCmntList = psbrCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        return psbrCmntList;
+    }
     public List<Map<String, Object>> getFnlcCntr() {
         return preRgstDataMapper.getFnlcCntr();
     }

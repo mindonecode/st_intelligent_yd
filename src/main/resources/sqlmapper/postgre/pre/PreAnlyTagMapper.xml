@@ -6,8 +6,8 @@
         t1 AS (
             select row_number() over (), *
             from (
-                select pfi1003_ai_fl
-                from prcs_anly_pac_inpt
+                select fi102_ai_fl, lt201_ai_lev, fi301_ai_fl
+                from prcs_anly_infl
                 where update_time &lt;= #{time}
                 and flag=#{flag}
                 order by update_time desc
@@ -28,8 +28,8 @@
         t3 as (
             select row_number() over (), *
             from (
-                select fi102_ai_fl, lt201_ai_lev, fi301_ai_fl
-                from prcs_anly_infl
+                select pfi1003_ai_fl
+                from prcs_anly_pac_inpt
                 where update_time &lt;= #{time}
                 and flag=#{flag}
                 order by update_time desc
