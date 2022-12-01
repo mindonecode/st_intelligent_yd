@@ -17,6 +17,8 @@ public class MonInflowVo {
 	public double fi201_ai_fl;
 	@ApiModelProperty(value = "회분식 반응조 수위")
 	public double lt201_ai_lev;
+	@ApiModelProperty(value = "펌프장 수위")
+	public double lt101_ai_lev;
 	@ApiModelProperty(value = "방류 유량 순시")
 	public double fi301_ai_fl;
 	@ApiModelProperty(value = "MBR 유입량")
