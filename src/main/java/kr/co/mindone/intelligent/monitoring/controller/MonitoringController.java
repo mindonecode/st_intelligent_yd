@@ -394,4 +394,20 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getElectricMinutePattern(selectTime));
 	}
 
+	@ApiOperation(
+			value = "진동데이터에 대한 6개 태그의 데이터 지정날짜 12~36개 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonStVbrtNew/{select_date}/{flag}")
+	public ResponseObject<List<MonVbrtVo>> getMonStVbrtNew(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringVbrtNew(select_date, flag));
+	}
+	@ApiOperation(
+			value = "진동데이터에 대한 6개 태그의 데이터 상한값, 하한값 출력",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonHighLowVbrtNew/{selectTime}/{flag}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonHighLowVbrtNew(@PathVariable String selectTime, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonHighLowVbrtNew(selectTime, flag));
+	}
 }

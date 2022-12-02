@@ -6,7 +6,7 @@
         t1 AS (
             select row_number() over (), *
             from (
-                select fi102_ai_fl, lt201_ai_lev, fi301_ai_fl
+                select fi102_ai_fl, lt201_ai_lev, fi301_ai_fl, fi102_ai_fl - fi301_ai_fl as fi199_ai_fl
                 from prcs_anly_infl
                 where update_time &lt;= #{time}
                 and flag=#{flag}

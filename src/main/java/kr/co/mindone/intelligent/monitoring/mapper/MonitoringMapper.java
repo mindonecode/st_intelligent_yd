@@ -67,4 +67,8 @@ public interface MonitoringMapper {
     List<HashMap<String, Object>> getElectricMinuteCurrentData(String selectTime);
 
 	List<HashMap<String, Object>> getElectricMinutePattern(String selectTime);
+
+	List<MonVbrtVo> monitoringVbrtNew(HashMap<String, Object> map);
+
+	List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag);
 }
