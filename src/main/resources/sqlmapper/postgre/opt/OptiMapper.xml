@@ -134,30 +134,33 @@
     <select id="getPsbrStat" parameterType="HashMap" resultType="AnlyPsbrStatVo">
         with
         t1 as (
-            select row_number() over (), *
-            from (
-                SELECT *
-                FROM st_intelligent_schema.prcs_anly_new_fclt
-                where update_time &gt;= #{startDate}
-                and update_time &lt;= #{endDate}
-                and flag=#{flag}
-                order by update_time desc
-            ) as temp
+            SELECT *
+            FROM st_intelligent_schema.prcs_anly_new_fclt
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
+            order by update_time desc
         ), t2 as(
-            select row_number() over (), *
-            from (
-                SELECT fi1001_ai_fl, update_time
-                FROM st_intelligent_schema.prcs_anly_blow_vol
-                where update_time &gt;= #{startDate}
-                and update_time &lt;= #{endDate}
-                and flag=#{flag}
-                order by update_time desc
-            ) as temp
+            SELECT fi1001_ai_fl, fi402_ai_fl, update_time
+            FROM st_intelligent_schema.prcs_anly_blow_vol
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
+            order by update_time desc
+        ), t3 as(
+            SELECT m405a_ai_w, m405b_ai_w, update_time
+            FROM st_intelligent_schema.prcs_anly_pwr
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
+            order by update_time desc
         )
         select *
-        from t2
-        right outer join t1
+        from t1
+        right outer join t2
         on t1.update_time = t2.update_time
+        right outer join t3
+        on t1.update_time = t3.update_time
         order by t1.update_time asc;
     </select>
     <select id="getOptiRtrns" parameterType="HashMap" resultType="OptiRtrnVo">
@@ -314,32 +317,29 @@
     <select id="getCntrDeniphoVo" parameterType="HashMap" resultType="OptiCntrDeniphoVo">
         with
         t1 as (
-            select row_number() over (), *
-            from (
-                SELECT fi402_ai_fl, do401a_ai_do, update_time FROM st_intelligent_schema.prcs_anly_blow_vol
-                where update_time &gt;= #{startDate}
-                and update_time &lt;= #{endDate}
-                and flag=#{flag}
-                ORDER BY update_time asc
-            ) as temp
+            SELECT fi402_ai_fl, do401a_ai_do, update_time FROM st_intelligent_schema.prcs_anly_blow_vol
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
+            ORDER BY update_time asc
         ), t2 as(
-            select row_number() over (), *
-            from (
-                select nh1002_ai_nh4, no1002_ai_no3, update_time from st_intelligent_schema.prcs_anly_new_fclt
-                where update_time &gt;= #{startDate}
-                and update_time &lt;= #{endDate}
-                and flag=#{flag}
-                order by update_time asc
-            ) as temp
+            select nh1002_ai_nh4, no1002_ai_no3, update_time from st_intelligent_schema.prcs_anly_new_fclt
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
+            order by update_time asc
         ), t3 as(
-            select row_number() over (), *
-            from (
-                select fi301_ai_fl, update_time from st_intelligent_schema.prcs_anly_infl
-                where update_time &gt;= #{startDate}
-                and update_time &lt;= #{endDate}
-                and flag=#{flag}
-                order by update_time asc
-            ) as temp
+            select fi301_ai_fl, lt101_ai_lev, update_time from st_intelligent_schema.prcs_anly_infl
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
+            order by update_time asc
+        ), t4 as(
+            SELECT * FROM st_intelligent_schema.prcs_anly_infl_pump
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
+            ORDER BY update_time asc
         )
         select *
         from t1
@@ -347,6 +347,8 @@
         on t1.update_time = t2.update_time
         inner join t3
         on t1.update_time = t3.update_time
+        inner join t4
+        on t1.update_time = t4.update_time
         order by t1.update_time asc;
 
     </select>

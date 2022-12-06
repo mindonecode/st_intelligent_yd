@@ -18,4 +18,10 @@ public class AnlyPsbrStatVo {
 	public float fi1001_ai_fl;
 	@ApiModelProperty(value = "NH4 정보")
 	public float nh1002_ai_nh4;
+	@ApiModelProperty(value = "PSBR 전력량 A")
+	public float m405a_ai_w;
+	@ApiModelProperty(value = "송풍량")
+	public float fi402_ai_fl;
+	@ApiModelProperty(value = "PSBR 전력량 B")
+	public float m405b_ai_w;
 }
