@@ -303,4 +303,12 @@ public class MonitoringService {
 		return dateMap;
 	}
 
+
+	public List<MonVbrtVo> monitoringVbrtNew(String time, String flag) throws ParseException {
+		HashMap<String, Object> hashMap = mapMaker(time, flag);
+		return monitoringMapper.monitoringVbrtNew(hashMap);
+	}
+	public List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag) {
+		return monitoringMapper.getMonHighLowVbrtNew(selectTime, flag);
+	}
 }

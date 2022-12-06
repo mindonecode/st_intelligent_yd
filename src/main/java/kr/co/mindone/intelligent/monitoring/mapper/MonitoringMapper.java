@@ -81,4 +81,8 @@ public interface MonitoringMapper {
 	List<RainFallVo> getHoursAvg(HashMap<String, Object> dateMap);
 
 	List<RainFallVo> getAvg(HashMap<String, Object> dateMap);
+
+	List<MonVbrtVo> monitoringVbrtNew(HashMap<String, Object> map);
+
+	List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag);
 }

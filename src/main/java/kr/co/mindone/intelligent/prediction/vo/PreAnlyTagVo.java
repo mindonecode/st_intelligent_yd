@@ -32,5 +32,7 @@ public class PreAnlyTagVo {
     public float dt501_ai_ph;
     @ApiModelProperty(value = "슬러지 인발량")
     public float fi501_al_fl;
+    @ApiModelProperty(value = "유량조정조 유입량")
+    public float fi199_ai_fl;
 
 }
