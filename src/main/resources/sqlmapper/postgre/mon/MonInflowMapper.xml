@@ -1559,7 +1559,7 @@
             from st_intelligent_schema.prcs_anly_vbrt
             where update_time &lt;= #{time}
             and flag=#{flag}
-            order by update_time desc limit 12) A
+            order by update_time desc limit 24) A
 <!--            order by update_time asc;-->
         </if>
         <if test='flag == "pre"'>
