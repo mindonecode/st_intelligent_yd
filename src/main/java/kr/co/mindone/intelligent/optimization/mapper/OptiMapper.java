@@ -25,4 +25,5 @@ public interface OptiMapper {
 	int insertOptiHmi(List<HmiMchnVo> hmiMchnVos);
 	List<HmiMchnVo> getHmiSample(HashMap<String, Object> mapMaker);
 	List<OptiCntrDeniphoVo> getCntrDeniphoVo(HashMap<String, Object> mapMaker);
+	List<DpthOpenVo> getDpthOpenVo();
 }

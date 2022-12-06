@@ -16,13 +16,13 @@ public class OptiPumpVo {
 	@ApiModelProperty(value = "펌프 D")
 	public int pump_d;
 	@ApiModelProperty(value = "초당 유출량 A")
-	public int cms_a;
+	public double cms_a;
 	@ApiModelProperty(value = "초당 유출량 B")
-	public int cms_b;
+	public double cms_b;
 	@ApiModelProperty(value = "초당 유출량 C")
-	public int cms_c;
+	public double cms_c;
 	@ApiModelProperty(value = "초당 유출량 D")
-	public int cms_d;
+	public double cms_d;
 	@ApiModelProperty(value = "a와 d 최적화를 위한 펌프 시간")
 	public int a_d_pump_time;
 }

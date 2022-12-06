@@ -137,4 +137,8 @@ public class OptiService extends BaseService {
 		});
 	}
 
+	public List<DpthOpenVo> getDpthOpenVo(){
+		return optiMapper.getDpthOpenVo();
+	}
+
 }

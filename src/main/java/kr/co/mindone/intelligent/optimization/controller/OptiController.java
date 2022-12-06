@@ -104,6 +104,12 @@ public class OptiController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrPacPump());
 	}
 
+	@ApiOperation(value = "유입펌프장 수심에 따른 개도율", notes = "유입펌프장 수심에 따른 개도율")
+	@GetMapping("getDpthOpenVo/")
+	public ResponseObject<List<DpthOpenVo>> getDpthOpenVo(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getDpthOpenVo());
+	}
+
 	@ApiOperation(
 			value = "hmi 엑셀 데이터 입력",
 			notes = "모의현황을 위한 샘플 데이터 입력."

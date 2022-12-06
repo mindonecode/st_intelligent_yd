@@ -350,6 +350,9 @@
         order by t1.update_time asc;
 
     </select>
+    <select id="getDpthOpenVo" resultType="DpthOpenVo">
+        SELECT * FROM st_intelligent_schema.prcs_dpth_open
+    </select>
 
 
 </mapper>
