@@ -1526,7 +1526,7 @@
 		otlt_tn != 0
 		and
 		otlt_tp != 0
-		order by update_time desc
+		order by update_time asc
 	</sql>
 	<select id="getPsbrSelectData" resultType="PrePsbrRgstVO" parameterType="String">
 		<include refid="getPsbrData"/>;
@@ -1626,7 +1626,7 @@
 		otlt_tn != 0
 		and
 		otlt_tp != 0
-		order by update_time desc
+		order by update_time asc
 	</sql>
 	<select id="getDeniphoSelectData" resultType="PreDeniphoRgstVO" parameterType="String">
 		<include refid="getDeniphoData"/>;

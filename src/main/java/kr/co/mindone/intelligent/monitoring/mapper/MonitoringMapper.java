@@ -85,4 +85,32 @@ public interface MonitoringMapper {
 	List<MonVbrtVo> monitoringVbrtNew(HashMap<String, Object> map);
 
 	List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag);
+
+    List<HashMap<String, Object>> getEnergyMinuteWh(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getMinuteCnt(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyUsageDayW(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyUsageMonthW(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyUsageYearW(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyUsageMinuteW(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyUsageSeasonW(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyUsageHourW(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyUsageWeekW(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyDateActualW(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyHourAvgW(String startDate, String endDate);
+
+	List<HashMap<String, Object>> getEnergyMinuteActualW(String startDate, String endDate);
+
+	HashMap<String, Object> getEnergyPrcnDataW(String startDate, String endDate);
+
+	HashMap<String, Object> getEnergyPrcnDataWh(String startDate, String endDate);
 }

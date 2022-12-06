@@ -456,4 +456,15 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<HashMap<String, Object>>> getMonHighLowVbrtNew(@PathVariable String selectTime, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonHighLowVbrtNew(selectTime, flag));
 	}
+	@GetMapping("/getEnergyPrcnDataW/{startDate}/{endDate}")
+	public ResponseObject<HashMap<String, Object>> getEnergyPrcnDataW(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyPrcnDataW(startDate, endDate));
+	}
+
+	@GetMapping("/getEnergyPrcnDataWh/{startDate}/{endDate}")
+	public ResponseObject<HashMap<String, Object>> getEnergyPrcnDataWh(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyPrcnDataWh(startDate, endDate));
+	}
+
+
 }
