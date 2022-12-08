@@ -148,8 +148,7 @@
             and flag=#{flag}
             order by update_time desc
         ), t3 as(
-            SELECT m405a_ai_w, m405b_ai_w, update_time
-            FROM st_intelligent_schema.prcs_anly_pwr
+            SELECT m1002a_ai_w, m1002b_ai_w, update_time FROM st_intelligent_schema.prcs_anly_pwr
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
@@ -321,25 +320,21 @@
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
-            ORDER BY update_time asc
         ), t2 as(
-            select nh1002_ai_nh4, no1002_ai_no3, update_time from st_intelligent_schema.prcs_anly_new_fclt
+            select nh4_n_cncn, no3_n_cncn, update_time from st_intelligent_schema.prcs_anly_denipho
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
-            order by update_time asc
         ), t3 as(
-            select fi301_ai_fl, lt101_ai_lev, update_time from st_intelligent_schema.prcs_anly_infl
+            select fi301_ai_fl, fi701_ai_fl, update_time from st_intelligent_schema.prcs_anly_infl
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
-            order by update_time asc
         ), t4 as(
-            SELECT * FROM st_intelligent_schema.prcs_anly_infl_pump
+            SELECT m405a_ai_w, m405b_ai_w, update_time FROM st_intelligent_schema.prcs_anly_pwr
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
-            ORDER BY update_time asc
         )
         select *
         from t1
@@ -350,7 +345,6 @@
         inner join t4
         on t1.update_time = t4.update_time
         order by t1.update_time asc;
-
     </select>
     <select id="getDpthOpenVo" resultType="DpthOpenVo">
         SELECT * FROM st_intelligent_schema.prcs_dpth_open
