@@ -55,7 +55,7 @@ public interface PreRgstDataMapper {
 
     Map<String, Object> getPsbrCmnt(Map<String, Object> psbrMtrxMap);
 
-    List<Map<String, Object>> getFnlcCntr();
+    Map<String, Object> getFnlcCntr(String dgnsType);
 
     List<PrePsbrRgstVO> getPrdcPsbrSelectData(String startDate, String endDate, String startPrdcDate, String endPrdcDate);
 
