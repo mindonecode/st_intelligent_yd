@@ -130,11 +130,23 @@
                 order by update_time desc
                 limit 36*60
             )as temp
+        ),
+        t3 as (
+            select row_number() over (), *
+            from (
+				SELECT * FROM st_intelligent_schema.prcs_anly_denipho
+                where update_time &lt;= #{time}
+                and flag=#{flag}
+                order by update_time desc
+                limit 36*60
+            )as temp
         )
         select *
         from t1
         inner join t2
         on t1.row_number = t2.row_number
+        inner join t3
+        on t1.row_number = t3.row_number
         order by t1.row_number desc;
     </select>
     <select id="psbrStat" parameterType="hashMap" resultType="AnlyPsbrStatVo">

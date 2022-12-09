@@ -35,6 +35,10 @@ public class MonPacInptVo {
 	public float nh1002_ai_nh4;
 	@ApiModelProperty(value = "PSBR No3 상태")
 	public float no1002_ai_no3;
+	@ApiModelProperty(value = "Denipho NH4 상태")
+	public float nh4_n_cncn;
+	@ApiModelProperty(value = "Denipho No3 상태")
+	public float no3_n_cncn;
 	@ApiModelProperty(value = "슬러지 분배조 ss")
 	public float ss501_ai_ss;
 	@ApiModelProperty(value = "MLSS 농도")
