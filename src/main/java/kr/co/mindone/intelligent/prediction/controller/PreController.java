@@ -367,9 +367,9 @@ public class PreController extends BaseContoller {
             value = "공정진단 운영시스템 최종군집중심 계수 출력",
             notes = "군집 2 출력"
     )
-    @GetMapping("/getFnlcCntr")
-    public ResponseObject<List<Map<String, Object>>> getFnlcCntr(){
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getFnlcCntr());
+    @GetMapping("/getFnlcCntr/{dgnsType}")
+    public ResponseObject<Map<String, Object>> getFnlcCntr(@PathVariable String dgnsType){
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getFnlcCntr(dgnsType));
     }
 
     @ApiOperation(

@@ -353,7 +353,7 @@ public class PreRgstDataService {
         psbrCmntList = psbrCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
         return psbrCmntList;
     }
-    public List<Map<String, Object>> getFnlcCntr() {
-        return preRgstDataMapper.getFnlcCntr();
+    public Map<String, Object> getFnlcCntr(String dgnsType) {
+        return preRgstDataMapper.getFnlcCntr(dgnsType);
     }
 }
