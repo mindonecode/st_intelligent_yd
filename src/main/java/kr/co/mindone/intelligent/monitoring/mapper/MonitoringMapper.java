@@ -113,4 +113,6 @@ public interface MonitoringMapper {
 	HashMap<String, Object> getEnergyPrcnDataW(String startDate, String endDate);
 
 	HashMap<String, Object> getEnergyPrcnDataWh(String startDate, String endDate);
+
+	HashMap<String, Object> getEnergymxmnAvrg(String startDate, String endDate);
 }

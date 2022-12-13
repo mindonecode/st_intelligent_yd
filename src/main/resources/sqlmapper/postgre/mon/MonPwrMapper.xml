@@ -82,6 +82,114 @@
 		<id column="fnls_result_unitLvl" property="fnls_result_unitLvl"/>
 		<id column="fnls_a_result_unitLvl" property="fnls_a_result_unitLvl"/>
 		<id column="fnls_b_result_unitLvl" property="fnls_b_result_unitLvl"/>
+		<id column="all_infl_result_w_max" property="all_infl_result_w_max"/>
+		<id column="all_infl_result_wh_max" property="all_infl_result_wh_max"/>
+		<id column="infl_a_result_w_max" property="infl_a_result_w_max"/>
+		<id column="infl_a_result_wh_max" property="infl_a_result_wh_max"/>
+		<id column="infl_b_result_w_max" property="infl_b_result_w_max"/>
+		<id column="infl_b_result_wh_max" property="infl_b_result_wh_max"/>
+		<id column="infl_c_result_w_max" property="infl_c_result_w_max"/>
+		<id column="infl_c_result_wh_max" property="infl_c_result_wh_max"/>
+		<id column="infl_d_result_w_max" property="infl_d_result_w_max"/>
+		<id column="infl_d_result_wh_max" property="infl_d_result_wh_max"/>
+		<id column="fnls_result_w_max" property="fnls_result_w_max"/>
+		<id column="fnls_result_wh_max" property="fnls_result_wh_max"/>
+		<id column="fnls_a_result_w_max" property="fnls_a_result_w_max"/>
+		<id column="fnls_a_result_wh_max" property="fnls_a_result_wh_max"/>
+		<id column="fnls_b_result_w_max" property="fnls_b_result_w_max"/>
+		<id column="fnls_b_result_wh_max" property="fnls_b_result_wh_max"/>
+		<id column="rctr_result_w_max" property="rctr_result_w_max"/>
+		<id column="rctr_result_wh_max" property="rctr_result_wh_max"/>
+		<id column="denipho_result_w_max" property="denipho_result_w_max"/>
+		<id column="denipho_result_wh_max" property="denipho_result_wh_max"/>
+		<id column="psbr_result_w_max" property="psbr_result_w_max"/>
+		<id column="psbr_result_wh_max" property="psbr_result_wh_max"/>
+		<id column="sldg_result_w_max" property="sldg_result_w_max"/>
+		<id column="sldg_result_wh_max" property="sldg_result_wh_max"/>
+		<id column="all_cncn_result_w_max" property="all_cncn_result_w_max"/>
+		<id column="all_cncn_result_wh_max" property="all_cncn_result_wh_max"/>
+		<id column="cncn_a_result_w_max" property="cncn_a_result_w_max"/>
+		<id column="cncn_a_result_wh_max" property="cncn_a_result_wh_max"/>
+		<id column="cncn_b_result_w_max" property="cncn_b_result_w_max"/>
+		<id column="cncn_b_result_wh_max" property="cncn_b_result_wh_max"/>
+		<id column="all_dhyd_result_w_max" property="all_dhyd_result_w_max"/>
+		<id column="all_dhyd_result_wh_max" property="all_dhyd_result_wh_max"/>
+		<id column="dhyd_a_result_w_max" property="dhyd_a_result_w_max"/>
+		<id column="dhyd_a_result_wh_max" property="dhyd_a_result_wh_max"/>
+		<id column="dhyd_b_result_w_max" property="dhyd_b_result_w_max"/>
+		<id column="dhyd_b_result_wh_max" property="dhyd_b_result_wh_max"/>
+		<id column="all_infl_result_w_min" property="all_infl_result_w_min"/>
+		<id column="all_infl_result_wh_min" property="all_infl_result_wh_min"/>
+		<id column="infl_a_result_w_min" property="infl_a_result_w_min"/>
+		<id column="infl_a_result_wh_min" property="infl_a_result_wh_min"/>
+		<id column="infl_b_result_w_min" property="infl_b_result_w_min"/>
+		<id column="infl_b_result_wh_min" property="infl_b_result_wh_min"/>
+		<id column="infl_c_result_w_min" property="infl_c_result_w_min"/>
+		<id column="infl_c_result_wh_min" property="infl_c_result_wh_min"/>
+		<id column="infl_d_result_w_min" property="infl_d_result_w_min"/>
+		<id column="infl_d_result_wh_min" property="infl_d_result_wh_min"/>
+		<id column="fnls_result_w_min" property="fnls_result_w_min"/>
+		<id column="fnls_result_wh_min" property="fnls_result_wh_min"/>
+		<id column="fnls_a_result_w_min" property="fnls_a_result_w_min"/>
+		<id column="fnls_a_result_wh_min" property="fnls_a_result_wh_min"/>
+		<id column="fnls_b_result_w_min" property="fnls_b_result_w_min"/>
+		<id column="fnls_b_result_wh_min" property="fnls_b_result_wh_min"/>
+		<id column="rctr_result_w_min" property="rctr_result_w_min"/>
+		<id column="rctr_result_wh_min" property="rctr_result_wh_min"/>
+		<id column="denipho_result_w_min" property="denipho_result_w_min"/>
+		<id column="denipho_result_wh_min" property="denipho_result_wh_min"/>
+		<id column="psbr_result_w_min" property="psbr_result_w_min"/>
+		<id column="psbr_result_wh_min" property="psbr_result_wh_min"/>
+		<id column="sldg_result_w_min" property="sldg_result_w_min"/>
+		<id column="sldg_result_wh_min" property="sldg_result_wh_min"/>
+		<id column="all_cncn_result_w_min" property="all_cncn_result_w_min"/>
+		<id column="all_cncn_result_wh_min" property="all_cncn_result_wh_min"/>
+		<id column="cncn_a_result_w_min" property="cncn_a_result_w_min"/>
+		<id column="cncn_a_result_wh_min" property="cncn_a_result_wh_min"/>
+		<id column="cncn_b_result_w_min" property="cncn_b_result_w_min"/>
+		<id column="cncn_b_result_wh_min" property="cncn_b_result_wh_min"/>
+		<id column="all_dhyd_result_w_min" property="all_dhyd_result_w_min"/>
+		<id column="all_dhyd_result_wh_min" property="all_dhyd_result_wh_min"/>
+		<id column="dhyd_a_result_w_min" property="dhyd_a_result_w_min"/>
+		<id column="dhyd_a_result_wh_min" property="dhyd_a_result_wh_min"/>
+		<id column="dhyd_b_result_w_min" property="dhyd_b_result_w_min"/>
+		<id column="dhyd_b_result_wh_min" property="dhyd_b_result_wh_min"/>
+		<id column="all_infl_result_w_avg" property="all_infl_result_w_avg"/>
+		<id column="all_infl_result_wh_avg" property="all_infl_result_wh_avg"/>
+		<id column="infl_a_result_w_avg" property="infl_a_result_w_avg"/>
+		<id column="infl_a_result_wh_avg" property="infl_a_result_wh_avg"/>
+		<id column="infl_b_result_w_avg" property="infl_b_result_w_avg"/>
+		<id column="infl_b_result_wh_avg" property="infl_b_result_wh_avg"/>
+		<id column="infl_c_result_w_avg" property="infl_c_result_w_avg"/>
+		<id column="infl_c_result_wh_avg" property="infl_c_result_wh_avg"/>
+		<id column="infl_d_result_w_avg" property="infl_d_result_w_avg"/>
+		<id column="infl_d_result_wh_avg" property="infl_d_result_wh_avg"/>
+		<id column="fnls_result_w_avg" property="fnls_result_w_avg"/>
+		<id column="fnls_result_wh_avg" property="fnls_result_wh_avg"/>
+		<id column="fnls_a_result_w_avg" property="fnls_a_result_w_avg"/>
+		<id column="fnls_a_result_wh_avg" property="fnls_a_result_wh_avg"/>
+		<id column="fnls_b_result_w_avg" property="fnls_b_result_w_avg"/>
+		<id column="fnls_b_result_wh_avg" property="fnls_b_result_wh_avg"/>
+		<id column="rctr_result_w_avg" property="rctr_result_w_avg"/>
+		<id column="rctr_result_wh_avg" property="rctr_result_wh_avg"/>
+		<id column="denipho_result_w_avg" property="denipho_result_w_avg"/>
+		<id column="denipho_result_wh_avg" property="denipho_result_wh_avg"/>
+		<id column="psbr_result_w_avg" property="psbr_result_w_avg"/>
+		<id column="psbr_result_wh_avg" property="psbr_result_wh_avg"/>
+		<id column="sldg_result_w_avg" property="sldg_result_w_avg"/>
+		<id column="sldg_result_wh_avg" property="sldg_result_wh_avg"/>
+		<id column="all_cncn_result_w_avg" property="all_cncn_result_w_avg"/>
+		<id column="all_cncn_result_wh_avg" property="all_cncn_result_wh_avg"/>
+		<id column="cncn_a_result_w_avg" property="cncn_a_result_w_avg"/>
+		<id column="cncn_a_result_wh_avg" property="cncn_a_result_wh_avg"/>
+		<id column="cncn_b_result_w_avg" property="cncn_b_result_w_avg"/>
+		<id column="cncn_b_result_wh_avg" property="cncn_b_result_wh_avg"/>
+		<id column="all_dhyd_result_w_avg" property="all_dhyd_result_w_avg"/>
+		<id column="all_dhyd_result_wh_avg" property="all_dhyd_result_wh_avg"/>
+		<id column="dhyd_a_result_w_avg" property="dhyd_a_result_w_avg"/>
+		<id column="dhyd_a_result_wh_avg" property="dhyd_a_result_wh_avg"/>
+		<id column="dhyd_b_result_w_avg" property="dhyd_b_result_w_avg"/>
+		<id column="dhyd_b_result_wh_avg" property="dhyd_b_result_wh_avg"/>
 	</resultMap>
 	<sql id="getEnergyData">
 		AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
@@ -1719,5 +1827,119 @@
 		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
 		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
 	</select>
-
+	<sql id="setEnergymxmnAvrg">
+		(max(m117a_ai_w) + max(m117b_ai_w) + max(m117c_ai_w) + max(m118_ai_w)) / 1000 as all_infl_result_w_max,
+		(min(m117a_ai_w) + min(m117b_ai_w) + min(m117c_ai_w) + min(m118_ai_w)) / 1000 as all_infl_result_w_min,
+		(avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 as all_infl_result_w_avg,
+		max(m117a_ai_w) / 1000 as infl_a_result_w_max,
+		min(m117a_ai_w) / 1000 as infl_a_result_w_min,
+		avg(m117a_ai_w) / 1000 as infl_a_result_w_avg,
+		max(m117b_ai_w) / 1000 as infl_b_result_w_max,
+		min(m117b_ai_w) / 1000 as infl_b_result_w_min,
+		avg(m117b_ai_w) / 1000 as infl_b_result_w_avg,
+		max(m117c_ai_w) / 1000 as infl_c_result_w_max,
+		min(m117c_ai_w) / 1000 as infl_c_result_w_min,
+		avg(m117c_ai_w) / 1000 as infl_c_result_w_avg,
+		max(m118_ai_w) / 1000 as infl_d_result_w_max,
+		min(m118_ai_w) / 1000 as infl_d_result_w_min,
+		avg(m118_ai_w) / 1000 as infl_d_result_w_avg,
+		(max(m405a_ai_w) + max(m405b_ai_w)) / 1000 as denipho_result_w_max,
+		(min(m405a_ai_w) + min(m405b_ai_w)) / 1000 as denipho_result_w_min,
+		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w_avg,
+		(max(m1002a_ai_w) + max(m1002b_ai_w)) / 1000 as psbr_result_w_max,
+		(min(m1002a_ai_w) + min(m1002b_ai_w)) / 1000 as psbr_result_w_min,
+		(avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 as psbr_result_w_avg,
+		(max(m820a_ai_w) + max(m820b_ai_w) + max(m805a_ai_w) + max(m805b_ai_w)) / 1000 as sldg_result_w_max,
+		(min(m820a_ai_w) + min(m820b_ai_w) + min(m805a_ai_w) + min(m805b_ai_w)) / 1000 as sldg_result_w_min,
+		(avg(m820a_ai_w) + avg(m820b_ai_w) + avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 as sldg_result_w_avg,
+		(max(m820a_ai_w) + max(m820b_ai_w)) / 1000 as all_cncn_result_w_max,
+		(min(m820a_ai_w) + min(m820b_ai_w)) / 1000 as all_cncn_result_w_min,
+		(avg(m820a_ai_w) + avg(m820b_ai_w)) / 1000 as all_cncn_result_w_avg,
+		(max(m805a_ai_w) + max(m805b_ai_w)) / 1000 as all_dhyd_result_w_max,
+		(min(m805a_ai_w) + min(m805b_ai_w)) / 1000 as all_dhyd_result_w_min,
+		(avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 as all_dhyd_result_w_avg,
+		max(m820a_ai_w) / 1000 as cncn_a_result_w_max,
+		min(m820a_ai_w) / 1000 as cncn_a_result_w_min,
+		avg(m820a_ai_w) / 1000 as cncn_a_result_w_avg,
+		max(m820b_ai_w) / 1000 as cncn_b_result_w_max,
+		min(m820b_ai_w) / 1000 as cncn_b_result_w_min,
+		avg(m820b_ai_w) / 1000 as cncn_b_result_w_avg,
+		max(m805a_ai_w) / 1000 as dhyd_a_result_w_max,
+		min(m805a_ai_w) / 1000 as dhyd_a_result_w_min,
+		avg(m805a_ai_w) / 1000 as dhyd_a_result_w_avg,
+		max(m805b_ai_w) / 1000 as dhyd_b_result_w_max,
+		min(m805b_ai_w) / 1000 as dhyd_b_result_w_min,
+		avg(m805b_ai_w) / 1000 as dhyd_b_result_w_avg,
+		(max(m505a_ai_w) + max(m505c_ai_w)) / 1000 as fnls_result_w_max,
+		(min(m505a_ai_w) + min(m505c_ai_w)) / 1000 as fnls_result_w_min,
+		(avg(m505a_ai_w) + avg(m505c_ai_w)) / 1000 as fnls_result_w_avg,
+		max(m505a_ai_w) / 1000 as fnls_a_result_w_max,
+		min(m505a_ai_w) / 1000 as fnls_a_result_w_min,
+		avg(m505a_ai_w) / 1000 as fnls_a_result_w_avg,
+		max(m505c_ai_w) / 1000 as fnls_b_result_w_max,
+		min(m505c_ai_w) / 1000 as fnls_b_result_w_min,
+		avg(m505c_ai_w) / 1000 as fnls_b_result_w_avg,
+		max(m117a_ai_wh) + max(m117b_ai_wh) + max(m117c_ai_wh) + max(m118_ai_wh) as all_infl_result_wh_max,
+		min(m117a_ai_wh) + min(m117b_ai_wh) + min(m117c_ai_wh) + min(m118_ai_wh) as all_infl_result_wh_min,
+		avg(m117a_ai_wh) + avg(m117b_ai_wh) + avg(m117c_ai_wh) + avg(m118_ai_wh) as all_infl_result_wh_avg,
+		max(m117a_ai_wh) as infl_a_result_wh_max,
+		min(m117a_ai_wh) as infl_a_result_wh_min,
+		avg(m117a_ai_wh) as infl_a_result_wh_avg,
+		max(m117b_ai_wh) as infl_b_result_wh_max,
+		min(m117b_ai_wh) as infl_b_result_wh_min,
+		avg(m117b_ai_wh) as infl_b_result_wh_avg,
+		max(m117c_ai_wh) as infl_c_result_wh_max,
+		min(m117c_ai_wh) as infl_c_result_wh_min,
+		avg(m117c_ai_wh) as infl_c_result_wh_avg,
+		max(m118_ai_wh) as infl_d_result_wh_max,
+		min(m118_ai_wh) as infl_d_result_wh_min,
+		avg(m118_ai_wh) as infl_d_result_wh_avg,
+		max(m405a_ai_wh) + max(m405b_ai_wh) as denipho_result_wh_max,
+		min(m405a_ai_wh) + min(m405b_ai_wh) as denipho_result_wh_min,
+		avg(m405a_ai_wh) + avg(m405b_ai_wh) as denipho_result_wh_avg,
+		max(m1002a_ai_wh) + max(m1002b_ai_wh) as psbr_result_wh_max,
+		min(m1002a_ai_wh) + min(m1002b_ai_wh) as psbr_result_wh_min,
+		avg(m1002a_ai_wh) + avg(m1002b_ai_wh) as psbr_result_wh_avg,
+		max(m820a_ai_wh) + max(m820b_ai_wh) + max(m805a_ai_wh) + max(m805b_ai_wh) as sldg_result_wh_max,
+		min(m820a_ai_wh) + min(m820b_ai_wh) + min(m805a_ai_wh) + min(m805b_ai_wh) as sldg_result_wh_min,
+		avg(m820a_ai_wh) + avg(m820b_ai_wh) + avg(m805a_ai_wh) + avg(m805b_ai_wh) as sldg_result_wh_avg,
+		max(m820a_ai_wh) + max(m820b_ai_wh) as all_cncn_result_wh_max,
+		min(m820a_ai_wh) + min(m820b_ai_wh) as all_cncn_result_wh_min,
+		avg(m820a_ai_wh) + avg(m820b_ai_wh) as all_cncn_result_wh_avg,
+		max(m805a_ai_wh) + max(m805b_ai_wh) as all_dhyd_result_wh_max,
+		min(m805a_ai_wh) + min(m805b_ai_wh) as all_dhyd_result_wh_min,
+		avg(m805a_ai_wh) + avg(m805b_ai_wh) as all_dhyd_result_wh_avg,
+		max(m820a_ai_wh) as cncn_a_result_wh_max,
+		min(m820a_ai_wh) as cncn_a_result_wh_min,
+		avg(m820a_ai_wh) as cncn_a_result_wh_avg,
+		max(m820b_ai_wh) as cncn_b_result_wh_max,
+		min(m820b_ai_wh) as cncn_b_result_wh_min,
+		avg(m820b_ai_wh) as cncn_b_result_wh_avg,
+		max(m805a_ai_wh) as dhyd_a_result_wh_max,
+		min(m805a_ai_wh) as dhyd_a_result_wh_min,
+		avg(m805a_ai_wh) as dhyd_a_result_wh_avg,
+		max(m805b_ai_wh) as dhyd_b_result_wh_max,
+		min(m805b_ai_wh) as dhyd_b_result_wh_min,
+		avg(m805b_ai_wh) as dhyd_b_result_wh_avg,
+		max(m505a_ai_wh) + max(m505c_ai_wh) as fnls_result_wh_max,
+		min(m505a_ai_wh) + min(m505c_ai_wh) as fnls_result_wh_min,
+		avg(m505a_ai_wh) + avg(m505c_ai_wh) as fnls_result_wh_avg,
+		max(m505a_ai_wh) as fnls_a_result_wh_max,
+		min(m505a_ai_wh) as fnls_a_result_wh_min,
+		avg(m505a_ai_wh) as fnls_a_result_wh_avg,
+		max(m505c_ai_wh) as fnls_b_result_wh_max,
+		min(m505c_ai_wh) as fnls_b_result_wh_min,
+		avg(m505c_ai_wh) as fnls_b_result_wh_avg
+	</sql>
+	<select id="getEnergymxmnAvrg" parameterType="string" resultMap="EnergyUsageMap">
+		select
+		<include refid="setEnergymxmnAvrg"/>
+		from
+		prcs_anly_pwr
+		where
+		flag = 'cur'
+		and
+		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms');
+	</select>
 </mapper>
