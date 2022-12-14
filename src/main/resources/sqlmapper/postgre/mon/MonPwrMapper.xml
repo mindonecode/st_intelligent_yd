@@ -1792,9 +1792,13 @@
 
 	<select id="getEnergyPrcnDataW" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 as all_infl_result_w,
-		avg(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
-		avg(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
+		(avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 as all_infl_result_w,
+		avg(m117a_ai_w) / 1000 as infl_a_result_w,
+		avg(m117b_ai_w) / 1000 as infl_b_result_w,
+		avg(m117c_ai_w) / 1000 as infl_c_result_w,
+		avg(m118_ai_w) / 1000 as infl_d_result_w,
+		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w,
+		(avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 as psbr_result_w,
 		avg(m820a_ai_w)/1000 as cncn_a_result_w,
 		avg(m820b_ai_w)/1000 as cncn_b_result_w,
 		avg(m805a_ai_w)/1000 as dhyd_a_result_w,
@@ -1811,9 +1815,13 @@
 
 	<select id="getEnergyPrcnDataWh" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		avg(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
-		avg(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
-		avg(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+		(avg(m117a_ai_wh) + avg(m117b_ai_wh) + avg(m117c_ai_wh) + avg(m118_ai_wh)) as all_infl_result_wh,
+		avg(m117a_ai_wh) as infl_a_result_wh,
+		avg(m117b_ai_wh) as infl_b_result_wh,
+		avg(m117c_ai_wh) as infl_c_result_wh,
+		avg(m118_ai_wh) as infl_d_result_wh,
+		(avg(m405a_ai_wh) + avg(m405b_ai_wh)) as denipho_result_wh,
+		(avg(m1002a_ai_wh) + avg(m1002b_ai_wh)) as psbr_result_wh,
 		avg(m820a_ai_wh) as cncn_a_result_wh,
 		avg(m820b_ai_wh) as cncn_b_result_wh,
 		avg(m805a_ai_wh) as dhyd_a_result_wh,
