@@ -397,21 +397,102 @@
 		m505a_ai_per as fnls_a_result_per,
 		m505c_ai_per as fnls_b_result_per
 	</sql>
+	<sql id="setEnergyCnvMinute">
+		(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w) / 1000 / 60 as all_infl_result_wh,
+		(m117a_ai_w) / 1000 / 60 as infl_a_result_wh,
+		(m117b_ai_w) / 1000 / 60 as infl_b_result_wh,
+		(m117c_ai_w) / 1000 / 60 as infl_c_result_wh,
+		(m118_ai_w) / 1000 / 60 as infl_d_result_wh,
+		(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 / 60 as rctr_result_wh,
+		(m405a_ai_w + m405b_ai_w) / 1000 / 60 as denipho_result_wh,
+		(m1002a_ai_w + m1002b_ai_w) / 1000 / 60 as psbr_result_wh,
+		(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w) / 1000 / 60 as sldg_result_wh,
+		(m820a_ai_w + m820b_ai_w) / 1000 / 60 as all_cncn_result_wh,
+		(m805a_ai_w + m805b_ai_w) / 1000 / 60 as all_dhyd_result_wh,
+		(m820a_ai_w) / 1000 / 60 as cncn_a_result_wh,
+		(m820b_ai_w) / 1000 / 60 as cncn_b_result_wh,
+		(m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh,
+		(m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh,
+		(m505a_ai_w + m505c_ai_w) / 1000 / 60 as fnls_result_wh,
+		(m505a_ai_w) / 1000 / 60 as fnls_a_result_wh,
+		(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh
+	</sql>
+	<sql id="setEnergyCnvAvg">
+		AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 / 60 as all_infl_result_wh,
+		AVG(m117a_ai_w)/1000 / 60 as infl_a_result_wh,
+		AVG(m117b_ai_w)/1000 / 60 as infl_b_result_wh,
+		AVG(m117c_ai_w)/1000 / 60 as infl_c_result_wh,
+		AVG(m118_ai_w)/1000 / 60 as infl_d_result_wh,
+		AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 / 60 as rctr_result_wh,
+		AVG(m405a_ai_w + m405b_ai_w)/1000 / 60 as denipho_result_wh,
+		AVG(m1002a_ai_w + m1002b_ai_w)/1000 / 60 as psbr_result_wh,
+		AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 / 60 as sldg_result_wh,
+		AVG(m820a_ai_w + m820b_ai_w)/1000 / 60 as all_cncn_result_wh,
+		AVG(m805a_ai_w + m805b_ai_w)/1000 / 60 as all_dhyd_result_wh,
+		AVG(m820a_ai_w)/1000 / 60 as cncn_a_result_wh,
+		AVG(m820b_ai_w)/1000 / 60 as cncn_b_result_wh,
+		AVG(m805a_ai_w)/1000 / 60 as dhyd_a_result_wh,
+		AVG(m805b_ai_w)/1000 / 60 as dhyd_b_result_wh,
+		AVG(m505a_ai_w + m505c_ai_w)/1000 / 60 as fnls_result_wh,
+		AVG(m505a_ai_w)/1000 / 60 as fnls_a_result_wh,
+		AVG(m505c_ai_w)/1000 / 60 as fnls_b_result_wh
+	</sql>
+	<sql id="setEnergyCnvAvgHour">
+		AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 as all_infl_result_wh,
+		AVG(m117a_ai_w)/1000 as infl_a_result_wh,
+		AVG(m117b_ai_w)/1000 as infl_b_result_wh,
+		AVG(m117c_ai_w)/1000 as infl_c_result_wh,
+		AVG(m118_ai_w)/1000 as infl_d_result_wh,
+		AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 as rctr_result_wh,
+		AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_wh,
+		AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_wh,
+		AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 as sldg_result_wh,
+		AVG(m820a_ai_w + m820b_ai_w)/1000 as all_cncn_result_wh,
+		AVG(m805a_ai_w + m805b_ai_w)/1000 as all_dhyd_result_wh,
+		AVG(m820a_ai_w)/1000 as cncn_a_result_wh,
+		AVG(m820b_ai_w)/1000 as cncn_b_result_wh,
+		AVG(m805a_ai_w)/1000 as dhyd_a_result_wh,
+		AVG(m805b_ai_w)/1000 as dhyd_b_result_wh,
+		AVG(m505a_ai_w + m505c_ai_w)/1000 as fnls_result_wh,
+		AVG(m505a_ai_w)/1000 as fnls_a_result_wh,
+		AVG(m505c_ai_w)/1000 as fnls_b_result_wh
+	</sql>
+	<sql id="setEnergyCnvSum">
+		SUM(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 / 60 as all_infl_result_wh,
+		SUM(m117a_ai_w)/1000 / 60 as infl_a_result_wh,
+		SUM(m117b_ai_w)/1000 / 60 as infl_b_result_wh,
+		SUM(m117c_ai_w)/1000 / 60 as infl_c_result_wh,
+		SUM(m118_ai_w)/1000 / 60 as infl_d_result_wh,
+		SUM(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 / 60 as rctr_result_wh,
+		SUM(m405a_ai_w + m405b_ai_w)/1000 / 60 as denipho_result_wh,
+		SUM(m1002a_ai_w + m1002b_ai_w)/1000 / 60 as psbr_result_wh,
+		SUM(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 / 60 as sldg_result_wh,
+		SUM(m820a_ai_w + m820b_ai_w)/1000 / 60 as all_cncn_result_wh,
+		SUM(m805a_ai_w + m805b_ai_w)/1000 / 60 as all_dhyd_result_wh,
+		SUM(m820a_ai_w)/1000 / 60 as cncn_a_result_wh,
+		SUM(m820b_ai_w)/1000 / 60 as cncn_b_result_wh,
+		SUM(m805a_ai_w)/1000 / 60 as dhyd_a_result_wh,
+		SUM(m805b_ai_w)/1000 / 60 as dhyd_b_result_wh,
+		SUM(m505a_ai_w + m505c_ai_w)/1000 / 60 as fnls_result_wh,
+		SUM(m505a_ai_w)/1000 / 60 as fnls_a_result_wh,
+		SUM(m505c_ai_w)/1000 / 60 as fnls_b_result_wh
+	</sql>
 	<sql id="setEnergyUsageMinuteWh">
 		select
 		to_char(update_time, 'mm/dd hh24:mi') as date,
-		m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
-		+ m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
-		+ m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
-		+ m505a_ai_wh + m505c_ai_wh as all_result_wh,
-		m117a_ai_wh as infl_a_result_wh,
-		m117b_ai_wh as infl_b_result_wh,
-		m117c_ai_wh as infl_c_result_wh,
-		m118_ai_wh as infl_d_result_wh,
-		m405a_ai_wh + m405b_ai_wh as denipho_result_wh,
-		m1002a_ai_wh + m1002b_ai_wh as psbr_result_wh,
-		m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as sldg_result_wh,
-		m505a_ai_wh + m505c_ai_wh as fnls_result_wh
+<!--		m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh-->
+<!--		+ m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh-->
+<!--		+ m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh-->
+<!--		+ m505a_ai_wh + m505c_ai_wh as all_result_wh,-->
+<!--		m117a_ai_wh as infl_a_result_wh,-->
+<!--		m117b_ai_wh as infl_b_result_wh,-->
+<!--		m117c_ai_wh as infl_c_result_wh,-->
+<!--		m118_ai_wh as infl_d_result_wh,-->
+<!--		m405a_ai_wh + m405b_ai_wh as denipho_result_wh,-->
+<!--		m1002a_ai_wh + m1002b_ai_wh as psbr_result_wh,-->
+<!--		m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as sldg_result_wh,-->
+<!--		m505a_ai_wh + m505c_ai_wh as fnls_result_wh-->
+		<include refid="setEnergyCnvMinute"/>
 		FROM prcs_anly_pwr
 		where
 		flag = 'cur'
@@ -420,8 +501,11 @@
 		hh24:mi:ss')
 		group by
 		date,
-		all_result_wh, infl_a_result_wh, infl_b_result_wh, infl_c_result_wh, infl_d_result_wh, denipho_result_wh,
-		psbr_result_wh, sldg_result_wh, fnls_result_wh
+		all_infl_result_wh, infl_a_result_wh, infl_b_result_wh, infl_c_result_wh, infl_d_result_wh,
+		rctr_result_wh, denipho_result_wh, psbr_result_wh,
+		sldg_result_wh, all_cncn_result_wh, all_dhyd_result_wh,
+		cncn_a_result_wh, cncn_b_result_wh, dhyd_a_result_wh, dhyd_b_result_wh,
+		fnls_result_wh, fnls_a_result_wh, fnls_b_result_wh
 		order by
 		date
 	</sql>
@@ -430,7 +514,8 @@
 	<sql id="setEnergyUsageHourWh">
 		select
 		date_part('hour',update_time) as hour,
-		<include refid="getEnergyData"/>
+<!--		<include refid="getEnergyData"/>-->
+		<include refid="setEnergyCnvAvgHour"/>
 		FROM prcs_anly_pwr
 		where
 		flag = 'avg'
@@ -446,7 +531,8 @@
 	<sql id="setEnergyUsageWeekWh">
 		select
 		date_part('dow',update_time) as week,
-		<include refid="getSumEnergyData"/>
+<!--		<include refid="getSumEnergyData"/>-->
+		<include refid="setEnergyCnvSum"/>
 		FROM prcs_anly_pwr
 		where
 		flag = 'avg'
@@ -466,10 +552,11 @@
 		when date_part('MONTH',update_time) &gt;= 6 and date_part('MONTH',update_time) &lt;= 8 then '2'
 		when date_part('MONTH',update_time) &gt;= 9 and date_part('MONTH',update_time) &lt;= 11 then '3'
 		when date_part('MONTH',update_time) &gt;= 12 or date_part('MONTH',update_time) &lt;= 2 then '4' end as season,
-		<include refid="getSumEnergyData"/>
+<!--		<include refid="getSumEnergyData"/>-->
+		<include refid="setEnergyCnvSum"/>
 		FROM prcs_anly_pwr
 		where
-		flag = 'avg'
+		flag = 'cur'
 		and
 		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
@@ -482,10 +569,11 @@
 	<sql id="setEnergyUsageDayWh">
 		select
 		to_char(update_time, 'mm/dd') as date,
-		<include refid="getSumEnergyData"/>
+<!--		<include refid="getSumEnergyData"/>-->
+		<include refid="setEnergyCnvSum"/>
 		FROM prcs_anly_pwr
 		where
-		flag = 'avg'
+		flag = 'cur'
 		and
 		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
@@ -498,10 +586,11 @@
 	<sql id="setEnergyUsageMonthWh">
 		select
 		date_part('MONTH',update_time) as date,
-		<include refid="getSumEnergyData"/>
+<!--		<include refid="getSumEnergyData"/>-->
+		<include refid="setEnergyCnvSum"/>
 		FROM prcs_anly_pwr
 		where
-		flag = 'avg'
+		flag = 'cur'
 		and
 		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
@@ -514,10 +603,11 @@
 	<sql id="setEnergyUsageYearWh">
 		select
 		date_part('year',update_time) as date,
-		<include refid="getSumEnergyData"/>
+<!--		<include refid="getSumEnergyData"/>-->
+		<include refid="setEnergyCnvSum"/>
 		FROM prcs_anly_pwr
 		where
-		flag = 'avg'
+		flag = 'cur'
 		and
 		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
@@ -854,7 +944,6 @@
 	<select id="getEnergyUnitLvl" parameterType="String" resultMap="EnergyUsageMap" fetchSize="1000">
 		select
 		<include refid="dateSelect"/>,
-		a.all_result_wh / b.day_cnt as all_result_unitLvl,
 		a.infl_a_result_wh / b.day_cnt as infl_a_result_unitLvl,
 		a.infl_b_result_wh / b.day_cnt as infl_b_result_unitLvl,
 		a.infl_c_result_wh / b.day_cnt as infl_c_result_unitLvl,
@@ -868,18 +957,22 @@
 		<if test='type == "minute"'>
 			select
 			to_char(update_time, 'mm/dd hh24:mi') as date,
-			m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
-			+ m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
-			+ m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
-			+ m505a_ai_wh + m505c_ai_wh as all_result_wh,
-			m117a_ai_wh as infl_a_result_wh,
-			m117b_ai_wh as infl_b_result_wh,
-			m117c_ai_wh as infl_c_result_wh,
-			m118_ai_wh as infl_d_result_wh,
-			m405a_ai_wh + m405b_ai_wh as denipho_result_wh,
-			m1002a_ai_wh + m1002b_ai_wh as psbr_result_wh,
-			m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as sldg_result_wh,
-			m505a_ai_wh + m505c_ai_wh as fnls_result_wh
+<!--			m117a_ai_wh as infl_a_result_wh,-->
+<!--			m117b_ai_wh as infl_b_result_wh,-->
+<!--			m117c_ai_wh as infl_c_result_wh,-->
+<!--			m118_ai_wh as infl_d_result_wh,-->
+<!--			m405a_ai_wh + m405b_ai_wh as denipho_result_wh,-->
+<!--			m1002a_ai_wh + m1002b_ai_wh as psbr_result_wh,-->
+<!--			m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as sldg_result_wh,-->
+<!--			m505a_ai_wh + m505c_ai_wh as fnls_result_wh-->
+			(m117a_ai_w) / 1000 / 60 as infl_a_result_wh,
+			(m117b_ai_w) / 1000 / 60 as infl_b_result_wh,
+			(m117c_ai_w) / 1000 / 60 as infl_c_result_wh,
+			(m118_ai_w) / 1000 / 60 as infl_d_result_wh,
+			(m405a_ai_w + m405b_ai_w) / 1000 / 60 as denipho_result_wh,
+			(m1002a_ai_w + m1002b_ai_w) / 1000 / 60 as psbr_result_wh,
+			(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w) / 1000 / 60 as sldg_result_wh,
+			(m505a_ai_w + m505c_ai_w) / 1000 / 60 as fnls_result_wh
 			FROM prcs_anly_pwr
 			where
 			flag = 'cur'
@@ -887,7 +980,7 @@
 			update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
 			to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
 			group by
-			date, all_result_wh, infl_a_result_wh, infl_b_result_wh, infl_c_result_wh, infl_d_result_wh,
+			date, infl_a_result_wh, infl_b_result_wh, infl_c_result_wh, infl_d_result_wh,
 			denipho_result_wh, psbr_result_wh, sldg_result_wh, fnls_result_wh
 			order by
 			date
@@ -901,7 +994,6 @@
 		<include refid="dateWhere"/>
 		group by
 		<include refid="dateSelect"/>,
-		all_result_unitLvl,
 		infl_a_result_unitLvl,
 		infl_b_result_unitLvl,
 		infl_c_result_unitLvl,
@@ -956,10 +1048,11 @@
 	<select id="getEnergyDateActual" parameterType="String" resultMap="EnergyUsageMap">
 		select
 		to_char(update_time, 'mm/dd') as date,
-		<include refid="getEnergyData"/>
+<!--		<include refid="getEnergyData"/>-->
+		<include refid="setEnergyCnvSum"/>
 		FROM prcs_anly_pwr
 		where
-		flag = 'avg'
+		flag = 'cur'
 		and
 		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
@@ -972,7 +1065,8 @@
 	<select id="getEnergyMinuteActual" parameterType="String" resultMap="EnergyUsageMap">
 		select
 		to_char(update_time, 'mm/dd hh24:mi') as date,
-		<include refid="energyDefaultSelect"/>
+<!--		<include refid="energyDefaultSelect"/>-->
+		<include refid="setEnergyCnvMinute"/>
 		FROM prcs_anly_pwr
 		where
 		flag = 'cur'
@@ -988,7 +1082,8 @@
 		case
 		when date_part('hour',update_time) &lt; 10 then concat('0',date_part('hour',update_time),':00')
 		when date_part('hour',update_time) &gt;= 10 then concat(date_part('hour',update_time),':00') end as date,
-		<include refid="getEnergyData"/>
+<!--		<include refid="getEnergyData"/>-->
+		<include refid="setEnergyCnvAvgHour"/>
 		FROM prcs_anly_pwr
 		where
 		flag = 'avg'
@@ -1815,22 +1910,23 @@
 
 	<select id="getEnergyPrcnDataWh" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		(avg(m117a_ai_wh) + avg(m117b_ai_wh) + avg(m117c_ai_wh) + avg(m118_ai_wh)) as all_infl_result_wh,
-		avg(m117a_ai_wh) as infl_a_result_wh,
-		avg(m117b_ai_wh) as infl_b_result_wh,
-		avg(m117c_ai_wh) as infl_c_result_wh,
-		avg(m118_ai_wh) as infl_d_result_wh,
-		(avg(m405a_ai_wh) + avg(m405b_ai_wh)) as denipho_result_wh,
-		(avg(m1002a_ai_wh) + avg(m1002b_ai_wh)) as psbr_result_wh,
-		avg(m820a_ai_wh) as cncn_a_result_wh,
-		avg(m820b_ai_wh) as cncn_b_result_wh,
-		avg(m805a_ai_wh) as dhyd_a_result_wh,
-		avg(m805b_ai_wh) as dhyd_b_result_wh,
-		avg(m505a_ai_wh) as fnls_a_result_wh,
-		avg(m505c_ai_wh) as fnls_b_result_wh
+<!--		(avg(m117a_ai_wh) + avg(m117b_ai_wh) + avg(m117c_ai_wh) + avg(m118_ai_wh)) as all_infl_result_wh,-->
+<!--		avg(m117a_ai_wh) as infl_a_result_wh,-->
+<!--		avg(m117b_ai_wh) as infl_b_result_wh,-->
+<!--		avg(m117c_ai_wh) as infl_c_result_wh,-->
+<!--		avg(m118_ai_wh) as infl_d_result_wh,-->
+<!--		(avg(m405a_ai_wh) + avg(m405b_ai_wh)) as denipho_result_wh,-->
+<!--		(avg(m1002a_ai_wh) + avg(m1002b_ai_wh)) as psbr_result_wh,-->
+<!--		avg(m820a_ai_wh) as cncn_a_result_wh,-->
+<!--		avg(m820b_ai_wh) as cncn_b_result_wh,-->
+<!--		avg(m805a_ai_wh) as dhyd_a_result_wh,-->
+<!--		avg(m805b_ai_wh) as dhyd_b_result_wh,-->
+<!--		avg(m505a_ai_wh) as fnls_a_result_wh,-->
+<!--		avg(m505c_ai_wh) as fnls_b_result_wh-->
+		<include refid="setEnergyCnvAvg"/>
 		FROM st_intelligent_schema.prcs_anly_pwr
 		where
-		flag = 'avg'
+		flag = 'cur'
 		and
 		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
 		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
@@ -1887,57 +1983,108 @@
 		max(m505c_ai_w) / 1000 as fnls_b_result_w_max,
 		min(m505c_ai_w) / 1000 as fnls_b_result_w_min,
 		avg(m505c_ai_w) / 1000 as fnls_b_result_w_avg,
-		max(m117a_ai_wh) + max(m117b_ai_wh) + max(m117c_ai_wh) + max(m118_ai_wh) as all_infl_result_wh_max,
-		min(m117a_ai_wh) + min(m117b_ai_wh) + min(m117c_ai_wh) + min(m118_ai_wh) as all_infl_result_wh_min,
-		avg(m117a_ai_wh) + avg(m117b_ai_wh) + avg(m117c_ai_wh) + avg(m118_ai_wh) as all_infl_result_wh_avg,
-		max(m117a_ai_wh) as infl_a_result_wh_max,
-		min(m117a_ai_wh) as infl_a_result_wh_min,
-		avg(m117a_ai_wh) as infl_a_result_wh_avg,
-		max(m117b_ai_wh) as infl_b_result_wh_max,
-		min(m117b_ai_wh) as infl_b_result_wh_min,
-		avg(m117b_ai_wh) as infl_b_result_wh_avg,
-		max(m117c_ai_wh) as infl_c_result_wh_max,
-		min(m117c_ai_wh) as infl_c_result_wh_min,
-		avg(m117c_ai_wh) as infl_c_result_wh_avg,
-		max(m118_ai_wh) as infl_d_result_wh_max,
-		min(m118_ai_wh) as infl_d_result_wh_min,
-		avg(m118_ai_wh) as infl_d_result_wh_avg,
-		max(m405a_ai_wh) + max(m405b_ai_wh) as denipho_result_wh_max,
-		min(m405a_ai_wh) + min(m405b_ai_wh) as denipho_result_wh_min,
-		avg(m405a_ai_wh) + avg(m405b_ai_wh) as denipho_result_wh_avg,
-		max(m1002a_ai_wh) + max(m1002b_ai_wh) as psbr_result_wh_max,
-		min(m1002a_ai_wh) + min(m1002b_ai_wh) as psbr_result_wh_min,
-		avg(m1002a_ai_wh) + avg(m1002b_ai_wh) as psbr_result_wh_avg,
-		max(m820a_ai_wh) + max(m820b_ai_wh) + max(m805a_ai_wh) + max(m805b_ai_wh) as sldg_result_wh_max,
-		min(m820a_ai_wh) + min(m820b_ai_wh) + min(m805a_ai_wh) + min(m805b_ai_wh) as sldg_result_wh_min,
-		avg(m820a_ai_wh) + avg(m820b_ai_wh) + avg(m805a_ai_wh) + avg(m805b_ai_wh) as sldg_result_wh_avg,
-		max(m820a_ai_wh) + max(m820b_ai_wh) as all_cncn_result_wh_max,
-		min(m820a_ai_wh) + min(m820b_ai_wh) as all_cncn_result_wh_min,
-		avg(m820a_ai_wh) + avg(m820b_ai_wh) as all_cncn_result_wh_avg,
-		max(m805a_ai_wh) + max(m805b_ai_wh) as all_dhyd_result_wh_max,
-		min(m805a_ai_wh) + min(m805b_ai_wh) as all_dhyd_result_wh_min,
-		avg(m805a_ai_wh) + avg(m805b_ai_wh) as all_dhyd_result_wh_avg,
-		max(m820a_ai_wh) as cncn_a_result_wh_max,
-		min(m820a_ai_wh) as cncn_a_result_wh_min,
-		avg(m820a_ai_wh) as cncn_a_result_wh_avg,
-		max(m820b_ai_wh) as cncn_b_result_wh_max,
-		min(m820b_ai_wh) as cncn_b_result_wh_min,
-		avg(m820b_ai_wh) as cncn_b_result_wh_avg,
-		max(m805a_ai_wh) as dhyd_a_result_wh_max,
-		min(m805a_ai_wh) as dhyd_a_result_wh_min,
-		avg(m805a_ai_wh) as dhyd_a_result_wh_avg,
-		max(m805b_ai_wh) as dhyd_b_result_wh_max,
-		min(m805b_ai_wh) as dhyd_b_result_wh_min,
-		avg(m805b_ai_wh) as dhyd_b_result_wh_avg,
-		max(m505a_ai_wh) + max(m505c_ai_wh) as fnls_result_wh_max,
-		min(m505a_ai_wh) + min(m505c_ai_wh) as fnls_result_wh_min,
-		avg(m505a_ai_wh) + avg(m505c_ai_wh) as fnls_result_wh_avg,
-		max(m505a_ai_wh) as fnls_a_result_wh_max,
-		min(m505a_ai_wh) as fnls_a_result_wh_min,
-		avg(m505a_ai_wh) as fnls_a_result_wh_avg,
-		max(m505c_ai_wh) as fnls_b_result_wh_max,
-		min(m505c_ai_wh) as fnls_b_result_wh_min,
-		avg(m505c_ai_wh) as fnls_b_result_wh_avg
+<!--		max(m117a_ai_wh) + max(m117b_ai_wh) + max(m117c_ai_wh) + max(m118_ai_wh) as all_infl_result_wh_max,-->
+<!--		min(m117a_ai_wh) + min(m117b_ai_wh) + min(m117c_ai_wh) + min(m118_ai_wh) as all_infl_result_wh_min,-->
+<!--		avg(m117a_ai_wh) + avg(m117b_ai_wh) + avg(m117c_ai_wh) + avg(m118_ai_wh) as all_infl_result_wh_avg,-->
+<!--		max(m117a_ai_wh) as infl_a_result_wh_max,-->
+<!--		min(m117a_ai_wh) as infl_a_result_wh_min,-->
+<!--		avg(m117a_ai_wh) as infl_a_result_wh_avg,-->
+<!--		max(m117b_ai_wh) as infl_b_result_wh_max,-->
+<!--		min(m117b_ai_wh) as infl_b_result_wh_min,-->
+<!--		avg(m117b_ai_wh) as infl_b_result_wh_avg,-->
+<!--		max(m117c_ai_wh) as infl_c_result_wh_max,-->
+<!--		min(m117c_ai_wh) as infl_c_result_wh_min,-->
+<!--		avg(m117c_ai_wh) as infl_c_result_wh_avg,-->
+<!--		max(m118_ai_wh) as infl_d_result_wh_max,-->
+<!--		min(m118_ai_wh) as infl_d_result_wh_min,-->
+<!--		avg(m118_ai_wh) as infl_d_result_wh_avg,-->
+<!--		max(m405a_ai_wh) + max(m405b_ai_wh) as denipho_result_wh_max,-->
+<!--		min(m405a_ai_wh) + min(m405b_ai_wh) as denipho_result_wh_min,-->
+<!--		avg(m405a_ai_wh) + avg(m405b_ai_wh) as denipho_result_wh_avg,-->
+<!--		max(m1002a_ai_wh) + max(m1002b_ai_wh) as psbr_result_wh_max,-->
+<!--		min(m1002a_ai_wh) + min(m1002b_ai_wh) as psbr_result_wh_min,-->
+<!--		avg(m1002a_ai_wh) + avg(m1002b_ai_wh) as psbr_result_wh_avg,-->
+<!--		max(m820a_ai_wh) + max(m820b_ai_wh) + max(m805a_ai_wh) + max(m805b_ai_wh) as sldg_result_wh_max,-->
+<!--		min(m820a_ai_wh) + min(m820b_ai_wh) + min(m805a_ai_wh) + min(m805b_ai_wh) as sldg_result_wh_min,-->
+<!--		avg(m820a_ai_wh) + avg(m820b_ai_wh) + avg(m805a_ai_wh) + avg(m805b_ai_wh) as sldg_result_wh_avg,-->
+<!--		max(m820a_ai_wh) + max(m820b_ai_wh) as all_cncn_result_wh_max,-->
+<!--		min(m820a_ai_wh) + min(m820b_ai_wh) as all_cncn_result_wh_min,-->
+<!--		avg(m820a_ai_wh) + avg(m820b_ai_wh) as all_cncn_result_wh_avg,-->
+<!--		max(m805a_ai_wh) + max(m805b_ai_wh) as all_dhyd_result_wh_max,-->
+<!--		min(m805a_ai_wh) + min(m805b_ai_wh) as all_dhyd_result_wh_min,-->
+<!--		avg(m805a_ai_wh) + avg(m805b_ai_wh) as all_dhyd_result_wh_avg,-->
+<!--		max(m820a_ai_wh) as cncn_a_result_wh_max,-->
+<!--		min(m820a_ai_wh) as cncn_a_result_wh_min,-->
+<!--		avg(m820a_ai_wh) as cncn_a_result_wh_avg,-->
+<!--		max(m820b_ai_wh) as cncn_b_result_wh_max,-->
+<!--		min(m820b_ai_wh) as cncn_b_result_wh_min,-->
+<!--		avg(m820b_ai_wh) as cncn_b_result_wh_avg,-->
+<!--		max(m805a_ai_wh) as dhyd_a_result_wh_max,-->
+<!--		min(m805a_ai_wh) as dhyd_a_result_wh_min,-->
+<!--		avg(m805a_ai_wh) as dhyd_a_result_wh_avg,-->
+<!--		max(m805b_ai_wh) as dhyd_b_result_wh_max,-->
+<!--		min(m805b_ai_wh) as dhyd_b_result_wh_min,-->
+<!--		avg(m805b_ai_wh) as dhyd_b_result_wh_avg,-->
+<!--		max(m505a_ai_wh) + max(m505c_ai_wh) as fnls_result_wh_max,-->
+<!--		min(m505a_ai_wh) + min(m505c_ai_wh) as fnls_result_wh_min,-->
+<!--		avg(m505a_ai_wh) + avg(m505c_ai_wh) as fnls_result_wh_avg,-->
+<!--		max(m505a_ai_wh) as fnls_a_result_wh_max,-->
+<!--		min(m505a_ai_wh) as fnls_a_result_wh_min,-->
+<!--		avg(m505a_ai_wh) as fnls_a_result_wh_avg,-->
+<!--		max(m505c_ai_wh) as fnls_b_result_wh_max,-->
+<!--		min(m505c_ai_wh) as fnls_b_result_wh_min,-->
+<!--		avg(m505c_ai_wh) as fnls_b_result_wh_avg-->
+		(max(m117a_ai_w) + max(m117b_ai_w) + max(m117c_ai_w) + max(m118_ai_w)) / 1000 / 60 as all_infl_result_wh_max,
+		(min(m117a_ai_w) + min(m117b_ai_w) + min(m117c_ai_w) + min(m118_ai_w)) / 1000 / 60 as all_infl_result_wh_min,
+		(avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 / 60 as all_infl_result_wh_avg,
+		max(m117a_ai_w) / 1000 / 60 as infl_a_result_wh_max,
+		min(m117a_ai_w) / 1000 / 60 as infl_a_result_wh_min,
+		avg(m117a_ai_w) / 1000 / 60 as infl_a_result_wh_avg,
+		max(m117b_ai_w) / 1000 / 60 as infl_b_result_wh_max,
+		min(m117b_ai_w) / 1000 / 60 as infl_b_result_wh_min,
+		avg(m117b_ai_w) / 1000 / 60 as infl_b_result_wh_avg,
+		max(m117c_ai_w) / 1000 / 60 as infl_c_result_wh_max,
+		min(m117c_ai_w) / 1000 / 60 as infl_c_result_wh_min,
+		avg(m117c_ai_w) / 1000 / 60 as infl_c_result_wh_avg,
+		max(m118_ai_w) / 1000 / 60 as infl_d_result_wh_max,
+		min(m118_ai_w) / 1000 / 60 as infl_d_result_wh_min,
+		avg(m118_ai_w) / 1000 / 60 as infl_d_result_wh_avg,
+		(max(m405a_ai_w) + max(m405b_ai_w)) / 1000 / 60 as denipho_result_wh_max,
+		(min(m405a_ai_w) + min(m405b_ai_w)) / 1000 / 60 as denipho_result_wh_min,
+		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 / 60 as denipho_result_wh_avg,
+		(max(m1002a_ai_w) + max(m1002b_ai_w)) / 1000 / 60 as psbr_result_wh_max,
+		(min(m1002a_ai_w) + min(m1002b_ai_w)) / 1000 / 60 as psbr_result_wh_min,
+		(avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 / 60 as psbr_result_wh_avg,
+		(max(m820a_ai_w) + max(m820b_ai_w) + max(m805a_ai_w) + max(m805b_ai_w)) / 1000 / 60 as sldg_result_wh_max,
+		(min(m820a_ai_w) + min(m820b_ai_w) + min(m805a_ai_w) + min(m805b_ai_w)) / 1000 / 60 as sldg_result_wh_min,
+		(avg(m820a_ai_w) + avg(m820b_ai_w) + avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 / 60 as sldg_result_wh_avg,
+		(max(m820a_ai_w) + max(m820b_ai_w)) / 1000 / 60 as all_cncn_result_wh_max,
+		(min(m820a_ai_w) + min(m820b_ai_w)) / 1000 / 60 as all_cncn_result_wh_min,
+		(avg(m820a_ai_w) + avg(m820b_ai_w)) / 1000 / 60 as all_cncn_result_wh_avg,
+		(max(m805a_ai_w) + max(m805b_ai_w)) / 1000 / 60 as all_dhyd_result_wh_max,
+		(min(m805a_ai_w) + min(m805b_ai_w)) / 1000 / 60 as all_dhyd_result_wh_min,
+		(avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 / 60 as all_dhyd_result_wh_avg,
+		max(m820a_ai_w) / 1000 / 60 as cncn_a_result_wh_max,
+		min(m820a_ai_w) / 1000 / 60 as cncn_a_result_wh_min,
+		avg(m820a_ai_w) / 1000 / 60 as cncn_a_result_wh_avg,
+		max(m820b_ai_w) / 1000 / 60 as cncn_b_result_wh_max,
+		min(m820b_ai_w) / 1000 / 60 as cncn_b_result_wh_min,
+		avg(m820b_ai_w) / 1000 / 60 as cncn_b_result_wh_avg,
+		max(m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh_max,
+		min(m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh_min,
+		avg(m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh_avg,
+		max(m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh_max,
+		min(m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh_min,
+		avg(m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh_avg,
+		(max(m505a_ai_w) + max(m505c_ai_w)) / 1000 / 60 as fnls_result_wh_max,
+		(min(m505a_ai_w) + min(m505c_ai_w)) / 1000 / 60 as fnls_result_wh_min,
+		(avg(m505a_ai_w) + avg(m505c_ai_w)) / 1000 / 60 as fnls_result_wh_avg,
+		max(m505a_ai_w) / 1000 / 60 as fnls_a_result_wh_max,
+		min(m505a_ai_w) / 1000 / 60 as fnls_a_result_wh_min,
+		avg(m505a_ai_w) / 1000 / 60 as fnls_a_result_wh_avg,
+		max(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_max,
+		min(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_min,
+		avg(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_avg
 	</sql>
 	<select id="getEnergymxmnAvrg" parameterType="string" resultMap="EnergyUsageMap">
 		select
