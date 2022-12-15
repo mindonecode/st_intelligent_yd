@@ -79,7 +79,6 @@ public class ManageController extends BaseContoller {
     @PostMapping("/PostWorkingList")
     public ResponseObject<String> PostWorkingList(@RequestBody List<WorkingVo> workingVoList){
 
-
         alarmService.PostWorkingList(workingVoList);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
     }
@@ -91,8 +90,6 @@ public class ManageController extends BaseContoller {
     @PostMapping("/PostWorkingListForUpdate")
     public ResponseObject<String> PostWorkingListForUpdate(@RequestBody List<WorkingVo> workingVoList){
 
-        System.out.println("workingVoList = " + workingVoList);
-        System.out.println("----------------------------------------------------------------------");
         alarmService.PostWorkingListForUpdate(workingVoList);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
     }
@@ -222,7 +219,6 @@ public class ManageController extends BaseContoller {
     @GetMapping("/getAlrmHistory")
     public ResponseObject<List<AlarmVo>> getAlrmHistory(){
         List<AlarmVo> list = alarmService.getAlrmHistory();
-        System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
 
@@ -233,7 +229,6 @@ public class ManageController extends BaseContoller {
     @PostMapping("/getSearchAlrmHistory")
     public ResponseObject<List<AlarmVo>> getSearchAlrmHistory(@RequestBody AlarmVo alarmVo){
 
-        System.out.println("alarmVo = " + alarmVo.toString());
         List<AlarmVo> list = alarmService.getSearchAlrmHistory(alarmVo);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
@@ -245,7 +240,6 @@ public class ManageController extends BaseContoller {
     @PostMapping("/updateAlrm")
     public ResponseObject<String> updateAlrm(@RequestBody AlarmVo alarmVo){
 
-        System.out.println("alarmVo = " + alarmVo);
         alarmService.updateAlrm(alarmVo);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,"");
     }
