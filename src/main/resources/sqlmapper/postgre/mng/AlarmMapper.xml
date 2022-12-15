@@ -49,4 +49,33 @@
         WHERE alarm_id = ${alarm_id};
     </update>
 
+
+<!-- working   -->
+    <select id="getWorkingHistory" parameterType="String" resultType="WorkingVo">
+        select *
+        from syst_mngm_working_hist
+        WHERE cmmn_cd = #{cmmn_cd}
+        ORDER BY update_time DESC;
+    </select>
+
+    <insert id="PostWorkingList" parameterType="java.util.List">
+        INSERT INTO syst_mngm_working_hist (cmmn_cd, update_time, content)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.cmmn_cd}, #{item.update_time}::timestamp, #{item.content})
+        </foreach>
+        ;
+    </insert>
+
+    <update id="PostWorkingListForUpdate" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            UPDATE syst_mngm_working_hist
+            SET cmmn_cd = #{item.cmmn_cd},
+                update_time = #{item.update_time}::timestamp,
+                content = #{item.content}
+            WHERE working_id=${item.working_id}
+        </foreach>
+    </update>
+
+
 </mapper>

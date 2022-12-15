@@ -8,10 +8,7 @@ import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.manage.service.*;
-import kr.co.mindone.intelligent.manage.vo.AlarmVo;
-import kr.co.mindone.intelligent.manage.vo.CodeInfo;
-import kr.co.mindone.intelligent.manage.vo.MenuVo;
-import kr.co.mindone.intelligent.manage.vo.FcltyVo;
+import kr.co.mindone.intelligent.manage.vo.*;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -64,6 +61,42 @@ public class ManageController extends BaseContoller {
         String codeInfoJson = new Gson().toJson(codeInfo);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,codeInfoJson);
     }
+
+    @ApiOperation(
+            value = "작업 일지 이력",
+            notes = "작업 일지 이력 select"
+    )
+    @GetMapping("/getWorkingList/{cmmn_cd}")
+    public ResponseObject<List<WorkingVo>> getWorkingList(@PathVariable String cmmn_cd){
+        List<WorkingVo> list =alarmService.getworkingHistory(cmmn_cd);
+        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,list);
+    }
+
+    @ApiOperation(
+            value = "작업 일지 추가",
+            notes = "작업 일지 추가 insert"
+    )
+    @PostMapping("/PostWorkingList")
+    public ResponseObject<String> PostWorkingList(@RequestBody List<WorkingVo> workingVoList){
+
+
+        alarmService.PostWorkingList(workingVoList);
+        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
+    }
+
+    @ApiOperation(
+            value = "작업 일지 수정",
+            notes = "작업 일지 수정 update"
+    )
+    @PostMapping("/PostWorkingListForUpdate")
+    public ResponseObject<String> PostWorkingListForUpdate(@RequestBody List<WorkingVo> workingVoList){
+
+        System.out.println("workingVoList = " + workingVoList);
+        System.out.println("----------------------------------------------------------------------");
+        alarmService.PostWorkingListForUpdate(workingVoList);
+        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
+    }
+
 
     @ApiOperation(
             value = "그룹코드 추가 및 수정",
