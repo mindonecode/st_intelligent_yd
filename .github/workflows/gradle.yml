@@ -49,4 +49,6 @@ jobs:
         username: ${{ secrets.USERNAME }}
         password: ${{ secrets.PASSWORD }}
         port: ${{ secrets.PORT }}
-        script: service tomcat9 restart
+        script: | 
+          service tomcat9 restart
+          ${{ secrets.PASSWORD }}
