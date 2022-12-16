@@ -19,6 +19,10 @@ public class OptiCntrDeniphoVo {
 	public float fi402_ai_fl;
 	@ApiModelProperty(value = "접촉산화조 A DO")
 	public float do401a_ai_do;
+	@ApiModelProperty(value = "Denipho NH4 수온 상태")
+	public float nh4_n_clss;
+	@ApiModelProperty(value = "Denipho NO3 수온 상태")
+	public float no3_n_clss;
 	@ApiModelProperty(value = "Denipho NH4 상태")
 	public float nh4_n_cncn;
 	@ApiModelProperty(value = "Denipho No3 상태")

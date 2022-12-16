@@ -109,6 +109,11 @@ public class OptiController extends BaseContoller {
 	public ResponseObject<List<DpthOpenVo>> getDpthOpenVo(){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getDpthOpenVo());
 	}
+	@ApiOperation(value = "update", notes = "")
+	@GetMapping("updateDeniphoMonth/{dateStr}")
+	public ResponseObject<Integer> updateDenipho(String dateStr) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.updateDenipho(dateStr));
+	}
 
 	@ApiOperation(
 			value = "hmi 엑셀 데이터 입력",

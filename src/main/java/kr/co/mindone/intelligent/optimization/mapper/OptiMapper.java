@@ -4,6 +4,7 @@ import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.optimization.vo.*;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
@@ -26,4 +27,6 @@ public interface OptiMapper {
 	List<HmiMchnVo> getHmiSample(HashMap<String, Object> mapMaker);
 	List<OptiCntrDeniphoVo> getCntrDeniphoVo(HashMap<String, Object> mapMaker);
 	List<DpthOpenVo> getDpthOpenVo();
+	List<DeniphoVo> getDenipho(Date date);
+	int updateDenipho(DeniphoVo deniphoVo);
 }

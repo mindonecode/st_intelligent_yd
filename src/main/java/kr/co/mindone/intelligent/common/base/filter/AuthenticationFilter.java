@@ -37,6 +37,7 @@ public class AuthenticationFilter extends OncePerRequestFilter{
 	protected void doFilterInternal(HttpServletRequest req, @NonNull HttpServletResponse res, @NonNull FilterChain chain) throws ServletException, IOException {
 		log.debug("doFilterInternal : "+req.getMethod());
 		if(req.getMethod().equals(OPTIONS.name())){
+			log.debug(req.getServletPath());
 			chain.doFilter(req, res);
 			return;
 		}
@@ -44,6 +45,7 @@ public class AuthenticationFilter extends OncePerRequestFilter{
 		|| req.getServletPath().startsWith("/swagger")
 		|| req.getServletPath().startsWith("/user/register")
 		|| req.getServletPath().startsWith("/opti/postHmiSample")
+		|| req.getServletPath().startsWith("/opti/updateDeniphoMonth")
 		|| req.getServletPath().startsWith("/opti/postOptiHmiSample")
 		|| req.getServletPath().startsWith("/mon/setTmsInfo")
 		|| req.getServletPath().startsWith("/mon/setMonInflow")
@@ -62,6 +64,7 @@ public class AuthenticationFilter extends OncePerRequestFilter{
 			resolver.resolveException(req, res, null, new JwtException(ResponseMessage.UNAUTHORIZED));
 		} catch (ExpiredJwtException ej){
 			log.error("ExpiredJwtException : " +ej.getMessage());
+			ej.printStackTrace();
 			resolver.resolveException(req, res, null, new JWTExpireException(ej.getMessage() + "\n"+ResponseMessage.EXPIRED_TOKEN));
 		} catch (JwtException je){
 			log.error("JwtException : " +je.getMessage());
