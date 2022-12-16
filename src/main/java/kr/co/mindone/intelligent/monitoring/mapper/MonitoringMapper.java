@@ -19,7 +19,7 @@ public interface MonitoringMapper {
 	List<MonSettlingTankVo> monitoringSettlingTank(HashMap<String, Object> map);
 
 	List<MonPacInptVo> monitoringPacInpt(HashMap<String, Object> map);
-	MonMainVo mainWhKx(HashMap<String, Object> map);
+	List<MonMainVo> mainWhKx(HashMap<String, Object> map);
 	AnlyPsbrStatVo getNh4Percent(HashMap<String, Object> map);
 	MonInflowVo monitoringLastInflow(String flag);
 

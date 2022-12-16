@@ -42,3 +42,11 @@ jobs:
         source: "build/libs/intelligent-0.0.1.war"
         target: ${{ secrets.target }}
         strip_components: 2
+    - name: executing remote ssh commands using password
+    uses: appleboy/ssh-action@v0.1.6
+    with:
+      host: ${{ secrets.HOST }}
+      username: ${{ secrets.USERNAME }}
+      password: ${{ secrets.PASSWORD }}
+      port: ${{ secrets.PORT }}
+      script: service tomcat9 restart

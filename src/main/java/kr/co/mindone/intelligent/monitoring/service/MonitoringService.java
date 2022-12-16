@@ -44,7 +44,7 @@ public class MonitoringService {
 		HashMap<String, Object> hashMap = mapMaker(date, flag);
 		return monitoringMapper.monitoringInflow(hashMap);
 	}
-	public MonMainVo mainWhKx(String date, String flag) throws ParseException {
+	public List<MonMainVo> mainWhKx(String date, String flag) throws ParseException {
 		HashMap<String, Object> hashMap = mapMaker(date, flag);
 		return monitoringMapper.mainWhKx(hashMap);
 	}

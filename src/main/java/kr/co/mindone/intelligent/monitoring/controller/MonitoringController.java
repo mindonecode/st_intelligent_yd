@@ -95,7 +95,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "메인화면에 나올 전력량 합계 및 진동센서 합계 정보"
 	)
 	@GetMapping("/getMainWhKx/{select_date}/{flag}")
-	public ResponseObject<MonMainVo> mainWhKx(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+	public ResponseObject<List<MonMainVo>> mainWhKx(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.mainWhKx(select_date, flag));
 	}
 	@ApiOperation(
