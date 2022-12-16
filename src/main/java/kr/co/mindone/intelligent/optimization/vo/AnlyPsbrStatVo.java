@@ -24,4 +24,6 @@ public class AnlyPsbrStatVo {
 	public float m1002b_ai_w;
 	@ApiModelProperty(value = "송풍량")
 	public float fi402_ai_fl;
+	@ApiModelProperty(value = "수온")
+	public float nh4_n_clss;
 }

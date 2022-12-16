@@ -141,18 +141,23 @@
             and flag=#{flag}
             order by update_time desc
         ), t2 as(
-            SELECT fi1001_ai_fl, fi402_ai_fl, update_time
+            SELECT fi1001_ai_fl, fi402_ai_fl, DATE_TRUNC('minute',update_time) update_time
             FROM st_intelligent_schema.prcs_anly_blow_vol
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
             order by update_time desc
         ), t3 as(
-            SELECT m1002a_ai_w, m1002b_ai_w, update_time FROM st_intelligent_schema.prcs_anly_pwr
+            SELECT m1002a_ai_w, m1002b_ai_w, DATE_TRUNC('minute',update_time) update_time FROM st_intelligent_schema.prcs_anly_pwr
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
             order by update_time desc
+        ), t4 as(
+            select nh4_n_cncn, no3_n_cncn, nh4_n_clss, no3_n_clss, DATE_TRUNC('minute',update_time) update_time from st_intelligent_schema.prcs_anly_denipho
+            where update_time &gt;= #{startDate}
+            and update_time &lt;= #{endDate}
+            and flag=#{flag}
         )
         select *
         from t1
@@ -160,6 +165,8 @@
         on t1.update_time = t2.update_time
         right outer join t3
         on t1.update_time = t3.update_time
+        right outer join t4
+        on t1.update_time = t4.update_time
         order by t1.update_time asc;
     </select>
     <select id="getOptiRtrns" parameterType="HashMap" resultType="OptiRtrnVo">
@@ -316,22 +323,22 @@
     <select id="getCntrDeniphoVo" parameterType="HashMap" resultType="OptiCntrDeniphoVo">
         with
         t1 as (
-            SELECT fi402_ai_fl, do401a_ai_do, update_time FROM st_intelligent_schema.prcs_anly_blow_vol
+            SELECT fi402_ai_fl, do401a_ai_do, DATE_TRUNC('minute',update_time) update_time FROM st_intelligent_schema.prcs_anly_blow_vol
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
         ), t2 as(
-            select nh4_n_cncn, no3_n_cncn, update_time from st_intelligent_schema.prcs_anly_denipho
+            select nh4_n_cncn, no3_n_cncn, nh4_n_clss, no3_n_clss, DATE_TRUNC('minute',update_time) update_time from st_intelligent_schema.prcs_anly_denipho
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
         ), t3 as(
-            select fi301_ai_fl, fi701_ai_fl, update_time from st_intelligent_schema.prcs_anly_infl
+            select fi301_ai_fl, fi701_ai_fl, DATE_TRUNC('minute',update_time) update_time from st_intelligent_schema.prcs_anly_infl
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
         ), t4 as(
-            SELECT m405a_ai_w, m405b_ai_w, update_time FROM st_intelligent_schema.prcs_anly_pwr
+            SELECT m405a_ai_w, m405b_ai_w, DATE_TRUNC('minute',update_time) update_time FROM st_intelligent_schema.prcs_anly_pwr
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}
@@ -349,6 +356,14 @@
     <select id="getDpthOpenVo" resultType="DpthOpenVo">
         SELECT * FROM st_intelligent_schema.prcs_dpth_open
     </select>
-
-
+    <select id="getDenipho" resultType="DeniphoVo" parameterType="Date">
+        select prcs_anly_denipho_id, nh4_n_cncn, no3_n_cncn, nh4_n_clss, no3_n_clss, flag, update_time + interval '1 months' as update_time
+        from st_intelligent_schema.prcs_anly_denipho where update_time &lt;= #{date}
+    </select>
+    <update id="updateDenipho" parameterType="DeniphoVo">
+        update st_intelligent_schema.prcs_anly_denipho
+        SET prcs_anly_denipho_id=#{prcs_anly_denipho_id}, nh4_n_cncn=#{nh4_n_cncn}, no3_n_cncn=#{no3_n_cncn}, nh4_n_clss=#{nh4_n_clss},
+        no3_n_clss=#{no3_n_clss}, flag=#{flag}, update_time=#{update_time}
+        where prcs_anly_denipho_id=#{prcs_anly_denipho_id}
+    </update>
 </mapper>

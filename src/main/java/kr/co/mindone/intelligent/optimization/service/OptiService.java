@@ -59,6 +59,15 @@ public class OptiService extends BaseService {
 	public List<OptiUseMlssVo> getOptiUseMlss() {
 		return optiMapper.getOptiUseMlss();
 	}
+	public int updateDenipho(String dateStr) throws ParseException {
+		Date date = ISO8601Utils.parse(dateStr, new ParsePosition(0));
+		List<DeniphoVo> deniphoVos = optiMapper.getDenipho(date);
+		int res = 0;
+		for (DeniphoVo deniphoVo : deniphoVos) {
+			res += optiMapper.updateDenipho(deniphoVo);
+		}
+		return res;
+	}
 
 	public OptiCntrCndtVo getOptiCntrCndt() {
 		return optiMapper.getOptiCntrCndt();
