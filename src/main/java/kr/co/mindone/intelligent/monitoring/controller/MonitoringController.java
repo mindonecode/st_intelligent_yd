@@ -466,5 +466,12 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyPrcnDataWh(startDate, endDate));
 	}
 
-
+	@ApiOperation(
+			value = "전력 및 전력량 최대, 최소, 평균값",
+			notes = "최소값은 현재 0으로 출력 됨"
+	)
+	@GetMapping("/getEnergymxmnAvrg/{startDate}/{endDate}")
+	public ResponseObject<HashMap<String, Object>> getEnergymxmnAvrg(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergymxmnAvrg(startDate, endDate));
+	}
 }

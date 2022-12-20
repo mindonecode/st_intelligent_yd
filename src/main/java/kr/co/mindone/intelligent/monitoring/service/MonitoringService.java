@@ -373,4 +373,8 @@ public class MonitoringService {
     public HashMap<String, Object> getEnergyPrcnDataWh(String startDate, String endDate) {
         return monitoringMapper.getEnergyPrcnDataWh(startDate, endDate);
     }
+
+	public HashMap<String, Object> getEnergymxmnAvrg(String startDate, String endDate) {
+		return monitoringMapper.getEnergymxmnAvrg(startDate, endDate);
+	}
 }
