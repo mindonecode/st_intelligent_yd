@@ -2100,14 +2100,38 @@
 	</sql>
 	<select id="getEnergymxmnAvrg" parameterType="string" resultMap="EnergyUsageMap">
 		select
-		<include refid="setEnergymxmnAvrg"/>
+		max(all_result_w) as all_result_w_max,
+		min(all_result_w) as all_result_w_min,
+		avg(all_result_w) as all_result_w_avg,
+		max(all_result_wh) as all_result_wh_max,
+		min(all_result_wh) as all_result_wh_min,
+		avg(all_result_wh) as all_result_wh_avg
 		from
-		prcs_anly_pwr
-		where
-		flag = 'cur'
-		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms');
+		(
+			select
+			to_char(update_time, 'yyyy-mm-dd') as date,
+			avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
+			m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 as all_result_w,
+			sum(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
+			m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 / 60 as all_result_wh
+			from
+			prcs_anly_pwr
+			where
+			flag = 'cur'
+			and
+			update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+			group by date
+		) as a;
+		<!--		select-->
+<!--		<include refid="setEnergymxmnAvrg"/>-->
+<!--		from-->
+<!--		prcs_anly_pwr-->
+<!--		where-->
+<!--		flag = 'cur'-->
+<!--		and-->
+<!--		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
+<!--		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms');-->
 	</select>
 
 	<select id="getEnergyUsageMinute2" parameterType="string" resultMap="EnergyUsageMap">
