@@ -240,7 +240,7 @@ public class MonitoringService {
 
      return listSumTool(minuteList, minuteUnitLvl, dateKey);
      //return monitoringMapper.getEnergyUsageMinute(startDate, endDate);
- }
+ 	}
 
 	public List<HashMap<String, Object>> getEnergyUnitLvlMinute(String startDate, String endDate) {
 		return monitoringMapper.getEnergyUnitLvl(startDate, endDate, "minute");
@@ -377,4 +377,15 @@ public class MonitoringService {
 	public HashMap<String, Object> getEnergymxmnAvrg(String startDate, String endDate) {
 		return monitoringMapper.getEnergymxmnAvrg(startDate, endDate);
 	}
+
+	public List<HashMap<String, Object>> getEnergyUsageMinute2(String startDate, String endDate) {
+     	String dateKey = "date";
+//		return listSumTool(
+//		  monitoringMapper.getEnergyUsageMinute(startDate, endDate),
+//		  monitoringMapper.getEnergyUsageMinuteW(startDate, endDate),
+//		  dateKey
+//		);
+
+		return monitoringMapper.getEnergyUsageMinute2(startDate, endDate);
+ 	}
 }

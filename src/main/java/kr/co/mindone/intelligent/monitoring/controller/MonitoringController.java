@@ -474,4 +474,13 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<HashMap<String, Object>> getEnergymxmnAvrg(@PathVariable String startDate, @PathVariable String endDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergymxmnAvrg(startDate, endDate));
 	}
+
+	@ApiOperation(
+				value = "에너지 사용량 기간내 분 데이터 출력(원단위 제외)",
+				notes = "mm/dd hh24:mm 형식 출력"
+	)
+	@GetMapping("/getEnergyUsageMinute2/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageMinute2(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyUsageMinute2(startDate, endDate));
+	}
 }
