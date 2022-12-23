@@ -118,7 +118,7 @@ public class MonitoringService {
 
      List<HashMap<String, Object>> seasonUnitLvl = monitoringMapper.getEnergyUnitLvl(startDate, endDate, "season");
      return listSumTool(seasonList, seasonUnitLvl, dateKey);
- }
+    }
 
 	public HashMap<String, Double> getTimeRating() {
 		return monitoringMapper.getTimeRating();

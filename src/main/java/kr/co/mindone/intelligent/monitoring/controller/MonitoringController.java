@@ -137,7 +137,7 @@ public class MonitoringController extends BaseContoller {
 			value = "최근 날씨 정보",
 			notes = "가장 최근에 들어온 날씨 정보를 출력"
 	)
-	@GetMapping("/getWeather/")
+	@GetMapping("/getWeatherLast/")
 	public ResponseObject<WeatherCndVo> monWeatherCnd() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,weatherService.lastData());
 	}

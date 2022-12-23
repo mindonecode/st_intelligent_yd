@@ -36,15 +36,6 @@ public class UserController extends BaseContoller {
     private HttpServletRequest req;
 
     @ApiOperation(
-            value = "hello, checker",
-            notes = "hello world swagger check with jwt"
-    )
-    @GetMapping("/")
-    public ResponseObject<String> main() throws NullPointerException {
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, "main checker");
-    }
-
-    @ApiOperation(
             value = "로그인 API",
             notes = "로그인 완료 후 token을 발급 받는 함수"
     )

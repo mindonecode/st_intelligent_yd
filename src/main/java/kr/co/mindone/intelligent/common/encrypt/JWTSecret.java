@@ -11,13 +11,12 @@ import java.security.Key;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.NoSuchAlgorithmException;
-import java.time.Duration;
 import java.util.Base64;
 import java.util.Date;
 @Slf4j
 @Component
 public class JWTSecret {
-    private static final int MINUTES = 24*60;
+    private static final int MINUTES = 24*60*60*1000;
     KeyPair keyPair;
     Key publicKey;
     Key privateKey;
@@ -47,11 +46,14 @@ public class JWTSecret {
         //등록된 클레임 중, 만료 시간(exp)을 설정할 수 있습니다. 마찬가지로 Date 타입만 추가가 가능합니다.
         //비공개 클레임을 설정할 수 있습니다. (key-value)
         //해싱 알고리즘과 시크릿 키를 설정할 수 있습니다.
+        Date expireDate = new Date(now.getTime() + MINUTES);
+        log.debug("now "+now.toString());
+        log.debug("expire "+expireDate.toString());
         return Jwts.builder()
                 .setHeaderParam(Header.TYPE, Header.JWT_TYPE) // (1)
                 .setIssuer("") // (2)
                 .setIssuedAt(now) // (3)
-                .setExpiration(new Date(now.getTime() + Duration.ofMinutes(MINUTES).toMillis())) // (4)
+                .setExpiration(expireDate) // (4)
                 .claim("user_id", userInfo.user_id) // (5)
                 .claim("auth_cd", userInfo.auth_cd)
                 .claim("user_name", userInfo.user_name)
@@ -67,8 +69,10 @@ public class JWTSecret {
      * 파싱 중 오류가 발생시 error handle 로 전달.
      */
     public void parseJwtToken(String authorizationHeader){
+        log.debug("authorizationHeader : "+authorizationHeader);
         validationAuthorizationHeader(authorizationHeader); // (1)
         String token = extractToken(authorizationHeader); // (2)
+
         Jwt jwt = Jwts.parserBuilder()
                 .setSigningKey(publicKey) // (3)
                 .build()
