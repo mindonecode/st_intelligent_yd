@@ -190,6 +190,10 @@
 		<id column="dhyd_a_result_wh_avg" property="dhyd_a_result_wh_avg"/>
 		<id column="dhyd_b_result_w_avg" property="dhyd_b_result_w_avg"/>
 		<id column="dhyd_b_result_wh_avg" property="dhyd_b_result_wh_avg"/>
+		<id column="all_infl_result_sum" property="all_infl_result_sum"/>
+		<id column="all_infl_result_wh_sum" property="all_infl_result_wh_sum"/>
+		<id column="denipho_result_wh_sum" property="denipho_result_wh_sum"/>
+		<id column="psbr_result_wh_sum" property="psbr_result_wh_sum"/>
 	</resultMap>
 	<sql id="getEnergyData">
 		AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
@@ -1888,10 +1892,6 @@
 	<select id="getEnergyPrcnDataW" parameterType="String" resultMap="EnergyUsageMap">
 		select
 		(avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 as all_infl_result_w,
-		avg(m117a_ai_w) / 1000 as infl_a_result_w,
-		avg(m117b_ai_w) / 1000 as infl_b_result_w,
-		avg(m117c_ai_w) / 1000 as infl_c_result_w,
-		avg(m118_ai_w) / 1000 as infl_d_result_w,
 		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w,
 		(avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 as psbr_result_w,
 		avg(m820a_ai_w)/1000 as cncn_a_result_w,
@@ -1910,20 +1910,15 @@
 
 	<select id="getEnergyPrcnDataWh" parameterType="String" resultMap="EnergyUsageMap">
 		select
-<!--		(avg(m117a_ai_wh) + avg(m117b_ai_wh) + avg(m117c_ai_wh) + avg(m118_ai_wh)) as all_infl_result_wh,-->
-<!--		avg(m117a_ai_wh) as infl_a_result_wh,-->
-<!--		avg(m117b_ai_wh) as infl_b_result_wh,-->
-<!--		avg(m117c_ai_wh) as infl_c_result_wh,-->
-<!--		avg(m118_ai_wh) as infl_d_result_wh,-->
-<!--		(avg(m405a_ai_wh) + avg(m405b_ai_wh)) as denipho_result_wh,-->
-<!--		(avg(m1002a_ai_wh) + avg(m1002b_ai_wh)) as psbr_result_wh,-->
-<!--		avg(m820a_ai_wh) as cncn_a_result_wh,-->
-<!--		avg(m820b_ai_wh) as cncn_b_result_wh,-->
-<!--		avg(m805a_ai_wh) as dhyd_a_result_wh,-->
-<!--		avg(m805b_ai_wh) as dhyd_b_result_wh,-->
-<!--		avg(m505a_ai_wh) as fnls_a_result_wh,-->
-<!--		avg(m505c_ai_wh) as fnls_b_result_wh-->
-		<include refid="setEnergyCnvAvg"/>
+		AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 / 60 as all_infl_result_wh,
+		AVG(m405a_ai_w + m405b_ai_w)/1000 / 60 as denipho_result_wh,
+		AVG(m1002a_ai_w + m1002b_ai_w)/1000 / 60 as psbr_result_wh,
+		AVG(m820a_ai_w)/1000 / 60 as cncn_a_result_wh,
+		AVG(m820b_ai_w)/1000 / 60 as cncn_b_result_wh,
+		AVG(m805a_ai_w)/1000 / 60 as dhyd_a_result_wh,
+		AVG(m805b_ai_w)/1000 / 60 as dhyd_b_result_wh,
+		AVG(m505a_ai_w)/1000 / 60 as fnls_a_result_wh,
+		AVG(m505c_ai_w)/1000 / 60 as fnls_b_result_wh
 		FROM st_intelligent_schema.prcs_anly_pwr
 		where
 		flag = 'cur'
@@ -2105,7 +2100,11 @@
 		avg(all_result_w) as all_result_w_avg,
 		max(all_result_wh) as all_result_wh_max,
 		min(all_result_wh) as all_result_wh_min,
-		avg(all_result_wh) as all_result_wh_avg
+		avg(all_result_wh) as all_result_wh_avg,
+		sum(all_result_wh) as all_result_wh_sum,
+		sum(all_infl_result_wh) as all_infl_result_wh_sum,
+		sum(denipho_result_wh) as denipho_result_wh_sum,
+		sum(psbr_result_wh) as psbr_result_wh_sum
 		from
 		(
 			select
@@ -2113,7 +2112,10 @@
 			avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
 			m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 as all_result_w,
 			sum(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
-			m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 / 60 as all_result_wh
+			m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 / 60 as all_result_wh,
+			sum(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w) / 1000 / 60 as all_infl_result_wh,
+			sum(m405a_ai_w + m405b_ai_w) / 1000/ 60 as denipho_result_wh,
+			sum(m1002a_ai_w + m1002b_ai_w) / 1000/ 60 as psbr_result_wh
 			from
 			prcs_anly_pwr
 			where
@@ -2149,5 +2151,35 @@
 		date
 		order by
 		date
+	</select>
+	<select id="getEnergyPrcnDataW2" parameterType="String" resultMap="EnergyUsageMap">
+		select
+		avg(m117a_ai_w) / 1000 as infl_a_result_w,
+		avg(m117b_ai_w) / 1000 as infl_b_result_w,
+		avg(m117c_ai_w) / 1000 as infl_c_result_w,
+		avg(m118_ai_w) / 1000 as infl_d_result_w,
+		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w,
+		(avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 as psbr_result_w
+		FROM st_intelligent_schema.prcs_anly_pwr
+		where
+		flag = 'cur'
+		and
+		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
+		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
+	</select>
+	<select id="getEnergyPrcnDataWh2" parameterType="String" resultMap="EnergyUsageMap">
+		select
+		AVG(m117a_ai_w)/1000 / 60 as infl_a_result_wh,
+		AVG(m117b_ai_w)/1000 / 60 as infl_b_result_wh,
+		AVG(m117c_ai_w)/1000 / 60 as infl_c_result_wh,
+		AVG(m118_ai_w)/1000 / 60 as infl_d_result_wh,
+		AVG(m405a_ai_w + m405b_ai_w)/1000 / 60 as denipho_result_wh,
+		AVG(m1002a_ai_w + m1002b_ai_w)/1000 / 60 as psbr_result_wh
+		FROM st_intelligent_schema.prcs_anly_pwr
+		where
+		flag = 'cur'
+		and
+		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
+		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
 	</select>
 </mapper>

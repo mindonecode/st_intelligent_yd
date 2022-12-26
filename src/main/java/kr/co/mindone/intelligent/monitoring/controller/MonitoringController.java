@@ -483,4 +483,14 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<HashMap<String, Object>>> getEnergyUsageMinute2(@PathVariable String startDate, @PathVariable String endDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyUsageMinute2(startDate, endDate));
 	}
+
+	@GetMapping("/getEnergyPrcnDataW2/{startDate}/{endDate}")
+	public ResponseObject<HashMap<String, Object>> getEnergyPrcnDataW2(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyPrcnDataW2(startDate, endDate));
+	}
+
+	@GetMapping("/getEnergyPrcnDataWh2/{startDate}/{endDate}")
+	public ResponseObject<HashMap<String, Object>> getEnergyPrcnDataWh2(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getEnergyPrcnDataWh2(startDate, endDate));
+	}
 }
