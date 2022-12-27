@@ -864,12 +864,12 @@
 			when pfi1001_ai_fl = 0.0 or pfi1001_ai_fl &lt; 10 then (<include refid="getAvgThroughput"/>)
 			when pfi1001_ai_fl != 0.0 then pfi1001_ai_fl/60 end as day_cnt
 		</if>
-		<if test='type == "hour"'>
+		<if test='type == "hour" or type == "week"'>
 			case
 			when avg(pfi1001_ai_fl) = 0.0 then (<include refid="getAvgThroughput"/>)
 			when avg(pfi1001_ai_fl) != 0.0 then avg(pfi1001_ai_fl) end as day_cnt
 		</if>
-		<if test='type != "minute" and type != "hour"'>
+		<if test='type != "minute" and type != "hour" and type != "week"'>
 			case
 			when sum(pfi1001_ai_fl) = 0.0 then (<include refid="getAvgThroughput"/>)
 			when sum(pfi1001_ai_fl) != 0.0 then sum(pfi1001_ai_fl) end as day_cnt
