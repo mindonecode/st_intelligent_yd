@@ -50,5 +50,5 @@ jobs:
         password: ${{ secrets.PASSWORD }}
         port: ${{ secrets.PORT }}
         script:
-          echo -e "${{secrets.PASSWORD_CODE}}" | sudo -S service tomcat9 restart
+          echo -e "mindone\x2123" | sudo -S service tomcat9 restart
 
