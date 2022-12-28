@@ -32,4 +32,6 @@ public class PreInflowVO {
     public float fi301_ai_fl;
     @ApiModelProperty(value = "유량조정조 수위")
     public float lt101_ai_lev;
+    @ApiModelProperty(value = "유량조정조 A 수위")
+    public float lte101a_ai_lev;
 }
