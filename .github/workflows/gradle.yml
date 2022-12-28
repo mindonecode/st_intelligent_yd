@@ -49,6 +49,6 @@ jobs:
         username: ${{ secrets.USERNAME }}
         password: ${{ secrets.PASSWORD }}
         port: ${{ secrets.PORT }}
-        script: | 
-          service tomcat9 restart
-          ${{ secrets.PASSWORD }}
+        script:
+          echo "${{ secrets.PASSWORD }}" | sudo -S service tomcat9 restart
+
