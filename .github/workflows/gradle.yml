@@ -50,5 +50,5 @@ jobs:
         password: ${{ secrets.PASSWORD }}
         port: ${{ secrets.PORT }}
         script:
-          echo "${{ secrets.PASSWORD }}" | sudo -S service tomcat9 restart
+          echo -e "${{secrets.PASSWORD_CODE}}" | sudo -S service tomcat9 restart
 
