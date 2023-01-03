@@ -1,6 +1,7 @@
 package kr.co.mindone.intelligent.prediction.controller;
 
 import com.google.gson.Gson;
+import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -11,6 +12,7 @@ import kr.co.mindone.intelligent.prediction.service.*;
 import kr.co.mindone.intelligent.prediction.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -304,9 +306,14 @@ public class PreController extends BaseContoller {
             notes = "DB 등록을 위한 자료 등록."
     )
     @PostMapping(path = "/postExcelRgstData", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseObject<Integer> setPreExcelData(@Parameter(description = "multipart/form-data 형식의 이미지 리스트를 input으로 받습니다. 이때 key 값은 file 입니다.") @RequestPart("file") MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.setPreRgstExcelData(xlsxFile));
+    public ResponseObject<Integer> setPreExcelData(@RequestHeader HttpHeaders req , @Parameter(description = "multipart/form-data 형식의 이미지 리스트를 input으로 받습니다. 이때 key 값은 file 입니다.") @RequestPart("file") MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+        List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+        if(headers!=null&&headers.size()>0){
+            String token = headers.get(0);
+            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.setPreRgstExcelData(xlsxFile, token));
+        }else {
+            throw new JwtException(ResponseMessage.UNAUTHORIZED);
+        }
     }
 
     @ApiOperation(

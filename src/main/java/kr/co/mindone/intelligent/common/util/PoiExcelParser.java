@@ -43,7 +43,7 @@ public class PoiExcelParser<T> {
 	 * @throws InstantiationException 리플랙션에 따른 instance exception
 	 * @throws IllegalAccessException 리플랙션에 따른 문법 exception
 	 */
-	public List<T> getRowValues(Class<T> oClass, Sheet sheet, HashMap<String, Integer> cellInfo, int startNum, int endNum) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+	public List<T> getRowValues(Class<T> oClass, Sheet sheet, HashMap<String, Integer> cellInfo, int startNum, int endNum, Boolean notString) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
 		if(sheet.getLastRowNum() < endNum){
 			return null;
 		}
@@ -78,8 +78,12 @@ public class PoiExcelParser<T> {
 					} else {
 						field.set(o, cell.getNumericCellValue());
 					}
-				}else if(cellType.equals(CellType.STRING)){
-					field.set(o, cell.getStringCellValue());
+				}else if(notString != true || notString == null){
+					if(cellType.equals(CellType.STRING)){
+						field.set(o, cell.getStringCellValue());
+					}else {
+						break;
+					}
 				}else {
 					break;
 				}
@@ -106,7 +110,7 @@ public class PoiExcelParser<T> {
         for (int i = startNum; i < lastNum; i += 1000) {
             int endNum = i + 1000;
             if (lastNum < endNum) endNum = lastNum;
-            List<T> hmiMchnVos = getRowValues(oClass, sheet, map, i, endNum);
+            List<T> hmiMchnVos = getRowValues(oClass, sheet, map, i, endNum, true);
             insertCnt += optiServiceInterface.callBackInsert(hmiMchnVos, sheetName);
             log.debug("insertCnt : " + insertCnt);
         }
