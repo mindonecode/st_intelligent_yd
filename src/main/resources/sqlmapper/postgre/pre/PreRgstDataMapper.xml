@@ -2544,4 +2544,86 @@
 		a.otlt_tp;
 	</select>
 
+	<insert id="insertEffiExcelSheet1" parameterType="PreEffiRgstVO">
+		<foreach collection="list" item="item" separator=";">
+			INSERT
+			INTO prcs_mntr_treat_effi(
+			update_time,
+			fnl_efl_concn_toc,
+			fnl_efl_concn_ss,
+			fnl_efl_concn_tn,
+			fnl_efl_concn_tp,
+			pr_Inf_concn_toc,
+			pr_Inf_concn_ss,
+			pr_Inf_concn_tn,
+			pr_Inf_concn_tp,
+			regt_id,
+			regt_dt,
+			updt_id,
+			updt_dt
+			)
+			VALUES
+			(
+			#{item.update_time},
+			#{item.fnl_efl_concn_toc},
+			#{item.fnl_efl_concn_ss},
+			#{item.fnl_efl_concn_tn},
+			#{item.fnl_efl_concn_tp},
+			#{item.pr_Inf_concn_toc},
+			#{item.pr_Inf_concn_ss},
+			#{item.pr_Inf_concn_tn},
+			#{item.pr_Inf_concn_tp},
+			'admin',
+			now(),
+			null,
+			null
+			)
+			ON CONFLICT ON CONSTRAINT prcs_mntr_treat_effi_update_time_key
+			DO UPDATE
+			SET
+			fnl_efl_concn_toc = #{item.fnl_efl_concn_toc},
+			fnl_efl_concn_ss = #{item.fnl_efl_concn_ss},
+			fnl_efl_concn_tn = #{item.fnl_efl_concn_tn},
+			fnl_efl_concn_tp = #{item.fnl_efl_concn_tp},
+			pr_Inf_concn_toc = #{item.pr_Inf_concn_toc},
+			pr_Inf_concn_ss = #{item.pr_Inf_concn_ss},
+			pr_Inf_concn_tn = #{item.pr_Inf_concn_tn},
+			pr_Inf_concn_tp = #{item.pr_Inf_concn_tp},
+			updt_id = 'admin',
+			updt_dt = now()
+		</foreach>
+	</insert>
+	<insert id="insertEffiExcelSheet2" parameterType="PreEffiRgstVO">
+		<foreach collection="list" item="item" separator=";">
+			INSERT
+			INTO prcs_mntr_treat_effi(
+			update_time,
+			inf_swg,
+			afrmlqd_trnsf_amnt,
+			regt_id,
+			regt_dt,
+			updt_id,
+			updt_dt
+			)
+			VALUES
+			(
+			#{item.update_time},
+			#{item.inf_swg},
+			#{item.afrmlqd_trnsf_amnt},
+			'admin',
+			now(),
+			null,
+			null
+			)
+			ON CONFLICT ON CONSTRAINT prcs_mntr_treat_effi_update_time_key
+			DO UPDATE
+			SET
+			inf_swg = #{item.inf_swg},
+			afrmlqd_trnsf_amnt = #{item.afrmlqd_trnsf_amnt},
+			updt_id = 'admin',
+			updt_dt = now()
+		</foreach>
+	</insert>
+
+
 </mapper>
