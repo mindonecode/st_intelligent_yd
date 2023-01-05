@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.prediction.mapper;
 
 
 import kr.co.mindone.intelligent.prediction.vo.PreDeniphoRgstVO;
+import kr.co.mindone.intelligent.prediction.vo.PreEffiRgstVO;
 import kr.co.mindone.intelligent.prediction.vo.PrePsbrRgstVO;
 import kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO;
 import org.apache.ibatis.annotations.Mapper;
@@ -30,6 +31,9 @@ public interface PreRgstDataMapper {
 
     int insertRgstExcel(List<PreRgstDataVO> insertObjs);
     int insertDeniphoExcel(List<PreDeniphoRgstVO> insertObjs);
+
+    int insertEffiExcelSheet1(List<PreEffiRgstVO> insertObjs);
+    int insertEffiExcelSheet2(List<PreEffiRgstVO> insertObjs);
 
     int insertDeniphoExcelSheet1(List<PreDeniphoRgstVO> insertObjs);
 
