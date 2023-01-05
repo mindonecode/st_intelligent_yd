@@ -544,7 +544,7 @@
 	<sql id="setEnergyUsageDayWh">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(update_time::timestamp, 'mm/dd') as date,
+		to_char(update_time::timestamp, 'yy.mm.dd') as date,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
@@ -656,7 +656,7 @@
 
 	<sql id="setEnergyUsageDayW">
 		select
-		to_char(update_time, 'mm/dd') as date,
+		to_char(update_time, 'yy.mm.dd') as date,
 		<include refid="getEnergyWData"/>
 		FROM prcs_anly_pwr
 		where
@@ -805,7 +805,7 @@
 			date_part('hour',update_time) as hour,
 		</if>
 		<if test='type == "day"'>
-			to_char(update_time,'mm/dd') as date,
+			to_char(update_time,'yy.mm.dd') as date,
 		</if>
 		<if test='type == "month"'>
 			date_part('MONTH',update_time) as date,
@@ -983,7 +983,7 @@
 	<select id="getEnergyDateActual" parameterType="String" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(update_time::timestamp, 'mm/dd') as date,
+		to_char(update_time::timestamp, 'yy.mm.dd') as date,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
@@ -1766,7 +1766,7 @@
 	</select>
 	<select id="getEnergyDateActualW" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(update_time, 'mm/dd') as date,
+		to_char(update_time, 'yy.mm.dd') as date,
 		<include refid="getEnergyWData"/>
 		FROM prcs_anly_pwr
 		where
