@@ -38,4 +38,7 @@ public class WeatherCndVo {
 	/**수집시간.*/
 	@ApiModelProperty(value = "수집시간")
 	public Date clct_dt;
+	/**nh4 수온.*/
+	@ApiModelProperty(value = "nh4 수온")
+	public float nh4_n_clss;
 }

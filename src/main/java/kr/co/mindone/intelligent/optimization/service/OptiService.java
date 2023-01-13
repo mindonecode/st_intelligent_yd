@@ -70,7 +70,22 @@ public class OptiService extends BaseService {
 	}
 
 	public OptiCntrCndtVo getOptiCntrCndt() {
-		return optiMapper.getOptiCntrCndt();
+		OptiCntrCndtVo vo = optiMapper.getOptiCntrCndt();
+		HashMap<String, Object> map = new HashMap<>();
+		Calendar calendar = GregorianCalendar.getInstance();
+		calendar.set(Calendar.HOUR, 0);
+		calendar.set(Calendar.MINUTE, 0);
+		calendar.set(Calendar.SECOND, 0);
+		Calendar yCalendar = GregorianCalendar.getInstance();
+		yCalendar.set(Calendar.HOUR, 0);
+		yCalendar.set(Calendar.MINUTE, 0);
+		yCalendar.set(Calendar.SECOND, 0);
+		yCalendar.set(Calendar.DAY_OF_MONTH, (yCalendar.get(Calendar.DAY_OF_MONTH)-1));
+		map.put("startDate", yCalendar.getTime());
+		map.put("endDate", calendar.getTime());
+		vo.sldg_drwn_rtrn_cncn = optiMapper.getMlss(map);
+		vo.rctn_drvn_fctr_mlss = optiMapper.getSs(map);
+		return vo;
 	}
 
 	public List<OptiCntrCndtVo> getOptiCntrCndts(String endDate) throws ParseException {

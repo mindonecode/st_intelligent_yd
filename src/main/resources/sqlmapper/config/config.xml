@@ -15,6 +15,7 @@
     <typeAliases>
         <typeAlias alias="int" type="java.lang.Integer" />
         <typeAlias alias="string" type="java.lang.String" />
+        <typeAlias alias="double" type="java.lang.Double" />
         <typeAlias alias="hashMap" type="java.util.HashMap" />
         <typeAlias alias="list" type="java.util.List" />
         <typeAlias alias="map" type="java.util.Map" />
