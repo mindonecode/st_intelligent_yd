@@ -3,7 +3,6 @@ package kr.co.mindone.intelligent.prediction.service;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.prediction.mapper.PreRgstDataMapper;
 import kr.co.mindone.intelligent.prediction.vo.PreDeniphoRgstVO;
-import kr.co.mindone.intelligent.prediction.vo.PreEffiRgstVO;
 import kr.co.mindone.intelligent.prediction.vo.PrePsbrRgstVO;
 import kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO;
 import lombok.AllArgsConstructor;
@@ -29,6 +28,8 @@ public class PreRgstDataService {
     PoiExcelParser<PreDeniphoRgstVO> poiExcelParserDenipho;
     PoiExcelParser<PrePsbrRgstVO> poiExcelParserPsbr;
     PoiExcelParser<PreEffiRgstVO> poiExcelParserEffi;
+
+    JWTSecret jwtSecret;
 
     public List<PreRgstDataVO> getPreRgstData(String startDate, String endDate, String orderParam) {
         return preRgstDataMapper.getPreRgstData(startDate, endDate, orderParam);
@@ -154,11 +155,12 @@ public class PreRgstDataService {
 
     }
 
-    public int setPreRgstExcelData(MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-        return setDeNiPhoExcelData(xlsxFile) + setPsbrExcelData(xlsxFile) + setEffiExcelData(xlsxFile);
+    public int setPreRgstExcelData(MultipartFile xlsxFile, String token) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+        UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+        return setDeNiPhoExcelData(xlsxFile, userInfo) + setPsbrExcelData(xlsxFile, userInfo);
     }
 
-    public int setDeNiPhoExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+    public int setDeNiPhoExcelData(@NotNull MultipartFile xlsxFile, UserInfo userInfo) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         ZipSecureFile.setMinInflateRatio(0);
         Workbook workbook = poiExcelParserDenipho.getWorkBook(xlsxFile);
         HashMap<String, Integer> map1 = new HashMap<>();
@@ -187,10 +189,18 @@ public class PreRgstDataService {
 
         int result1 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
             log.debug("insertObjs : " + insertObjs.size());
+            for(PreDeniphoRgstVO insertObj : insertObjs){
+                insertObj.regt_id = userInfo.user_id;
+                insertObj.updt_id = userInfo.user_id;
+            }
             return preRgstDataMapper.insertDeniphoExcelSheet1(insertObjs);
         });
         int result2 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(1), map2, 3, (insertObjs, sheetName) -> {
             log.debug("insertObjs : " + insertObjs.size());
+            for(PreDeniphoRgstVO insertObj : insertObjs){
+                insertObj.regt_id = userInfo.user_id;
+                insertObj.updt_id = userInfo.user_id;
+            }
             return preRgstDataMapper.insertDeniphoExcelSheet2(insertObjs);
         });
 
@@ -198,7 +208,7 @@ public class PreRgstDataService {
         return result1 + result2;
     }
 
-    public int setPsbrExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+    public int setPsbrExcelData(@NotNull MultipartFile xlsxFile, UserInfo userInfo) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         ZipSecureFile.setMinInflateRatio(0);
         Workbook workbook = poiExcelParserPsbr.getWorkBook(xlsxFile);
         HashMap<String, Integer> map1 = new HashMap<>();
@@ -226,10 +236,18 @@ public class PreRgstDataService {
 
         int result1 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
             log.debug("insertObjs : " + insertObjs.size());
+            for(PrePsbrRgstVO insertObj : insertObjs){
+                insertObj.regt_id = userInfo.user_id;
+                insertObj.updt_id = userInfo.user_id;
+            }
             return preRgstDataMapper.insertPsbrExcelSheet1(insertObjs);
         });
         int result2 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(1), map2, 3, (insertObjs, sheetName) -> {
             log.debug("insertObjs : " + insertObjs.size());
+            for(PrePsbrRgstVO insertObj : insertObjs){
+                insertObj.regt_id = userInfo.user_id;
+                insertObj.updt_id = userInfo.user_id;
+            }
             return preRgstDataMapper.insertPsbrExcelSheet2(insertObjs);
         });
 
@@ -267,10 +285,6 @@ public class PreRgstDataService {
 
         return result1 + result2;
     }
-
-
-
-
 
 
     public List<PrePsbrRgstVO> getPsbrSelectData(String startDate, String endDate) {

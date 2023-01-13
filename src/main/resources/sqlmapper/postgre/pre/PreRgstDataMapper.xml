@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreRgstDataMapper">
+	 
 	<select id="getPreRgstData" parameterType="string" resultType="PreRgstDataVO">
 		SELECT
 		to_char(date,'yyyy-mm-dd') as date,
@@ -1306,7 +1307,7 @@
 			#{item.otlt_ss},
 			#{item.otlt_tn},
 			#{item.otlt_tp},
-			'admin',
+			#{item.regt_id},
 			now(),
 			null,
 			null
@@ -1329,7 +1330,7 @@
 			otlt_ss = #{item.otlt_ss},
 			otlt_tn = #{item.otlt_tn},
 			otlt_tp = #{item.otlt_tp},
-			updt_id = 'admin',
+			updt_id = #{item.updt_id},
 			updt_dt = now()
 		</foreach>
 	</insert>
@@ -1354,7 +1355,7 @@
 			#{item.sldg_drwn_rtrn_cncn},
 			#{item.sldg_drwn_rtrn_vlm},
 			#{item.sldg_drwn_srpl_sldg_pull_out},
-			'admin',
+			#{item.regt_id},
 			now(),
 			null,
 			null
@@ -1366,7 +1367,7 @@
 			sldg_drwn_rtrn_cncn = #{item.sldg_drwn_rtrn_cncn},
 			sldg_drwn_rtrn_vlm = #{item.sldg_drwn_rtrn_vlm},
 			sldg_drwn_srpl_sldg_pull_out = #{item.sldg_drwn_srpl_sldg_pull_out},
-			updt_id = 'admin',
+			updt_id = #{item.updt_id},
 			updt_dt = now()
 		</foreach>
 	</insert>
@@ -1411,7 +1412,7 @@
 			#{item.otlt_ss},
 			#{item.otlt_tn},
 			#{item.otlt_tp},
-			'admin',
+			#{item.regt_id},
 			now(),
 			null,
 			null
@@ -1433,7 +1434,7 @@
 			otlt_ss = #{item.otlt_ss},
 			otlt_tn = #{item.otlt_tn},
 			otlt_tp = #{item.otlt_tp},
-			updt_id = 'admin',
+			updt_id = #{item.updt_id},
 			updt_dt = now()
 		</foreach>
 	</insert>
@@ -1458,7 +1459,7 @@
 			#{item.trtd_dsch},
 			#{item.ttlp_fclt},
 			#{item.fnl_dsch},
-			'admin',
+			#{item.regt_id},
 			now(),
 			null,
 			null
@@ -1470,7 +1471,7 @@
 			trtd_dsch = #{item.trtd_dsch},
 			ttlp_fclt = #{item.ttlp_fclt},
 			fnl_dsch = #{item.fnl_dsch},
-			updt_id = 'admin',
+			updt_id = #{item.updt_id},
 			updt_dt = now()
 		</foreach>
 	</insert>
