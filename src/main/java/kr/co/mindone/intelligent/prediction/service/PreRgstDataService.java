@@ -1,10 +1,13 @@
 package kr.co.mindone.intelligent.prediction.service;
 
+import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.prediction.mapper.PreRgstDataMapper;
 import kr.co.mindone.intelligent.prediction.vo.PreDeniphoRgstVO;
+import kr.co.mindone.intelligent.prediction.vo.PreEffiRgstVO;
 import kr.co.mindone.intelligent.prediction.vo.PrePsbrRgstVO;
 import kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO;
+import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.openxml4j.util.ZipSecureFile;
@@ -73,10 +76,7 @@ public class PreRgstDataService {
     }
 
     public HashMap<String, Object> rgstDgnsClstAnly(HashMap<String, Object> clstMap) {
-        HashMap<String, Object> map = preRgstDataMapper.rgstDgnsClstAnly(clstMap);
-
-
-        return map;
+        return preRgstDataMapper.rgstDgnsClstAnly(clstMap);
     }
 
     public List<PreRgstDataVO> getPrdcRgstSelectData(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag) {
