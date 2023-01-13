@@ -51,5 +51,3 @@ jobs:
         port: ${{ secrets.PORT }}
         script:
           echo 'mindone!23' | sudo -S service tomcat9 restart
-          echo "done"
-
