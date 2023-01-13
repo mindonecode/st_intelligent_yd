@@ -435,20 +435,76 @@
 			m805b_ai_w,
 			m505a_ai_w,
 			m505c_ai_w,
-			pwrwhexcp(m117a_ai_wh, lag(m117a_ai_wh, 1) over(order by update_time), m117a_ai_w) as m117a_ai_wh,
-			pwrwhexcp(m117b_ai_wh, lag(m117b_ai_wh, 1) over(order by update_time), m117b_ai_w) as m117b_ai_wh,
-			pwrwhexcp(m117c_ai_wh, lag(m117c_ai_wh, 1) over(order by update_time), m117c_ai_w) as m117c_ai_wh,
-			pwrwhexcp(m118_ai_wh, lag(m118_ai_wh, 1) over(order by update_time), m118_ai_w) as m118_ai_wh,
-			pwrwhexcp(m405a_ai_wh, lag(m405a_ai_wh, 1) over(order by update_time), m405a_ai_w) as m405a_ai_wh,
-			pwrwhexcp(m405b_ai_wh, lag(m405b_ai_wh, 1) over(order by update_time), m405b_ai_w) as m405b_ai_wh,
-			pwrwhexcp(m1002a_ai_wh, lag(m1002a_ai_wh, 1) over(order by update_time), m1002a_ai_w) as m1002a_ai_wh,
-			pwrwhexcp(m1002b_ai_wh, lag(m1002b_ai_wh, 1) over(order by update_time), m1002b_ai_w) as m1002b_ai_wh,
-			pwrwhexcp(m820a_ai_wh, lag(m820a_ai_wh, 1) over(order by update_time), m820a_ai_w) as m820a_ai_wh,
-			pwrwhexcp(m820b_ai_wh, lag(m820b_ai_wh, 1) over(order by update_time), m820b_ai_w) as m820b_ai_wh,
-			pwrwhexcp(m805a_ai_wh, lag(m805a_ai_wh, 1) over(order by update_time), m805a_ai_w) as m805a_ai_wh,
-			pwrwhexcp(m805b_ai_wh, lag(m805b_ai_wh, 1) over(order by update_time), m805b_ai_w) as m805b_ai_wh,
-			pwrwhexcp(m505a_ai_wh, lag(m505a_ai_wh, 1) over(order by update_time), m505a_ai_w) as m505a_ai_wh,
-			pwrwhexcp(m505c_ai_wh, lag(m505c_ai_wh, 1) over(order by update_time), m505c_ai_w) as m505c_ai_wh
+			case
+				when m117a_ai_wh != 0 and lag(m117a_ai_wh, 1) over(order by update_time) != 0 then m117a_ai_wh - lag(m117a_ai_wh, 1) over(order by update_time)
+				when m117a_ai_w != 0 then m117a_ai_w / 1000 / 60
+				else 0.0
+				end as m117a_ai_wh,
+			case
+				when m117b_ai_wh != 0 and lag(m117b_ai_wh, 1) over(order by update_time) != 0 then m117b_ai_wh - lag(m117b_ai_wh, 1) over(order by update_time)
+				when m117b_ai_w != 0 then m117b_ai_w / 1000 / 60
+				else 0.0
+				end as m117b_ai_wh,
+			case
+				when m117c_ai_wh != 0 and lag(m117c_ai_wh, 1) over(order by update_time) != 0 then m117c_ai_wh - lag(m117c_ai_wh, 1) over(order by update_time)
+				when m117c_ai_w != 0 then m117c_ai_w / 1000 / 60
+				else 0.0
+				end as m117c_ai_wh,
+			case
+				when m118_ai_wh != 0 and lag(m118_ai_wh, 1) over(order by update_time) != 0 then m118_ai_wh - lag(m118_ai_wh, 1) over(order by update_time)
+				when m118_ai_w != 0 then m118_ai_w / 1000 / 60
+				else 0.0
+				end as m118_ai_wh,
+			case
+				when m405a_ai_wh != 0 and lag(m405a_ai_wh, 1) over(order by update_time) != 0 then m405a_ai_wh - lag(m405a_ai_wh, 1) over(order by update_time)
+				when m405a_ai_w != 0 then m405a_ai_w / 1000 / 60
+				else 0.0
+				end as m405a_ai_wh,
+			case
+				when m405b_ai_wh != 0 and lag(m405b_ai_wh, 1) over(order by update_time) != 0 then m405b_ai_wh - lag(m405b_ai_wh, 1) over(order by update_time)
+				when m405b_ai_w != 0 then m405b_ai_w / 1000 / 60
+				else 0.0
+				end as m405b_ai_wh,
+			case
+				when m1002a_ai_wh != 0 and lag(m1002a_ai_wh, 1) over(order by update_time) != 0 then m1002a_ai_wh - lag(m1002a_ai_wh, 1) over(order by update_time)
+				when m1002a_ai_w != 0 then m1002a_ai_w / 1000 / 60
+				else 0.0
+				end as m1002a_ai_wh,
+			case
+				when m1002b_ai_wh != 0 and lag(m1002b_ai_wh, 1) over(order by update_time) != 0 then m1002b_ai_wh - lag(m1002b_ai_wh, 1) over(order by update_time)
+				when m1002b_ai_w != 0 then m1002b_ai_w / 1000 / 60
+				else 0.0
+				end as m1002b_ai_wh,
+			case
+				when m820a_ai_wh != 0 and lag(m820a_ai_wh, 1) over(order by update_time) != 0 then m820a_ai_wh - lag(m820a_ai_wh, 1) over(order by update_time)
+				when m820a_ai_w != 0 then m820a_ai_w / 1000 / 60
+				else 0.0
+				end as m820a_ai_wh,
+			case
+				when m820b_ai_wh != 0 and lag(m820b_ai_wh, 1) over(order by update_time) != 0 then m820b_ai_wh - lag(m820b_ai_wh, 1) over(order by update_time)
+				when m820b_ai_w != 0 then m820b_ai_w / 1000 / 60
+				else 0.0
+				end as m820b_ai_wh,
+			case
+				when m805a_ai_wh != 0 and lag(m805a_ai_wh, 1) over(order by update_time) != 0 then m805a_ai_wh - lag(m805a_ai_wh, 1) over(order by update_time)
+				when m805a_ai_w != 0 then m805a_ai_w / 1000 / 60
+				else 0.0
+				end as m805a_ai_wh,
+			case
+				when m805b_ai_wh != 0 and lag(m805b_ai_wh, 1) over(order by update_time) != 0 then m805b_ai_wh - lag(m805b_ai_wh, 1) over(order by update_time)
+				when m805b_ai_w != 0 then m805b_ai_w / 1000 / 60
+				else 0.0
+				end as m805b_ai_wh,
+			case
+				when m505a_ai_wh != 0 and lag(m505a_ai_wh, 1) over(order by update_time) != 0 then m505a_ai_wh - lag(m505a_ai_wh, 1) over(order by update_time)
+				when m505a_ai_w != 0 then m505a_ai_w / 1000 / 60
+				else 0.0
+				end as m505a_ai_wh,
+			case
+				when m505c_ai_wh != 0 and lag(m505c_ai_wh, 1) over(order by update_time) != 0 then m505c_ai_wh - lag(m505c_ai_wh, 1) over(order by update_time)
+				when m505c_ai_w != 0 then m505c_ai_w / 1000 / 60
+				else 0.0
+				end as m505c_ai_wh
 			from
 			prcs_anly_pwr
 			where
@@ -2059,15 +2115,16 @@
 	</select>
 
 	<select id="getEnergyUsageMinute2" parameterType="string" resultMap="EnergyUsageMap">
+		<include refid="getWhIntgData"/>
 		select
-		to_char(update_time, 'mm/dd hh24:mi') as date,
+		to_char(update_time::timestamp, 'mm/dd hh24:mi') as date,
 		AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
-		AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w
-		FROM prcs_anly_pwr
+		AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
+		AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+		AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
+		FROM pwr_wh
 		where
-		flag = 'cur'
-		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
+		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
 		hh24:mi:ss')
 		group by
 		date
