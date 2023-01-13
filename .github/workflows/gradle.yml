@@ -45,9 +45,9 @@ jobs:
     - name: executing remote ssh commands using password
       uses: appleboy/ssh-action@v0.1.6
       with:
-        host: ${{ secrets.HOST }}
-        username: ${{ secrets.USERNAME }}
-        password: ${{ secrets.PASSWORD }}
-        port: ${{ secrets.PORT }}
+        host: ${{ secrets.host }}
+        username: ${{ secrets.user }}
+        port: ${{ secrets.port }}
+        password: ${{ secrets.password }}
         script:
           echo 'mindone!23' | sudo -S service tomcat9 restart
