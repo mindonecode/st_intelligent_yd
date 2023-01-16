@@ -7,6 +7,8 @@ import io.swagger.annotations.ApiModelProperty;
 public class OptiUseMlssVo {
 	@ApiModelProperty(value = "계절에 대한 월정보")
 	public int month;
-	@ApiModelProperty(value = "가중치 정보")
+	@ApiModelProperty(value = "목표치 mlss")
 	public int use_mlss;
+	@ApiModelProperty(value = "목표치 srt")
+	public double use_srt;
 }

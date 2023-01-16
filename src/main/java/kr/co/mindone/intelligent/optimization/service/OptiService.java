@@ -74,10 +74,12 @@ public class OptiService extends BaseService {
 		HashMap<String, Object> map = new HashMap<>();
 		Calendar calendar = GregorianCalendar.getInstance();
 		calendar.set(Calendar.HOUR, 0);
+		calendar.set(Calendar.AM_PM, Calendar.AM);
 		calendar.set(Calendar.MINUTE, 0);
 		calendar.set(Calendar.SECOND, 0);
 		Calendar yCalendar = GregorianCalendar.getInstance();
 		yCalendar.set(Calendar.HOUR, 0);
+		yCalendar.set(Calendar.AM_PM, Calendar.AM);
 		yCalendar.set(Calendar.MINUTE, 0);
 		yCalendar.set(Calendar.SECOND, 0);
 		yCalendar.set(Calendar.DAY_OF_MONTH, (yCalendar.get(Calendar.DAY_OF_MONTH)-1));
