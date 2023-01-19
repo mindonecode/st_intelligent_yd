@@ -126,9 +126,8 @@ public class PwrService extends BaseService {
                         dateKey
                 );
         List<HashMap<String, Object>> minuteUnitLvl = pwrMapper.getEnergyUnitLvl(startDate, endDate, "minute");
-
+        
         return listSumTool(minuteList, minuteUnitLvl, dateKey);
-        //return pwrMapper.getEnergyUsageMinute(startDate, endDate);
     }
 
     public List<HashMap<String, Object>> getEnergyUnitLvlMinute(String startDate, String endDate) {

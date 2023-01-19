@@ -516,33 +516,14 @@
 	<sql id="setEnergyUsageMinuteWh">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(update_time::timestamp, 'mm/dd hh24:mi') as date,
-		<include refid="getWhCurEnergyData"/>
+		to_char(update_time::timestamp, 'hh24:mi') as date,
+		<include refid="getWhAvgEnergyData"/>
 		FROM pwr_wh
 		where
 		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
 		hh24:mi:ss')
 		group by
-		date,
-		all_result_wh,
-		all_infl_result_wh,
-		infl_a_result_wh,
-		infl_b_result_wh,
-		infl_c_result_wh,
-		infl_d_result_wh,
-		rctr_result_wh,
-		denipho_result_wh,
-		psbr_result_wh,
-		sldg_result_wh,
-		all_cncn_result_wh,
-		all_dhyd_result_wh,
-		cncn_a_result_wh,
-		cncn_b_result_wh,
-		dhyd_a_result_wh,
-		dhyd_b_result_wh,
-		fnls_result_wh,
-		fnls_a_result_wh,
-		fnls_b_result_wh
+		date
 		order by
 		date
 	</sql>
@@ -644,7 +625,7 @@
 
 	<sql id="setEnergyUsageMinuteW">
 		select
-		to_char(update_time, 'mm/dd hh24:mi') as date,
+		to_char(update_time, 'hh24:mi') as date,
 		<include refid="getEnergyWData"/>
 		FROM prcs_anly_pwr
 		where
@@ -855,7 +836,7 @@
 	<sql id="getThroughput">
 		select
 		<if test='type == "minute"'>
-			to_char(update_time, 'mm/dd hh24:mi') as date,
+			to_char(update_time, 'hh24:mi') as date,
 		</if>
 		<if test='type == "hour"'>
 			date_part('hour',update_time) as hour,
@@ -880,12 +861,7 @@
 			when date_part('MONTH',update_time) &gt;= 12 or date_part('MONTH',update_time) &lt;= 2 then '4' end as
 			season,
 		</if>
-		<if test='type == "minute"'>
-			case
-			when pfi1001_ai_fl = 0.0 or pfi1001_ai_fl &lt; 10 then (<include refid="getAvgThroughput"/>)
-			when pfi1001_ai_fl != 0.0 then pfi1001_ai_fl/60 end as day_cnt
-		</if>
-		<if test='type == "hour" or type == "week"'>
+		<if test='type == "hour" or type == "week" or type == "minute"'>
 			case
 			when avg(pfi1001_ai_fl) = 0.0 then (<include refid="getAvgThroughput"/>)
 			when avg(pfi1001_ai_fl) != 0.0 then avg(pfi1001_ai_fl) end as day_cnt
@@ -907,9 +883,7 @@
 		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
 		hh24:mi:ss')
 		group by
-		<if test='type == "minute"'>
-			date, day_cnt
-		</if>
+		<if test='type == "minute"'>date</if>
 		<if test='type == "hour"'>hour</if>
 		<if test='type == "day"'>date</if>
 		<if test='type == "month"'>date</if>
