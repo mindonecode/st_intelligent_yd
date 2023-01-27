@@ -6,17 +6,28 @@
         from prcs_cntr_pac_inpt
         order by cntr_infl asc;
     </select>
-    <select id="getMchnData" parameterType="HashMap" resultType="OptiMchnDataVo">
-        select infl.*, blow.*, (
-        SELECT avg(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as ai_wh_avg
+    <select id="getAiWh" parameterType="HashMap" resultType="HashMap">
+        select (
+        SELECT m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh as first_ai_wh
         FROM st_intelligent_schema.prcs_anly_pwr
         where flag='avg'
         and update_time &lt;= #{endDate}
         and update_time &gt;= #{startDate}
-        group by flag
+        order by update_time asc limit 1
         ),
         (
-        SELECT count(m117a_ai_w>0)+ count(m117b_ai_w>0) + count(m117c_ai_w>0) + count(m118_ai_w>0) as ai_w_cnt
+        SELECT m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh as last_ai_wh
+        FROM st_intelligent_schema.prcs_anly_pwr
+        where flag='avg'
+        and update_time &lt;= #{endDate}
+        and update_time &gt;= #{startDate}
+        order by update_time desc limit 1
+        )
+    </select>
+    <select id="getMchnData" parameterType="HashMap" resultType="OptiMchnDataVo">
+        select infl.*, blow.*,
+        (
+        SELECT count(m117a_ai_w>0)+ count(m117b_ai_w>0) + count(m117c_ai_w>0) + count(m118_ai_w>0)/60 as ai_w_cnt
         FROM st_intelligent_schema.prcs_anly_pwr
         where flag='cur'
         and update_time &lt;= #{endDate}
@@ -24,20 +35,20 @@
         group by flag
         )
         from (
-        SELECT avg(fi102_ai_fl) as fi102_ai_fl_avg,
-        avg(lt101_ai_lev) as lt101_ai_lev_avg,
-        avg(ftn102_ai_fl) as ftn102_ai_fl_avg,
-        avg(ftn101_ai_fl) as ftn101_ai_fl_avg,
-        avg(fte101_ai_fl) as fte101_ai_fl_avg,
-        avg(fi201_ai_fl) as fi201_ai_fl_avg,
-        avg(lt201_ai_lev) as lt201_ai_lev_avg,
-        avg(fi301_ai_fl) as fi301_ai_fl_avg,
-        flag
-        FROM st_intelligent_schema.prcs_anly_infl
-        where flag='avg'
-        and update_time &lt;= #{endDate}
-        and update_time &gt;= #{startDate}
-        group by flag
+            SELECT avg(fi102_ai_fl) as fi102_ai_fl_avg,
+            avg(lt101_ai_lev) as lt101_ai_lev_avg,
+            avg(ftn102_ai_fl) as ftn102_ai_fl_avg,
+            avg(ftn101_ai_fl) as ftn101_ai_fl_avg,
+            avg(fte101_ai_fl) as fte101_ai_fl_avg,
+            avg(fi201_ai_fl) as fi201_ai_fl_avg,
+            avg(lt201_ai_lev) as lt201_ai_lev_avg,
+            avg(fi301_ai_fl) as fi301_ai_fl_avg,
+            flag
+            FROM st_intelligent_schema.prcs_anly_infl
+            where flag='avg'
+            and update_time &lt;= #{endDate}
+            and update_time &gt;= #{startDate}
+            group by flag
         ) as infl
         join (select avg(fi1001_ai_fl) fi1001_ai_fl_avg, avg(fi402_ai_fl) fi402_ai_fl_avg, flag
         from st_intelligent_schema.prcs_anly_blow_vol
@@ -48,12 +59,12 @@
         ) as blow
         on infl.flag=blow.flag
         join (
-        select avg(fi501_ai_fl) fi501_ai_fl_avg, flag
-        from st_intelligent_schema.prcs_anly_stng_tank
-        where flag='avg'
-        and update_time &lt;= #{endDate}
-        and update_time &gt;= #{startDate}
-        group by flag
+            select avg(fi501_ai_fl) fi501_ai_fl_avg, flag
+            from st_intelligent_schema.prcs_anly_stng_tank
+            where flag='avg'
+            and update_time &lt;= #{endDate}
+            and update_time &gt;= #{startDate}
+            group by flag
         ) as stng
         on stng.flag = infl.flag;
     </select>
@@ -70,35 +81,39 @@
         and flag = #{flag}
         order by update_time asc;
     </select>
-    <select id="getOptiCntrCndts" parameterType="HashMap" resultType="OptiCntrCndtVo">
-        select rctn_drvn_fctr_srt, sldg_drwn_srpl_sldg_pull_out, update_time
-        from prcs_dgns_denipho_rgst
-        where update_time &lt;= #{endDate}
-        and update_time &gt;= #{startDate}
-        order by update_time
-    </select>
-    <select id="getOptiCntrCndt" resultType="OptiCntrCndtVo">
-        SELECT denipho.sldg_drwn_srpl_sldg_pull_out, denipho.sldg_drwn_rtrn_vlm,
-        psbr.fnl_dsch, psbr.trtd_dsch, denipho.rctn_drvn_fctr_srt, denipho.rctn_drvn_fctr_bnc_rate, denipho.update_time
-        FROM st_intelligent_schema.prcs_dgns_denipho_rgst as denipho
-        join st_intelligent_schema.prcs_dgns_psbr_rgst psbr on denipho.update_time = psbr.update_time
-        order by denipho.update_time desc limit 1
-    </select>
-    <select id="getMlss" resultType="double" parameterType="HashMap">
-        SELECT avg(mlss403a_ai_mlss) rctn_drvn_fctr_mlss
-        FROM st_intelligent_schema.prcs_anly_blow_vol
-        where flag='avg' and
-        update_time &gt;= #{startDate} and
-        update_time &lt; #{endDate}
-        group by flag
-    </select>
-    <select id="getSs" resultType="double" parameterType="HashMap">
-        SELECT avg(ss501_ai_ss) sldg_drwn_rtrn_cncn
-        FROM st_intelligent_schema.prcs_anly_new_fclt
-        where flag='avg' and
-        update_time &gt;= #{startDate} and
-        update_time &lt; #{endDate}
-        group by flag
+    <select id="getOptiCntrCndts" resultType="OptiCntrCndtVo">
+        with
+        t1 as (
+            SELECT fi601_ai_fl, update_time FROM st_intelligent_schema.prcs_anly_infl
+            where update_time &lt;= #{endDate}
+            and update_time &gt;= #{startDate}
+            and flag = 'cur'
+        ), t2 as(
+            SELECT fi501_ai_fl, fi502_ai_fl, fi1002_ai_fl, update_time  FROM st_intelligent_schema.prcs_anly_stng_tank
+            where update_time &lt;= #{endDate}
+            and update_time &gt;= #{startDate}
+            and flag = 'cur'
+        ), t3 as(
+            SELECT mlss403a_ai_mlss, update_time  FROM st_intelligent_schema.prcs_anly_blow_vol
+            where update_time &lt;= #{endDate}
+            and update_time &gt;= #{startDate}
+            and flag = 'cur'
+        ), t4 as(
+            SELECT ss501_ai_ss, update_time  FROM st_intelligent_schema.prcs_anly_new_fclt
+            where update_time &lt;= #{endDate}
+            and update_time &gt;= #{startDate}
+            and flag = 'cur'
+        ), t5 as(
+            SELECT pfi1001_ai_fl, update_time FROM st_intelligent_schema.prcs_anly_pac_inpt
+            where update_time &lt;= #{endDate}
+            and update_time &gt;= #{startDate}
+            and flag = 'cur'
+        )
+        select * from t1
+        left outer join t2 on t1.update_time = t2.update_time
+        left outer join t3 on t1.update_time = t3.update_time
+        left outer join t4 on t1.update_time = t4.update_time
+        left outer join t5 on t1.update_time = t5.update_time
     </select>
     <select id="getOptiPump" resultType="OptiPumpVo">
         select
@@ -349,7 +364,7 @@
             and update_time &lt;= #{endDate}
             and flag=#{flag}
         ), t3 as(
-            select fi301_ai_fl, fi701_ai_fl, DATE_TRUNC('minute',update_time) update_time from st_intelligent_schema.prcs_anly_infl
+            select fi301_ai_fl, fi701_ai_fl, lt101_ai_lev, DATE_TRUNC('minute',update_time) update_time from st_intelligent_schema.prcs_anly_infl
             where update_time &gt;= #{startDate}
             and update_time &lt;= #{endDate}
             and flag=#{flag}

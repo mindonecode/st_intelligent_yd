@@ -29,4 +29,6 @@ public class OptiCntrDeniphoVo {
 	public float no3_n_cncn;
 	@ApiModelProperty(value = "날짜")
 	public Date update_time;
+	@ApiModelProperty(value = "유량조정조 수위")
+	public float lt101_ai_lev;
 }
