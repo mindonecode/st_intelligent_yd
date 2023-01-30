@@ -12,7 +12,7 @@
     <select id="getInflowAll" parameterType="hashMap" resultType="PreInflowVO">
         with
         t1 as (
-            select update_time, lt101_ai_lev, fi102_ai_fl, fi301_ai_fl, lt201_ai_lev, fi201_ai_fl, fte101_ai_fl
+            select update_time, lt101_ai_lev, fi102_ai_fl, fi301_ai_fl, lt201_ai_lev, fi201_ai_fl, fte101_ai_fl, ftn102_ai_fl, ftn101_ai_fl
             from prcs_anly_infl
             where update_time &lt;= #{endDate}
             and update_time &gt;= #{startDate}
@@ -23,11 +23,23 @@
             where update_time &lt;= #{endDate}
             and update_time &gt;= #{startDate}
             and flag=#{flag}
+        ), t3 as (
+            SELECT update_time, fi402_ai_fl FROM st_intelligent_schema.prcs_anly_blow_vol
+            where update_time &lt;= #{endDate}
+            and update_time &gt;= #{startDate}
+            and flag=#{flag}
+        ), t4 as (
+            SELECT update_time, pfi1003_ai_fl FROM st_intelligent_schema.prcs_anly_pac_inpt
+            where update_time &lt;= #{endDate}
+            and update_time &gt;= #{startDate}
+            and flag=#{flag}
         )
         select *
         from t1
         left join t2
         on t1.update_time = t2.update_time
+        left join t3
+        on t1.update_time = t3.update_time
         order by t1.update_time asc;
     </select>
     <select id="getLastInflow" parameterType="string" resultType="PreInflowVO">
