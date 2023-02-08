@@ -50,4 +50,4 @@ jobs:
         port: ${{ secrets.port }}
         password: ${{ secrets.password }}
         script:
-          echo '${{ secrets.password }}' | sudo -S rm -R /var/lib/tomcat9/webapps/intelligent-0.0.1 | sudo -S service tomcat9 restart
+          echo '${{ secrets.password }}' | sudo -S rm -Rf /var/lib/tomcat9/webapps/intelligent-0.0.1 | sudo -S service tomcat9 restart
