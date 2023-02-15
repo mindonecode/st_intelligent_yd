@@ -2,8 +2,8 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.manage.mapper.UserMapper">
     <select id="getUserInfo" parameterType="string" resultType="UserInfo">
-        SELECT *
-        FROM syst_mngm_user_info
-        where user_id=#{user_id}
+        SELECT usr_actn as user_id, pswd as user_pwd, usr_nm as user_name, auth_cd, encpt_cd as salt_key, telno as tel, mbl_telno as hp, eml as email, rcnt_try_dt as last_try_dtm, lgn_dt as login_dtm, lgn_ip as login_ip, reg_id as regt_id, reg_dt as regt_dt, updt_id, updt_dt
+        FROM usr_mng
+        where usr_actn=#{user_id}
     </select>
 </mapper>

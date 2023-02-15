@@ -2,11 +2,11 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.manage.mapper.FcltyMapper">
     <select id="getFcltyHistory" parameterType="String" resultType="FcltyVO">
-        select *
-        from st_intelligent_schema.prcs_anly_fclt_actn
-        where update_time between to_timestamp(#{select_time},'yyyy-mm-dd') and to_timestamp(concat(#{select_time},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        select eqp_actn_mtr_id as prcs_anly_fclt_actn_id, recd_dt as update_time, fclty_name, actn_mtr as actn_history
+        from st_intelligent_schema.eqp_actn_mtr
+        where recd_dt between to_timestamp(#{select_time},'yyyy-mm-dd') and to_timestamp(concat(#{select_time},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
         and fclty_name = #{fclty_name}
-        order by update_time
+        order by recd_dt
         limit 12;
     </select>
 </mapper>
