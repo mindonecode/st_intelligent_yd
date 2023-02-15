@@ -13,7 +13,7 @@
         FROM alarm_hst
         WHERE actn_yn = false
         ORDER BY actn_yn ASC, alarm_hst_dt DESC
---         LIMIT 5;
+--      LIMIT 5;
     </select>
 
     <select id="getSearchAlrmHistory" parameterType="AlarmVo" resultType="AlarmVo">
