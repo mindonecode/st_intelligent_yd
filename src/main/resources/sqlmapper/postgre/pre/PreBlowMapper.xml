@@ -2,26 +2,12 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreBlowMapper">
     <select id="lastData" resultType="PreBlowVol">
-        select * from pre_st_blow_vol order by date_time desc limit 1;
-    </select>
-
-    <select id="getPreBlowData" parameterType="string" resultType="PreBlowVol">
-        select *
-        from
-        prcs_anly_blow_vol
-        where update_time &lt;= to_timestamp(concat(#{select_date},' ','23:59:59.999'),'yyyy-mm-dd')
-        order by update_time desc
-        limit 1000;
-    </select>
-
-    <insert id="savePreBlowInfo" parameterType="PreBlowVol">
-        INSERT INTO st_intelligent_schema.prcs_anly_blow_vol
-        (
+        select wot_vol_tag_clct_id as prcs_anly_blow_vol, recd_dt as update_time, flag,
         fi1001_ai_fl,
         fi402_ai_fl,
         fi401a_ai_fl,
         fi401b_ai_fl,
-        fi401acai_fl,
+        fi401c_ai_fl,
         fi401d_ai_fl,
         do401a_ai_do,
         do401b_ai_do,
@@ -37,34 +23,74 @@
         mlss1003_ai_mlss,
         slt1001_ai_ph,
         dt404_ai_ph,
-        update_time,
         p_fi1001_ai_fl,
         p_fi402_ai_fl,
-        flag
-        )VALUES(
-        #{fi1001_ai_fl},
-        #{fi402_ai_fl},
-        #{fi401a_ai_fl},
-        #{fi401b_ai_fl},
-        #{fi401acai_fl},
-        #{fi401d_ai_fl},
-        #{do401a_ai_do},
-        #{do401b_ai_do},
-        #{do401c_ai_do},
-        #{do401d_ai_do},
-        #{orp402a_ai_orp},
-        #{orp402b_ai_orp},
-        #{orp402c_ai_orp},
-        #{mlss403a_ai_mlss},
-        #{mlss403b_ai_mlss},
-        #{do1001_ai_do},
-        #{orp1002_ai_orp},
-        #{mlss1003_ai_mlss},
-        #{slt1001_ai_ph},
-        #{dt404_ai_ph},
-        now(),
-        #{p_fi1001_ai_fl},
-        #{p_fi402_ai_fl},
-        #{flag});
-    </insert>
+        plt101_ai_lev,
+        from wot_vol_tag_clct
+        order by recd_dt desc
+        limit 1;
+    </select>
+
+<!--    <select id="getPreBlowData" parameterType="string" resultType="PreBlowVol">-->
+<!--        select *-->
+<!--        from-->
+<!--        wot_vol_tag_clct-->
+<!--        where recd_dt &lt;= to_timestamp(concat(#{select_date},' ','23:59:59.999'),'yyyy-mm-dd')-->
+<!--        order by recd_dt desc-->
+<!--        limit 1000;-->
+<!--    </select>-->
+
+<!--    <insert id="savePreBlowInfo" parameterType="PreBlowVol">-->
+<!--        INSERT INTO st_intelligent_schema.wot_vol_tag_clct-->
+<!--        (-->
+<!--        fi1001_ai_fl,-->
+<!--        fi402_ai_fl,-->
+<!--        fi401a_ai_fl,-->
+<!--        fi401b_ai_fl,-->
+<!--        fi401c_ai_fl,-->
+<!--        fi401d_ai_fl,-->
+<!--        do401a_ai_do,-->
+<!--        do401b_ai_do,-->
+<!--        do401c_ai_do,-->
+<!--        do401d_ai_do,-->
+<!--        orp402a_ai_orp,-->
+<!--        orp402b_ai_orp,-->
+<!--        orp402c_ai_orp,-->
+<!--        mlss403a_ai_mlss,-->
+<!--        mlss403b_ai_mlss,-->
+<!--        do1001_ai_do,-->
+<!--        orp1002_ai_orp,-->
+<!--        mlss1003_ai_mlss,-->
+<!--        slt1001_ai_ph,-->
+<!--        dt404_ai_ph,-->
+<!--        recd_dt,-->
+<!--        p_fi1001_ai_fl,-->
+<!--        p_fi402_ai_fl,-->
+<!--        flag-->
+<!--        )VALUES(-->
+<!--        #{fi1001_ai_fl},-->
+<!--        #{fi402_ai_fl},-->
+<!--        #{fi401a_ai_fl},-->
+<!--        #{fi401b_ai_fl},-->
+<!--        #{fi401acai_fl},-->
+<!--        #{fi401d_ai_fl},-->
+<!--        #{do401a_ai_do},-->
+<!--        #{do401b_ai_do},-->
+<!--        #{do401c_ai_do},-->
+<!--        #{do401d_ai_do},-->
+<!--        #{orp402a_ai_orp},-->
+<!--        #{orp402b_ai_orp},-->
+<!--        #{orp402c_ai_orp},-->
+<!--        #{mlss403a_ai_mlss},-->
+<!--        #{mlss403b_ai_mlss},-->
+<!--        #{do1001_ai_do},-->
+<!--        #{orp1002_ai_orp},-->
+<!--        #{mlss1003_ai_mlss},-->
+<!--        #{slt1001_ai_ph},-->
+<!--        #{dt404_ai_ph},-->
+<!--        now(),-->
+<!--        #{p_fi1001_ai_fl},-->
+<!--        #{p_fi402_ai_fl},-->
+<!--        #{flag});-->
+<!--    </insert>-->
 </mapper>
