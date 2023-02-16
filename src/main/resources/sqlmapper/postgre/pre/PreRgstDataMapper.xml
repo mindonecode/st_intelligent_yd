@@ -42,7 +42,7 @@
             #{item.rctn_drvn_fctr_srt},
             #{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
             #{item.rctn_drvn_fctr_do},
-            #{item.rctn_drvn_fctr_svi},
+            #{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
             #{item.rctn_drvn_fctr_mlss},
             #{item.rctn_drvn_fctr_bnc_rate},
             #{item.otlt_toc},
@@ -69,7 +69,7 @@
             srt = #{item.srt},
             wtr_temp = #{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
             do = #{item.rctn_drvn_fctr_do},
-            svi = #{item.rctn_drvn_fctr_svi},
+            svi = #{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
             mlss = #{item.rctn_drvn_fctr_mlss},
             sndbk_rate = #{item.rctn_drvn_fctr_bnc_rate},
             out_toc = #{item.otlt_toc},
@@ -119,7 +119,7 @@
 			#{item.rctn_drvn_fctr_srt},
 			#{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
 			#{item.rctn_drvn_fctr_do},
-			#{item.rctn_drvn_fctr_svi},
+			#{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
 			#{item.rctn_drvn_fctr_mlss},
 			#{item.rctn_drvn_fctr_bnc_rate},
 			#{item.otlt_toc},
@@ -142,7 +142,7 @@
 			srt = #{item.rctn_drvn_fctr_srt},
 			wtr_temp = #{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
 			do = #{item.rctn_drvn_fctr_do},
-			svi = #{item.rctn_drvn_fctr_svi},
+			svi = #{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
 			mlss = #{item.rctn_drvn_fctr_mlss},
 			sndbk_rate = #{item.rctn_drvn_fctr_bnc_rate},
 			out_toc = #{item.otlt_toc},
@@ -225,7 +225,7 @@
 			#{item.rctn_drvn_fctr_srt},
 			#{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
 			#{item.rctn_drvn_fctr_do},
-			#{item.rctn_drvn_fctr_svi},
+			#{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
 			#{item.rctn_drvn_fctr_mlss},
 			#{item.otlt_toc},
 			#{item.otlt_ss},
@@ -247,7 +247,7 @@
 			srt = #{item.rctn_drvn_fctr_srt},
 			wtr_temp = #{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
 			do = #{item.rctn_drvn_fctr_do},
-			svi = #{item.rctn_drvn_fctr_svi},
+			svi = #{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
 			mlss = #{item.rctn_drvn_fctr_mlss},
 			out_toc = #{item.otlt_toc},
 			out_ss = #{item.otlt_ss},
@@ -465,10 +465,10 @@
 		(a.svi - avg(b.svi))/stddev_pop(b.svi) as rctn_drvn_fctr_svi,
 		(a.mlss - avg(b.mlss))/stddev_pop(b.mlss) as rctn_drvn_fctr_mlss,
 		(a.sndbk_rate - avg(b.sndbk_rate))/stddev_pop(b.sndbk_rate) as sndbk_rate,
-		(a.out_toc - avg(b.out_toc))/stddev_pop(b.out_toc) as out_toc,
-		(a.out_ss - avg(b.out_ss))/stddev_pop(b.out_ss) as out_ss,
-		(a.out_tn - avg(b.out_tn))/stddev_pop(b.out_tn) as out_tn,
-		(a.out_tp - avg(b.out_tp))/stddev_pop(b.out_tp) as out_tp
+		(a.out_toc - avg(b.out_toc))/stddev_pop(b.out_toc) as otlt_toc,
+		(a.out_ss - avg(b.out_ss))/stddev_pop(b.out_ss) as otlt_ss,
+		(a.out_tn - avg(b.out_tn))/stddev_pop(b.out_tn) as otlt_tn,
+		(a.out_tp - avg(b.out_tp))/stddev_pop(b.out_tp) as otlt_tp
 		from
 		(<include refid="getDeniphoData"/>)a,
 		(<include refid="getDeniphoData"/>)b
@@ -525,71 +525,71 @@
 		select
 		#{update_time} as recd_dt,
 		(
-		(#{rain_vol}*pc1.rain_vol)+
+		(#{inlt_infl_flow}*pc1.inflow_flux)+
 		(#{inlt_toc}*pc1.in_toc)+
 		(#{inlt_ss}*pc1.in_ss)+
 		(#{inlt_tn}*pc1.in_tn)+
-		(#{in_tp}*pc1.in_tp)+
-		(#{inlt_rain_fall}*pc1.inflow_flux)+
+		(#{inlt_tp}*pc1.in_tp)+
+		(#{inlt_rain_fall}*pc1.rain_vol)+
 		(#{rctn_drvn_fctr_srt}*pc1.srt)+
 		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.wtr_temp)+
 		(#{rctn_drvn_fctr_do}*pc1.do)+
-		(#{svi}*pc1.svi)+
+		(#{rctn_drvn_fctr_svi}*pc1.svi)+
 		(#{rctn_drvn_fctr_mlss}*pc1.mlss)+
 		(#{otlt_toc}*pc1.out_toc)+
 		(#{otlt_ss}*pc1.out_ss)+
-		(#{otlttn}*pc1.out_tn)+
+		(#{otlt_tn}*pc1.out_tn)+
 		(#{otlt_tp}*pc1.out_tp)
 		) as pc1,
 		(
-		(#{rain_vol}*pc2.rain_vol)+
+		(#{inlt_infl_flow}*pc2.inflow_flux)+
 		(#{inlt_toc}*pc2.in_toc)+
 		(#{inlt_ss}*pc2.in_ss)+
 		(#{inlt_tn}*pc2.in_tn)+
-		(#{in_tp}*pc2.in_tp)+
-		(#{inlt_rain_fall}*pc2.inflow_flux)+
+		(#{inlt_tp}*pc2.in_tp)+
+		(#{inlt_rain_fall}*pc2.rain_vol)+
 		(#{rctn_drvn_fctr_srt}*pc2.srt)+
 		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.wtr_temp)+
 		(#{rctn_drvn_fctr_do}*pc2.do)+
-		(#{svi}*pc2.svi)+
+		(#{rctn_drvn_fctr_svi}*pc2.svi)+
 		(#{rctn_drvn_fctr_mlss}*pc2.mlss)+
 		(#{otlt_toc}*pc2.out_toc)+
 		(#{otlt_ss}*pc2.out_ss)+
-		(#{otlttn}*pc2.out_tn)+
+		(#{otlt_tn}*pc2.out_tn)+
 		(#{otlt_tp}*pc2.out_tp)
 		) as pc2,
 		(
-		(#{rain_vol}*pc3.rain_vol)+
+		(#{inlt_infl_flow}*pc3.inflow_flux)+
 		(#{inlt_toc}*pc3.in_toc)+
 		(#{inlt_ss}*pc3.in_ss)+
 		(#{inlt_tn}*pc3.in_tn)+
-		(#{in_tp}*pc3.in_tp)+
-		(#{inlt_rain_fall}*pc3.inflow_flux)+
+		(#{inlt_tp}*pc3.in_tp)+
+		(#{inlt_rain_fall}*pc3.rain_vol)+
 		(#{rctn_drvn_fctr_srt}*pc3.srt)+
 		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.wtr_temp)+
 		(#{rctn_drvn_fctr_do}*pc3.do)+
-		(#{svi}*pc3.svi)+
+		(#{rctn_drvn_fctr_svi}*pc3.svi)+
 		(#{rctn_drvn_fctr_mlss}*pc3.mlss)+
 		(#{otlt_toc}*pc3.out_toc)+
 		(#{otlt_ss}*pc3.out_ss)+
-		(#{otlttn}*pc3.out_tn)+
+		(#{otlt_tn}*pc3.out_tn)+
 		(#{otlt_tp}*pc3.out_tp)
 		) as pc3,
 		(
-		(#{rain_vol}*pc4.rain_vol)+
+		(#{inlt_infl_flow}*pc4.inflow_flux)+
 		(#{inlt_toc}*pc4.in_toc)+
 		(#{inlt_ss}*pc4.in_ss)+
 		(#{inlt_tn}*pc4.in_tn)+
-		(#{in_tp}*pc4.in_tp)+
-		(#{inlt_rain_fall}*pc4.inflow_flux)+
+		(#{inlt_tp}*pc4.in_tp)+
+		(#{inlt_rain_fall}*pc4.rain_vol)+
 		(#{rctn_drvn_fctr_srt}*pc4.srt)+
 		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.wtr_temp)+
 		(#{rctn_drvn_fctr_do}*pc4.do)+
-		(#{svi}*pc4.svi)+
+		(#{rctn_drvn_fctr_svi}*pc4.svi)+
 		(#{rctn_drvn_fctr_mlss}*pc4.mlss)+
 		(#{otlt_toc}*pc4.out_toc)+
 		(#{otlt_ss}*pc4.out_ss)+
-		(#{otlttn}*pc4.out_tn)+
+		(#{otlt_tn}*pc4.out_tn)+
 		(#{otlt_tp}*pc4.out_tp)
 		) as pc4
 		from
@@ -640,93 +640,93 @@
 		select
 		#{update_time} as recd_dt,
 		(
-		(#{rain_vol}*pc1.rain_vol)+
+		(#{inlt_infl_flow}*pc1.inflow_flux)+
 		(#{inlt_toc}*pc1.in_toc)+
 		(#{inlt_ss}*pc1.in_ss)+
 		(#{inlt_tn}*pc1.in_tn)+
-		(#{in_tp}*pc1.in_tp)+
-		(#{inlt_rain_fall}*pc1.inflow_flux)+
+		(#{inlt_tp}*pc1.in_tp)+
+		(#{inlt_rain_fall}*pc1.rain_vol)+
 		(#{rctn_drvn_fctr_srt}*pc1.srt)+
 		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.wtr_temp)+
 		(#{rctn_drvn_fctr_do}*pc1.do)+
-		(#{svi}*pc1.svi)+
+		(#{rctn_drvn_fctr_rctn_drvn_fctr_svi}*pc1.svi)+
 		(#{rctn_drvn_fctr_mlss}*pc1.mlss)+
 		(#{rctn_drvn_fctr_bnc_rate}*pc1.sndbk_rate)+
 		(#{otlt_toc}*pc1.out_toc)+
 		(#{otlt_ss}*pc1.out_ss)+
-		(#{otlttn}*pc1.out_tn)+
+		(#{otlt_tn}*pc1.out_tn)+
 		(#{otlt_tp}*pc1.out_tp)
 		) as pc1,
 		(
-		(#{rain_vol}*pc2.rain_vol)+
+		(#{inlt_infl_flow}*pc2.inflow_flux)+
 		(#{inlt_toc}*pc2.in_toc)+
 		(#{inlt_ss}*pc2.in_ss)+
 		(#{inlt_tn}*pc2.in_tn)+
-		(#{in_tp}*pc2.in_tp)+
-		(#{inlt_rain_fall}*pc2.inflow_flux)+
+		(#{inlt_tp}*pc2.in_tp)+
+		(#{inlt_rain_fall}*pc2.rain_vol)+
 		(#{rctn_drvn_fctr_srt}*pc2.srt)+
 		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.wtr_temp)+
 		(#{rctn_drvn_fctr_do}*pc2.do)+
-		(#{svi}*pc2.svi)+
+		(#{rctn_drvn_fctr_svi}*pc2.svi)+
 		(#{rctn_drvn_fctr_mlss}*pc2.mlss)+
 		(#{rctn_drvn_fctr_bnc_rate}*pc2.sndbk_rate)+
 		(#{otlt_toc}*pc2.out_toc)+
 		(#{otlt_ss}*pc2.out_ss)+
-		(#{otlttn}*pc2.out_tn)+
+		(#{otlt_tn}*pc2.out_tn)+
 		(#{otlt_tp}*pc2.out_tp)
 		) as pc2,
 		(
-		(#{rain_vol}*pc3.rain_vol)+
+		(#{inlt_infl_flow}*pc3.inflow_flux)+
 		(#{inlt_toc}*pc3.in_toc)+
 		(#{inlt_ss}*pc3.in_ss)+
 		(#{inlt_tn}*pc3.in_tn)+
-		(#{in_tp}*pc3.in_tp)+
-		(#{inlt_rain_fall}*pc3.inflow_flux)+
+		(#{inlt_tp}*pc3.in_tp)+
+		(#{inlt_rain_fall}*pc3.rain_vol)+
 		(#{rctn_drvn_fctr_srt}*pc3.srt)+
 		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.wtr_temp)+
 		(#{rctn_drvn_fctr_do}*pc3.do)+
-		(#{svi}*pc3.svi)+
+		(#{rctn_drvn_fctr_svi}*pc3.svi)+
 		(#{rctn_drvn_fctr_mlss}*pc3.mlss)+
 		(#{rctn_drvn_fctr_bnc_rate}*pc3.sndbk_rate)+
 		(#{otlt_toc}*pc3.out_toc)+
 		(#{otlt_ss}*pc3.out_ss)+
-		(#{otlttn}*pc3.out_tn)+
+		(#{otlt_tn}*pc3.out_tn)+
 		(#{otlt_tp}*pc3.out_tp)
 		) as pc3,
 		(
-		(#{rain_vol}*pc4.rain_vol)+
+		(#{inlt_infl_flow}*pc4.inflow_flux)+
 		(#{inlt_toc}*pc4.in_toc)+
 		(#{inlt_ss}*pc4.in_ss)+
 		(#{inlt_tn}*pc4.in_tn)+
-		(#{in_tp}*pc4.in_tp)+
-		(#{inlt_rain_fall}*pc4.inflow_flux)+
+		(#{inlt_tp}*pc4.in_tp)+
+		(#{inlt_rain_fall}*pc4.rain_vol)+
 		(#{rctn_drvn_fctr_srt}*pc4.srt)+
 		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.wtr_temp)+
 		(#{rctn_drvn_fctr_do}*pc4.do)+
-		(#{svi}*pc4.svi)+
+		(#{rctn_drvn_fctr_svi}*pc4.svi)+
 		(#{rctn_drvn_fctr_mlss}*pc4.mlss)+
 		(#{rctn_drvn_fctr_bnc_rate}*pc4.sndbk_rate)+
 		(#{otlt_toc}*pc4.out_toc)+
 		(#{otlt_ss}*pc4.out_ss)+
-		(#{otlttn}*pc4.out_tn)+
+		(#{otlt_tn}*pc4.out_tn)+
 		(#{otlt_tp}*pc4.out_tp)
 		) as pc4,
 		(
-		(#{rain_vol}*pc5.rain_vol)+
+		(#{inlt_infl_flow}*pc5.inflow_flux)+
 		(#{inlt_toc}*pc5.in_toc)+
 		(#{inlt_ss}*pc5.in_ss)+
 		(#{inlt_tn}*pc5.in_tn)+
-		(#{in_tp}*pc5.in_tp)+
-		(#{inlt_rain_fall}*pc5.inflow_flux)+
+		(#{inlt_tp}*pc5.in_tp)+
+		(#{inlt_rain_fall}*pc5.rain_vol)+
 		(#{rctn_drvn_fctr_srt}*pc5.srt)+
 		(#{rctn_drvn_fctr_wtr_tmpr}*pc5.wtr_temp)+
 		(#{rctn_drvn_fctr_do}*pc5.do)+
-		(#{svi}*pc5.svi)+
+		(#{rctn_drvn_fctr_svi}*pc5.svi)+
 		(#{rctn_drvn_fctr_mlss}*pc5.mlss)+
 		(#{rctn_drvn_fctr_bnc_rate}*pc5.sndbk_rate)+
 		(#{otlt_toc}*pc5.out_toc)+
 		(#{otlt_ss}*pc5.out_ss)+
-		(#{otlttn}*pc5.out_tn)+
+		(#{otlt_tn}*pc5.out_tn)+
 		(#{otlt_tp}*pc5.out_tp)
 		) as pc5
 		from
@@ -1361,7 +1361,7 @@
 	<insert id="insertEffiExcelSheet1" parameterType="PreEffiRgstVO">
 		<foreach collection="list" item="item" separator=";">
 			INSERT
-			INTO procs_mntrg_prcs_efc_id(
+			INTO procs_mntrg_prcs_efc(
 			recd_dt,
 			last_eflec_toc as fnl_efl_concn_toc,
 			last_eflec_ss as fnl_efl_concn_ss,
@@ -1410,7 +1410,7 @@
 	<insert id="insertEffiExcelSheet2" parameterType="PreEffiRgstVO">
 		<foreach collection="list" item="item" separator=";">
 			INSERT
-			INTO procs_mntrg_prcs_efc_id(
+			INTO prcs_mntr_treat_effi(
 			recd_dt,
 			inf_swg,
 			afrmlqd_trnsf_amnt,
@@ -1429,7 +1429,7 @@
 			null,
 			null
 			)
-			ON CONFLICT ON CONSTRAINT prcs_mntr_treat_effi_recd_dt_key
+			ON CONFLICT ON CONSTRAINT prcs_mntr_treat_effi_update_time_key
 			DO UPDATE
 			SET
 			inf_swg = #{item.inf_swg},
@@ -1733,13 +1733,13 @@
 	<!--		(#{rctn_drvn_fctr_bnc_rate}*pc1.sndbk_rate)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc1.do)+-->
-	<!--		(#{svi}*pc1.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc1.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc1.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc1.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc1.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc1.out_toc)+-->
 	<!--		(#{otlt_ss}*pc1.out_ss)+-->
-	<!--		(#{otlttn}*pc1.out_tn)+-->
+	<!--		(#{otlt_tn}*pc1.out_tn)+-->
 	<!--		(#{otlt_tp}*pc1.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc1.ec_slg_vol)-->
 	<!--		) as pc1,-->
@@ -1753,13 +1753,13 @@
 	<!--		(#{rctn_drvn_fctr_bnc_rate}*pc2.sndbk_rate)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc2.do)+-->
-	<!--		(#{svi}*pc2.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc2.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc2.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc2.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc2.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc2.out_toc)+-->
 	<!--		(#{otlt_ss}*pc2.out_ss)+-->
-	<!--		(#{otlttn}*pc2.out_tn)+-->
+	<!--		(#{otlt_tn}*pc2.out_tn)+-->
 	<!--		(#{otlt_tp}*pc2.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc2.ec_slg_vol)-->
 	<!--		) as pc2,-->
@@ -1773,13 +1773,13 @@
 	<!--		(#{rctn_drvn_fctr_bnc_rate}*pc3.sndbk_rate)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc3.do)+-->
-	<!--		(#{svi}*pc3.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc3.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc3.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc3.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc3.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc3.out_toc)+-->
 	<!--		(#{otlt_ss}*pc3.out_ss)+-->
-	<!--		(#{otlttn}*pc3.out_tn)+-->
+	<!--		(#{otlt_tn}*pc3.out_tn)+-->
 	<!--		(#{otlt_tp}*pc3.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc3.ec_slg_vol)-->
 	<!--		) as pc3,-->
@@ -1793,13 +1793,13 @@
 	<!--		(#{rctn_drvn_fctr_bnc_rate}*pc4.sndbk_rate)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc4.do)+-->
-	<!--		(#{svi}*pc4.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc4.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc4.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc4.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc4.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc4.out_toc)+-->
 	<!--		(#{otlt_ss}*pc4.out_ss)+-->
-	<!--		(#{otlttn}*pc4.out_tn)+-->
+	<!--		(#{otlt_tn}*pc4.out_tn)+-->
 	<!--		(#{otlt_tp}*pc4.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc4.ec_slg_vol)-->
 	<!--		) as pc4,-->
@@ -1813,13 +1813,13 @@
 	<!--		(#{rctn_drvn_fctr_bnc_rate}*pc5.sndbk_rate)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc5.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc5.do)+-->
-	<!--		(#{svi}*pc5.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc5.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc5.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc5.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc5.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc5.out_toc)+-->
 	<!--		(#{otlt_ss}*pc5.out_ss)+-->
-	<!--		(#{otlttn}*pc5.out_tn)+-->
+	<!--		(#{otlt_tn}*pc5.out_tn)+-->
 	<!--		(#{otlt_tp}*pc5.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc5.ec_slg_vol)-->
 	<!--		) as pc5-->
@@ -1858,13 +1858,13 @@
 	<!--		(#{in_tp}*pc1.in_tp)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc1.do)+-->
-	<!--		(#{svi}*pc1.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc1.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc1.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc1.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc1.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc1.out_toc)+-->
 	<!--		(#{otlt_ss}*pc1.out_ss)+-->
-	<!--		(#{otlttn}*pc1.out_tn)+-->
+	<!--		(#{otlt_tn}*pc1.out_tn)+-->
 	<!--		(#{otlt_tp}*pc1.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc1.ec_slg_vol)-->
 	<!--		) as pc1,-->
@@ -1877,13 +1877,13 @@
 	<!--		(#{in_tp}*pc2.in_tp)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc2.do)+-->
-	<!--		(#{svi}*pc2.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc2.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc2.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc2.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc2.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc2.out_toc)+-->
 	<!--		(#{otlt_ss}*pc2.out_ss)+-->
-	<!--		(#{otlttn}*pc2.out_tn)+-->
+	<!--		(#{otlt_tn}*pc2.out_tn)+-->
 	<!--		(#{otlt_tp}*pc2.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc2.ec_slg_vol)-->
 	<!--		) as pc2,-->
@@ -1896,13 +1896,13 @@
 	<!--		(#{in_tp}*pc3.in_tp)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc3.do)+-->
-	<!--		(#{svi}*pc3.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc3.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc3.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc3.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc3.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc3.out_toc)+-->
 	<!--		(#{otlt_ss}*pc3.out_ss)+-->
-	<!--		(#{otlttn}*pc3.out_tn)+-->
+	<!--		(#{otlt_tn}*pc3.out_tn)+-->
 	<!--		(#{otlt_tp}*pc3.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc3.ec_slg_vol)-->
 	<!--		) as pc3,-->
@@ -1915,13 +1915,13 @@
 	<!--		(#{in_tp}*pc4.in_tp)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc4.do)+-->
-	<!--		(#{svi}*pc4.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc4.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc4.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc4.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc4.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc4.out_toc)+-->
 	<!--		(#{otlt_ss}*pc4.out_ss)+-->
-	<!--		(#{otlttn}*pc4.out_tn)+-->
+	<!--		(#{otlt_tn}*pc4.out_tn)+-->
 	<!--		(#{otlt_tp}*pc4.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc4.ec_slg_vol)-->
 	<!--		) as pc4,-->
@@ -1934,13 +1934,13 @@
 	<!--		(#{in_tp}*pc5.in_tp)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc5.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc5.do)+-->
-	<!--		(#{svi}*pc5.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc5.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc5.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc5.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc5.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc5.out_toc)+-->
 	<!--		(#{otlt_ss}*pc5.out_ss)+-->
-	<!--		(#{otlttn}*pc5.out_tn)+-->
+	<!--		(#{otlt_tn}*pc5.out_tn)+-->
 	<!--		(#{otlt_tp}*pc5.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc5.ec_slg_vol)-->
 	<!--		) as pc5,-->
@@ -1953,13 +1953,13 @@
 	<!--		(#{in_tp}*pc6.in_tp)+-->
 	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc6.wtr_temp)+-->
 	<!--		(#{rctn_drvn_fctr_do}*pc6.do)+-->
-	<!--		(#{svi}*pc6.svi)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc6.svi)+-->
 	<!--		(#{rctn_drvn_fctr_mlss}*pc6.mlss)+-->
 	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc6.rctn_drvn_fctr_for_artn_air_vlm)+-->
 	<!--		(#{otlt_bod}*pc6.otlt_bod)+-->
 	<!--		(#{otlt_toc}*pc6.out_toc)+-->
 	<!--		(#{otlt_ss}*pc6.out_ss)+-->
-	<!--		(#{otlttn}*pc6.out_tn)+-->
+	<!--		(#{otlt_tn}*pc6.out_tn)+-->
 	<!--		(#{otlt_tp}*pc6.out_tp)+-->
 	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc6.ec_slg_vol)-->
 	<!--		) as pc6-->
@@ -2585,7 +2585,7 @@
 	<!--			#{item.rctn_drvn_fctr_bnc_rate},-->
 	<!--			#{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},-->
 	<!--			#{item.rctn_drvn_fctr_do},-->
-	<!--			#{item.rctn_drvn_fctr_svi},-->
+	<!--			#{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},-->
 	<!--			#{item.rctn_drvn_fctr_mlss},-->
 	<!--			#{item.rctn_drvn_fctr_for_artn_air_vlm},-->
 	<!--			#{item.otlt_bod},-->
@@ -2618,7 +2618,7 @@
 	<!--			sndbk_rate = #{item.rctn_drvn_fctr_bnc_rate},-->
 	<!--			wtr_temp = #{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},-->
 	<!--			do = #{item.rctn_drvn_fctr_do},-->
-	<!--			svi = #{item.rctn_drvn_fctr_svi},-->
+	<!--			svi = #{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},-->
 	<!--			mlss = #{item.rctn_drvn_fctr_mlss},-->
 	<!--			rctn_drvn_fctr_for_artn_air_vlm = #{item.rctn_drvn_fctr_for_artn_air_vlm},-->
 	<!--			otlt_bod = #{item.otlt_bod},-->
