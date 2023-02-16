@@ -2,64 +2,65 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.manage.mapper.AlarmMapper">
     <select id="getAllAlarmHistory" resultType="AlarmVo">
-        SELECT *
-        FROM syst_mngm_alrm_hist
-        ORDER BY action_flag ASC, update_time DESC;
+        SELECT alarm_lvl as alrm_level, ctgry_knd as category, alarm_cn as content, alarm_hst_dt as update_time, idnty_dt as confirm_time, actn_dsctn as action_details, idfr_nm as confirmor_name, actn_yn as action_flag, alarm_id
+        FROM alarm_hst
+        ORDER BY actn_yn ASC, alarm_hst_dt DESC;
     </select>
 
     <select id="getAlrmHistoryForPopup" resultType="AlarmVo">
-        SELECT *, (SELECT count(*) FROM syst_mngm_alrm_hist WHERE action_flag=false) AS alarm_count
-        FROM syst_mngm_alrm_hist
-        WHERE action_flag = false
-        ORDER BY action_flag ASC, update_time DESC
---         LIMIT 5;
+        SELECT alarm_lvl as alrm_level, ctgry_knd as category, alarm_cn as content, alarm_hst_dt as update_time, idnty_dt as confirm_time, actn_dsctn as action_details, idfr_nm as confirmor_name, actn_yn as action_flag, alarm_id,
+        (SELECT count(*) FROM alarm_hst WHERE actn_yn=false) AS alarm_count
+        FROM alarm_hst
+        WHERE actn_yn = false
+        ORDER BY actn_yn ASC, alarm_hst_dt DESC
+--      LIMIT 5;
     </select>
 
     <select id="getSearchAlrmHistory" parameterType="AlarmVo" resultType="AlarmVo">
-        SELECT *
-        FROM syst_mngm_alrm_hist
+        SELECT alrm_lvl as alrm_level, ctgry_knd as category, alarm_cn as content, alarm_hst_dt as update_time, idnty_dt as confirm_time, actn_dsctn as action_details, idfr_nm as confirmor_name, actn_yn as action_flag, alarm_id
+        FROM alarm_hst
         WHERE 1 =1
-        <if test="action_flag != ''">
-            AND  action_flag = ${action_flag}
+        <if test="action_yn != ''">
+            AND  actn_yn = ${action_yn}
         </if>
         <if test="alrm_level != ''">
-            AND  alrm_level = #{alrm_level}
+            AND  alrm_lvl = #{alrm_level}
         </if>
         <if test="category != ''">
-            AND  category = #{category}
+            AND  ctgry_knd = #{category}
         </if>
         <if test="content != ''">
-            AND  content like '%${content}%'
+            AND  alarm_cn like '%${content}%'
         </if>
         <if test="confirmor_name != ''">
-            AND  confirmor_name like '%${confirmor_name}%'
+            AND  idfr_nm like '%${confirmor_name}%'
         </if>
         <if test="start_time != ''">
-            AND  update_time BETWEEN #{start_time}::timestamp AND #{end_time}::timestamp
+            AND  alarm_hst_dt BETWEEN #{start_time}::timestamp AND #{end_time}::timestamp
         </if>
-        ORDER BY action_flag ASC, update_time DESC;
+        ORDER BY actn_yn ASC, alarm_hst_dt DESC;
     </select>
 
     <update id="updateAlrm" parameterType="AlarmVo">
-        UPDATE syst_mngm_alrm_hist
-        SET confirmor_name = #{confirmor_name},
-            action_flag = true,
-            confirm_time = #{confirm_time},
-            action_details = #{action_details}
+        UPDATE alarm_hst
+        SET idfr_nm = #{confirmor_name},
+            actn_yn = true,
+            idnty_dt = #{confirm_time},
+            actn_dsctn = #{action_details}
         WHERE alarm_id = ${alarm_id};
     </update>
 
 
 <!-- working   -->
     <select id="getWorkingHistory" parameterType="String" resultType="WorkingVo">
-        select *
-        from syst_mngm_working_hist
+        select actn_job_hst_id as working_id, cmmn_cd, recd_dt as update_time, alarm_cn as content
+        from actn_job_hst
         WHERE cmmn_cd = #{cmmn_cd}
-        ORDER BY update_time DESC;
+        ORDER BY recd_dt DESC;
     </select>
 
     <insert id="PostWorkingList" parameterType="java.util.List">
-        INSERT INTO syst_mngm_working_hist (cmmn_cd, update_time, content)
+        INSERT INTO actn_job_hst (cmmn_cd, recd_dt, alarm_cn)
         VALUES
         <foreach collection="list" item="item" separator=",">
             (#{item.cmmn_cd}, #{item.update_time}::timestamp, #{item.content})
@@ -69,11 +70,11 @@
 
     <update id="PostWorkingListForUpdate" parameterType="java.util.List">
         <foreach collection="list" item="item" separator=";">
-            UPDATE syst_mngm_working_hist
+            UPDATE actn_job_hst
             SET cmmn_cd = #{item.cmmn_cd},
-                update_time = #{item.update_time}::timestamp,
-                content = #{item.content}
-            WHERE working_id=${item.working_id}
+                recd_dt = #{item.update_time}::timestamp,
+                alarm_cn = #{item.content}
+            WHERE actn_job_hst_id=${item.working_id}
         </foreach>
     </update>
 

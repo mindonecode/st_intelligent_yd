@@ -4,10 +4,10 @@
     <!-- 공통코드 그룹 조회 -->
     <select id="getCommonCode" parameterType="CodeInfo" resultType="CodeInfo">
         SELECT *
-        FROM syst_mngm_grp_cmmn_info
+        FROM cmmn_group_cd_info
         WHERE 1=1
         <if test="grp_cd != null and grp_cd != ''.toString()">
-            and grp_cd = #{grp_cd}
+            and group_cd = #{grp_cd}
         </if>
         <if test="use_yn != null and use_yn != ''">
             and use_yn = #{use_yn}
@@ -16,14 +16,14 @@
     </select>
     <!--    공통코드 그룹정보 저장-->
     <insert id="setGroupCommonCode" parameterType="CodeInfo">
-        INSERT INTO st_intelligent_schema.syst_mngm_grp_cmmn_info
+        INSERT INTO st_intelligent_schema.cmmn_group_cd_info
         (
         grp_cd,
         grp_cd_nm,
         use_yn,
         sort_ordr,
-        regt_dt,
-        regt_id
+        reg_dt,
+        reg_id
         )
         VALUES
         (
@@ -37,8 +37,8 @@
                 on conflict on constraint grp_cmnc_mngm_pkey
                 do update
                 set
-                grp_cd=#{grp_cd},
-                grp_cd_nm= #{grp_cd_nm},
+                group_cd=#{grp_cd},
+                group_cd_nm= #{grp_cd_nm},
                 use_yn=#{use_yn},
                 sort_ordr=#{sort_ordr},
                 updt_dt=now(),
@@ -48,35 +48,35 @@
     <!-- 공통코드 상세정보 조회 -->
     <select id="getDetailCommonCode" parameterType="CodeInfo" resultType="CodeInfo">
         SELECT
-        T1.grp_cd
-        ,T1.grp_cd_nm
+        T1.group_cd as grp_cd
+        ,T1.group_cd_nm as grp_cd_nm
         ,T2.cmmn_cd
         ,T2.cmmn_cd_nm
         ,T2.use_yn
         ,T2.sort_ordr
-        ,T2.regt_dt
-        ,T2.regt_id
+        ,T2.reg_dt as regt_dt
+        ,T2.reg_id as regt_id
         ,T2.updt_dt
         ,T2.updt_id
-        FROM syst_mngm_grp_cmmn_info T1 , syst_mngm_cmmn_info T2
+        FROM cmmn_group_cd_info T1 , cmmn_cd_info T2
         WHERE 1=1
-        AND T1.grp_cd = T2.grp_cd
+        AND T1.group_cd = T2.group_cd
         <if test="grp_cd!=null and grp_cd!=''">
-            AND T1.grp_cd = #{grp_cd}
+            AND T1.group_cd = #{grp_cd}
         </if>
         order by t2.sort_ordr
     </select>
     <!--    공통코드 상세정보 저장-->
     <insert id="setCommonCode" parameterType="CodeInfo">
-        INSERT INTO st_intelligent_schema.syst_mngm_cmmn_info
+        INSERT INTO st_intelligent_schema.cmmn_cd_info
         (
         cmmn_cd,
         cmmn_cd_nm,
-        grp_cd,
+        group_cd,
         use_yn,
         sort_ordr,
-        regt_dt,
-        regt_id
+        reg_dt,
+        reg_id
         )
         VALUES
         (
@@ -93,12 +93,12 @@
                 set
                 cmmn_cd=#{cmmn_cd},
                 cmmn_cd_nm=#{cmmn_cd_nm},
-                grp_cd=#{grp_cd},
+                group_cd=#{grp_cd},
                 use_yn=#{use_yn},
                 sort_ordr=#{sort_ordr},
                 updt_dt=#{updt_dt},
                 updt_id=#{updt_id},
-                remark=#{remark}
+                rm=#{remark}
         ;
     </insert>
 
