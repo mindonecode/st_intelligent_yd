@@ -63,65 +63,103 @@
 <!--        and t1.usr_pwd = #{user_pwd}-->
 <!--    </select>-->
     <select id="getUsers" resultType="userInfo" >
-        SELECT user_id, user_name, auth_cd, tel, hp, email, last_try_dtm, login_dtm, login_ip, regt_id, regt_dt, updt_id, updt_dt
-        FROM syst_mngm_user_info
-        order by regt_dt;
+        SELECT
+        usr_acnt as user_id,
+        usr_nm as user_name,
+        auth_cd,
+        telno as tel,
+        mbl_telno as hp,
+        eml as email,
+        rcnt_try_dt	as last_try_dtm,
+        lgn_dt as login_dtm,
+        lgn_ip as login_ip,
+        reg_id as regt_id,
+        reg_dt as regt_dt,
+        updt_id,
+        updt_dt
+        FROM usr_mng
+        order by reg_dt;
     </select>
     <select id="getUser" parameterType="string" resultType="userInfo" >
-        SELECT *
-        FROM syst_mngm_user_info where user_id=#{id};
+        SELECT
+        usr_acnt as user_id,
+        pswd as user_pwd,
+        usr_nm as user_name,
+        auth_cd,
+        encpt_cd as salt_key,
+        telno as tel,
+        mbl_telno as hp,
+        eml as email,
+        rcnt_try_dt	as last_try_dtm,
+        lgn_dt as login_dtm,
+        lgn_ip as login_ip,
+        reg_id as regt_id,
+        reg_dt as regt_dt,
+        updt_id,
+        updt_dt
+        FROM usr_mng
+        order by regt_dt;
+        FROM usr_mng where usr_acnt=#{id};
     </select>
 
     <!-- 사용자 정보 저장 -->
     <insert id="saveUserInfo" parameterType="userInfo" >
         /* 사용자 정보 저장 GetUserInfoMapper.saveUserInfo */
         with upsert as(
-            update syst_mngm_user_info
-            set user_name =#{user_name}
+            update usr_mng
+            set usr_nm =#{user_name}
             <if test="user_pwd!=null and user_pwd!=''">
-                , user_pwd=#{user_pwd}
+                , pswd =#{user_pwd}
             </if>
             <if test="salt_key!=null and salt_key!=''">
-                , salt_key=#{salt_key}
+                , encpt_cd =#{salt_key}
             </if>
 <!--            , last_try_dtm=#{last_try_dtm}-->
 <!--            , login_dtm=#{login_dtm}-->
                 , auth_cd=#{auth_cd}
                 , updt_id=#{updt_id}
                 , updt_dt=now()
-            where user_id=#{user_id}
+            where usr_acnt=#{user_id}
             RETURNING *
         )
-        insert into syst_mngm_user_info(user_id, user_pwd, user_name, salt_key, last_try_dtm, login_dtm, regt_id, auth_cd)
+        insert into usr_mng(
+        usr_acnt,
+        pswd,
+        usr_nm,
+        encpt_cd,
+        rcnt_try_dt,
+        lgn_dt,
+        reg_id,
+        auth_cd)
         select #{user_id}, #{user_pwd}, #{user_name}, #{salt_key}, #{last_try_dtm}, #{login_dtm}, #{regt_id}, #{auth_cd}
         where not exists(select * from upsert)
     </insert>
     <delete id="deleteUserInfo" parameterType="userInfo">
         DELETE
-        FROM syst_mngm_user_info
-        WHERE user_id=#{user_id};
+        FROM usr_mng
+        WHERE usr_acnt=#{user_id};
     </delete>
 
     <insert id="login" parameterType="userInfo" >
-        update syst_mngm_user_info
+        update usr_mng
         set
-        login_dtm = now()
-        where user_id=#{user_id}
+        lgn_dt = now()
+        where usr_acnt=#{user_id}
     </insert>
     <insert id="logoutHist" parameterType="userInfo" >
-        UPDATE syst_mngm_lgn_hist
+        UPDATE lgn_hst
         SET logout_dt=now()
-        WHERE user_id=#{user_id} and logout_dt is null;
+        WHERE usr_acnt=#{user_id} and logout_dt is null;
     </insert>
     <insert id="loginHist" parameterType="LoginHist" >
-        INSERT INTO syst_mngm_lgn_hist(
-        user_id, login_dt, login_ip)
+        INSERT INTO lgn_hst(
+        usr_acnt, lgn_dt, lgn_ip)
         VALUES (#{user_id}, now(), #{login_ip});
     </insert>
     <insert id="tryLogin" parameterType="userInfo" >
-        update syst_mngm_user_info
+        update usr_mng
         set
         last_try_dtm = now()
-        where user_id=#{user_id}
+        where rcnt_try_dt=#{user_id}
     </insert>
 </mapper >
