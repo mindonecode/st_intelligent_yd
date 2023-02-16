@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreFlowAdjMapper">
-    <select id="getFlowAdj" parameterType="Date" resultType="PreFlowAdjVO">
-        select *
-        from prcs_anly_flow_adj
-        where update_time &lt;= #{time}
-        order by update_time
-        limit 1000;
-    </select>
+<!--    <select id="getFlowAdj" parameterType="Date" resultType="PreFlowAdjVO">-->
+<!--        select-->
+<!--        from prcs_anly_flow_adj-->
+<!--        where recd_dt &lt;= #{time}-->
+<!--        order by recd_dt-->
+<!--        limit 1000;-->
+<!--    </select>-->
 
-    <insert id="setFlowAdj" parameterType="PreFlowAdjVO">
-        insert into
-        prcs_anly_flow_adj (
-        id,
-        LTE101A_AI_LEV,
-        LTE101B_AI_LEV,
-        FI201_AI_FL,
-        FQ201_AI_FLSM,
-        LT1001_AI_LEV,
-        PRE_BAT_FE,
-        PRE_SED_FE,
-        update_time,
-        flag
-        )
-        values
-        (
-        nextval('preadj_seq'),
-        #{LTE101A_AI_LEV},
-        #{LTE101B_AI_LEV},
-        #{FI201_AI_FL},
-        #{FQ201_AI_FLSM},
-        #{LT1001_AI_LEV},
-        #{PRE_BAT_FE},
-        #{PRE_SED_FE},
-        CURRENT_TIMESTAMP,
-        #{flag}
-        );
-    </insert>
+<!--    <insert id="setFlowAdj" parameterType="PreFlowAdjVO">-->
+<!--        insert into-->
+<!--        prcs_anly_flow_adj (-->
+<!--        id,-->
+<!--        LTE101A_AI_LEV,-->
+<!--        LTE101B_AI_LEV,-->
+<!--        FI201_AI_FL,-->
+<!--        FQ201_AI_FLSM,-->
+<!--        LT1001_AI_LEV,-->
+<!--        PRE_BAT_FE,-->
+<!--        PRE_SED_FE,-->
+<!--        update_time,-->
+<!--        flag-->
+<!--        )-->
+<!--        values-->
+<!--        (-->
+<!--        nextval('preadj_seq'),-->
+<!--        #{LTE101A_AI_LEV},-->
+<!--        #{LTE101B_AI_LEV},-->
+<!--        #{FI201_AI_FL},-->
+<!--        #{FQ201_AI_FLSM},-->
+<!--        #{LT1001_AI_LEV},-->
+<!--        #{PRE_BAT_FE},-->
+<!--        #{PRE_SED_FE},-->
+<!--        CURRENT_TIMESTAMP,-->
+<!--        #{flag}-->
+<!--        );-->
+<!--    </insert>-->
 </mapper>

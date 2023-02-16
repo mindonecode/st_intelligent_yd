@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreAbnormalMapper">
-    <select id="lastAbnormalDetect" parameterType="string" resultType="PreAbnormal">
-        select
-        prcs_anly_abnr_det_id,
-        v_data,
-        v_thres1,
-        v_thres2,
-        a_ptime,
-        update_time,
-        flag
-        from prcs_anly_abnr_det
-        where
-        update_time &lt;= to_timestamp(concat(#{select_date},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss')
-        order by
-        update_time desc
-        limit 1000;
-    </select>
-    <insert id="setAbnormalData" parameterType="PreAbnormal">
-        INSERT INTO st_intelligent_schema.prcs_anly_abnr_det(
-        v_data,
-        v_thres1,
-        v_thres2,
-        update_time,
-        flag
-        )
-        VALUES(
-        #{v_data},
-        #{v_thres1},
-        #{v_thres2},
-        now(),
-        #{flag}
-        );
-    </insert>
+<!--    <select id="lastAbnormalDetect" parameterType="string" resultType="PreAbnormal">-->
+<!--        select-->
+<!--        prcs_anly_abnr_det_id,-->
+<!--        v_data,-->
+<!--        v_thres1,-->
+<!--        v_thres2,-->
+<!--        a_ptime,-->
+<!--        update_time,-->
+<!--        flag-->
+<!--        from prcs_anly_abnr_det-->
+<!--        where-->
+<!--        update_time &lt;= to_timestamp(concat(#{select_date},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss')-->
+<!--        order by-->
+<!--        update_time desc-->
+<!--        limit 1000;-->
+<!--    </select>-->
+<!--    <insert id="setAbnormalData" parameterType="PreAbnormal">-->
+<!--        INSERT INTO st_intelligent_schema.prcs_anly_abnr_det(-->
+<!--        v_data,-->
+<!--        v_thres1,-->
+<!--        v_thres2,-->
+<!--        update_time,-->
+<!--        flag-->
+<!--        )-->
+<!--        VALUES(-->
+<!--        #{v_data},-->
+<!--        #{v_thres1},-->
+<!--        #{v_thres2},-->
+<!--        now(),-->
+<!--        #{flag}-->
+<!--        );-->
+<!--    </insert>-->
 </mapper>

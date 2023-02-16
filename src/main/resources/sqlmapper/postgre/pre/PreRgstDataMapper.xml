@@ -1,1291 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreRgstDataMapper">
-	 
-	<select id="getPreRgstData" parameterType="string" resultType="PreRgstDataVO">
-		SELECT
-		to_char(date,'yyyy-mm-dd') as date,
-		inlt_rain_fall,
-		inlt_infl_flow,
-		inlt_bod,
-		inlt_toc,
-		inlt_ss,
-		inlt_tn,
-		inlt_tp,
-		inlt_esch_coli,
-		rctn_drvn_fctr_bod_vlmt_load,
-		rctn_drvn_fctr_srt,
-		rctn_drvn_fctr_bnc_rate,
-		rctn_drvn_fctr_wtr_tmpr,
-		rctn_drvn_fctr_do,
-		rctn_drvn_fctr_svi,
-		rctn_drvn_fctr_mlss,
-		rctn_drvn_fctr_for_artn_air_vlm,
-		otlt_bod,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp,
-		otlt_esch_coli,
-		sldg_drwn_rtrn_cncn,
-		sldg_drwn_rtrn_vlm,
-		sldg_drwn_srpl_sldg_pull_out
-		FROM prcs_dgns_dlyd_rgst
-		where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		<if test='orderParam == "A"'>
-			order by to_char(date,'yyyy-mm-dd') ASC;
-		</if>
-		<if test='orderParam == "D"'>
-			order by to_char(date,'yyyy-mm-dd') DESC;
-		</if>
-
-	</select>
-	<sql id="getDefaultRgstData">
-		<if test='flag == "PSBR"'>
-			SELECT
-			to_char(date,'yyyy-mm-dd') as date,
-			flag,
-			inlt_rain_fall,
-			inlt_infl_flow,
-			inlt_bod,
-			inlt_toc,
-			inlt_ss,
-			inlt_tn,
-			inlt_tp,
-			inlt_esch_coli,
-			rctn_drvn_fctr_bod_vlmt_load,
-			rctn_drvn_fctr_srt,
-			rctn_drvn_fctr_wtr_tmpr,
-			rctn_drvn_fctr_do,
-			rctn_drvn_fctr_svi,
-			rctn_drvn_fctr_mlss,
-			rctn_drvn_fctr_for_artn_air_vlm,
-			otlt_bod,
-			otlt_toc,
-			otlt_ss,
-			otlt_tn,
-			otlt_tp,
-			otlt_esch_coli,
-			sldg_drwn_rtrn_cncn,
-			sldg_drwn_rtrn_vlm,
-			sldg_drwn_srpl_sldg_pull_out
-			FROM prcs_dgns_dlyd_rgst
-			where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-			and flag = #{flag}
-			and inlt_rain_fall is not null
-			and inlt_infl_flow is not null
-			and inlt_bod is not null
-			and inlt_toc is not null
-			and inlt_ss is not null
-			and inlt_tn is not null
-			and inlt_tp is not null
-			and inlt_esch_coli is not null
-			and rctn_drvn_fctr_bod_vlmt_load is not null
-			and rctn_drvn_fctr_srt is not null
-			and rctn_drvn_fctr_wtr_tmpr is not null
-			and rctn_drvn_fctr_do is not null
-			and rctn_drvn_fctr_svi is not null
-			and rctn_drvn_fctr_mlss is not null
-			and rctn_drvn_fctr_for_artn_air_vlm is not null
-			and otlt_bod is not null
-			and otlt_toc is not null
-			and otlt_ss is not null
-			and otlt_tn is not null
-			and otlt_tp is not null
-			and otlt_esch_coli is not null
-			and sldg_drwn_rtrn_cncn is not null
-			and sldg_drwn_rtrn_vlm is not null
-			and sldg_drwn_srpl_sldg_pull_out is not null
-			order by to_char(date,'yyyy-mm-dd')
-		</if>
-		<if test='flag == "DeNiPho"'>
-			SELECT
-			to_char(date,'yyyy-mm-dd') as date,
-			flag,
-			inlt_rain_fall,
-			inlt_infl_flow,
-			inlt_bod,
-			inlt_toc,
-			inlt_ss,
-			inlt_tn,
-			inlt_tp,
-			inlt_esch_coli,
-			rctn_drvn_fctr_bod_vlmt_load,
-			rctn_drvn_fctr_srt,
-			rctn_drvn_fctr_bnc_rate,
-			rctn_drvn_fctr_wtr_tmpr,
-			rctn_drvn_fctr_do,
-			rctn_drvn_fctr_svi,
-			rctn_drvn_fctr_mlss,
-			rctn_drvn_fctr_for_artn_air_vlm,
-			otlt_bod,
-			otlt_toc,
-			otlt_ss,
-			otlt_tn,
-			otlt_tp,
-			otlt_esch_coli,
-			sldg_drwn_rtrn_cncn,
-			sldg_drwn_rtrn_vlm,
-			sldg_drwn_srpl_sldg_pull_out
-			FROM prcs_dgns_dlyd_rgst
-			where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-			and flag = #{flag}
-			and inlt_rain_fall is not null
-			and inlt_infl_flow is not null
-			and inlt_bod is not null
-			and inlt_toc is not null
-			and inlt_ss is not null
-			and inlt_tn is not null
-			and inlt_tp is not null
-			and inlt_esch_coli is not null
-			and rctn_drvn_fctr_bod_vlmt_load is not null
-			and rctn_drvn_fctr_srt is not null
-			and rctn_drvn_fctr_bnc_rate is not null
-			and rctn_drvn_fctr_wtr_tmpr is not null
-			and rctn_drvn_fctr_do is not null
-			and rctn_drvn_fctr_svi is not null
-			and rctn_drvn_fctr_mlss is not null
-			and rctn_drvn_fctr_for_artn_air_vlm is not null
-			and otlt_bod is not null
-			and otlt_toc is not null
-			and otlt_ss is not null
-			and otlt_tn is not null
-			and otlt_tp is not null
-			and otlt_esch_coli is not null
-			and sldg_drwn_rtrn_cncn is not null
-			and sldg_drwn_rtrn_vlm is not null
-			and sldg_drwn_srpl_sldg_pull_out is not null
-			order by to_char(date,'yyyy-mm-dd')
-		</if>
-	</sql>
-	<select id="getRgstSelectData" resultType="PreRgstDataVO" parameterType="string">
-		<include refid="getDefaultRgstData"/>;
-	</select>
-
-	<select id="getRgstNormalizaion" resultType="PreRgstDataVO" parameterType="string">
-		select
-		a.date,
-		a.flag,
-		case
-		when stddev_pop(b.inlt_infl_flow) = 0 then a.inlt_infl_flow - avg(b.inlt_infl_flow)
-		else (a.inlt_infl_flow - avg(b.inlt_infl_flow))/stddev_pop(b.inlt_infl_flow) end as inlt_infl_flow,
-		case
-		when stddev_pop(b.inlt_bod) = 0 then a.inlt_bod - avg(b.inlt_bod)
-		else (a.inlt_bod - avg(b.inlt_bod))/stddev_pop(b.inlt_bod) end as inlt_bod,
-		case
-		when stddev_pop(b.inlt_toc) = 0 then a.inlt_toc - avg(b.inlt_toc)
-		else (a.inlt_toc - avg(b.inlt_toc))/stddev_pop(b.inlt_toc) end as inlt_toc,
-		case
-		when stddev_pop(b.inlt_ss) = 0 then a.inlt_ss - avg(b.inlt_ss)
-		else (a.inlt_ss - avg(b.inlt_ss))/stddev_pop(b.inlt_ss) end as inlt_ss,
-		case
-		when stddev_pop(b.inlt_tn) = 0 then a.inlt_tn - avg(b.inlt_tn)
-		else (a.inlt_tn - avg(b.inlt_tn))/stddev_pop(b.inlt_tn) end as inlt_tn,
-		case
-		when stddev_pop(b.inlt_tp) = 0 then a.inlt_tp - avg(b.inlt_tp)
-		else (a.inlt_tp - avg(b.inlt_tp))/stddev_pop(b.inlt_tp) end as inlt_tp,
-		case
-		when stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) = 0 then a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr)
-		else (a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr))/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) end as
-		rctn_drvn_fctr_wtr_tmpr,
-		case
-		when stddev_pop(b.rctn_drvn_fctr_do) = 0 then a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do)
-		else (a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do))/stddev_pop(b.rctn_drvn_fctr_do) end as rctn_drvn_fctr_do,
-		case
-		when stddev_pop(b.rctn_drvn_fctr_svi) = 0 then a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi)
-		else (a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi))/stddev_pop(b.rctn_drvn_fctr_svi) end as
-		rctn_drvn_fctr_svi,
-		case
-		when stddev_pop(b.rctn_drvn_fctr_mlss) = 0 then a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss)
-		else (a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss))/stddev_pop(b.rctn_drvn_fctr_mlss) end as
-		rctn_drvn_fctr_mlss,
-		case
-		when stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) = 0 then a.rctn_drvn_fctr_for_artn_air_vlm -
-		avg(b.rctn_drvn_fctr_for_artn_air_vlm)
-		else (a.rctn_drvn_fctr_for_artn_air_vlm -
-		avg(b.rctn_drvn_fctr_for_artn_air_vlm))/stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) end as
-		rctn_drvn_fctr_for_artn_air_vlm,
-		case
-		when stddev_pop(b.otlt_bod) = 0 then a.otlt_bod - avg(b.otlt_bod)
-		else (a.otlt_bod - avg(b.otlt_bod))/stddev_pop(b.otlt_bod) end as otlt_bod,
-		case
-		when stddev_pop(b.otlt_toc) = 0 then a.otlt_toc - avg(b.otlt_toc)
-		else (a.otlt_toc - avg(b.otlt_toc))/stddev_pop(b.otlt_toc) end as otlt_toc,
-		case
-		when stddev_pop(b.otlt_ss) = 0 then a.otlt_ss - avg(b.otlt_ss)
-		else (a.otlt_ss - avg(b.otlt_ss))/stddev_pop(b.otlt_ss) end as otlt_ss,
-		case
-		when stddev_pop(b.otlt_tn) = 0 then a.otlt_tn - avg(b.otlt_tn)
-		else (a.otlt_tn - avg(b.otlt_tn))/stddev_pop(b.otlt_tn) end as otlt_tn,
-		case
-		when stddev_pop(b.otlt_tp) = 0 then a.otlt_tp - avg(b.otlt_tp)
-		else (a.otlt_tp - avg(b.otlt_tp))/stddev_pop(b.otlt_tp) end as otlt_tp,
-		case
-		when stddev_pop(b.sldg_drwn_srpl_sldg_pull_out) = 0 then a.sldg_drwn_srpl_sldg_pull_out -
-		avg(b.sldg_drwn_srpl_sldg_pull_out)
-		else (a.sldg_drwn_srpl_sldg_pull_out -
-		avg(b.sldg_drwn_srpl_sldg_pull_out))/stddev_pop(b.sldg_drwn_srpl_sldg_pull_out) end as
-		sldg_drwn_srpl_sldg_pull_out
-		<if test='flag == "DeNiPho"'>
-			,case
-			when stddev_pop(b.rctn_drvn_fctr_bnc_rate) = 0 then a.rctn_drvn_fctr_bnc_rate -
-			avg(b.rctn_drvn_fctr_bnc_rate)
-			else (a.rctn_drvn_fctr_bnc_rate - avg(b.rctn_drvn_fctr_bnc_rate))/stddev_pop(b.rctn_drvn_fctr_bnc_rate) end
-			as rctn_drvn_fctr_bnc_rate
-		</if>
-		from
-		(<include refid="getDefaultRgstData"/>)a,
-		(<include refid="getDefaultRgstData"/>)b
-		group by
-		a.date, a.flag, a.inlt_infl_flow, a.inlt_bod, a.inlt_toc, a.inlt_ss, a.inlt_tn, a.inlt_tp,
-		a.rctn_drvn_fctr_wtr_tmpr, a.rctn_drvn_fctr_do, a.rctn_drvn_fctr_svi, a.rctn_drvn_fctr_mlss,
-		a.rctn_drvn_fctr_for_artn_air_vlm,
-		a.otlt_bod, a.otlt_toc, a.otlt_ss, a.otlt_tn, a.otlt_tp, a.sldg_drwn_srpl_sldg_pull_out
-		<if test='flag == "DeNiPho"'>
-			,a.rctn_drvn_fctr_bnc_rate
-		</if>
-		;
-	</select>
-	<resultMap id="RgstMainIngr" type="HashMap">
-		<id column="date" property="date"/>
-		<id column="flag" property="flag"/>
-		<id column="pc1" property="pc1"/>
-		<id column="pc2" property="pc2"/>
-		<id column="pc3" property="pc3"/>
-		<id column="pc4" property="pc4"/>
-		<id column="pc5" property="pc5"/>
-		<id column="pc6" property="pc6"/>
-	</resultMap>
-
-	<sql id="getDgnsCmpnMtrx">
-		SELECT flag, inlt_infl_flow, inlt_bod, inlt_toc, inlt_ss, inlt_tn, inlt_tp, rctn_drvn_fctr_bnc_rate,
-		rctn_drvn_fctr_wtr_tmpr, rctn_drvn_fctr_do, rctn_drvn_fctr_svi, rctn_drvn_fctr_mlss,
-		rctn_drvn_fctr_for_artn_air_vlm, otlt_bod, otlt_toc, otlt_ss, otlt_tn, otlt_tp, sldg_drwn_srpl_sldg_pull_out,
-		ingr_type
-		FROM st_intelligent_schema.prcs_dgns_cmpn_mtrx
-		where flag=#{flag}
-	</sql>
-	<select id="getRgstDeNiPhoMainIngr" parameterType="PreRgstDataVO" resultMap="RgstMainIngr">
-		select
-		#{date} as date,
-		#{flag} as flag,
-		(
-		(#{inlt_infl_flow}*pc1.inlt_infl_flow)+
-		(#{inlt_bod}*pc1.inlt_bod)+
-		(#{inlt_toc}*pc1.inlt_toc)+
-		(#{inlt_ss}*pc1.inlt_ss)+
-		(#{inlt_tn}*pc1.inlt_tn)+
-		(#{inlt_tp}*pc1.inlt_tp)+
-		(#{rctn_drvn_fctr_bnc_rate}*pc1.rctn_drvn_fctr_bnc_rate)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc1.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc1.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc1.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc1.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc1.otlt_bod)+
-		(#{otlt_toc}*pc1.otlt_toc)+
-		(#{otlt_ss}*pc1.otlt_ss)+
-		(#{otlt_tn}*pc1.otlt_tn)+
-		(#{otlt_tp}*pc1.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc1.sldg_drwn_srpl_sldg_pull_out)
-		) as pc1,
-		(
-		(#{inlt_infl_flow}*pc2.inlt_infl_flow)+
-		(#{inlt_bod}*pc2.inlt_bod)+
-		(#{inlt_toc}*pc2.inlt_toc)+
-		(#{inlt_ss}*pc2.inlt_ss)+
-		(#{inlt_tn}*pc2.inlt_tn)+
-		(#{inlt_tp}*pc2.inlt_tp)+
-		(#{rctn_drvn_fctr_bnc_rate}*pc2.rctn_drvn_fctr_bnc_rate)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc2.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc2.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc2.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc2.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc2.otlt_bod)+
-		(#{otlt_toc}*pc2.otlt_toc)+
-		(#{otlt_ss}*pc2.otlt_ss)+
-		(#{otlt_tn}*pc2.otlt_tn)+
-		(#{otlt_tp}*pc2.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc2.sldg_drwn_srpl_sldg_pull_out)
-		) as pc2,
-		(
-		(#{inlt_infl_flow}*pc3.inlt_infl_flow)+
-		(#{inlt_bod}*pc3.inlt_bod)+
-		(#{inlt_toc}*pc3.inlt_toc)+
-		(#{inlt_ss}*pc3.inlt_ss)+
-		(#{inlt_tn}*pc3.inlt_tn)+
-		(#{inlt_tp}*pc3.inlt_tp)+
-		(#{rctn_drvn_fctr_bnc_rate}*pc3.rctn_drvn_fctr_bnc_rate)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc3.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc3.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc3.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc3.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc3.otlt_bod)+
-		(#{otlt_toc}*pc3.otlt_toc)+
-		(#{otlt_ss}*pc3.otlt_ss)+
-		(#{otlt_tn}*pc3.otlt_tn)+
-		(#{otlt_tp}*pc3.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc3.sldg_drwn_srpl_sldg_pull_out)
-		) as pc3,
-		(
-		(#{inlt_infl_flow}*pc4.inlt_infl_flow)+
-		(#{inlt_bod}*pc4.inlt_bod)+
-		(#{inlt_toc}*pc4.inlt_toc)+
-		(#{inlt_ss}*pc4.inlt_ss)+
-		(#{inlt_tn}*pc4.inlt_tn)+
-		(#{inlt_tp}*pc4.inlt_tp)+
-		(#{rctn_drvn_fctr_bnc_rate}*pc4.rctn_drvn_fctr_bnc_rate)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc4.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc4.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc4.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc4.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc4.otlt_bod)+
-		(#{otlt_toc}*pc4.otlt_toc)+
-		(#{otlt_ss}*pc4.otlt_ss)+
-		(#{otlt_tn}*pc4.otlt_tn)+
-		(#{otlt_tp}*pc4.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc4.sldg_drwn_srpl_sldg_pull_out)
-		) as pc4,
-		(
-		(#{inlt_infl_flow}*pc5.inlt_infl_flow)+
-		(#{inlt_bod}*pc5.inlt_bod)+
-		(#{inlt_toc}*pc5.inlt_toc)+
-		(#{inlt_ss}*pc5.inlt_ss)+
-		(#{inlt_tn}*pc5.inlt_tn)+
-		(#{inlt_tp}*pc5.inlt_tp)+
-		(#{rctn_drvn_fctr_bnc_rate}*pc5.rctn_drvn_fctr_bnc_rate)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc5.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc5.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc5.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc5.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc5.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc5.otlt_bod)+
-		(#{otlt_toc}*pc5.otlt_toc)+
-		(#{otlt_ss}*pc5.otlt_ss)+
-		(#{otlt_tn}*pc5.otlt_tn)+
-		(#{otlt_tp}*pc5.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc5.sldg_drwn_srpl_sldg_pull_out)
-		) as pc5
-		from
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc1'
-		) pc1,
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc2'
-		) pc2,
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc3'
-		) pc3,
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc4'
-		) pc4,
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc5'
-		) pc5
-	</select>
-	<select id="getRgstPSBRMainIngr" parameterType="PreRgstDataVO" resultMap="RgstMainIngr">
-		select
-		#{date} as date,
-		#{flag} as flag,
-		(
-		(#{inlt_infl_flow}*pc1.inlt_infl_flow)+
-		(#{inlt_bod}*pc1.inlt_bod)+
-		(#{inlt_toc}*pc1.inlt_toc)+
-		(#{inlt_ss}*pc1.inlt_ss)+
-		(#{inlt_tn}*pc1.inlt_tn)+
-		(#{inlt_tp}*pc1.inlt_tp)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc1.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc1.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc1.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc1.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc1.otlt_bod)+
-		(#{otlt_toc}*pc1.otlt_toc)+
-		(#{otlt_ss}*pc1.otlt_ss)+
-		(#{otlt_tn}*pc1.otlt_tn)+
-		(#{otlt_tp}*pc1.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc1.sldg_drwn_srpl_sldg_pull_out)
-		) as pc1,
-		(
-		(#{inlt_infl_flow}*pc2.inlt_infl_flow)+
-		(#{inlt_bod}*pc2.inlt_bod)+
-		(#{inlt_toc}*pc2.inlt_toc)+
-		(#{inlt_ss}*pc2.inlt_ss)+
-		(#{inlt_tn}*pc2.inlt_tn)+
-		(#{inlt_tp}*pc2.inlt_tp)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc2.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc2.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc2.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc2.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc2.otlt_bod)+
-		(#{otlt_toc}*pc2.otlt_toc)+
-		(#{otlt_ss}*pc2.otlt_ss)+
-		(#{otlt_tn}*pc2.otlt_tn)+
-		(#{otlt_tp}*pc2.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc2.sldg_drwn_srpl_sldg_pull_out)
-		) as pc2,
-		(
-		(#{inlt_infl_flow}*pc3.inlt_infl_flow)+
-		(#{inlt_bod}*pc3.inlt_bod)+
-		(#{inlt_toc}*pc3.inlt_toc)+
-		(#{inlt_ss}*pc3.inlt_ss)+
-		(#{inlt_tn}*pc3.inlt_tn)+
-		(#{inlt_tp}*pc3.inlt_tp)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc3.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc3.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc3.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc3.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc3.otlt_bod)+
-		(#{otlt_toc}*pc3.otlt_toc)+
-		(#{otlt_ss}*pc3.otlt_ss)+
-		(#{otlt_tn}*pc3.otlt_tn)+
-		(#{otlt_tp}*pc3.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc3.sldg_drwn_srpl_sldg_pull_out)
-		) as pc3,
-		(
-		(#{inlt_infl_flow}*pc4.inlt_infl_flow)+
-		(#{inlt_bod}*pc4.inlt_bod)+
-		(#{inlt_toc}*pc4.inlt_toc)+
-		(#{inlt_ss}*pc4.inlt_ss)+
-		(#{inlt_tn}*pc4.inlt_tn)+
-		(#{inlt_tp}*pc4.inlt_tp)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc4.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc4.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc4.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc4.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc4.otlt_bod)+
-		(#{otlt_toc}*pc4.otlt_toc)+
-		(#{otlt_ss}*pc4.otlt_ss)+
-		(#{otlt_tn}*pc4.otlt_tn)+
-		(#{otlt_tp}*pc4.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc4.sldg_drwn_srpl_sldg_pull_out)
-		) as pc4,
-		(
-		(#{inlt_infl_flow}*pc5.inlt_infl_flow)+
-		(#{inlt_bod}*pc5.inlt_bod)+
-		(#{inlt_toc}*pc5.inlt_toc)+
-		(#{inlt_ss}*pc5.inlt_ss)+
-		(#{inlt_tn}*pc5.inlt_tn)+
-		(#{inlt_tp}*pc5.inlt_tp)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc5.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc5.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc5.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc5.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc5.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc5.otlt_bod)+
-		(#{otlt_toc}*pc5.otlt_toc)+
-		(#{otlt_ss}*pc5.otlt_ss)+
-		(#{otlt_tn}*pc5.otlt_tn)+
-		(#{otlt_tp}*pc5.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc5.sldg_drwn_srpl_sldg_pull_out)
-		) as pc5,
-		(
-		(#{inlt_infl_flow}*pc6.inlt_infl_flow)+
-		(#{inlt_bod}*pc6.inlt_bod)+
-		(#{inlt_toc}*pc6.inlt_toc)+
-		(#{inlt_ss}*pc6.inlt_ss)+
-		(#{inlt_tn}*pc6.inlt_tn)+
-		(#{inlt_tp}*pc6.inlt_tp)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc6.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc6.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc6.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc6.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc6.rctn_drvn_fctr_for_artn_air_vlm)+
-		(#{otlt_bod}*pc6.otlt_bod)+
-		(#{otlt_toc}*pc6.otlt_toc)+
-		(#{otlt_ss}*pc6.otlt_ss)+
-		(#{otlt_tn}*pc6.otlt_tn)+
-		(#{otlt_tp}*pc6.otlt_tp)+
-		(#{sldg_drwn_srpl_sldg_pull_out}*pc6.sldg_drwn_srpl_sldg_pull_out)
-		) as pc6
-		from
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc1'
-		) pc1,
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc2'
-		) pc2,
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc3'
-		) pc3,
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc4'
-		) pc4,
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc5'
-		) pc5,
-		(
-		<include refid="getDgnsCmpnMtrx"/>
-		and ingr_type = 'pc6'
-		) pc6
-	</select>
-	<sql id="getDgnsClstAnly">
-		SELECT dscr_fnct
-		FROM prcs_dgns_clst_anly
-		where flag=#{flag}
-	</sql>
-	<resultMap id="rgstDgnsClstAnly" type="HashMap">
-		<id column="date" property="date"/>
-		<id column="flag" property="flag"/>
-		<id column="grp" property="grp"/>
-	</resultMap>
-	<select id="rgstDgnsClstAnly" parameterType="hashmap" resultMap="rgstDgnsClstAnly">
-		select
-		#{date} as date,
-		#{flag} as flag,
-		case
-		when grp1.result >= grp2.result and grp1.result >= grp3.result then 1
-		when grp2.result >= grp1.result and grp2.result >= grp3.result then 2
-		when grp3.result >= grp1.result and grp3.result >= grp2.result then 3
-		end as grp
-		from
-		(
-		select
-		(
-		(#{pc1}*grp1pc1.dscr_fnct)+
-		(#{pc2}*grp1pc2.dscr_fnct)+
-		(#{pc3}*grp1pc3.dscr_fnct)+
-		(#{pc4}*grp1pc4.dscr_fnct)+
-		(#{pc5}*grp1pc5.dscr_fnct)+
-		<if test='flag == "PSBR"'>
-			(#{pc6}*grp1pc6.dscr_fnct)+
-		</if>
-		grp1cnst.dscr_fnct
-		) as result
-		from
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp1'
-		and ingr_type = 'pc1'
-		) grp1pc1,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp1'
-		and ingr_type = 'pc2'
-		) grp1pc2,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp1'
-		and ingr_type = 'pc3'
-		) grp1pc3,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp1'
-		and ingr_type = 'pc4'
-		) grp1pc4,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp1'
-		and ingr_type = 'pc5'
-		) grp1pc5,
-		<if test='flag == "PSBR"'>
-			(
-			<include refid="getDgnsClstAnly"/>
-			and clst_nmbr = 'grp1'
-			and ingr_type = 'pc6'
-			) grp1pc6,
-		</if>
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp1'
-		and ingr_type = 'cnst'
-		) grp1cnst
-		) grp1,
-		(
-		select
-		(
-		(#{pc1}*grp2pc1.dscr_fnct)+
-		(#{pc2}*grp2pc2.dscr_fnct)+
-		(#{pc3}*grp2pc3.dscr_fnct)+
-		(#{pc4}*grp2pc4.dscr_fnct)+
-		(#{pc5}*grp2pc5.dscr_fnct)+
-		<if test='flag == "PSBR"'>
-			(#{pc6}*grp2pc6.dscr_fnct)+
-		</if>
-		grp2cnst.dscr_fnct
-		) as result
-		from
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp2'
-		and ingr_type = 'pc1'
-		) grp2pc1,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp2'
-		and ingr_type = 'pc2'
-		) grp2pc2,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp2'
-		and ingr_type = 'pc3'
-		) grp2pc3,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp2'
-		and ingr_type = 'pc4'
-		) grp2pc4,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp2'
-		and ingr_type = 'pc5'
-		) grp2pc5,
-		<if test='flag == "PSBR"'>
-			(
-			<include refid="getDgnsClstAnly"/>
-			and clst_nmbr = 'grp2'
-			and ingr_type = 'pc6'
-			) grp2pc6,
-		</if>
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp2'
-		and ingr_type = 'cnst'
-		) grp2cnst
-		) grp2,
-		(
-		select
-		(
-		(#{pc1}*grp3pc1.dscr_fnct)+
-		(#{pc2}*grp3pc2.dscr_fnct)+
-		(#{pc3}*grp3pc3.dscr_fnct)+
-		(#{pc4}*grp3pc4.dscr_fnct)+
-		(#{pc5}*grp3pc5.dscr_fnct)+
-		<if test='flag == "PSBR"'>
-			(#{pc6}*grp3pc6.dscr_fnct)+
-		</if>
-		grp3cnst.dscr_fnct
-		) as result
-		from
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp3'
-		and ingr_type = 'pc1'
-		) grp3pc1,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp3'
-		and ingr_type = 'pc2'
-		) grp3pc2,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp3'
-		and ingr_type = 'pc3'
-		) grp3pc3,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp3'
-		and ingr_type = 'pc4'
-		) grp3pc4,
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp3'
-		and ingr_type = 'pc5'
-		) grp3pc5,
-		<if test='flag == "PSBR"'>
-			(
-			<include refid="getDgnsClstAnly"/>
-			and clst_nmbr = 'grp3'
-			and ingr_type = 'pc6'
-			) grp3pc6,
-		</if>
-		(
-		<include refid="getDgnsClstAnly"/>
-		and clst_nmbr = 'grp3'
-		and ingr_type = 'cnst'
-		) grp3cnst
-		) grp3
-	</select>
-
-
-	<select id="getPrdcRgstData" parameterType="string" resultType="PreRgstDataVO">
-		SELECT
-		to_char(date,'yyyy-mm-dd') as date,
-		inlt_rain_fall,
-		inlt_infl_flow,
-		inlt_bod,
-		inlt_toc,
-		inlt_ss,
-		inlt_tn,
-		inlt_tp,
-		inlt_esch_coli,
-		rctn_drvn_fctr_bod_vlmt_load,
-		rctn_drvn_fctr_srt,
-		rctn_drvn_fctr_bnc_rate,
-		rctn_drvn_fctr_wtr_tmpr,
-		rctn_drvn_fctr_do,
-		rctn_drvn_fctr_svi,
-		rctn_drvn_fctr_mlss,
-		rctn_drvn_fctr_for_artn_air_vlm,
-		otlt_bod,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp,
-		otlt_esch_coli,
-		sldg_drwn_rtrn_cncn,
-		sldg_drwn_rtrn_vlm,
-		sldg_drwn_srpl_sldg_pull_out
-		FROM prcs_dgns_dlyd_rgst
-		where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		and flag = #{flag}
-		order by to_char(date,'yyyy-mm-dd');
-	</select>
-	<!--공정예측진단-->
-	<sql id="getDefaultPrdcRgstData">
-		<if test='flag == "PSBR"'>
-			select * from
-			(
-			SELECT
-			to_char(date,'yyyy-mm-dd') as date,
-			flag,
-			inlt_rain_fall,
-			inlt_infl_flow,
-			inlt_bod,
-			inlt_toc,
-			inlt_ss,
-			inlt_tn,
-			inlt_tp,
-			inlt_esch_coli,
-			rctn_drvn_fctr_bod_vlmt_load,
-			rctn_drvn_fctr_srt,
-			rctn_drvn_fctr_wtr_tmpr,
-			rctn_drvn_fctr_do,
-			rctn_drvn_fctr_svi,
-			rctn_drvn_fctr_mlss,
-			rctn_drvn_fctr_for_artn_air_vlm,
-			otlt_bod,
-			otlt_toc,
-			otlt_ss,
-			otlt_tn,
-			otlt_tp,
-			otlt_esch_coli,
-			sldg_drwn_rtrn_cncn,
-			sldg_drwn_rtrn_vlm,
-			sldg_drwn_srpl_sldg_pull_out
-			FROM prcs_dgns_prdc_rgst
-			where date between to_timestamp(#{prdcStartDate},'yyyy-mm-dd') and to_timestamp(concat(#{prdcEndDate},'
-			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-			and flag = #{flag}
-			and inlt_rain_fall is not null
-			and inlt_infl_flow is not null
-			and inlt_bod is not null
-			and inlt_toc is not null
-			and inlt_ss is not null
-			and inlt_tn is not null
-			and inlt_tp is not null
-			and inlt_esch_coli is not null
-			and rctn_drvn_fctr_bod_vlmt_load is not null
-			and rctn_drvn_fctr_srt is not null
-			and rctn_drvn_fctr_wtr_tmpr is not null
-			and rctn_drvn_fctr_do is not null
-			and rctn_drvn_fctr_svi is not null
-			and rctn_drvn_fctr_mlss is not null
-			and rctn_drvn_fctr_for_artn_air_vlm is not null
-			and otlt_bod is not null
-			and otlt_toc is not null
-			and otlt_ss is not null
-			and otlt_tn is not null
-			and otlt_tp is not null
-			and otlt_esch_coli is not null
-			and sldg_drwn_rtrn_cncn is not null
-			and sldg_drwn_rtrn_vlm is not null
-			and sldg_drwn_srpl_sldg_pull_out is not null
-			UNION
-			SELECT
-			to_char(date,'yyyy-mm-dd') as date,
-			flag,
-			inlt_rain_fall,
-			inlt_infl_flow,
-			inlt_bod,
-			inlt_toc,
-			inlt_ss,
-			inlt_tn,
-			inlt_tp,
-			inlt_esch_coli,
-			rctn_drvn_fctr_bod_vlmt_load,
-			rctn_drvn_fctr_srt,
-			rctn_drvn_fctr_wtr_tmpr,
-			rctn_drvn_fctr_do,
-			rctn_drvn_fctr_svi,
-			rctn_drvn_fctr_mlss,
-			rctn_drvn_fctr_for_artn_air_vlm,
-			otlt_bod,
-			otlt_toc,
-			otlt_ss,
-			otlt_tn,
-			otlt_tp,
-			otlt_esch_coli,
-			sldg_drwn_rtrn_cncn,
-			sldg_drwn_rtrn_vlm,
-			sldg_drwn_srpl_sldg_pull_out
-			FROM prcs_dgns_dlyd_rgst
-			where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-			and flag = #{flag}
-			and inlt_rain_fall is not null
-			and inlt_infl_flow is not null
-			and inlt_bod is not null
-			and inlt_toc is not null
-			and inlt_ss is not null
-			and inlt_tn is not null
-			and inlt_tp is not null
-			and inlt_esch_coli is not null
-			and rctn_drvn_fctr_bod_vlmt_load is not null
-			and rctn_drvn_fctr_srt is not null
-			and rctn_drvn_fctr_wtr_tmpr is not null
-			and rctn_drvn_fctr_do is not null
-			and rctn_drvn_fctr_svi is not null
-			and rctn_drvn_fctr_mlss is not null
-			and rctn_drvn_fctr_for_artn_air_vlm is not null
-			and otlt_bod is not null
-			and otlt_toc is not null
-			and otlt_ss is not null
-			and otlt_tn is not null
-			and otlt_tp is not null
-			and otlt_esch_coli is not null
-			and sldg_drwn_rtrn_cncn is not null
-			and sldg_drwn_rtrn_vlm is not null
-			and sldg_drwn_srpl_sldg_pull_out is not null
-			)as A
-			order by A."date"
-		</if>
-		<if test='flag == "DeNiPho"'>
-			select * from
-			(
-			SELECT
-			to_char(date,'yyyy-mm-dd') as date,
-			flag,
-			inlt_rain_fall,
-			inlt_infl_flow,
-			inlt_bod,
-			inlt_toc,
-			inlt_ss,
-			inlt_tn,
-			inlt_tp,
-			inlt_esch_coli,
-			rctn_drvn_fctr_bod_vlmt_load,
-			rctn_drvn_fctr_srt,
-			rctn_drvn_fctr_bnc_rate,
-			rctn_drvn_fctr_wtr_tmpr,
-			rctn_drvn_fctr_do,
-			rctn_drvn_fctr_svi,
-			rctn_drvn_fctr_mlss,
-			rctn_drvn_fctr_for_artn_air_vlm,
-			otlt_bod,
-			otlt_toc,
-			otlt_ss,
-			otlt_tn,
-			otlt_tp,
-			otlt_esch_coli,
-			sldg_drwn_rtrn_cncn,
-			sldg_drwn_rtrn_vlm,
-			sldg_drwn_srpl_sldg_pull_out
-			FROM prcs_dgns_prdc_rgst
-			where date between to_timestamp(#{prdcStartDate},'yyyy-mm-dd') and to_timestamp(concat(#{prdcEndDate},'
-			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-			and flag = #{flag}
-			and inlt_rain_fall is not null
-			and inlt_infl_flow is not null
-			and inlt_bod is not null
-			and inlt_toc is not null
-			and inlt_ss is not null
-			and inlt_tn is not null
-			and inlt_tp is not null
-			and inlt_esch_coli is not null
-			and rctn_drvn_fctr_bod_vlmt_load is not null
-			and rctn_drvn_fctr_srt is not null
-			and rctn_drvn_fctr_bnc_rate is not null
-			and rctn_drvn_fctr_wtr_tmpr is not null
-			and rctn_drvn_fctr_do is not null
-			and rctn_drvn_fctr_svi is not null
-			and rctn_drvn_fctr_mlss is not null
-			and rctn_drvn_fctr_for_artn_air_vlm is not null
-			and otlt_bod is not null
-			and otlt_toc is not null
-			and otlt_ss is not null
-			and otlt_tn is not null
-			and otlt_tp is not null
-			and otlt_esch_coli is not null
-			and sldg_drwn_rtrn_cncn is not null
-			and sldg_drwn_rtrn_vlm is not null
-			and sldg_drwn_srpl_sldg_pull_out is not null
-			UNION
-			SELECT
-			to_char(date,'yyyy-mm-dd') as date,
-			flag,
-			inlt_rain_fall,
-			inlt_infl_flow,
-			inlt_bod,
-			inlt_toc,
-			inlt_ss,
-			inlt_tn,
-			inlt_tp,
-			inlt_esch_coli,
-			rctn_drvn_fctr_bod_vlmt_load,
-			rctn_drvn_fctr_srt,
-			rctn_drvn_fctr_bnc_rate,
-			rctn_drvn_fctr_wtr_tmpr,
-			rctn_drvn_fctr_do,
-			rctn_drvn_fctr_svi,
-			rctn_drvn_fctr_mlss,
-			rctn_drvn_fctr_for_artn_air_vlm,
-			otlt_bod,
-			otlt_toc,
-			otlt_ss,
-			otlt_tn,
-			otlt_tp,
-			otlt_esch_coli,
-			sldg_drwn_rtrn_cncn,
-			sldg_drwn_rtrn_vlm,
-			sldg_drwn_srpl_sldg_pull_out
-			FROM prcs_dgns_dlyd_rgst
-			where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-			and flag = 'DeNiPho'
-			and inlt_rain_fall is not null
-			and inlt_infl_flow is not null
-			and inlt_bod is not null
-			and inlt_toc is not null
-			and inlt_ss is not null
-			and inlt_tn is not null
-			and inlt_tp is not null
-			and inlt_esch_coli is not null
-			and rctn_drvn_fctr_bod_vlmt_load is not null
-			and rctn_drvn_fctr_srt is not null
-			and rctn_drvn_fctr_bnc_rate is not null
-			and rctn_drvn_fctr_wtr_tmpr is not null
-			and rctn_drvn_fctr_do is not null
-			and rctn_drvn_fctr_svi is not null
-			and rctn_drvn_fctr_mlss is not null
-			and rctn_drvn_fctr_for_artn_air_vlm is not null
-			and otlt_bod is not null
-			and otlt_toc is not null
-			and otlt_ss is not null
-			and otlt_tn is not null
-			and otlt_tp is not null
-			and otlt_esch_coli is not null
-			and sldg_drwn_rtrn_cncn is not null
-			and sldg_drwn_rtrn_vlm is not null
-			and sldg_drwn_srpl_sldg_pull_out is not null
-			)as A
-			order by A."date"
-		</if>
-	</sql>
-	<select id="getPrdcRgstSelectData" resultType="PreRgstDataVO" parameterType="string">
-		<include refid="getDefaultPrdcRgstData"/>;
-	</select>
-
-	<select id="getPrdcRgstNormalizaion" resultType="PreRgstDataVO" parameterType="string">
-		select
-		a.date,
-		a.flag,
-		case
-		when stddev_pop(b.inlt_infl_flow) = 0 then a.inlt_infl_flow - avg(b.inlt_infl_flow)
-		else (a.inlt_infl_flow - avg(b.inlt_infl_flow))/stddev_pop(b.inlt_infl_flow) end as inlt_infl_flow,
-		case
-		when stddev_pop(b.inlt_bod) = 0 then a.inlt_bod - avg(b.inlt_bod)
-		else (a.inlt_bod - avg(b.inlt_bod))/stddev_pop(b.inlt_bod) end as inlt_bod,
-		case
-		when stddev_pop(b.inlt_toc) = 0 then a.inlt_toc - avg(b.inlt_toc)
-		else (a.inlt_toc - avg(b.inlt_toc))/stddev_pop(b.inlt_toc) end as inlt_toc,
-		case
-		when stddev_pop(b.inlt_ss) = 0 then a.inlt_ss - avg(b.inlt_ss)
-		else (a.inlt_ss - avg(b.inlt_ss))/stddev_pop(b.inlt_ss) end as inlt_ss,
-		case
-		when stddev_pop(b.inlt_tn) = 0 then a.inlt_tn - avg(b.inlt_tn)
-		else (a.inlt_tn - avg(b.inlt_tn))/stddev_pop(b.inlt_tn) end as inlt_tn,
-		case
-		when stddev_pop(b.inlt_tp) = 0 then a.inlt_tp - avg(b.inlt_tp)
-		else (a.inlt_tp - avg(b.inlt_tp))/stddev_pop(b.inlt_tp) end as inlt_tp,
-		case
-		when stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) = 0 then a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr)
-		else (a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr))/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) end as
-		rctn_drvn_fctr_wtr_tmpr,
-		case
-		when stddev_pop(b.rctn_drvn_fctr_do) = 0 then a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do)
-		else (a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do))/stddev_pop(b.rctn_drvn_fctr_do) end as rctn_drvn_fctr_do,
-		case
-		when stddev_pop(b.rctn_drvn_fctr_svi) = 0 then a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi)
-		else (a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi))/stddev_pop(b.rctn_drvn_fctr_svi) end as
-		rctn_drvn_fctr_svi,
-		case
-		when stddev_pop(b.rctn_drvn_fctr_mlss) = 0 then a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss)
-		else (a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss))/stddev_pop(b.rctn_drvn_fctr_mlss) end as
-		rctn_drvn_fctr_mlss,
-		case
-		when stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) = 0 then a.rctn_drvn_fctr_for_artn_air_vlm -
-		avg(b.rctn_drvn_fctr_for_artn_air_vlm)
-		else (a.rctn_drvn_fctr_for_artn_air_vlm -
-		avg(b.rctn_drvn_fctr_for_artn_air_vlm))/stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) end as
-		rctn_drvn_fctr_for_artn_air_vlm,
-		case
-		when stddev_pop(b.otlt_bod) = 0 then a.otlt_bod - avg(b.otlt_bod)
-		else (a.otlt_bod - avg(b.otlt_bod))/stddev_pop(b.otlt_bod) end as otlt_bod,
-		case
-		when stddev_pop(b.otlt_toc) = 0 then a.otlt_toc - avg(b.otlt_toc)
-		else (a.otlt_toc - avg(b.otlt_toc))/stddev_pop(b.otlt_toc) end as otlt_toc,
-		case
-		when stddev_pop(b.otlt_ss) = 0 then a.otlt_ss - avg(b.otlt_ss)
-		else (a.otlt_ss - avg(b.otlt_ss))/stddev_pop(b.otlt_ss) end as otlt_ss,
-		case
-		when stddev_pop(b.otlt_tn) = 0 then a.otlt_tn - avg(b.otlt_tn)
-		else (a.otlt_tn - avg(b.otlt_tn))/stddev_pop(b.otlt_tn) end as otlt_tn,
-		case
-		when stddev_pop(b.otlt_tp) = 0 then a.otlt_tp - avg(b.otlt_tp)
-		else (a.otlt_tp - avg(b.otlt_tp))/stddev_pop(b.otlt_tp) end as otlt_tp,
-		case
-		when stddev_pop(b.sldg_drwn_srpl_sldg_pull_out) = 0 then a.sldg_drwn_srpl_sldg_pull_out -
-		avg(b.sldg_drwn_srpl_sldg_pull_out)
-		else (a.sldg_drwn_srpl_sldg_pull_out -
-		avg(b.sldg_drwn_srpl_sldg_pull_out))/stddev_pop(b.sldg_drwn_srpl_sldg_pull_out) end as
-		sldg_drwn_srpl_sldg_pull_out
-		<if test='flag == "DeNiPho"'>
-			,case
-			when stddev_pop(b.rctn_drvn_fctr_bnc_rate) = 0 then a.rctn_drvn_fctr_bnc_rate -
-			avg(b.rctn_drvn_fctr_bnc_rate)
-			else (a.rctn_drvn_fctr_bnc_rate - avg(b.rctn_drvn_fctr_bnc_rate))/stddev_pop(b.rctn_drvn_fctr_bnc_rate) end
-			as rctn_drvn_fctr_bnc_rate
-		</if>
-		from
-		(<include refid="getDefaultPrdcRgstData"/>)a,
-		(<include refid="getDefaultPrdcRgstData"/>)b
-		group by
-		a.date, a.flag, a.inlt_infl_flow, a.inlt_bod, a.inlt_toc, a.inlt_ss, a.inlt_tn, a.inlt_tp,
-		a.rctn_drvn_fctr_wtr_tmpr, a.rctn_drvn_fctr_do, a.rctn_drvn_fctr_svi, a.rctn_drvn_fctr_mlss,
-		a.rctn_drvn_fctr_for_artn_air_vlm,
-		a.otlt_bod, a.otlt_toc, a.otlt_ss, a.otlt_tn, a.otlt_tp, a.sldg_drwn_srpl_sldg_pull_out
-		<if test='flag == "DeNiPho"'>
-			,a.rctn_drvn_fctr_bnc_rate
-		</if>
-		;
-	</select>
-	<insert id="insertRgstExcel" parameterType="PreRgstDataVO">
-		<foreach collection="list" item="item" separator=";">
-			INSERT
-			INTO prcs_dgns_dlyd_rgst(
-			"date",
-			flag,
-			inlt_rain_fall,
-			inlt_infl_flow,
-			inlt_bod,
-			inlt_toc,
-			inlt_ss,
-			inlt_tn,
-			inlt_tp,
-			inlt_esch_coli,
-			rctn_drvn_fctr_bod_vlmt_load,
-			rctn_drvn_fctr_srt,
-			rctn_drvn_fctr_bnc_rate,
-			rctn_drvn_fctr_wtr_tmpr,
-			rctn_drvn_fctr_do,
-			rctn_drvn_fctr_svi,
-			rctn_drvn_fctr_mlss,
-			rctn_drvn_fctr_for_artn_air_vlm,
-			otlt_bod,
-			otlt_toc,
-			otlt_ss,
-			otlt_tn,
-			otlt_tp,
-			otlt_esch_coli,
-			sldg_drwn_rtrn_cncn,
-			sldg_drwn_rtrn_vlm,
-			sldg_drwn_srpl_sldg_pull_out,
-			regt_id,
-			regt_dt,
-			updt_id,
-			updt_dt
-			)
-			VALUES
-			(
-			#{item.date},
-			#{item.flag},
-			#{item.inlt_rain_fall},
-			#{item.inlt_infl_flow},
-			#{item.inlt_bod},
-			#{item.inlt_toc},
-			#{item.inlt_ss},
-			#{item.inlt_tn},
-			#{item.inlt_tp},
-			#{item.inlt_esch_coli},
-			#{item.rctn_drvn_fctr_bod_vlmt_load},
-			#{item.rctn_drvn_fctr_srt},
-			#{item.rctn_drvn_fctr_bnc_rate},
-			#{item.rctn_drvn_fctr_wtr_tmpr},
-			#{item.rctn_drvn_fctr_do},
-			#{item.rctn_drvn_fctr_svi},
-			#{item.rctn_drvn_fctr_mlss},
-			#{item.rctn_drvn_fctr_for_artn_air_vlm},
-			#{item.otlt_bod},
-			#{item.otlt_toc},
-			#{item.otlt_ss},
-			#{item.otlt_tn},
-			#{item.otlt_tp},
-			#{item.otlt_esch_coli},
-			#{item.sldg_drwn_rtrn_cncn},
-			#{item.sldg_drwn_rtrn_vlm},
-			#{item.sldg_drwn_srpl_sldg_pull_out},
-			'admin',
-			now(),
-			null,
-			null
-			)
-			ON CONFLICT ON CONSTRAINT prcs_dgns_dlyd_rgst_un
-			DO UPDATE
-			SET
-			inlt_rain_fall = #{item.inlt_rain_fall},
-			inlt_infl_flow = #{item.inlt_infl_flow},
-			inlt_bod = #{item.inlt_bod},
-			inlt_toc = #{item.inlt_toc},
-			inlt_ss = #{item.inlt_ss},
-			inlt_tn = #{item.inlt_tn},
-			inlt_tp = #{item.inlt_tp},
-			inlt_esch_coli = #{item.inlt_esch_coli},
-			rctn_drvn_fctr_bod_vlmt_load = #{item.rctn_drvn_fctr_bod_vlmt_load},
-			rctn_drvn_fctr_srt = #{item.rctn_drvn_fctr_srt},
-			rctn_drvn_fctr_bnc_rate = #{item.rctn_drvn_fctr_bnc_rate},
-			rctn_drvn_fctr_wtr_tmpr = #{item.rctn_drvn_fctr_wtr_tmpr},
-			rctn_drvn_fctr_do = #{item.rctn_drvn_fctr_do},
-			rctn_drvn_fctr_svi = #{item.rctn_drvn_fctr_svi},
-			rctn_drvn_fctr_mlss = #{item.rctn_drvn_fctr_mlss},
-			rctn_drvn_fctr_for_artn_air_vlm = #{item.rctn_drvn_fctr_for_artn_air_vlm},
-			otlt_bod = #{item.otlt_bod},
-			otlt_toc = #{item.otlt_toc},
-			otlt_ss = #{item.otlt_ss},
-			otlt_tn = #{item.otlt_tn},
-			otlt_tp = #{item.otlt_tp},
-			otlt_esch_coli = #{item.otlt_esch_coli},
-			sldg_drwn_rtrn_cncn = #{item.sldg_drwn_rtrn_cncn},
-			sldg_drwn_rtrn_vlm = #{item.sldg_drwn_rtrn_vlm},
-			sldg_drwn_srpl_sldg_pull_out = #{item.sldg_drwn_srpl_sldg_pull_out},
-			updt_id = 'admin',
-			updt_dt = now()
-		</foreach>
-	</insert>
-	<insert id="insertDeniphoExcel" parameterType="PreDeniphoRgstVO">
-		<foreach collection="list" item="item" separator=";">
-			INSERT
-			INTO prcs_dgns_denipho_rgst(
-			update_time,
-			inlt_rain_fall,
-			inlt_infl_flow,
-			inlt_toc,
-			inlt_ss,
-			inlt_tn,
-			inlt_tp,
-			rctn_drvn_fctr_srt,
-			rctn_drvn_fctr_wtr_tmpr,
-			rctn_drvn_fctr_do,
-			rctn_drvn_fctr_svi,
-			rctn_drvn_fctr_mlss,
-			rctn_drvn_fctr_bnc_rate,
-			otlt_toc,
-			otlt_ss,
-			otlt_tn,
-			otlt_tp,
-			sldg_drwn_rtrn_cncn,
-			sldg_drwn_rtrn_vlm,
-			sldg_drwn_srpl_sldg_pull_out,
-			regt_id,
-			regt_dt,
-			updt_id,
-			updt_dt
-			)
-			VALUES
-			(
-			#{item.update_time},
-			#{item.inlt_rain_fall},
-			#{item.inlt_infl_flow},
-			#{item.inlt_toc},
-			#{item.inlt_ss},
-			#{item.inlt_tn},
-			#{item.inlt_tp},
-			#{item.rctn_drvn_fctr_srt},
-			#{item.rctn_drvn_fctr_wtr_tmpr},
-			#{item.rctn_drvn_fctr_do},
-			#{item.rctn_drvn_fctr_svi},
-			#{item.rctn_drvn_fctr_mlss},
-			#{item.rctn_drvn_fctr_bnc_rate},
-			#{item.otlt_toc},
-			#{item.otlt_ss},
-			#{item.otlt_tn},
-			#{item.otlt_tp},
-			#{item.sldg_drwn_rtrn_cncn},
-			#{item.sldg_drwn_rtrn_vlm},
-			#{item.sldg_drwn_srpl_sldg_pull_out},
-			'admin',
-			now(),
-			null,
-			null
-			)
-			ON CONFLICT ON CONSTRAINT prcs_dgns_denipho_rgst_un
-			DO UPDATE
-			SET
-			inlt_rain_fall = #{item.inlt_rain_fall},
-			inlt_infl_flow = #{item.inlt_infl_flow},
-			inlt_toc = #{item.inlt_toc},
-			inlt_ss = #{item.inlt_ss},
-			inlt_tn = #{item.inlt_tn},
-			inlt_tp = #{item.inlt_tp},
-			rctn_drvn_fctr_srt = #{item.rctn_drvn_fctr_srt},
-			rctn_drvn_fctr_wtr_tmpr = #{item.rctn_drvn_fctr_wtr_tmpr},
-			rctn_drvn_fctr_do = #{item.rctn_drvn_fctr_do},
-			rctn_drvn_fctr_svi = #{item.rctn_drvn_fctr_svi},
-			rctn_drvn_fctr_mlss = #{item.rctn_drvn_fctr_mlss},
-			rctn_drvn_fctr_bnc_rate = #{item.rctn_drvn_fctr_bnc_rate},
-			otlt_toc = #{item.otlt_toc},
-			otlt_ss = #{item.otlt_ss},
-			otlt_tn = #{item.otlt_tn},
-			otlt_tp = #{item.otlt_tp},
-			sldg_drwn_rtrn_cncn = #{item.sldg_drwn_rtrn_cncn},
-			sldg_drwn_rtrn_vlm = #{item.sldg_drwn_rtrn_vlm},
-			sldg_drwn_srpl_sldg_pull_out = #{item.sldg_drwn_srpl_sldg_pull_out},
-			updt_id = 'admin',
-			updt_dt = now()
-		</foreach>
-	</insert>
+    <insert id="insertDeniphoExcel" parameterType="PreDeniphoRgstVO">
+        <foreach collection="list" item="item" separator=";">
+            INSERT
+            INTO denipho_oper_data(
+            recd_dt,
+            rain_vol,
+            inflow_flux,
+            in_toc,
+            in_ss,
+            in_tn,
+            in_tpp,
+            str,
+            wtr_temp,
+            do,
+            svi,
+            mlss,
+            sndbk_rate,
+            out_toc
+            out_ss,
+            out_tn,
+            out_tp,
+            sndbk_slg_dnsty,
+            rtnslg_vol,
+            ec_slg_vol,
+            reg_id,
+            reg_dt,
+            updt_id,
+            updt_dt
+            )
+            VALUES
+            (
+            #{item.update_time},
+            #{item.inlt_rain_fall},
+            #{item.rain_vol},
+            #{item.inlt_toc},
+            #{item.inlt_ss},
+            #{item.inlt_tn},
+            #{item.inlt_tp},
+            #{item.rctn_drvn_fctr_srt},
+            #{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
+            #{item.rctn_drvn_fctr_do},
+            #{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
+            #{item.rctn_drvn_fctr_mlss},
+            #{item.rctn_drvn_fctr_bnc_rate},
+            #{item.otlt_toc},
+            #{item.otlt_ss},
+            #{item.otlt_tn},
+            #{item.otlt_tp},
+            #{item.sldg_drwn_rtrn_cncn},
+            #{item.sldg_drwn_rtrn_vlm},
+            #{item.sldg_drwn_srpl_sldg_pull_out},
+            'admin',
+            now(),
+            null,
+            null
+            )
+            ON CONFLICT ON CONSTRAINT denipho_oper_data_un
+            DO UPDATE
+            SET
+            rain_vol = #{item.inlt_rain_fall},
+            inflow_flux = #{item.rain_vol},
+            in_toc = #{item.inlt_toc},
+            in_ss = #{item.inlt_ss},
+            in_tn = #{item.inlt_tn},
+            in_tp = #{item.inlt_tp},
+            srt = #{item.srt},
+            wtr_temp = #{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
+            do = #{item.rctn_drvn_fctr_do},
+            svi = #{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
+            mlss = #{item.rctn_drvn_fctr_mlss},
+            sndbk_rate = #{item.rctn_drvn_fctr_bnc_rate},
+            out_toc = #{item.otlt_toc},
+            out_ss = #{item.otlt_ss},
+            out_tn = #{item.otlt_tn},
+            out_tp = #{item.otlt_tp},
+            sndbk_slg_dnsty = #{item.sldg_drwn_rtrn_cncn},
+            rtnslg_vol = #{item.sldg_drwn_rtrn_vlm},
+            ec_slg_vol = #{item.sldg_drwn_srpl_sldg_pull_out},
+            updt_id = 'admin',
+            updt_dt = now()
+        </foreach>
+    </insert>
 	<insert id="insertDeniphoExcelSheet1" parameterType="PreDeniphoRgstVO">
 		<foreach collection="list" item="item" separator=";">
 			INSERT
-			INTO prcs_dgns_denipho_rgst(
-			update_time,
-			inlt_rain_fall,
-			inlt_toc,
-			inlt_ss,
-			inlt_tn,
-			inlt_tp,
-			rctn_drvn_fctr_srt,
-			rctn_drvn_fctr_wtr_tmpr,
-			rctn_drvn_fctr_do,
-			rctn_drvn_fctr_svi,
-			rctn_drvn_fctr_mlss,
-			rctn_drvn_fctr_bnc_rate,
-			otlt_toc,
-			otlt_ss,
-			otlt_tn,
-			otlt_tp,
-			regt_id,
-			regt_dt,
+			INTO denipho_oper_data(
+			recd_dt,
+			rain_vol,
+			in_toc,
+			in_ss,
+			in_tn,
+			in_tp,
+			srt,
+			wtr_temp,
+			do,
+			svi,
+			mlss,
+			sndbk_rate,
+			out_toc,
+			out_ss,
+			out_tn,
+			out_tp,
+			reg_id,
+			reg_dt,
 			updt_id,
 			updt_dt
 			)
@@ -1298,9 +117,9 @@
 			#{item.inlt_tn},
 			#{item.inlt_tp},
 			#{item.rctn_drvn_fctr_srt},
-			#{item.rctn_drvn_fctr_wtr_tmpr},
+			#{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
 			#{item.rctn_drvn_fctr_do},
-			#{item.rctn_drvn_fctr_svi},
+			#{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
 			#{item.rctn_drvn_fctr_mlss},
 			#{item.rctn_drvn_fctr_bnc_rate},
 			#{item.otlt_toc},
@@ -1312,24 +131,24 @@
 			null,
 			null
 			)
-			ON CONFLICT ON CONSTRAINT prcs_dgns_denipho_rgst_un
+			ON CONFLICT ON CONSTRAINT denipho_oper_data_un
 			DO UPDATE
 			SET
-			inlt_rain_fall = #{item.inlt_rain_fall},
-			inlt_toc = #{item.inlt_toc},
-			inlt_ss = #{item.inlt_ss},
-			inlt_tn = #{item.inlt_tn},
-			inlt_tp = #{item.inlt_tp},
-			rctn_drvn_fctr_srt = #{item.rctn_drvn_fctr_srt},
-			rctn_drvn_fctr_wtr_tmpr = #{item.rctn_drvn_fctr_wtr_tmpr},
-			rctn_drvn_fctr_do = #{item.rctn_drvn_fctr_do},
-			rctn_drvn_fctr_svi = #{item.rctn_drvn_fctr_svi},
-			rctn_drvn_fctr_mlss = #{item.rctn_drvn_fctr_mlss},
-			rctn_drvn_fctr_bnc_rate = #{item.rctn_drvn_fctr_bnc_rate},
-			otlt_toc = #{item.otlt_toc},
-			otlt_ss = #{item.otlt_ss},
-			otlt_tn = #{item.otlt_tn},
-			otlt_tp = #{item.otlt_tp},
+			rain_vol = #{item.inlt_rain_fall},
+			in_toc = #{item.inlt_toc},
+			in_ss = #{item.inlt_ss},
+			in_tn = #{item.inlt_tn},
+			in_tp = #{item.inlt_tp},
+			srt = #{item.rctn_drvn_fctr_srt},
+			wtr_temp = #{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
+			do = #{item.rctn_drvn_fctr_do},
+			svi = #{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
+			mlss = #{item.rctn_drvn_fctr_mlss},
+			sndbk_rate = #{item.rctn_drvn_fctr_bnc_rate},
+			out_toc = #{item.otlt_toc},
+			out_ss = #{item.otlt_ss},
+			out_tn = #{item.otlt_tn},
+			out_tp = #{item.otlt_tp},
 			updt_id = #{item.updt_id},
 			updt_dt = now()
 		</foreach>
@@ -1337,21 +156,21 @@
 	<insert id="insertDeniphoExcelSheet2" parameterType="PreDeniphoRgstVO">
 		<foreach collection="list" item="item" separator=";">
 			INSERT
-			INTO prcs_dgns_denipho_rgst(
-			update_time,
-			inlt_infl_flow,
-			sldg_drwn_rtrn_cncn,
-			sldg_drwn_rtrn_vlm,
-			sldg_drwn_srpl_sldg_pull_out,
-			regt_id,
-			regt_dt,
+			INTO denipho_oper_data(
+			recd_dt,
+			inflow_flux,
+			sndbk_slg_dnsty,
+			rtnslg_vol,
+			ec_slg_vol,
+			reg_id,
+			reg_dt,
 			updt_id,
 			updt_dt
 			)
 			VALUES
 			(
 			#{item.update_time},
-			#{item.inlt_infl_flow},
+			#{item.rain_vol},
 			#{item.sldg_drwn_rtrn_cncn},
 			#{item.sldg_drwn_rtrn_vlm},
 			#{item.sldg_drwn_srpl_sldg_pull_out},
@@ -1360,13 +179,13 @@
 			null,
 			null
 			)
-			ON CONFLICT ON CONSTRAINT prcs_dgns_denipho_rgst_un
+			ON CONFLICT ON CONSTRAINT denipho_oper_data_un
 			DO UPDATE
 			SET
-			inlt_infl_flow = #{item.inlt_infl_flow},
-			sldg_drwn_rtrn_cncn = #{item.sldg_drwn_rtrn_cncn},
-			sldg_drwn_rtrn_vlm = #{item.sldg_drwn_rtrn_vlm},
-			sldg_drwn_srpl_sldg_pull_out = #{item.sldg_drwn_srpl_sldg_pull_out},
+			inflow_flux = #{item.rain_vol},
+			sndbk_slg_dnsty = #{item.sldg_drwn_rtrn_cncn},
+			rtnslg_vol = #{item.sldg_drwn_rtrn_vlm},
+			ec_slg_vol = #{item.sldg_drwn_srpl_sldg_pull_out},
 			updt_id = #{item.updt_id},
 			updt_dt = now()
 		</foreach>
@@ -1374,24 +193,24 @@
 	<insert id="insertPsbrExcelSheet1" parameterType="PrePsbrRgstVO">
 		<foreach collection="list" item="item" separator=";">
 			INSERT
-			INTO prcs_dgns_psbr_rgst(
-			update_time,
-			inlt_rain_fall,
-			inlt_toc,
-			inlt_ss,
-			inlt_tn,
-			inlt_tp,
-			rctn_drvn_fctr_srt,
-			rctn_drvn_fctr_wtr_tmpr,
-			rctn_drvn_fctr_do,
-			rctn_drvn_fctr_svi,
-			rctn_drvn_fctr_mlss,
-			otlt_toc,
-			otlt_ss,
-			otlt_tn,
-			otlt_tp,
-			regt_id,
-			regt_dt,
+			INTO psbr_oper_data(
+			recd_dt,
+			rain_vol,
+			in_toc,
+			in_ss,
+			in_tn,
+			in_tp,
+			srt,
+			wtr_temp,
+			do,
+			svi,
+			mlss,
+			out_toc,
+			out_ss,
+			out_tn,
+			out_tp,
+			reg_id,
+			reg_dt,
 			updt_id,
 			updt_dt
 			)
@@ -1404,9 +223,9 @@
 			#{item.inlt_tn},
 			#{item.inlt_tp},
 			#{item.rctn_drvn_fctr_srt},
-			#{item.rctn_drvn_fctr_wtr_tmpr},
+			#{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
 			#{item.rctn_drvn_fctr_do},
-			#{item.rctn_drvn_fctr_svi},
+			#{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
 			#{item.rctn_drvn_fctr_mlss},
 			#{item.otlt_toc},
 			#{item.otlt_ss},
@@ -1417,23 +236,23 @@
 			null,
 			null
 			)
-			ON CONFLICT ON CONSTRAINT prcs_dgns_psbr_rgst_un
+			ON CONFLICT ON CONSTRAINT psbr_oper_data_un
 			DO UPDATE
 			SET
-			inlt_rain_fall = #{item.inlt_rain_fall},
-			inlt_toc = #{item.inlt_toc},
-			inlt_ss = #{item.inlt_ss},
-			inlt_tn = #{item.inlt_tn},
-			inlt_tp = #{item.inlt_tp},
-			rctn_drvn_fctr_srt = #{item.rctn_drvn_fctr_srt},
-			rctn_drvn_fctr_wtr_tmpr = #{item.rctn_drvn_fctr_wtr_tmpr},
-			rctn_drvn_fctr_do = #{item.rctn_drvn_fctr_do},
-			rctn_drvn_fctr_svi = #{item.rctn_drvn_fctr_svi},
-			rctn_drvn_fctr_mlss = #{item.rctn_drvn_fctr_mlss},
-			otlt_toc = #{item.otlt_toc},
-			otlt_ss = #{item.otlt_ss},
-			otlt_tn = #{item.otlt_tn},
-			otlt_tp = #{item.otlt_tp},
+			rain_vol = #{item.inlt_rain_fall},
+			in_toc = #{item.inlt_toc},
+			in_ss = #{item.inlt_ss},
+			in_tn = #{item.inlt_tn},
+			in_tp = #{item.inlt_tp},
+			srt = #{item.rctn_drvn_fctr_srt},
+			wtr_temp = #{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},
+			do = #{item.rctn_drvn_fctr_do},
+			svi = #{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},
+			mlss = #{item.rctn_drvn_fctr_mlss},
+			out_toc = #{item.otlt_toc},
+			out_ss = #{item.otlt_ss},
+			out_tn = #{item.otlt_tn},
+			out_tp = #{item.otlt_tp},
 			updt_id = #{item.updt_id},
 			updt_dt = now()
 		</foreach>
@@ -1441,21 +260,21 @@
 	<insert id="insertPsbrExcelSheet2" parameterType="PrePsbrRgstVO">
 		<foreach collection="list" item="item" separator=";">
 			INSERT
-			INTO prcs_dgns_psbr_rgst(
-			update_time,
-			inlt_infl_flow,
-			trtd_dsch,
-			ttlp_fclt,
-			fnl_dsch,
-			regt_id,
-			regt_dt,
+			INTO psbr_oper_data(
+			recd_dt,
+			rain_vol,
+			psbr_trt_wt_dscamt,
+			tpfct_infl_vol,
+			last_dcwtr_vol,
+			reg_id,
+			reg_dt,
 			updt_id,
 			updt_dt
 			)
 			VALUES
 			(
 			#{item.update_time},
-			#{item.inlt_infl_flow},
+			#{item.inlt_rain_fall},
 			#{item.trtd_dsch},
 			#{item.ttlp_fclt},
 			#{item.fnl_dsch},
@@ -1464,240 +283,237 @@
 			null,
 			null
 			)
-			ON CONFLICT ON CONSTRAINT prcs_dgns_psbr_rgst_un
+			ON CONFLICT ON CONSTRAINT psbr_oper_data_un
 			DO UPDATE
 			SET
-			inlt_infl_flow = #{item.inlt_infl_flow},
-			trtd_dsch = #{item.trtd_dsch},
-			ttlp_fclt = #{item.ttlp_fclt},
-			fnl_dsch = #{item.fnl_dsch},
+			rain_vol = #{item.inlt_rain_fall},
+			psbr_trt_wt_dscamt = #{item.trtd_dsch},
+			tpfct_infl_vol = #{item.ttlp_fclt},
+			last_dcwtr_vol = #{item.fnl_dsch},
 			updt_id = #{item.updt_id},
 			updt_dt = now()
 		</foreach>
 	</insert>
 	<sql id="getPsbrData">
 		select
-		to_char(update_time, 'yyyy-mm-dd') as update_time,
-		inlt_rain_fall,
-		inlt_infl_flow,
-		inlt_toc,
-		inlt_ss,
-		inlt_tn,
-		inlt_tp,
-		rctn_drvn_fctr_srt,
-		rctn_drvn_fctr_wtr_tmpr,
-		rctn_drvn_fctr_do,
-		rctn_drvn_fctr_svi,
-		rctn_drvn_fctr_mlss,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp
+		to_char(recd_dt, 'yyyy-mm-dd') as recd_dt,
+		inflow_flux,
+		rain_vol,
+		in_toc,
+		in_ss,
+		in_tn,
+		in_tp,
+		srt,
+		wtr_temp,
+		do,
+		svi,
+		mlss,
+		out_toc,
+		out_ss,
+		out_tn,
+		out_tp
 		from
-		prcs_dgns_psbr_rgst
+		psbr_oper_data
 		where
-		update_time between to_date(#{startDate}, 'yyyy-mm-dd') and to_date(#{endDate}, 'yyyy-mm-dd')
+		recd_dt between to_date(#{startDate}, 'yyyy-mm-dd') and to_date(#{endDate}, 'yyyy-mm-dd')
 		and
-		inlt_rain_fall != 0
+		inflow_flux != 0
 		and
-		inlt_infl_flow != 0
+		rain_vol != 0
 		and
-		inlt_toc != 0
+		in_toc != 0
 		and
-		inlt_ss != 0
+		in_ss != 0
 		and
-		inlt_tn != 0
+		in_tn != 0
 		and
-		inlt_tp != 0
+		in_tp != 0
 		and
-		rctn_drvn_fctr_srt != 0
+		srt != 0
 		and
-		rctn_drvn_fctr_wtr_tmpr != 0
+		wtr_temp != 0
 		and
-		rctn_drvn_fctr_do != 0
+		do != 0
 		and
-		rctn_drvn_fctr_svi != 0
+		svi != 0
 		and
-		rctn_drvn_fctr_mlss != 0
+		mlss != 0
 		and
-		otlt_toc != 0
+		out_toc != 0
 		and
-		otlt_ss != 0
+		out_ss != 0
 		and
-		otlt_tn != 0
+		out_tn != 0
 		and
-		otlt_tp != 0
-		order by update_time asc
+		out_tp != 0
+		order by recd_dt asc
 	</sql>
 	<select id="getPsbrSelectData" resultType="PrePsbrRgstVO" parameterType="String">
 		<include refid="getPsbrData"/>;
 	</select>
 	<select id="getPsbrNormalizaion" resultType="PrePsbrRgstVO" parameterType="string">
 		select
-		a.update_time as update_time,
-		(a.inlt_rain_fall - avg(b.inlt_rain_fall))/stddev_pop(b.inlt_rain_fall) as inlt_rain_fall,
-		(a.inlt_infl_flow - avg(b.inlt_infl_flow))/stddev_pop(b.inlt_infl_flow) as inlt_infl_flow,
-		(a.inlt_toc - avg(b.inlt_toc))/stddev_pop(b.inlt_toc) as inlt_toc,
-		(a.inlt_ss - avg(b.inlt_ss))/stddev_pop(b.inlt_ss) as inlt_ss,
-		(a.inlt_tn - avg(b.inlt_tn))/stddev_pop(b.inlt_tn) as inlt_tn,
-		(a.inlt_tp - avg(b.inlt_tp))/stddev_pop(b.inlt_tp) as inlt_tp,
-		(a.rctn_drvn_fctr_srt - avg(b.rctn_drvn_fctr_srt))/stddev_pop(b.rctn_drvn_fctr_srt) as rctn_drvn_fctr_srt,
-		(a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr))/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) as
-		rctn_drvn_fctr_wtr_tmpr,
-		(a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do))/stddev_pop(b.rctn_drvn_fctr_do) as rctn_drvn_fctr_do,
-		(a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi))/stddev_pop(b.rctn_drvn_fctr_svi) as rctn_drvn_fctr_svi,
-		(a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss))/stddev_pop(b.rctn_drvn_fctr_mlss) as rctn_drvn_fctr_mlss,
-		(a.otlt_toc - avg(b.otlt_toc))/stddev_pop(b.otlt_toc) as otlt_toc,
-		(a.otlt_ss - avg(b.otlt_ss))/stddev_pop(b.otlt_ss) as otlt_ss,
-		(a.otlt_tn - avg(b.otlt_tn))/stddev_pop(b.otlt_tn) as otlt_tn,
-		(a.otlt_tp - avg(b.otlt_tp))/stddev_pop(b.otlt_tp) as otlt_tp
+		a.recd_dt as recd_dt,
+		(a.inflow_flux - avg(b.inflow_flux))/stddev_pop(b.inflow_flux) as inlt_infl_flow,
+		(a.rain_vol - avg(b.rain_vol))/stddev_pop(b.rain_vol) as inlt_rain_fall,
+		(a.in_toc - avg(b.in_toc))/stddev_pop(b.in_toc) as inlt_toc,
+		(a.in_ss - avg(b.in_ss))/stddev_pop(b.in_ss) as inlt_ss,
+		(a.in_tn - avg(b.in_tn))/stddev_pop(b.in_tn) as inlt_tn,
+		(a.in_tp - avg(b.in_tp))/stddev_pop(b.in_tp) as inlt_tp,
+		(a.srt - avg(b.srt))/stddev_pop(b.srt) as rctn_drvn_fctr_srt,
+		(a.wtr_temp - avg(b.wtr_temp))/stddev_pop(b.wtr_temp) as rctn_drvn_fctr_wtr_wtr_temp,
+		(a.do - avg(b.do))/stddev_pop(b.do) as rctn_drvn_fctr_do,
+		(a.svi - avg(b.svi))/stddev_pop(b.svi) as rctn_drvn_fctr_svi,
+		(a.mlss - avg(b.mlss))/stddev_pop(b.mlss) as rctn_drvn_fctr_mlss,
+		(a.out_toc - avg(b.out_toc))/stddev_pop(b.out_toc) as otlt_toc,
+		(a.out_ss - avg(b.out_ss))/stddev_pop(b.out_ss) as otlt_ss,
+		(a.out_tn - avg(b.out_tn))/stddev_pop(b.out_tn) as otlt_tn,
+		(a.out_tp - avg(b.out_tp))/stddev_pop(b.out_tp) as otlt_tp
 		from
 		(<include refid="getPsbrData"/>)a,
 		(<include refid="getPsbrData"/>)b
 		group by
-		a.update_time,
-		a.inlt_rain_fall,
-		a.inlt_infl_flow,
-		a.inlt_toc,
-		a.inlt_ss,
-		a.inlt_tn,
-		a.inlt_tp,
-		a.rctn_drvn_fctr_srt,
-		a.rctn_drvn_fctr_wtr_tmpr,
-		a.rctn_drvn_fctr_do,
-		a.rctn_drvn_fctr_svi,
-		a.rctn_drvn_fctr_mlss,
-		a.otlt_toc,
-		a.otlt_ss,
-		a.otlt_tn,
-		a.otlt_tp;
+		a.recd_dt,
+		a.inflow_flux,
+		a.rain_vol,
+		a.in_toc,
+		a.in_ss,
+		a.in_tn,
+		a.in_tp,
+		a.srt,
+		a.wtr_temp,
+		a.do,
+		a.svi,
+		a.mlss,
+		a.out_toc,
+		a.out_ss,
+		a.out_tn,
+		a.out_tp;
 	</select>
 	<sql id="getDeniphoData">
 		select
-		to_char(update_time, 'yyyy-mm-dd') as update_time,
-		inlt_rain_fall,
-		inlt_infl_flow,
-		inlt_toc,
-		inlt_ss,
-		inlt_tn,
-		inlt_tp,
-		rctn_drvn_fctr_srt,
-		rctn_drvn_fctr_wtr_tmpr,
-		rctn_drvn_fctr_do,
-		rctn_drvn_fctr_svi,
-		rctn_drvn_fctr_mlss,
-		rctn_drvn_fctr_bnc_rate,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp
+		to_char(recd_dt, 'yyyy-mm-dd') as recd_dt,
+		inflow_flux as ,
+		rain_vol,
+		in_toc,
+		in_ss,
+		in_tn,
+		in_tp,
+		srt,
+		wtr_temp,
+		do,
+		svi,
+		mlss,
+		sndbk_rate,
+		out_toc,
+		out_ss,
+		out_tn,
+		out_tp
 		from
-		prcs_dgns_denipho_rgst
+		denipho_oper_data
 		where
-		update_time between to_date(#{startDate}, 'yyyy-mm-dd') and to_date(#{endDate}, 'yyyy-mm-dd')
+		recd_dt between to_date(#{startDate}, 'yyyy-mm-dd') and to_date(#{endDate}, 'yyyy-mm-dd')
 		and
-		inlt_rain_fall != 0
+		inflow_flux != 0
 		and
-		inlt_infl_flow != 0
+		rain_vol != 0
 		and
-		inlt_toc != 0
+		in_toc != 0
 		and
-		inlt_ss != 0
+		in_ss != 0
 		and
-		inlt_tn != 0
+		in_tn != 0
 		and
-		inlt_tp != 0
+		in_tp != 0
 		and
-		rctn_drvn_fctr_srt != 0
+		srt != 0
 		and
-		rctn_drvn_fctr_wtr_tmpr != 0
+		wtr_temp != 0
 		and
-		rctn_drvn_fctr_do != 0
+		do != 0
 		and
-		rctn_drvn_fctr_svi != 0
+		svi != 0
 		and
-		rctn_drvn_fctr_mlss != 0
+		mlss != 0
 		and
-		rctn_drvn_fctr_bnc_rate != 0
+		sndbk_rate != 0
 		and
-		otlt_toc != 0
+		out_toc != 0
 		and
-		otlt_ss != 0
+		out_ss != 0
 		and
-		otlt_tn != 0
+		out_tn != 0
 		and
-		otlt_tp != 0
-		order by update_time asc
+		out_tp != 0
+		order by recd_dt asc
 	</sql>
 	<select id="getDeniphoSelectData" resultType="PreDeniphoRgstVO" parameterType="String">
 		<include refid="getDeniphoData"/>;
 	</select>
 	<select id="getDeniphoNormalizaion" resultType="PreDeniphoRgstVO" parameterType="string">
 		select
-		a.update_time as update_time,
-		(a.inlt_rain_fall - avg(b.inlt_rain_fall))/stddev_pop(b.inlt_rain_fall) as inlt_rain_fall,
-		(a.inlt_infl_flow - avg(b.inlt_infl_flow))/stddev_pop(b.inlt_infl_flow) as inlt_infl_flow,
-		(a.inlt_toc - avg(b.inlt_toc))/stddev_pop(b.inlt_toc) as inlt_toc,
-		(a.inlt_ss - avg(b.inlt_ss))/stddev_pop(b.inlt_ss) as inlt_ss,
-		(a.inlt_tn - avg(b.inlt_tn))/stddev_pop(b.inlt_tn) as inlt_tn,
-		(a.inlt_tp - avg(b.inlt_tp))/stddev_pop(b.inlt_tp) as inlt_tp,
-		(a.rctn_drvn_fctr_srt - avg(b.rctn_drvn_fctr_srt))/stddev_pop(b.rctn_drvn_fctr_srt) as rctn_drvn_fctr_srt,
-		(a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr))/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) as
-		rctn_drvn_fctr_wtr_tmpr,
-		(a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do))/stddev_pop(b.rctn_drvn_fctr_do) as rctn_drvn_fctr_do,
-		(a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi))/stddev_pop(b.rctn_drvn_fctr_svi) as rctn_drvn_fctr_svi,
-		(a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss))/stddev_pop(b.rctn_drvn_fctr_mlss) as rctn_drvn_fctr_mlss,
-		(a.rctn_drvn_fctr_bnc_rate - avg(b.rctn_drvn_fctr_bnc_rate))/stddev_pop(b.rctn_drvn_fctr_bnc_rate) as
-		rctn_drvn_fctr_bnc_rate,
-		(a.otlt_toc - avg(b.otlt_toc))/stddev_pop(b.otlt_toc) as otlt_toc,
-		(a.otlt_ss - avg(b.otlt_ss))/stddev_pop(b.otlt_ss) as otlt_ss,
-		(a.otlt_tn - avg(b.otlt_tn))/stddev_pop(b.otlt_tn) as otlt_tn,
-		(a.otlt_tp - avg(b.otlt_tp))/stddev_pop(b.otlt_tp) as otlt_tp
+		a.recd_dt as recd_dt,
+		(a.inflow_flux - avg(b.inflow_flux))/stddev_pop(b.inflow_flux) as inlt_infl_flow,
+		(a.rain_vol - avg(b.rain_vol))/stddev_pop(b.rain_vol) as inlt_rain_fall,
+		(a.in_toc - avg(b.in_toc))/stddev_pop(b.in_toc) as inlt_toc,
+		(a.in_ss - avg(b.in_ss))/stddev_pop(b.in_ss) as inlt_ss,
+		(a.in_tn - avg(b.in_tn))/stddev_pop(b.in_tn) as inlt_tn,
+		(a.in_tp - avg(b.in_tp))/stddev_pop(b.in_tp) as inlt_tp,
+		(a.srt - avg(b.srt))/stddev_pop(b.srt) as rctn_drvn_fctr_srt,
+		(a.wtr_temp - avg(b.wtr_temp))/stddev_pop(b.wtr_temp) as rctn_drvn_fctr_wtr_wtr_temp,
+		(a.do - avg(b.do))/stddev_pop(b.do) as rctn_drvn_fctr_do,
+		(a.svi - avg(b.svi))/stddev_pop(b.svi) as rctn_drvn_fctr_svi,
+		(a.mlss - avg(b.mlss))/stddev_pop(b.mlss) as rctn_drvn_fctr_mlss,
+		(a.sndbk_rate - avg(b.sndbk_rate))/stddev_pop(b.sndbk_rate) as sndbk_rate,
+		(a.out_toc - avg(b.out_toc))/stddev_pop(b.out_toc) as otlt_toc,
+		(a.out_ss - avg(b.out_ss))/stddev_pop(b.out_ss) as otlt_ss,
+		(a.out_tn - avg(b.out_tn))/stddev_pop(b.out_tn) as otlt_tn,
+		(a.out_tp - avg(b.out_tp))/stddev_pop(b.out_tp) as otlt_tp
 		from
 		(<include refid="getDeniphoData"/>)a,
 		(<include refid="getDeniphoData"/>)b
 		group by
-		a.update_time,
-		a.inlt_rain_fall,
-		a.inlt_infl_flow,
-		a.inlt_toc,
-		a.inlt_ss,
-		a.inlt_tn,
-		a.inlt_tp,
-		a.rctn_drvn_fctr_srt,
-		a.rctn_drvn_fctr_wtr_tmpr,
-		a.rctn_drvn_fctr_do,
-		a.rctn_drvn_fctr_svi,
-		a.rctn_drvn_fctr_mlss,
-		a.rctn_drvn_fctr_bnc_rate,
-		a.otlt_toc,
-		a.otlt_ss,
-		a.otlt_tn,
-		a.otlt_tp;
+		a.recd_dt,
+		a.inflow_flux,
+		a.rain_vol,
+		a.in_toc,
+		a.in_ss,
+		a.in_tn,
+		a.in_tp,
+		a.srt,
+		a.wtr_temp,
+		a.do,
+		a.svi,
+		a.mlss,
+		a.sndbk_rate,
+		a.out_toc,
+		a.out_ss,
+		a.out_tn,
+		a.out_tp;
 	</select>
 	<sql id="getPsbrMtrxData">
 		SELECT
-		ingr_type,
-		inlt_infl_flow,
-		inlt_rain_fall,
-		inlt_toc,
-		inlt_ss,
-		inlt_tn,
-		inlt_tp,
-		rctn_drvn_fctr_srt,
-		rctn_drvn_fctr_wtr_tmpr,
-		rctn_drvn_fctr_do,
-		rctn_drvn_fctr_svi,
-		rctn_drvn_fctr_mlss,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp
+		irdnt_type,
+		rain_vol,
+		inflow_flux,
+		in_toc,
+		in_ss,
+		in_tn,
+		in_tp,
+		srt,
+		wtr_temp,
+		do,
+		svi,
+		mlss,
+		out_toc,
+		out_ss,
+		out_tn,
+		out_tp
 		FROM
-		prcs_dgns_psbr_mtrx
+		psbr_oper_data_irdnt_mtrx_cffcnt_cfcnt
 	</sql>
 	<resultMap id="RgstMainMtrx" type="HashMap">
-		<id column="update_time" property="update_time"/>
+		<id column="recd_dt" property="recd_dt"/>
 		<id column="pc1" property="pc1"/>
 		<id column="pc2" property="pc2"/>
 		<id column="pc3" property="pc3"/>
@@ -1707,252 +523,252 @@
 	</resultMap>
 	<select id="getPsbrMtrx" parameterType="PrePsbrRgstVO" resultMap="RgstMainMtrx">
 		select
-		#{update_time} as update_time,
+		#{update_time} as recd_dt,
 		(
-		(#{inlt_infl_flow}*pc1.inlt_infl_flow)+
-		(#{inlt_toc}*pc1.inlt_toc)+
-		(#{inlt_ss}*pc1.inlt_ss)+
-		(#{inlt_tn}*pc1.inlt_tn)+
-		(#{inlt_tp}*pc1.inlt_tp)+
-		(#{inlt_rain_fall}*pc1.inlt_rain_fall)+
-		(#{rctn_drvn_fctr_srt}*pc1.rctn_drvn_fctr_srt)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc1.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc1.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc1.rctn_drvn_fctr_mlss)+
-		(#{otlt_toc}*pc1.otlt_toc)+
-		(#{otlt_ss}*pc1.otlt_ss)+
-		(#{otlt_tn}*pc1.otlt_tn)+
-		(#{otlt_tp}*pc1.otlt_tp)
+		(#{inlt_infl_flow}*pc1.inflow_flux)+
+		(#{inlt_toc}*pc1.in_toc)+
+		(#{inlt_ss}*pc1.in_ss)+
+		(#{inlt_tn}*pc1.in_tn)+
+		(#{inlt_tp}*pc1.in_tp)+
+		(#{inlt_rain_fall}*pc1.rain_vol)+
+		(#{rctn_drvn_fctr_srt}*pc1.srt)+
+		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.wtr_temp)+
+		(#{rctn_drvn_fctr_do}*pc1.do)+
+		(#{rctn_drvn_fctr_svi}*pc1.svi)+
+		(#{rctn_drvn_fctr_mlss}*pc1.mlss)+
+		(#{otlt_toc}*pc1.out_toc)+
+		(#{otlt_ss}*pc1.out_ss)+
+		(#{otlt_tn}*pc1.out_tn)+
+		(#{otlt_tp}*pc1.out_tp)
 		) as pc1,
 		(
-		(#{inlt_infl_flow}*pc2.inlt_infl_flow)+
-		(#{inlt_toc}*pc2.inlt_toc)+
-		(#{inlt_ss}*pc2.inlt_ss)+
-		(#{inlt_tn}*pc2.inlt_tn)+
-		(#{inlt_tp}*pc2.inlt_tp)+
-		(#{inlt_rain_fall}*pc2.inlt_rain_fall)+
-		(#{rctn_drvn_fctr_srt}*pc2.rctn_drvn_fctr_srt)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc2.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc2.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc2.rctn_drvn_fctr_mlss)+
-		(#{otlt_toc}*pc2.otlt_toc)+
-		(#{otlt_ss}*pc2.otlt_ss)+
-		(#{otlt_tn}*pc2.otlt_tn)+
-		(#{otlt_tp}*pc2.otlt_tp)
+		(#{inlt_infl_flow}*pc2.inflow_flux)+
+		(#{inlt_toc}*pc2.in_toc)+
+		(#{inlt_ss}*pc2.in_ss)+
+		(#{inlt_tn}*pc2.in_tn)+
+		(#{inlt_tp}*pc2.in_tp)+
+		(#{inlt_rain_fall}*pc2.rain_vol)+
+		(#{rctn_drvn_fctr_srt}*pc2.srt)+
+		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.wtr_temp)+
+		(#{rctn_drvn_fctr_do}*pc2.do)+
+		(#{rctn_drvn_fctr_svi}*pc2.svi)+
+		(#{rctn_drvn_fctr_mlss}*pc2.mlss)+
+		(#{otlt_toc}*pc2.out_toc)+
+		(#{otlt_ss}*pc2.out_ss)+
+		(#{otlt_tn}*pc2.out_tn)+
+		(#{otlt_tp}*pc2.out_tp)
 		) as pc2,
 		(
-		(#{inlt_infl_flow}*pc3.inlt_infl_flow)+
-		(#{inlt_toc}*pc3.inlt_toc)+
-		(#{inlt_ss}*pc3.inlt_ss)+
-		(#{inlt_tn}*pc3.inlt_tn)+
-		(#{inlt_tp}*pc3.inlt_tp)+
-		(#{inlt_rain_fall}*pc3.inlt_rain_fall)+
-		(#{rctn_drvn_fctr_srt}*pc3.rctn_drvn_fctr_srt)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc3.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc3.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc3.rctn_drvn_fctr_mlss)+
-		(#{otlt_toc}*pc3.otlt_toc)+
-		(#{otlt_ss}*pc3.otlt_ss)+
-		(#{otlt_tn}*pc3.otlt_tn)+
-		(#{otlt_tp}*pc3.otlt_tp)
+		(#{inlt_infl_flow}*pc3.inflow_flux)+
+		(#{inlt_toc}*pc3.in_toc)+
+		(#{inlt_ss}*pc3.in_ss)+
+		(#{inlt_tn}*pc3.in_tn)+
+		(#{inlt_tp}*pc3.in_tp)+
+		(#{inlt_rain_fall}*pc3.rain_vol)+
+		(#{rctn_drvn_fctr_srt}*pc3.srt)+
+		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.wtr_temp)+
+		(#{rctn_drvn_fctr_do}*pc3.do)+
+		(#{rctn_drvn_fctr_svi}*pc3.svi)+
+		(#{rctn_drvn_fctr_mlss}*pc3.mlss)+
+		(#{otlt_toc}*pc3.out_toc)+
+		(#{otlt_ss}*pc3.out_ss)+
+		(#{otlt_tn}*pc3.out_tn)+
+		(#{otlt_tp}*pc3.out_tp)
 		) as pc3,
 		(
-		(#{inlt_infl_flow}*pc4.inlt_infl_flow)+
-		(#{inlt_toc}*pc4.inlt_toc)+
-		(#{inlt_ss}*pc4.inlt_ss)+
-		(#{inlt_tn}*pc4.inlt_tn)+
-		(#{inlt_tp}*pc4.inlt_tp)+
-		(#{inlt_rain_fall}*pc4.inlt_rain_fall)+
-		(#{rctn_drvn_fctr_srt}*pc4.rctn_drvn_fctr_srt)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc4.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc4.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc4.rctn_drvn_fctr_mlss)+
-		(#{otlt_toc}*pc4.otlt_toc)+
-		(#{otlt_ss}*pc4.otlt_ss)+
-		(#{otlt_tn}*pc4.otlt_tn)+
-		(#{otlt_tp}*pc4.otlt_tp)
+		(#{inlt_infl_flow}*pc4.inflow_flux)+
+		(#{inlt_toc}*pc4.in_toc)+
+		(#{inlt_ss}*pc4.in_ss)+
+		(#{inlt_tn}*pc4.in_tn)+
+		(#{inlt_tp}*pc4.in_tp)+
+		(#{inlt_rain_fall}*pc4.rain_vol)+
+		(#{rctn_drvn_fctr_srt}*pc4.srt)+
+		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.wtr_temp)+
+		(#{rctn_drvn_fctr_do}*pc4.do)+
+		(#{rctn_drvn_fctr_svi}*pc4.svi)+
+		(#{rctn_drvn_fctr_mlss}*pc4.mlss)+
+		(#{otlt_toc}*pc4.out_toc)+
+		(#{otlt_ss}*pc4.out_ss)+
+		(#{otlt_tn}*pc4.out_tn)+
+		(#{otlt_tp}*pc4.out_tp)
 		) as pc4
 		from
 		(
 		<include refid="getPsbrMtrxData"/>
 		where
-		ingr_type = 'pc1'
+		irdnt_type = 'pc1'
 		) pc1,
 		(
 		<include refid="getPsbrMtrxData"/>
 		where
-		ingr_type = 'pc2'
+		irdnt_type = 'pc2'
 		) pc2,
 		(
 		<include refid="getPsbrMtrxData"/>
 		where
-		ingr_type = 'pc3'
+		irdnt_type = 'pc3'
 		) pc3,
 		(
 		<include refid="getPsbrMtrxData"/>
 		where
-		ingr_type = 'pc4'
+		irdnt_type = 'pc4'
 		) pc4;
 	</select>
 	<sql id="getDeniphoMtrxData">
 		SELECT
-		ingr_type,
-		inlt_infl_flow,
-		inlt_rain_fall,
-		inlt_toc,
-		inlt_ss,
-		inlt_tn,
-		inlt_tp,
-		rctn_drvn_fctr_srt,
-		rctn_drvn_fctr_wtr_tmpr,
-		rctn_drvn_fctr_do,
-		rctn_drvn_fctr_svi,
-		rctn_drvn_fctr_mlss,
-		rctn_drvn_fctr_bnc_rate,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp
+		irdnt_type,
+		rain_vol,
+		inflow_flux,
+		in_toc,
+		in_ss,
+		in_tn,
+		in_tp,
+		srt,
+		wtr_temp,
+		do,
+		svi,
+		mlss,
+		sndbk_rate,
+		out_toc,
+		out_ss,
+		out_tn,
+		out_tp
 		FROM
-		prcs_dgns_denipho_mtrx
+		denipho_oper_data_irdnt_mtrx_cffcnt
 	</sql>
 	<select id="getDeniphoMtrx" parameterType="PreDeniphoRgstVO" resultMap="RgstMainMtrx">
 		select
-		#{update_time} as update_time,
+		#{update_time} as recd_dt,
 		(
-		(#{inlt_infl_flow}*pc1.inlt_infl_flow)+
-		(#{inlt_toc}*pc1.inlt_toc)+
-		(#{inlt_ss}*pc1.inlt_ss)+
-		(#{inlt_tn}*pc1.inlt_tn)+
-		(#{inlt_tp}*pc1.inlt_tp)+
-		(#{inlt_rain_fall}*pc1.inlt_rain_fall)+
-		(#{rctn_drvn_fctr_srt}*pc1.rctn_drvn_fctr_srt)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc1.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc1.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc1.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_bnc_rate}*pc1.rctn_drvn_fctr_bnc_rate)+
-		(#{otlt_toc}*pc1.otlt_toc)+
-		(#{otlt_ss}*pc1.otlt_ss)+
-		(#{otlt_tn}*pc1.otlt_tn)+
-		(#{otlt_tp}*pc1.otlt_tp)
+		(#{inlt_infl_flow}*pc1.inflow_flux)+
+		(#{inlt_toc}*pc1.in_toc)+
+		(#{inlt_ss}*pc1.in_ss)+
+		(#{inlt_tn}*pc1.in_tn)+
+		(#{inlt_tp}*pc1.in_tp)+
+		(#{inlt_rain_fall}*pc1.rain_vol)+
+		(#{rctn_drvn_fctr_srt}*pc1.srt)+
+		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.wtr_temp)+
+		(#{rctn_drvn_fctr_do}*pc1.do)+
+		(#{rctn_drvn_fctr_rctn_drvn_fctr_svi}*pc1.svi)+
+		(#{rctn_drvn_fctr_mlss}*pc1.mlss)+
+		(#{rctn_drvn_fctr_bnc_rate}*pc1.sndbk_rate)+
+		(#{otlt_toc}*pc1.out_toc)+
+		(#{otlt_ss}*pc1.out_ss)+
+		(#{otlt_tn}*pc1.out_tn)+
+		(#{otlt_tp}*pc1.out_tp)
 		) as pc1,
 		(
-		(#{inlt_infl_flow}*pc2.inlt_infl_flow)+
-		(#{inlt_toc}*pc2.inlt_toc)+
-		(#{inlt_ss}*pc2.inlt_ss)+
-		(#{inlt_tn}*pc2.inlt_tn)+
-		(#{inlt_tp}*pc2.inlt_tp)+
-		(#{inlt_rain_fall}*pc2.inlt_rain_fall)+
-		(#{rctn_drvn_fctr_srt}*pc2.rctn_drvn_fctr_srt)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc2.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc2.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc2.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_bnc_rate}*pc2.rctn_drvn_fctr_bnc_rate)+
-		(#{otlt_toc}*pc2.otlt_toc)+
-		(#{otlt_ss}*pc2.otlt_ss)+
-		(#{otlt_tn}*pc2.otlt_tn)+
-		(#{otlt_tp}*pc2.otlt_tp)
+		(#{inlt_infl_flow}*pc2.inflow_flux)+
+		(#{inlt_toc}*pc2.in_toc)+
+		(#{inlt_ss}*pc2.in_ss)+
+		(#{inlt_tn}*pc2.in_tn)+
+		(#{inlt_tp}*pc2.in_tp)+
+		(#{inlt_rain_fall}*pc2.rain_vol)+
+		(#{rctn_drvn_fctr_srt}*pc2.srt)+
+		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.wtr_temp)+
+		(#{rctn_drvn_fctr_do}*pc2.do)+
+		(#{rctn_drvn_fctr_svi}*pc2.svi)+
+		(#{rctn_drvn_fctr_mlss}*pc2.mlss)+
+		(#{rctn_drvn_fctr_bnc_rate}*pc2.sndbk_rate)+
+		(#{otlt_toc}*pc2.out_toc)+
+		(#{otlt_ss}*pc2.out_ss)+
+		(#{otlt_tn}*pc2.out_tn)+
+		(#{otlt_tp}*pc2.out_tp)
 		) as pc2,
 		(
-		(#{inlt_infl_flow}*pc3.inlt_infl_flow)+
-		(#{inlt_toc}*pc3.inlt_toc)+
-		(#{inlt_ss}*pc3.inlt_ss)+
-		(#{inlt_tn}*pc3.inlt_tn)+
-		(#{inlt_tp}*pc3.inlt_tp)+
-		(#{inlt_rain_fall}*pc3.inlt_rain_fall)+
-		(#{rctn_drvn_fctr_srt}*pc3.rctn_drvn_fctr_srt)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc3.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc3.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc3.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_bnc_rate}*pc3.rctn_drvn_fctr_bnc_rate)+
-		(#{otlt_toc}*pc3.otlt_toc)+
-		(#{otlt_ss}*pc3.otlt_ss)+
-		(#{otlt_tn}*pc3.otlt_tn)+
-		(#{otlt_tp}*pc3.otlt_tp)
+		(#{inlt_infl_flow}*pc3.inflow_flux)+
+		(#{inlt_toc}*pc3.in_toc)+
+		(#{inlt_ss}*pc3.in_ss)+
+		(#{inlt_tn}*pc3.in_tn)+
+		(#{inlt_tp}*pc3.in_tp)+
+		(#{inlt_rain_fall}*pc3.rain_vol)+
+		(#{rctn_drvn_fctr_srt}*pc3.srt)+
+		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.wtr_temp)+
+		(#{rctn_drvn_fctr_do}*pc3.do)+
+		(#{rctn_drvn_fctr_svi}*pc3.svi)+
+		(#{rctn_drvn_fctr_mlss}*pc3.mlss)+
+		(#{rctn_drvn_fctr_bnc_rate}*pc3.sndbk_rate)+
+		(#{otlt_toc}*pc3.out_toc)+
+		(#{otlt_ss}*pc3.out_ss)+
+		(#{otlt_tn}*pc3.out_tn)+
+		(#{otlt_tp}*pc3.out_tp)
 		) as pc3,
 		(
-		(#{inlt_infl_flow}*pc4.inlt_infl_flow)+
-		(#{inlt_toc}*pc4.inlt_toc)+
-		(#{inlt_ss}*pc4.inlt_ss)+
-		(#{inlt_tn}*pc4.inlt_tn)+
-		(#{inlt_tp}*pc4.inlt_tp)+
-		(#{inlt_rain_fall}*pc4.inlt_rain_fall)+
-		(#{rctn_drvn_fctr_srt}*pc4.rctn_drvn_fctr_srt)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc4.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc4.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc4.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_bnc_rate}*pc4.rctn_drvn_fctr_bnc_rate)+
-		(#{otlt_toc}*pc4.otlt_toc)+
-		(#{otlt_ss}*pc4.otlt_ss)+
-		(#{otlt_tn}*pc4.otlt_tn)+
-		(#{otlt_tp}*pc4.otlt_tp)
+		(#{inlt_infl_flow}*pc4.inflow_flux)+
+		(#{inlt_toc}*pc4.in_toc)+
+		(#{inlt_ss}*pc4.in_ss)+
+		(#{inlt_tn}*pc4.in_tn)+
+		(#{inlt_tp}*pc4.in_tp)+
+		(#{inlt_rain_fall}*pc4.rain_vol)+
+		(#{rctn_drvn_fctr_srt}*pc4.srt)+
+		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.wtr_temp)+
+		(#{rctn_drvn_fctr_do}*pc4.do)+
+		(#{rctn_drvn_fctr_svi}*pc4.svi)+
+		(#{rctn_drvn_fctr_mlss}*pc4.mlss)+
+		(#{rctn_drvn_fctr_bnc_rate}*pc4.sndbk_rate)+
+		(#{otlt_toc}*pc4.out_toc)+
+		(#{otlt_ss}*pc4.out_ss)+
+		(#{otlt_tn}*pc4.out_tn)+
+		(#{otlt_tp}*pc4.out_tp)
 		) as pc4,
 		(
-		(#{inlt_infl_flow}*pc5.inlt_infl_flow)+
-		(#{inlt_toc}*pc5.inlt_toc)+
-		(#{inlt_ss}*pc5.inlt_ss)+
-		(#{inlt_tn}*pc5.inlt_tn)+
-		(#{inlt_tp}*pc5.inlt_tp)+
-		(#{inlt_rain_fall}*pc5.inlt_rain_fall)+
-		(#{rctn_drvn_fctr_srt}*pc5.rctn_drvn_fctr_srt)+
-		(#{rctn_drvn_fctr_wtr_tmpr}*pc5.rctn_drvn_fctr_wtr_tmpr)+
-		(#{rctn_drvn_fctr_do}*pc5.rctn_drvn_fctr_do)+
-		(#{rctn_drvn_fctr_svi}*pc5.rctn_drvn_fctr_svi)+
-		(#{rctn_drvn_fctr_mlss}*pc5.rctn_drvn_fctr_mlss)+
-		(#{rctn_drvn_fctr_bnc_rate}*pc5.rctn_drvn_fctr_bnc_rate)+
-		(#{otlt_toc}*pc5.otlt_toc)+
-		(#{otlt_ss}*pc5.otlt_ss)+
-		(#{otlt_tn}*pc5.otlt_tn)+
-		(#{otlt_tp}*pc5.otlt_tp)
+		(#{inlt_infl_flow}*pc5.inflow_flux)+
+		(#{inlt_toc}*pc5.in_toc)+
+		(#{inlt_ss}*pc5.in_ss)+
+		(#{inlt_tn}*pc5.in_tn)+
+		(#{inlt_tp}*pc5.in_tp)+
+		(#{inlt_rain_fall}*pc5.rain_vol)+
+		(#{rctn_drvn_fctr_srt}*pc5.srt)+
+		(#{rctn_drvn_fctr_wtr_tmpr}*pc5.wtr_temp)+
+		(#{rctn_drvn_fctr_do}*pc5.do)+
+		(#{rctn_drvn_fctr_svi}*pc5.svi)+
+		(#{rctn_drvn_fctr_mlss}*pc5.mlss)+
+		(#{rctn_drvn_fctr_bnc_rate}*pc5.sndbk_rate)+
+		(#{otlt_toc}*pc5.out_toc)+
+		(#{otlt_ss}*pc5.out_ss)+
+		(#{otlt_tn}*pc5.out_tn)+
+		(#{otlt_tp}*pc5.out_tp)
 		) as pc5
 		from
 		(
 		<include refid="getDeniphoMtrxData"/>
 		where
-		ingr_type = 'pc1'
+		irdnt_type = 'pc1'
 		) pc1,
 		(
 		<include refid="getDeniphoMtrxData"/>
 		where
-		ingr_type = 'pc2'
+		irdnt_type = 'pc2'
 		) pc2,
 		(
 		<include refid="getDeniphoMtrxData"/>
 		where
-		ingr_type = 'pc3'
+		irdnt_type = 'pc3'
 		) pc3,
 		(
 		<include refid="getDeniphoMtrxData"/>
 		where
-		ingr_type = 'pc4'
+		irdnt_type = 'pc4'
 		) pc4,
 		(
 		<include refid="getDeniphoMtrxData"/>
 		where
-		ingr_type = 'pc5'
+		irdnt_type = 'pc5'
 		) pc5;
 	</select>
 	<sql id="getDeniphoCmntData">
-		SELECT clst_nmbr, ingr_type, dscr_fnct
-		FROM prcs_dgns_denipho_cmnt
+		SELECT clustr_no as clst_nmbr, irdnt_type as inqr_type, dstnctn_fnc as dscr_fnct
+		FROM denipho_oper_data_clstr_clft_fnc_cfcnt
 		where
 	</sql>
 	<sql id="getPsbrCmntData">
-		SELECT clst_nmbr, ingr_type, dscr_fnct
-		FROM prcs_dgns_psbr_cmnt
+		SELECT clustr_no as clst_nmbr, irdnt_type as inqr_type, dstnctn_fnc as dscr_fnct
+		FROM psbr_oper_data_clstr_clft_fnc_cfcnt
 		where
 	</sql>
 	<select id="getDeniphoCmnt" parameterType="hashmap" resultMap="RgstMainMtrx">
 		select
-		#{update_time} as update_time,
+		#{update_time} as recd_dt,
 		case
 		when grp1.result >= grp2.result and grp1.result >= grp3.result then 1
 		when grp2.result >= grp1.result and grp2.result >= grp3.result then 2
@@ -1962,133 +778,133 @@
 		(
 		select
 		(
-		(#{pc1}*grp1pc1.dscr_fnct)+
-		(#{pc2}*grp1pc2.dscr_fnct)+
-		(#{pc3}*grp1pc3.dscr_fnct)+
-		(#{pc4}*grp1pc4.dscr_fnct)+
-		(#{pc5}*grp1pc5.dscr_fnct)+
-		grp1cnst.dscr_fnct
+		(#{pc1}*grp1pc1.dstnctn_fnc)+
+		(#{pc2}*grp1pc2.dstnctn_fnc)+
+		(#{pc3}*grp1pc3.dstnctn_fnc)+
+		(#{pc4}*grp1pc4.dstnctn_fnc)+
+		(#{pc5}*grp1pc5.dstnctn_fnc)+
+		grp1cnst.dstnctn_fnc
 		) as result
 		from
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'pc1'
+		clustr_no = 'grp1'
+		and irdnt_type = 'pc1'
 		) grp1pc1,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'pc2'
+		clustr_no = 'grp1'
+		and irdnt_type = 'pc2'
 		) grp1pc2,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'pc3'
+		clustr_no = 'grp1'
+		and irdnt_type = 'pc3'
 		) grp1pc3,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'pc4'
+		clustr_no = 'grp1'
+		and irdnt_type = 'pc4'
 		) grp1pc4,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'pc5'
+		clustr_no = 'grp1'
+		and irdnt_type = 'pc5'
 		) grp1pc5,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'cnst'
+		clustr_no = 'grp1'
+		and irdnt_type = 'cnst'
 		) grp1cnst
 		) grp1,
 		(
 		select
 		(
-		(#{pc1}*grp2pc1.dscr_fnct)+
-		(#{pc2}*grp2pc2.dscr_fnct)+
-		(#{pc3}*grp2pc3.dscr_fnct)+
-		(#{pc4}*grp2pc4.dscr_fnct)+
-		(#{pc5}*grp2pc5.dscr_fnct)+
-		grp2cnst.dscr_fnct
+		(#{pc1}*grp2pc1.dstnctn_fnc)+
+		(#{pc2}*grp2pc2.dstnctn_fnc)+
+		(#{pc3}*grp2pc3.dstnctn_fnc)+
+		(#{pc4}*grp2pc4.dstnctn_fnc)+
+		(#{pc5}*grp2pc5.dstnctn_fnc)+
+		grp2cnst.dstnctn_fnc
 		) as result
 		from
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'pc1'
+		clustr_no = 'grp2'
+		and irdnt_type = 'pc1'
 		) grp2pc1,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'pc2'
+		clustr_no = 'grp2'
+		and irdnt_type = 'pc2'
 		) grp2pc2,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'pc3'
+		clustr_no = 'grp2'
+		and irdnt_type = 'pc3'
 		) grp2pc3,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'pc4'
+		clustr_no = 'grp2'
+		and irdnt_type = 'pc4'
 		) grp2pc4,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'pc5'
+		clustr_no = 'grp2'
+		and irdnt_type = 'pc5'
 		) grp2pc5,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'cnst'
+		clustr_no = 'grp2'
+		and irdnt_type = 'cnst'
 		) grp2cnst
 		) grp2,
 		(
 		select
 		(
-		(#{pc1}*grp3pc1.dscr_fnct)+
-		(#{pc2}*grp3pc2.dscr_fnct)+
-		(#{pc3}*grp3pc3.dscr_fnct)+
-		(#{pc4}*grp3pc4.dscr_fnct)+
-		(#{pc5}*grp3pc5.dscr_fnct)+
-		grp3cnst.dscr_fnct
+		(#{pc1}*grp3pc1.dstnctn_fnc)+
+		(#{pc2}*grp3pc2.dstnctn_fnc)+
+		(#{pc3}*grp3pc3.dstnctn_fnc)+
+		(#{pc4}*grp3pc4.dstnctn_fnc)+
+		(#{pc5}*grp3pc5.dstnctn_fnc)+
+		grp3cnst.dstnctn_fnc
 		) as result
 		from
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'pc1'
+		clustr_no = 'grp3'
+		and irdnt_type = 'pc1'
 		) grp3pc1,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'pc2'
+		clustr_no = 'grp3'
+		and irdnt_type = 'pc2'
 		) grp3pc2,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'pc3'
+		clustr_no = 'grp3'
+		and irdnt_type = 'pc3'
 		) grp3pc3,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'pc4'
+		clustr_no = 'grp3'
+		and irdnt_type = 'pc4'
 		) grp3pc4,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'pc5'
+		clustr_no = 'grp3'
+		and irdnt_type = 'pc5'
 		) grp3pc5,
 		(
 		<include refid="getDeniphoCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'cnst'
+		clustr_no = 'grp3'
+		and irdnt_type = 'cnst'
 		) grp3cnst
 		) grp3
 	</select>
 	<select id="getPsbrCmnt" parameterType="hashmap" resultMap="RgstMainMtrx">
 		select
-		#{update_time} as update_time,
+		#{update_time} as recd_dt,
 		case
 		when grp1.result >= grp2.result and grp1.result >= grp3.result then 1
 		when grp2.result >= grp1.result and grp2.result >= grp3.result then 2
@@ -2098,135 +914,135 @@
 		(
 		select
 		(
-		(#{pc1}*grp1pc1.dscr_fnct)+
-		(#{pc2}*grp1pc2.dscr_fnct)+
-		(#{pc3}*grp1pc3.dscr_fnct)+
-		(#{pc4}*grp1pc4.dscr_fnct)+
-		grp1cnst.dscr_fnct
+		(#{pc1}*grp1pc1.dstnctn_fnc)+
+		(#{pc2}*grp1pc2.dstnctn_fnc)+
+		(#{pc3}*grp1pc3.dstnctn_fnc)+
+		(#{pc4}*grp1pc4.dstnctn_fnc)+
+		grp1cnst.dstnctn_fnc
 		) as result
 		from
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'pc1'
+		clustr_no = 'grp1'
+		and irdnt_type = 'pc1'
 		) grp1pc1,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'pc2'
+		clustr_no = 'grp1'
+		and irdnt_type = 'pc2'
 		) grp1pc2,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'pc3'
+		clustr_no = 'grp1'
+		and irdnt_type = 'pc3'
 		) grp1pc3,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'pc4'
+		clustr_no = 'grp1'
+		and irdnt_type = 'pc4'
 		) grp1pc4,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp1'
-		and ingr_type = 'cnst'
+		clustr_no = 'grp1'
+		and irdnt_type = 'cnst'
 		) grp1cnst
 		) grp1,
 		(
 		select
 		(
-		(#{pc1}*grp2pc1.dscr_fnct)+
-		(#{pc2}*grp2pc2.dscr_fnct)+
-		(#{pc3}*grp2pc3.dscr_fnct)+
-		(#{pc4}*grp2pc4.dscr_fnct)+
-		grp2cnst.dscr_fnct
+		(#{pc1}*grp2pc1.dstnctn_fnc)+
+		(#{pc2}*grp2pc2.dstnctn_fnc)+
+		(#{pc3}*grp2pc3.dstnctn_fnc)+
+		(#{pc4}*grp2pc4.dstnctn_fnc)+
+		grp2cnst.dstnctn_fnc
 		) as result
 		from
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'pc1'
+		clustr_no = 'grp2'
+		and irdnt_type = 'pc1'
 		) grp2pc1,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'pc2'
+		clustr_no = 'grp2'
+		and irdnt_type = 'pc2'
 		) grp2pc2,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'pc3'
+		clustr_no = 'grp2'
+		and irdnt_type = 'pc3'
 		) grp2pc3,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'pc4'
+		clustr_no = 'grp2'
+		and irdnt_type = 'pc4'
 		) grp2pc4,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp2'
-		and ingr_type = 'cnst'
+		clustr_no = 'grp2'
+		and irdnt_type = 'cnst'
 		) grp2cnst
 		) grp2,
 		(
 		select
 		(
-		(#{pc1}*grp3pc1.dscr_fnct)+
-		(#{pc2}*grp3pc2.dscr_fnct)+
-		(#{pc3}*grp3pc3.dscr_fnct)+
-		(#{pc4}*grp3pc4.dscr_fnct)+
-		grp3cnst.dscr_fnct
+		(#{pc1}*grp3pc1.dstnctn_fnc)+
+		(#{pc2}*grp3pc2.dstnctn_fnc)+
+		(#{pc3}*grp3pc3.dstnctn_fnc)+
+		(#{pc4}*grp3pc4.dstnctn_fnc)+
+		grp3cnst.dstnctn_fnc
 		) as result
 		from
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'pc1'
+		clustr_no = 'grp3'
+		and irdnt_type = 'pc1'
 		) grp3pc1,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'pc2'
+		clustr_no = 'grp3'
+		and irdnt_type = 'pc2'
 		) grp3pc2,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'pc3'
+		clustr_no = 'grp3'
+		and irdnt_type = 'pc3'
 		) grp3pc3,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'pc4'
+		clustr_no = 'grp3'
+		and irdnt_type = 'pc4'
 		) grp3pc4,
 		(
 		<include refid="getPsbrCmntData"/>
-		clst_nmbr = 'grp3'
-		and ingr_type = 'cnst'
+		clustr_no = 'grp3'
+		and irdnt_type = 'cnst'
 		) grp3cnst
 		) grp3
 	</select>
 	<resultMap id="RgstFnlcCntr" type="HashMap">
 		<id column="dgns_type" property="dgns_type"/>
-		<id column="otlt_toc" property="otlt_toc"/>
-		<id column="otlt_ss" property="otlt_ss"/>
-		<id column="otlt_tn" property="otlt_tn"/>
-		<id column="otlt_tp" property="otlt_tp"/>
+		<id column="out_toc" property="out_toc"/>
+		<id column="out_ss" property="out_ss"/>
+		<id column="out_tn" property="out_tn"/>
+		<id column="out_tp" property="out_tp"/>
 	</resultMap>
 	<select id="getFnlcCntr" resultMap="RgstFnlcCntr" parameterType="string">
 		SELECT
-		dgns_type,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp
-		FROM prcs_dgns_fnlc_cntr
+		procs_type as dgns_type,
+		out_toc as otlt_toc,
+		out_ss as otlt_ss,
+		out_tn as otlt_tn,
+		out_tp as otlt_tp
+		FROM oper_data_last_clstr_center_cfcnt
 		where
-		dgns_type = #{dgnsType}
+		procs_type = #{dgnsType}
 		and
 		<if test='dgnsType == "denipho"'>
-			clst_type = 1
+			clustr = 1
 		</if>
 		<if test='dgnsType == "psbr"'>
-			clst_type = 2
+			clustr = 2
 		</if>
 
 
@@ -2235,331 +1051,328 @@
 		select * from
 		(
 		select
-		to_char(update_time, 'yyyy-mm-dd') as update_time,
-		inlt_rain_fall,
-		inlt_infl_flow,
-		inlt_toc,
-		inlt_ss,
-		inlt_tn,
-		inlt_tp,
-		rctn_drvn_fctr_srt,
-		rctn_drvn_fctr_wtr_tmpr,
-		rctn_drvn_fctr_do,
-		rctn_drvn_fctr_svi,
-		rctn_drvn_fctr_mlss,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp
+		to_char(recd_dt, 'yyyy-mm-dd') as recd_dt,
+		inflow_flux as inlt_infl_flow,
+		rain_vol as inlt_rain_fall,
+		in_toc as inlt_toc,
+		in_ss as inlt_ss,
+		in_tn as inlt_tn,
+		in_tp as inlt_tp,
+		srt as rctn_drvn_fctr_srt,
+		wtr_temp as rctn_drvn_fctr_wtr_tmpr,
+		do as rctn_drvn_fctr_do,
+		svi as rctn_drvn_fctr_svi,
+		mlss as rctn_drvn_fctr_mlss,
+		out_toc as otlt_toc,
+		out_ss as otlt_ss,
+		out_tn as otlt_tn,
+		out_tp as otlt_tp
 		from
-		prcs_dgns_prdc_psbr_rgst
+		psbr_predict_data
 		where
-		update_time between to_date(#{startPrdcDate}, 'yyyy-mm-dd') and to_date(#{endPrdcDate}, 'yyyy-mm-dd')
+		recd_dt between to_date(#{startPrdcDate}, 'yyyy-mm-dd') and to_date(#{endPrdcDate}, 'yyyy-mm-dd')
 		and
-		inlt_rain_fall != 0
+		inflow_flux != 0
 		and
-		inlt_infl_flow != 0
+		rain_vol != 0
 		and
-		inlt_toc != 0
+		in_toc != 0
 		and
-		inlt_ss != 0
+		in_ss != 0
 		and
-		inlt_tn != 0
+		in_tn != 0
 		and
-		inlt_tp != 0
+		in_tp != 0
 		and
-		rctn_drvn_fctr_srt != 0
+		srt != 0
 		and
-		rctn_drvn_fctr_wtr_tmpr != 0
+		wtr_temp != 0
 		and
-		rctn_drvn_fctr_do != 0
+		do != 0
 		and
-		rctn_drvn_fctr_svi != 0
+		svi != 0
 		and
-		rctn_drvn_fctr_mlss != 0
+		mlss != 0
 		and
-		otlt_toc != 0
+		out_toc != 0
 		and
-		otlt_ss != 0
+		out_ss != 0
 		and
-		otlt_tn != 0
+		out_tn != 0
 		and
-		otlt_tp != 0
+		out_tp != 0
 		UNION
 		select
-		to_char(update_time, 'yyyy-mm-dd') as update_time,
-		inlt_rain_fall,
-		inlt_infl_flow,
-		inlt_toc,
-		inlt_ss,
-		inlt_tn,
-		inlt_tp,
-		rctn_drvn_fctr_srt,
-		rctn_drvn_fctr_wtr_tmpr,
-		rctn_drvn_fctr_do,
-		rctn_drvn_fctr_svi,
-		rctn_drvn_fctr_mlss,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp
+		to_char(recd_dt, 'yyyy-mm-dd') as recd_dt,
+		inflow_flux as inlt_infl_flow,
+		rain_vol as inlt_rain_fall,
+		in_toc as inlt_toc,
+		in_ss as inlt_ss,
+		in_tn as inlt_tn,
+		in_tp as inlt_tp,
+		srt as rctn_drvn_fctr_srt,
+		wtr_temp as rctn_drvn_fctr_wtr_tmpr,
+		do as rctn_drvn_fctr_do,
+		svi as rctn_drvn_fctr_svi,
+		mlss as rctn_drvn_fctr_mlss,
+		out_toc as otlt_toc,
+		out_ss as otlt_ss,
+		out_tn as otlt_tn,
+		out_tp as otlt_tp
 		from
-		prcs_dgns_psbr_rgst
+		psbr_oper_data
 		where
-		update_time between to_date(#{startDate}, 'yyyy-mm-dd') and to_date(#{endDate}, 'yyyy-mm-dd')
+		recd_dt between to_date(#{startDate}, 'yyyy-mm-dd') and to_date(#{endDate}, 'yyyy-mm-dd')
 		and
-		inlt_rain_fall != 0
+		inflow_flux != 0
 		and
-		inlt_infl_flow != 0
+		rain_vol != 0
 		and
-		inlt_toc != 0
+		in_toc != 0
 		and
-		inlt_ss != 0
+		in_ss != 0
 		and
-		inlt_tn != 0
+		in_tn != 0
 		and
-		inlt_tp != 0
+		in_tp != 0
 		and
-		rctn_drvn_fctr_srt != 0
+		srt != 0
 		and
-		rctn_drvn_fctr_wtr_tmpr != 0
+		wtr_temp != 0
 		and
-		rctn_drvn_fctr_do != 0
+		do != 0
 		and
-		rctn_drvn_fctr_svi != 0
+		svi != 0
 		and
-		rctn_drvn_fctr_mlss != 0
+		mlss != 0
 		and
-		otlt_toc != 0
+		out_toc != 0
 		and
-		otlt_ss != 0
+		out_ss != 0
 		and
-		otlt_tn != 0
+		out_tn != 0
 		and
-		otlt_tp != 0
+		out_tp != 0
 		)as A
-		order by A.update_time desc
+		order by A.recd_dt desc
 	</sql>
 	<select id="getPrdcPsbrSelectData" resultType="PrePsbrRgstVO" parameterType="String">
 		<include refid="getPrdcPsbrData"/>;
 	</select>
 	<select id="getPrdcPsbrNormalizaion" resultType="PrePsbrRgstVO" parameterType="string">
 		select
-		a.update_time as update_time,
-		(a.inlt_rain_fall - avg(b.inlt_rain_fall))/stddev_pop(b.inlt_rain_fall) as inlt_rain_fall,
-		(a.inlt_infl_flow - avg(b.inlt_infl_flow))/stddev_pop(b.inlt_infl_flow) as inlt_infl_flow,
-		(a.inlt_toc - avg(b.inlt_toc))/stddev_pop(b.inlt_toc) as inlt_toc,
-		(a.inlt_ss - avg(b.inlt_ss))/stddev_pop(b.inlt_ss) as inlt_ss,
-		(a.inlt_tn - avg(b.inlt_tn))/stddev_pop(b.inlt_tn) as inlt_tn,
-		(a.inlt_tp - avg(b.inlt_tp))/stddev_pop(b.inlt_tp) as inlt_tp,
-		(a.rctn_drvn_fctr_srt - avg(b.rctn_drvn_fctr_srt))/stddev_pop(b.rctn_drvn_fctr_srt) as rctn_drvn_fctr_srt,
-		(a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr))/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) as
-		rctn_drvn_fctr_wtr_tmpr,
-		(a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do))/stddev_pop(b.rctn_drvn_fctr_do) as rctn_drvn_fctr_do,
-		(a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi))/stddev_pop(b.rctn_drvn_fctr_svi) as rctn_drvn_fctr_svi,
-		(a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss))/stddev_pop(b.rctn_drvn_fctr_mlss) as rctn_drvn_fctr_mlss,
-		(a.otlt_toc - avg(b.otlt_toc))/stddev_pop(b.otlt_toc) as otlt_toc,
-		(a.otlt_ss - avg(b.otlt_ss))/stddev_pop(b.otlt_ss) as otlt_ss,
-		(a.otlt_tn - avg(b.otlt_tn))/stddev_pop(b.otlt_tn) as otlt_tn,
-		(a.otlt_tp - avg(b.otlt_tp))/stddev_pop(b.otlt_tp) as otlt_tp
+		a.recd_dt as recd_dt,
+		(a.inflow_flux - avg(b.inflow_flux))/stddev_pop(b.inflow_flux) as inlt_infl_flow,
+		(a.rain_vol - avg(b.rain_vol))/stddev_pop(b.rain_vol) as inlt_rain_fall,
+		(a.in_toc - avg(b.in_toc))/stddev_pop(b.in_toc) as inlt_toc,
+		(a.in_ss - avg(b.in_ss))/stddev_pop(b.in_ss) as inlt_ss,
+		(a.in_tn - avg(b.in_tn))/stddev_pop(b.in_tn) as inlt_tn,
+		(a.in_tp - avg(b.in_tp))/stddev_pop(b.in_tp) as inlt_tp,
+		(a.srt - avg(b.srt))/stddev_pop(b.srt) as rctn_drvn_fctr_srt,
+		(a.wtr_temp - avg(b.wtr_temp))/stddev_pop(b.wtr_temp) as rctn_drvn_fctr_wtr_tmpr,
+		(a.do - avg(b.do))/stddev_pop(b.do) as rctn_drvn_fctr_do,
+		(a.svi - avg(b.svi))/stddev_pop(b.svi) as rctn_drvn_fctr_svi,
+		(a.mlss - avg(b.mlss))/stddev_pop(b.mlss) as rctn_drvn_fctr_mlss,
+		(a.out_toc - avg(b.out_toc))/stddev_pop(b.out_toc) as otlt_toc,
+		(a.out_ss - avg(b.out_ss))/stddev_pop(b.out_ss) as otlt_ss,
+		(a.out_tn - avg(b.out_tn))/stddev_pop(b.out_tn) as otlt_tn,
+		(a.out_tp - avg(b.out_tp))/stddev_pop(b.out_tp) as otlt_tp
 		from
 		(<include refid="getPrdcPsbrData"/>)a,
 		(<include refid="getPrdcPsbrData"/>)b
 		group by
-		a.update_time,
-		a.inlt_rain_fall,
-		a.inlt_infl_flow,
-		a.inlt_toc,
-		a.inlt_ss,
-		a.inlt_tn,
-		a.inlt_tp,
-		a.rctn_drvn_fctr_srt,
-		a.rctn_drvn_fctr_wtr_tmpr,
-		a.rctn_drvn_fctr_do,
-		a.rctn_drvn_fctr_svi,
-		a.rctn_drvn_fctr_mlss,
-		a.otlt_toc,
-		a.otlt_ss,
-		a.otlt_tn,
-		a.otlt_tp;
+		a.recd_dt,
+		a.inflow_flux,
+		a.rain_vol,
+		a.in_toc,
+		a.in_ss,
+		a.in_tn,
+		a.in_tp,
+		a.srt,
+		a.wtr_temp,
+		a.do,
+		a.svi,
+		a.mlss,
+		a.out_toc,
+		a.out_ss,
+		a.out_tn,
+		a.out_tp;
 	</select>
 	<sql id="getPrdcDeniphoData">
 		select * from
 		(
 		select
-		to_char(update_time, 'yyyy-mm-dd') as update_time,
-		inlt_rain_fall,
-		inlt_infl_flow,
-		inlt_toc,
-		inlt_ss,
-		inlt_tn,
-		inlt_tp,
-		rctn_drvn_fctr_srt,
-		rctn_drvn_fctr_wtr_tmpr,
-		rctn_drvn_fctr_do,
-		rctn_drvn_fctr_svi,
-		rctn_drvn_fctr_mlss,
-		rctn_drvn_fctr_bnc_rate,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp
+		to_char(recd_dt, 'yyyy-mm-dd') as recd_dt,
+		inflow_flux as inlt_infl_flow,
+		rain_vol as inlt_rain_fall,
+		in_toc as inlt_toc,
+		in_ss as inlt_ss,
+		in_tn as inlt_tn,
+		in_tp as inlt_tp,
+		srt as rctn_drvn_fctr_srt,
+		wtr_temp as rctn_drvn_fctr_wtr_tmpr,
+		do as rctn_drvn_fctr_do,
+		svi as rctn_drvn_fctr_svi,
+		mlss as rctn_drvn_fctr_mlss,
+		sndbk_rate as rctn_drvn_fctr_bnc_rate,
+		out_toc as otlt_toc,
+		out_ss as otlt_ss,
+		out_tn as otlt_tn,
+		out_tp as otlt_tp
 		from
-		prcs_dgns_prdc_denipho_rgst
+		denipho_predict_data
 		where
-		update_time between to_date(#{startPrdcDate}, 'yyyy-mm-dd') and to_date(#{endPrdcDate}, 'yyyy-mm-dd')
+		recd_dt between to_date(#{startPrdcDate}, 'yyyy-mm-dd') and to_date(#{endPrdcDate}, 'yyyy-mm-dd')
 		and
-		inlt_rain_fall != 0
+		inflow_flux != 0
 		and
-		inlt_infl_flow != 0
+		rain_vol != 0
 		and
-		inlt_toc != 0
+		in_toc != 0
 		and
-		inlt_ss != 0
+		in_ss != 0
 		and
-		inlt_tn != 0
+		in_tn != 0
 		and
-		inlt_tp != 0
+		in_tp != 0
 		and
-		rctn_drvn_fctr_srt != 0
+		srt != 0
 		and
-		rctn_drvn_fctr_wtr_tmpr != 0
+		wtr_temp != 0
 		and
-		rctn_drvn_fctr_do != 0
+		do != 0
 		and
-		rctn_drvn_fctr_svi != 0
+		svi != 0
 		and
-		rctn_drvn_fctr_mlss != 0
+		mlss != 0
 		and
-		rctn_drvn_fctr_bnc_rate != 0
+		sndbk_rate != 0
 		and
-		otlt_toc != 0
+		out_toc != 0
 		and
-		otlt_ss != 0
+		out_ss != 0
 		and
-		otlt_tn != 0
+		out_tn != 0
 		and
-		otlt_tp != 0
+		out_tp != 0
 		UNION
 		select
-		to_char(update_time, 'yyyy-mm-dd') as update_time,
-		inlt_rain_fall,
-		inlt_infl_flow,
-		inlt_toc,
-		inlt_ss,
-		inlt_tn,
-		inlt_tp,
-		rctn_drvn_fctr_srt,
-		rctn_drvn_fctr_wtr_tmpr,
-		rctn_drvn_fctr_do,
-		rctn_drvn_fctr_svi,
-		rctn_drvn_fctr_mlss,
-		rctn_drvn_fctr_bnc_rate,
-		otlt_toc,
-		otlt_ss,
-		otlt_tn,
-		otlt_tp
+		to_char(recd_dt, 'yyyy-mm-dd') as recd_dt,
+		inflow_flux,
+		rain_vol,
+		in_toc,
+		in_ss,
+		in_tn,
+		in_tp,
+		srt,
+		wtr_temp,
+		do,
+		svi,
+		mlss,
+		sndbk_rate,
+		out_toc,
+		out_ss,
+		out_tn,
+		out_tp
 		from
-		prcs_dgns_denipho_rgst
+		denipho_oper_data
 		where
-		update_time between to_date(#{startDate}, 'yyyy-mm-dd') and to_date(#{endDate}, 'yyyy-mm-dd')
+		recd_dt between to_date(#{startDate}, 'yyyy-mm-dd') and to_date(#{endDate}, 'yyyy-mm-dd')
 		and
-		inlt_rain_fall != 0
+		inflow_flux != 0
 		and
-		inlt_infl_flow != 0
+		rain_vol != 0
 		and
-		inlt_toc != 0
+		in_toc != 0
 		and
-		inlt_ss != 0
+		in_ss != 0
 		and
-		inlt_tn != 0
+		in_tn != 0
 		and
-		inlt_tp != 0
+		in_tp != 0
 		and
-		rctn_drvn_fctr_srt != 0
+		srt != 0
 		and
-		rctn_drvn_fctr_wtr_tmpr != 0
+		wtr_temp != 0
 		and
-		rctn_drvn_fctr_do != 0
+		do != 0
 		and
-		rctn_drvn_fctr_svi != 0
+		svi != 0
 		and
-		rctn_drvn_fctr_mlss != 0
+		mlss != 0
 		and
-		rctn_drvn_fctr_bnc_rate != 0
+		sndbk_rate != 0
 		and
-		otlt_toc != 0
+		out_toc != 0
 		and
-		otlt_ss != 0
+		out_ss != 0
 		and
-		otlt_tn != 0
+		out_tn != 0
 		and
-		otlt_tp != 0
+		out_tp != 0
 		)as A
-		order by A.update_time desc
+		order by A.recd_dt desc
 	</sql>
 	<select id="getPrdcDeniphoSelectData" resultType="PreDeniphoRgstVO" parameterType="String">
 		<include refid="getPrdcDeniphoData"/>;
 	</select>
 	<select id="getPrdcDeniphoNormalizaion" resultType="PreDeniphoRgstVO" parameterType="string">
 		select
-		a.update_time as update_time,
-		(a.inlt_rain_fall - avg(b.inlt_rain_fall))/stddev_pop(b.inlt_rain_fall) as inlt_rain_fall,
-		(a.inlt_infl_flow - avg(b.inlt_infl_flow))/stddev_pop(b.inlt_infl_flow) as inlt_infl_flow,
-		(a.inlt_toc - avg(b.inlt_toc))/stddev_pop(b.inlt_toc) as inlt_toc,
-		(a.inlt_ss - avg(b.inlt_ss))/stddev_pop(b.inlt_ss) as inlt_ss,
-		(a.inlt_tn - avg(b.inlt_tn))/stddev_pop(b.inlt_tn) as inlt_tn,
-		(a.inlt_tp - avg(b.inlt_tp))/stddev_pop(b.inlt_tp) as inlt_tp,
-		(a.rctn_drvn_fctr_srt - avg(b.rctn_drvn_fctr_srt))/stddev_pop(b.rctn_drvn_fctr_srt) as rctn_drvn_fctr_srt,
-		(a.rctn_drvn_fctr_wtr_tmpr - avg(b.rctn_drvn_fctr_wtr_tmpr))/stddev_pop(b.rctn_drvn_fctr_wtr_tmpr) as
-		rctn_drvn_fctr_wtr_tmpr,
-		(a.rctn_drvn_fctr_do - avg(b.rctn_drvn_fctr_do))/stddev_pop(b.rctn_drvn_fctr_do) as rctn_drvn_fctr_do,
-		(a.rctn_drvn_fctr_svi - avg(b.rctn_drvn_fctr_svi))/stddev_pop(b.rctn_drvn_fctr_svi) as rctn_drvn_fctr_svi,
-		(a.rctn_drvn_fctr_mlss - avg(b.rctn_drvn_fctr_mlss))/stddev_pop(b.rctn_drvn_fctr_mlss) as rctn_drvn_fctr_mlss,
-		(a.rctn_drvn_fctr_bnc_rate - avg(b.rctn_drvn_fctr_bnc_rate))/stddev_pop(b.rctn_drvn_fctr_bnc_rate) as
-		rctn_drvn_fctr_bnc_rate,
-		(a.otlt_toc - avg(b.otlt_toc))/stddev_pop(b.otlt_toc) as otlt_toc,
-		(a.otlt_ss - avg(b.otlt_ss))/stddev_pop(b.otlt_ss) as otlt_ss,
-		(a.otlt_tn - avg(b.otlt_tn))/stddev_pop(b.otlt_tn) as otlt_tn,
-		(a.otlt_tp - avg(b.otlt_tp))/stddev_pop(b.otlt_tp) as otlt_tp
+		a.recd_dt as recd_dt,
+		(a.inflow_flux - avg(b.inflow_flux))/stddev_pop(b.inflow_flux) as inlt_infl_flow,
+		(a.rain_vol - avg(b.rain_vol))/stddev_pop(b.rain_vol) as inlt_rain_fall,
+		(a.in_toc - avg(b.in_toc))/stddev_pop(b.in_toc) as inlt_toc,
+		(a.in_ss - avg(b.in_ss))/stddev_pop(b.in_ss) as inlt_ss,
+		(a.in_tn - avg(b.in_tn))/stddev_pop(b.in_tn) as inlt_tn,
+		(a.in_tp - avg(b.in_tp))/stddev_pop(b.in_tp) as inlt_tp,
+		(a.srt - avg(b.srt))/stddev_pop(b.srt) as rctn_drvn_fctr_srt,
+		(a.wtr_temp - avg(b.wtr_temp))/stddev_pop(b.wtr_temp) as rctn_drvn_fctr_wtr_tmpr,
+		(a.do - avg(b.do))/stddev_pop(b.do) as rctn_drvn_fctr_do,
+		(a.svi - avg(b.svi))/stddev_pop(b.svi) as rctn_drvn_fctr_svi,
+		(a.mlss - avg(b.mlss))/stddev_pop(b.mlss) as rctn_drvn_fctr_mlss,
+		(a.sndbk_rate - avg(b.sndbk_rate))/stddev_pop(b.sndbk_rate) as rctn_drvn_fctr_bnc_rate,
+		(a.out_toc - avg(b.out_toc))/stddev_pop(b.out_toc) as otlt_toc,
+		(a.out_ss - avg(b.out_ss))/stddev_pop(b.out_ss) as otlt_ss,
+		(a.out_tn - avg(b.out_tn))/stddev_pop(b.out_tn) as otlt_tn,
+		(a.out_tp - avg(b.out_tp))/stddev_pop(b.out_tp) as otlt_tp
 		from
 		(<include refid="getPrdcDeniphoData"/>)a,
 		(<include refid="getPrdcDeniphoData"/>)b
 		group by
-		a.update_time,
-		a.inlt_rain_fall,
-		a.inlt_infl_flow,
-		a.inlt_toc,
-		a.inlt_ss,
-		a.inlt_tn,
-		a.inlt_tp,
-		a.rctn_drvn_fctr_srt,
-		a.rctn_drvn_fctr_wtr_tmpr,
-		a.rctn_drvn_fctr_do,
-		a.rctn_drvn_fctr_svi,
-		a.rctn_drvn_fctr_mlss,
-		a.rctn_drvn_fctr_bnc_rate,
-		a.otlt_toc,
-		a.otlt_ss,
-		a.otlt_tn,
-		a.otlt_tp;
+		a.recd_dt,
+		a.inflow_flux,
+		a.rain_vol,
+		a.in_toc,
+		a.in_ss,
+		a.in_tn,
+		a.in_tp,
+		a.srt,
+		a.wtr_temp,
+		a.do,
+		a.svi,
+		a.mlss,
+		a.sndbk_rate,
+		a.out_toc,
+		a.out_ss,
+		a.out_tn,
+		a.out_tp;
 	</select>
 
 	<insert id="insertEffiExcelSheet1" parameterType="PreEffiRgstVO">
 		<foreach collection="list" item="item" separator=";">
 			INSERT
-			INTO prcs_mntr_treat_effi(
-			update_time,
-			fnl_efl_concn_toc,
-			fnl_efl_concn_ss,
-			fnl_efl_concn_tn,
-			fnl_efl_concn_tp,
-			pr_Inf_concn_toc,
-			pr_Inf_concn_ss,
-			pr_Inf_concn_tn,
-			pr_Inf_concn_tp,
-			regt_id,
-			regt_dt,
+			INTO procs_mntrg_prcs_efc(
+			recd_dt,
+			last_eflec_toc as fnl_efl_concn_toc,
+			last_eflec_ss as fnl_efl_concn_ss,
+			last_eflec_tn as fnl_efl_concn_tn,
+			last_eflec_tp as fnl_efl_concn_tp,
+			gtcb_purity_infwtr_toc as pr_Inf_concn_toc,
+			gtcb_purity_infwtr_ss as pr_Inf_concn_ss,
+			gtcb_purity_infwtr_tn as pr_Inf_concn_tn,
+			gtcb_purity_infwtr_tp as pr_Inf_concn_tp,
+			reg_id as regt_id,
+			reg_dt as regt_dt,
 			updt_id,
 			updt_dt
 			)
@@ -2579,17 +1392,17 @@
 			null,
 			null
 			)
-			ON CONFLICT ON CONSTRAINT prcs_mntr_treat_effi_update_time_key
+			ON CONFLICT ON CONSTRAINT prcs_mntr_treat_effi_recd_dt_key
 			DO UPDATE
 			SET
-			fnl_efl_concn_toc = #{item.fnl_efl_concn_toc},
-			fnl_efl_concn_ss = #{item.fnl_efl_concn_ss},
-			fnl_efl_concn_tn = #{item.fnl_efl_concn_tn},
-			fnl_efl_concn_tp = #{item.fnl_efl_concn_tp},
-			pr_Inf_concn_toc = #{item.pr_Inf_concn_toc},
-			pr_Inf_concn_ss = #{item.pr_Inf_concn_ss},
-			pr_Inf_concn_tn = #{item.pr_Inf_concn_tn},
-			pr_Inf_concn_tp = #{item.pr_Inf_concn_tp},
+			last_eflec_toc = #{item.fnl_efl_concn_toc},
+			last_eflec_ss = #{item.fnl_efl_concn_ss},
+			last_eflec_tn = #{item.fnl_efl_concn_tn},
+			last_eflec_tp = #{item.fnl_efl_concn_tp},
+			gtcb_purity_infwtr_toc = #{item.pr_Inf_concn_toc},
+			gtcb_purity_infwtr_ss = #{item.pr_Inf_concn_ss},
+			gtcb_purity_infwtr_tn = #{item.pr_Inf_concn_tn},
+			gtcb_purity_infwtr_tp = #{item.pr_Inf_concn_tp},
 			updt_id = 'admin',
 			updt_dt = now()
 		</foreach>
@@ -2598,11 +1411,11 @@
 		<foreach collection="list" item="item" separator=";">
 			INSERT
 			INTO prcs_mntr_treat_effi(
-			update_time,
+			recd_dt,
 			inf_swg,
 			afrmlqd_trnsf_amnt,
-			regt_id,
-			regt_dt,
+			reg_id,
+			reg_dt,
 			updt_id,
 			updt_dt
 			)
@@ -2628,5 +1441,1197 @@
 
 
 
+	
+<!--	prcs_dgns_dlyd_rgst 테이블 제거 확정시 쿼리 제거필요-->
 
+	<!--	<select id="getPreRgstData" parameterType="string" resultType="PreRgstDataVO">-->
+	<!--		SELECT-->
+	<!--		to_char(date,'yyyy-mm-dd') as date,-->
+	<!--		inflow_flux,-->
+	<!--		rain_vol,-->
+	<!--		inlt_bod,-->
+	<!--		in_toc,-->
+	<!--		in_ss,-->
+	<!--		in_tn,-->
+	<!--		in_tp,-->
+	<!--		inlt_esch_coli,-->
+	<!--		rctn_drvn_fctr_bod_vlmt_load,-->
+	<!--		srt,-->
+	<!--		sndbk_rate,-->
+	<!--		wtr_temp,-->
+	<!--		do,-->
+	<!--		svi,-->
+	<!--		mlss,-->
+	<!--		rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--		otlt_bod,-->
+	<!--		out_toc,-->
+	<!--		out_ss,-->
+	<!--		out_tn,-->
+	<!--		out_tp,-->
+	<!--		otlt_esch_coli,-->
+	<!--		sndbk_slg_dnsty,-->
+	<!--		rtnslg_vol,-->
+	<!--		ec_slg_vol-->
+	<!--		FROM prcs_dgns_dlyd_rgst-->
+	<!--		where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
+	<!--		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+	<!--		<if test='orderParam == "A"'>-->
+	<!--			order by to_char(date,'yyyy-mm-dd') ASC;-->
+	<!--		</if>-->
+	<!--		<if test='orderParam == "D"'>-->
+	<!--			order by to_char(date,'yyyy-mm-dd') DESC;-->
+	<!--		</if>-->
+
+	<!--	</select>-->
+
+	<!--	<sql id="getDefaultRgstData">-->
+	<!--		<if test='flag == "PSBR"'>-->
+	<!--			SELECT-->
+	<!--			to_char(date,'yyyy-mm-dd') as date,-->
+	<!--			flag,-->
+	<!--			inflow_flux,-->
+	<!--			rain_vol,-->
+	<!--			inlt_bod,-->
+	<!--			in_toc,-->
+	<!--			in_ss,-->
+	<!--			in_tn,-->
+	<!--			in_tp,-->
+	<!--			inlt_esch_coli,-->
+	<!--			rctn_drvn_fctr_bod_vlmt_load,-->
+	<!--			srt,-->
+	<!--			wtr_temp,-->
+	<!--			do,-->
+	<!--			svi,-->
+	<!--			mlss,-->
+	<!--			rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--			otlt_bod,-->
+	<!--			out_toc,-->
+	<!--			out_ss,-->
+	<!--			out_tn,-->
+	<!--			out_tp,-->
+	<!--			otlt_esch_coli,-->
+	<!--			sndbk_slg_dnsty,-->
+	<!--			rtnslg_vol,-->
+	<!--			ec_slg_vol-->
+	<!--			FROM prcs_dgns_dlyd_rgst-->
+	<!--			where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
+	<!--			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+	<!--			and flag = #{flag}-->
+	<!--			and inflow_flux is not null-->
+	<!--			and rain_vol is not null-->
+	<!--			and inlt_bod is not null-->
+	<!--			and in_toc is not null-->
+	<!--			and in_ss is not null-->
+	<!--			and in_tn is not null-->
+	<!--			and in_tp is not null-->
+	<!--			and inlt_esch_coli is not null-->
+	<!--			and rctn_drvn_fctr_bod_vlmt_load is not null-->
+	<!--			and srt is not null-->
+	<!--			and wtr_temp is not null-->
+	<!--			and do is not null-->
+	<!--			and svi is not null-->
+	<!--			and mlss is not null-->
+	<!--			and rctn_drvn_fctr_for_artn_air_vlm is not null-->
+	<!--			and otlt_bod is not null-->
+	<!--			and out_toc is not null-->
+	<!--			and out_ss is not null-->
+	<!--			and out_tn is not null-->
+	<!--			and out_tp is not null-->
+	<!--			and otlt_esch_coli is not null-->
+	<!--			and sndbk_slg_dnsty is not null-->
+	<!--			and rtnslg_vol is not null-->
+	<!--			and ec_slg_vol is not null-->
+	<!--			order by to_char(date,'yyyy-mm-dd')-->
+	<!--		</if>-->
+	<!--		<if test='flag == "DeNiPho"'>-->
+	<!--			SELECT-->
+	<!--			to_char(date,'yyyy-mm-dd') as date,-->
+	<!--			flag,-->
+	<!--			inflow_flux,-->
+	<!--			rain_vol,-->
+	<!--			inlt_bod,-->
+	<!--			in_toc,-->
+	<!--			in_ss,-->
+	<!--			in_tn,-->
+	<!--			in_tp,-->
+	<!--			inlt_esch_coli,-->
+	<!--			rctn_drvn_fctr_bod_vlmt_load,-->
+	<!--			srt,-->
+	<!--			sndbk_rate,-->
+	<!--			wtr_temp,-->
+	<!--			do,-->
+	<!--			svi,-->
+	<!--			mlss,-->
+	<!--			rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--			otlt_bod,-->
+	<!--			out_toc,-->
+	<!--			out_ss,-->
+	<!--			out_tn,-->
+	<!--			out_tp,-->
+	<!--			otlt_esch_coli,-->
+	<!--			sndbk_slg_dnsty,-->
+	<!--			rtnslg_vol,-->
+	<!--			ec_slg_vol-->
+	<!--			FROM prcs_dgns_dlyd_rgst-->
+	<!--			where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
+	<!--			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+	<!--			and flag = #{flag}-->
+	<!--			and inflow_flux is not null-->
+	<!--			and rain_vol is not null-->
+	<!--			and inlt_bod is not null-->
+	<!--			and in_toc is not null-->
+	<!--			and in_ss is not null-->
+	<!--			and in_tn is not null-->
+	<!--			and in_tp is not null-->
+	<!--			and inlt_esch_coli is not null-->
+	<!--			and rctn_drvn_fctr_bod_vlmt_load is not null-->
+	<!--			and srt is not null-->
+	<!--			and sndbk_rate is not null-->
+	<!--			and wtr_temp is not null-->
+	<!--			and do is not null-->
+	<!--			and svi is not null-->
+	<!--			and mlss is not null-->
+	<!--			and rctn_drvn_fctr_for_artn_air_vlm is not null-->
+	<!--			and otlt_bod is not null-->
+	<!--			and out_toc is not null-->
+	<!--			and out_ss is not null-->
+	<!--			and out_tn is not null-->
+	<!--			and out_tp is not null-->
+	<!--			and otlt_esch_coli is not null-->
+	<!--			and sndbk_slg_dnsty is not null-->
+	<!--			and rtnslg_vol is not null-->
+	<!--			and ec_slg_vol is not null-->
+	<!--			order by to_char(date,'yyyy-mm-dd')-->
+	<!--		</if>-->
+	<!--	</sql>-->
+
+	<!--	<select id="getRgstSelectData" resultType="PreRgstDataVO" parameterType="string">-->
+	<!--		<include refid="getDefaultRgstData"/>;-->
+	<!--	</select>-->
+
+	<!--	<select id="getRgstNormalizaion" resultType="PreRgstDataVO" parameterType="string">-->
+	<!--		select-->
+	<!--		a.date,-->
+	<!--		a.flag,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.rain_vol) = 0 then a.rain_vol - avg(b.rain_vol)-->
+	<!--		else (a.rain_vol - avg(b.rain_vol))/stddev_pop(b.rain_vol) end as rain_vol,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.inlt_bod) = 0 then a.inlt_bod - avg(b.inlt_bod)-->
+	<!--		else (a.inlt_bod - avg(b.inlt_bod))/stddev_pop(b.inlt_bod) end as inlt_bod,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.in_toc) = 0 then a.in_toc - avg(b.in_toc)-->
+	<!--		else (a.in_toc - avg(b.in_toc))/stddev_pop(b.in_toc) end as in_toc,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.in_ss) = 0 then a.in_ss - avg(b.in_ss)-->
+	<!--		else (a.in_ss - avg(b.in_ss))/stddev_pop(b.in_ss) end as in_ss,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.in_tn) = 0 then a.in_tn - avg(b.in_tn)-->
+	<!--		else (a.in_tn - avg(b.in_tn))/stddev_pop(b.in_tn) end as in_tn,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.in_tp) = 0 then a.in_tp - avg(b.in_tp)-->
+	<!--		else (a.in_tp - avg(b.in_tp))/stddev_pop(b.in_tp) end as in_tp,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.wtr_temp) = 0 then a.wtr_temp - avg(b.wtr_temp)-->
+	<!--		else (a.wtr_temp - avg(b.wtr_temp))/stddev_pop(b.wtr_temp) end as-->
+	<!--		wtr_temp,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.do) = 0 then a.do - avg(b.do)-->
+	<!--		else (a.do - avg(b.do))/stddev_pop(b.do) end as do,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.svi) = 0 then a.svi - avg(b.svi)-->
+	<!--		else (a.svi - avg(b.svi))/stddev_pop(b.svi) end as-->
+	<!--		svi,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.mlss) = 0 then a.mlss - avg(b.mlss)-->
+	<!--		else (a.mlss - avg(b.mlss))/stddev_pop(b.mlss) end as-->
+	<!--		mlss,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) = 0 then a.rctn_drvn_fctr_for_artn_air_vlm - -->
+	<!--		avg(b.rctn_drvn_fctr_for_artn_air_vlm)-->
+	<!--		else (a.rctn_drvn_fctr_for_artn_air_vlm - -->
+	<!--		avg(b.rctn_drvn_fctr_for_artn_air_vlm))/stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) end as-->
+	<!--		rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.otlt_bod) = 0 then a.otlt_bod - avg(b.otlt_bod)-->
+	<!--		else (a.otlt_bod - avg(b.otlt_bod))/stddev_pop(b.otlt_bod) end as otlt_bod,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.out_toc) = 0 then a.out_toc - avg(b.out_toc)-->
+	<!--		else (a.out_toc - avg(b.out_toc))/stddev_pop(b.out_toc) end as out_toc,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.out_ss) = 0 then a.out_ss - avg(b.out_ss)-->
+	<!--		else (a.out_ss - avg(b.out_ss))/stddev_pop(b.out_ss) end as out_ss,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.out_tn) = 0 then a.out_tn - avg(b.out_tn)-->
+	<!--		else (a.out_tn - avg(b.out_tn))/stddev_pop(b.out_tn) end as out_tn,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.out_tp) = 0 then a.out_tp - avg(b.out_tp)-->
+	<!--		else (a.out_tp - avg(b.out_tp))/stddev_pop(b.out_tp) end as out_tp,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.ec_slg_vol) = 0 then a.ec_slg_vol - -->
+	<!--		avg(b.ec_slg_vol)-->
+	<!--		else (a.ec_slg_vol - -->
+	<!--		avg(b.ec_slg_vol))/stddev_pop(b.ec_slg_vol) end as-->
+	<!--		ec_slg_vol-->
+	<!--		<if test='flag == "DeNiPho"'>-->
+	<!--			,case-->
+	<!--			when stddev_pop(b.sndbk_rate) = 0 then a.sndbk_rate - -->
+	<!--			avg(b.sndbk_rate)-->
+	<!--			else (a.sndbk_rate - avg(b.sndbk_rate))/stddev_pop(b.sndbk_rate) end-->
+	<!--			as sndbk_rate-->
+	<!--		</if>-->
+	<!--		from-->
+	<!--		(<include refid="getDefaultRgstData"/>)a,-->
+	<!--		(<include refid="getDefaultRgstData"/>)b-->
+	<!--		group by-->
+	<!--		a.date, a.flag, a.rain_vol, a.inlt_bod, a.in_toc, a.in_ss, a.in_tn, a.in_tp,-->
+	<!--		a.wtr_temp, a.do, a.svi, a.mlss,-->
+	<!--		a.rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--		a.otlt_bod, a.out_toc, a.out_ss, a.out_tn, a.out_tp, a.ec_slg_vol-->
+	<!--		<if test='flag == "DeNiPho"'>-->
+	<!--			,a.sndbk_rate-->
+	<!--		</if>-->
+	<!--		;-->
+	<!--	</select>-->
+
+
+
+
+
+
+	<!--	<resultMap id="RgstMainIngr" type="HashMap">-->
+	<!--		<id column="date" property="date"/>-->
+	<!--		<id column="flag" property="flag"/>-->
+	<!--		<id column="pc1" property="pc1"/>-->
+	<!--		<id column="pc2" property="pc2"/>-->
+	<!--		<id column="pc3" property="pc3"/>-->
+	<!--		<id column="pc4" property="pc4"/>-->
+	<!--		<id column="pc5" property="pc5"/>-->
+	<!--		<id column="pc6" property="pc6"/>-->
+	<!--	</resultMap>-->
+
+	<!--	<sql id="getDgnsCmpnMtrx">-->
+	<!--		SELECT flag, rain_vol, inlt_bod, in_toc, in_ss, in_tn, in_tp, sndbk_rate,-->
+	<!--		wtr_temp, do, svi, mlss,-->
+	<!--		rctn_drvn_fctr_for_artn_air_vlm, otlt_bod, out_toc, out_ss, out_tn, out_tp, ec_slg_vol,-->
+	<!--		irdnt_type-->
+	<!--		FROM st_intelligent_schema.prcs_dgns_cmpn_mtrx-->
+	<!--		where flag=#{flag}-->
+	<!--	</sql>-->
+	<!--	-->
+	<!--	<select id="getRgstDeNiPhoMainIngr" parameterType="PreRgstDataVO" resultMap="RgstMainIngr">-->
+	<!--		select-->
+	<!--		#{date} as date,-->
+	<!--		#{flag} as flag,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc1.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc1.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc1.in_toc)+-->
+	<!--		(#{inlt_ss}*pc1.in_ss)+-->
+	<!--		(#{inlt_tn}*pc1.in_tn)+-->
+	<!--		(#{in_tp}*pc1.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_bnc_rate}*pc1.sndbk_rate)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc1.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc1.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc1.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc1.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc1.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc1.out_toc)+-->
+	<!--		(#{otlt_ss}*pc1.out_ss)+-->
+	<!--		(#{otlt_tn}*pc1.out_tn)+-->
+	<!--		(#{otlt_tp}*pc1.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc1.ec_slg_vol)-->
+	<!--		) as pc1,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc2.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc2.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc2.in_toc)+-->
+	<!--		(#{inlt_ss}*pc2.in_ss)+-->
+	<!--		(#{inlt_tn}*pc2.in_tn)+-->
+	<!--		(#{in_tp}*pc2.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_bnc_rate}*pc2.sndbk_rate)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc2.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc2.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc2.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc2.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc2.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc2.out_toc)+-->
+	<!--		(#{otlt_ss}*pc2.out_ss)+-->
+	<!--		(#{otlt_tn}*pc2.out_tn)+-->
+	<!--		(#{otlt_tp}*pc2.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc2.ec_slg_vol)-->
+	<!--		) as pc2,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc3.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc3.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc3.in_toc)+-->
+	<!--		(#{inlt_ss}*pc3.in_ss)+-->
+	<!--		(#{inlt_tn}*pc3.in_tn)+-->
+	<!--		(#{in_tp}*pc3.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_bnc_rate}*pc3.sndbk_rate)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc3.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc3.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc3.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc3.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc3.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc3.out_toc)+-->
+	<!--		(#{otlt_ss}*pc3.out_ss)+-->
+	<!--		(#{otlt_tn}*pc3.out_tn)+-->
+	<!--		(#{otlt_tp}*pc3.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc3.ec_slg_vol)-->
+	<!--		) as pc3,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc4.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc4.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc4.in_toc)+-->
+	<!--		(#{inlt_ss}*pc4.in_ss)+-->
+	<!--		(#{inlt_tn}*pc4.in_tn)+-->
+	<!--		(#{in_tp}*pc4.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_bnc_rate}*pc4.sndbk_rate)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc4.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc4.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc4.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc4.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc4.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc4.out_toc)+-->
+	<!--		(#{otlt_ss}*pc4.out_ss)+-->
+	<!--		(#{otlt_tn}*pc4.out_tn)+-->
+	<!--		(#{otlt_tp}*pc4.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc4.ec_slg_vol)-->
+	<!--		) as pc4,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc5.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc5.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc5.in_toc)+-->
+	<!--		(#{inlt_ss}*pc5.in_ss)+-->
+	<!--		(#{inlt_tn}*pc5.in_tn)+-->
+	<!--		(#{in_tp}*pc5.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_bnc_rate}*pc5.sndbk_rate)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc5.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc5.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc5.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc5.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc5.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc5.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc5.out_toc)+-->
+	<!--		(#{otlt_ss}*pc5.out_ss)+-->
+	<!--		(#{otlt_tn}*pc5.out_tn)+-->
+	<!--		(#{otlt_tp}*pc5.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc5.ec_slg_vol)-->
+	<!--		) as pc5-->
+	<!--		from-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc1'-->
+	<!--		) pc1,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc2'-->
+	<!--		) pc2,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc3'-->
+	<!--		) pc3,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc4'-->
+	<!--		) pc4,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc5'-->
+	<!--		) pc5-->
+	<!--	</select>-->
+	<!--	<select id="getRgstPSBRMainIngr" parameterType="PreRgstDataVO" resultMap="RgstMainIngr">-->
+	<!--		select-->
+	<!--		#{date} as date,-->
+	<!--		#{flag} as flag,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc1.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc1.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc1.in_toc)+-->
+	<!--		(#{inlt_ss}*pc1.in_ss)+-->
+	<!--		(#{inlt_tn}*pc1.in_tn)+-->
+	<!--		(#{in_tp}*pc1.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc1.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc1.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc1.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc1.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc1.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc1.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc1.out_toc)+-->
+	<!--		(#{otlt_ss}*pc1.out_ss)+-->
+	<!--		(#{otlt_tn}*pc1.out_tn)+-->
+	<!--		(#{otlt_tp}*pc1.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc1.ec_slg_vol)-->
+	<!--		) as pc1,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc2.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc2.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc2.in_toc)+-->
+	<!--		(#{inlt_ss}*pc2.in_ss)+-->
+	<!--		(#{inlt_tn}*pc2.in_tn)+-->
+	<!--		(#{in_tp}*pc2.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc2.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc2.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc2.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc2.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc2.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc2.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc2.out_toc)+-->
+	<!--		(#{otlt_ss}*pc2.out_ss)+-->
+	<!--		(#{otlt_tn}*pc2.out_tn)+-->
+	<!--		(#{otlt_tp}*pc2.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc2.ec_slg_vol)-->
+	<!--		) as pc2,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc3.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc3.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc3.in_toc)+-->
+	<!--		(#{inlt_ss}*pc3.in_ss)+-->
+	<!--		(#{inlt_tn}*pc3.in_tn)+-->
+	<!--		(#{in_tp}*pc3.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc3.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc3.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc3.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc3.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc3.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc3.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc3.out_toc)+-->
+	<!--		(#{otlt_ss}*pc3.out_ss)+-->
+	<!--		(#{otlt_tn}*pc3.out_tn)+-->
+	<!--		(#{otlt_tp}*pc3.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc3.ec_slg_vol)-->
+	<!--		) as pc3,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc4.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc4.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc4.in_toc)+-->
+	<!--		(#{inlt_ss}*pc4.in_ss)+-->
+	<!--		(#{inlt_tn}*pc4.in_tn)+-->
+	<!--		(#{in_tp}*pc4.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc4.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc4.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc4.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc4.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc4.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc4.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc4.out_toc)+-->
+	<!--		(#{otlt_ss}*pc4.out_ss)+-->
+	<!--		(#{otlt_tn}*pc4.out_tn)+-->
+	<!--		(#{otlt_tp}*pc4.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc4.ec_slg_vol)-->
+	<!--		) as pc4,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc5.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc5.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc5.in_toc)+-->
+	<!--		(#{inlt_ss}*pc5.in_ss)+-->
+	<!--		(#{inlt_tn}*pc5.in_tn)+-->
+	<!--		(#{in_tp}*pc5.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc5.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc5.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc5.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc5.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc5.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc5.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc5.out_toc)+-->
+	<!--		(#{otlt_ss}*pc5.out_ss)+-->
+	<!--		(#{otlt_tn}*pc5.out_tn)+-->
+	<!--		(#{otlt_tp}*pc5.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc5.ec_slg_vol)-->
+	<!--		) as pc5,-->
+	<!--		(-->
+	<!--		(#{rain_vol}*pc6.rain_vol)+-->
+	<!--		(#{inlt_bod}*pc6.inlt_bod)+-->
+	<!--		(#{inlt_toc}*pc6.in_toc)+-->
+	<!--		(#{inlt_ss}*pc6.in_ss)+-->
+	<!--		(#{inlt_tn}*pc6.in_tn)+-->
+	<!--		(#{in_tp}*pc6.in_tp)+-->
+	<!--		(#{rctn_drvn_fctr_wtr_tmpr}*pc6.wtr_temp)+-->
+	<!--		(#{rctn_drvn_fctr_do}*pc6.do)+-->
+	<!--		(#{rctn_drvn_fctr_svi}*pc6.svi)+-->
+	<!--		(#{rctn_drvn_fctr_mlss}*pc6.mlss)+-->
+	<!--		(#{rctn_drvn_fctr_for_artn_air_vlm}*pc6.rctn_drvn_fctr_for_artn_air_vlm)+-->
+	<!--		(#{otlt_bod}*pc6.otlt_bod)+-->
+	<!--		(#{otlt_toc}*pc6.out_toc)+-->
+	<!--		(#{otlt_ss}*pc6.out_ss)+-->
+	<!--		(#{otlt_tn}*pc6.out_tn)+-->
+	<!--		(#{otlt_tp}*pc6.out_tp)+-->
+	<!--		(#{sldg_drwn_srpl_sldg_pullout}*pc6.ec_slg_vol)-->
+	<!--		) as pc6-->
+	<!--		from-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc1'-->
+	<!--		) pc1,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc2'-->
+	<!--		) pc2,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc3'-->
+	<!--		) pc3,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc4'-->
+	<!--		) pc4,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc5'-->
+	<!--		) pc5,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsCmpnMtrx"/>-->
+	<!--		and irdnt_type = 'pc6'-->
+	<!--		) pc6-->
+	<!--	</select>-->
+	<!--	<sql id="getDgnsClstAnly">-->
+	<!--		SELECT dstnctn_fnc-->
+	<!--		FROM prcs_dgns_clst_anly-->
+	<!--		where flag=#{flag}-->
+	<!--	</sql>-->
+	<!--	<resultMap id="rgstDgnsClstAnly" type="HashMap">-->
+	<!--		<id column="date" property="date"/>-->
+	<!--		<id column="flag" property="flag"/>-->
+	<!--		<id column="grp" property="grp"/>-->
+	<!--	</resultMap>-->
+	<!--	<select id="rgstDgnsClstAnly" parameterType="hashmap" resultMap="rgstDgnsClstAnly">-->
+	<!--		select-->
+	<!--		#{date} as date,-->
+	<!--		#{flag} as flag,-->
+	<!--		case-->
+	<!--		when grp1.result >= grp2.result and grp1.result >= grp3.result then 1-->
+	<!--		when grp2.result >= grp1.result and grp2.result >= grp3.result then 2-->
+	<!--		when grp3.result >= grp1.result and grp3.result >= grp2.result then 3-->
+	<!--		end as grp-->
+	<!--		from-->
+	<!--		(-->
+	<!--		select-->
+	<!--		(-->
+	<!--		(#{pc1}*grp1pc1.dstnctn_fnc)+-->
+	<!--		(#{pc2}*grp1pc2.dstnctn_fnc)+-->
+	<!--		(#{pc3}*grp1pc3.dstnctn_fnc)+-->
+	<!--		(#{pc4}*grp1pc4.dstnctn_fnc)+-->
+	<!--		(#{pc5}*grp1pc5.dstnctn_fnc)+-->
+	<!--		<if test='flag == "PSBR"'>-->
+	<!--			(#{pc6}*grp1pc6.dstnctn_fnc)+-->
+	<!--		</if>-->
+	<!--		grp1cnst.dstnctn_fnc-->
+	<!--		) as result-->
+	<!--		from-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp1'-->
+	<!--		and irdnt_type = 'pc1'-->
+	<!--		) grp1pc1,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp1'-->
+	<!--		and irdnt_type = 'pc2'-->
+	<!--		) grp1pc2,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp1'-->
+	<!--		and irdnt_type = 'pc3'-->
+	<!--		) grp1pc3,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp1'-->
+	<!--		and irdnt_type = 'pc4'-->
+	<!--		) grp1pc4,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp1'-->
+	<!--		and irdnt_type = 'pc5'-->
+	<!--		) grp1pc5,-->
+	<!--		<if test='flag == "PSBR"'>-->
+	<!--			(-->
+	<!--			<include refid="getDgnsClstAnly"/>-->
+	<!--			and clustr_no = 'grp1'-->
+	<!--			and irdnt_type = 'pc6'-->
+	<!--			) grp1pc6,-->
+	<!--		</if>-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp1'-->
+	<!--		and irdnt_type = 'cnst'-->
+	<!--		) grp1cnst-->
+	<!--		) grp1,-->
+	<!--		(-->
+	<!--		select-->
+	<!--		(-->
+	<!--		(#{pc1}*grp2pc1.dstnctn_fnc)+-->
+	<!--		(#{pc2}*grp2pc2.dstnctn_fnc)+-->
+	<!--		(#{pc3}*grp2pc3.dstnctn_fnc)+-->
+	<!--		(#{pc4}*grp2pc4.dstnctn_fnc)+-->
+	<!--		(#{pc5}*grp2pc5.dstnctn_fnc)+-->
+	<!--		<if test='flag == "PSBR"'>-->
+	<!--			(#{pc6}*grp2pc6.dstnctn_fnc)+-->
+	<!--		</if>-->
+	<!--		grp2cnst.dstnctn_fnc-->
+	<!--		) as result-->
+	<!--		from-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp2'-->
+	<!--		and irdnt_type = 'pc1'-->
+	<!--		) grp2pc1,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp2'-->
+	<!--		and irdnt_type = 'pc2'-->
+	<!--		) grp2pc2,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp2'-->
+	<!--		and irdnt_type = 'pc3'-->
+	<!--		) grp2pc3,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp2'-->
+	<!--		and irdnt_type = 'pc4'-->
+	<!--		) grp2pc4,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp2'-->
+	<!--		and irdnt_type = 'pc5'-->
+	<!--		) grp2pc5,-->
+	<!--		<if test='flag == "PSBR"'>-->
+	<!--			(-->
+	<!--			<include refid="getDgnsClstAnly"/>-->
+	<!--			and clustr_no = 'grp2'-->
+	<!--			and irdnt_type = 'pc6'-->
+	<!--			) grp2pc6,-->
+	<!--		</if>-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp2'-->
+	<!--		and irdnt_type = 'cnst'-->
+	<!--		) grp2cnst-->
+	<!--		) grp2,-->
+	<!--		(-->
+	<!--		select-->
+	<!--		(-->
+	<!--		(#{pc1}*grp3pc1.dstnctn_fnc)+-->
+	<!--		(#{pc2}*grp3pc2.dstnctn_fnc)+-->
+	<!--		(#{pc3}*grp3pc3.dstnctn_fnc)+-->
+	<!--		(#{pc4}*grp3pc4.dstnctn_fnc)+-->
+	<!--		(#{pc5}*grp3pc5.dstnctn_fnc)+-->
+	<!--		<if test='flag == "PSBR"'>-->
+	<!--			(#{pc6}*grp3pc6.dstnctn_fnc)+-->
+	<!--		</if>-->
+	<!--		grp3cnst.dstnctn_fnc-->
+	<!--		) as result-->
+	<!--		from-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp3'-->
+	<!--		and irdnt_type = 'pc1'-->
+	<!--		) grp3pc1,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp3'-->
+	<!--		and irdnt_type = 'pc2'-->
+	<!--		) grp3pc2,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp3'-->
+	<!--		and irdnt_type = 'pc3'-->
+	<!--		) grp3pc3,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp3'-->
+	<!--		and irdnt_type = 'pc4'-->
+	<!--		) grp3pc4,-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp3'-->
+	<!--		and irdnt_type = 'pc5'-->
+	<!--		) grp3pc5,-->
+	<!--		<if test='flag == "PSBR"'>-->
+	<!--			(-->
+	<!--			<include refid="getDgnsClstAnly"/>-->
+	<!--			and clustr_no = 'grp3'-->
+	<!--			and irdnt_type = 'pc6'-->
+	<!--			) grp3pc6,-->
+	<!--		</if>-->
+	<!--		(-->
+	<!--		<include refid="getDgnsClstAnly"/>-->
+	<!--		and clustr_no = 'grp3'-->
+	<!--		and irdnt_type = 'cnst'-->
+	<!--		) grp3cnst-->
+	<!--		) grp3-->
+	<!--	</select>-->
+
+
+	<!--	<select id="getPrdcRgstData" parameterType="string" resultType="PreRgstDataVO">-->
+	<!--		SELECT-->
+	<!--		to_char(date,'yyyy-mm-dd') as date,-->
+	<!--		inflow_flux,-->
+	<!--		rain_vol,-->
+	<!--		inlt_bod,-->
+	<!--		in_toc,-->
+	<!--		in_ss,-->
+	<!--		in_tn,-->
+	<!--		in_tp,-->
+	<!--		inlt_esch_coli,-->
+	<!--		rctn_drvn_fctr_bod_vlmt_load,-->
+	<!--		srt,-->
+	<!--		sndbk_rate,-->
+	<!--		wtr_temp,-->
+	<!--		do,-->
+	<!--		svi,-->
+	<!--		mlss,-->
+	<!--		rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--		otlt_bod,-->
+	<!--		out_toc,-->
+	<!--		out_ss,-->
+	<!--		out_tn,-->
+	<!--		out_tp,-->
+	<!--		otlt_esch_coli,-->
+	<!--		sndbk_slg_dnsty,-->
+	<!--		rtnslg_vol,-->
+	<!--		ec_slg_vol-->
+	<!--		FROM prcs_dgns_dlyd_rgst-->
+	<!--		where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
+	<!--		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+	<!--		and flag = #{flag}-->
+	<!--		order by to_char(date,'yyyy-mm-dd');-->
+	<!--	</select>-->
+	<!--	&lt;!&ndash;공정예측진단&ndash;&gt;-->
+	<!--	<sql id="getDefaultPrdcRgstData">-->
+	<!--		<if test='flag == "PSBR"'>-->
+	<!--			select * from-->
+	<!--			(-->
+	<!--			SELECT-->
+	<!--			to_char(date,'yyyy-mm-dd') as date,-->
+	<!--			flag,-->
+	<!--			inflow_flux,-->
+	<!--			rain_vol,-->
+	<!--			inlt_bod,-->
+	<!--			in_toc,-->
+	<!--			in_ss,-->
+	<!--			in_tn,-->
+	<!--			in_tp,-->
+	<!--			inlt_esch_coli,-->
+	<!--			rctn_drvn_fctr_bod_vlmt_load,-->
+	<!--			srt,-->
+	<!--			wtr_temp,-->
+	<!--			do,-->
+	<!--			svi,-->
+	<!--			mlss,-->
+	<!--			rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--			otlt_bod,-->
+	<!--			out_toc,-->
+	<!--			out_ss,-->
+	<!--			out_tn,-->
+	<!--			out_tp,-->
+	<!--			otlt_esch_coli,-->
+	<!--			sndbk_slg_dnsty,-->
+	<!--			rtnslg_vol,-->
+	<!--			ec_slg_vol-->
+	<!--			FROM prcs_dgns_prdc_rgst-->
+	<!--			where date between to_timestamp(#{prdcStartDate},'yyyy-mm-dd') and to_timestamp(concat(#{prdcEndDate},'-->
+	<!--			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+	<!--			and flag = #{flag}-->
+	<!--			and inflow_flux is not null-->
+	<!--			and rain_vol is not null-->
+	<!--			and inlt_bod is not null-->
+	<!--			and in_toc is not null-->
+	<!--			and in_ss is not null-->
+	<!--			and in_tn is not null-->
+	<!--			and in_tp is not null-->
+	<!--			and inlt_esch_coli is not null-->
+	<!--			and rctn_drvn_fctr_bod_vlmt_load is not null-->
+	<!--			and srt is not null-->
+	<!--			and wtr_temp is not null-->
+	<!--			and do is not null-->
+	<!--			and svi is not null-->
+	<!--			and mlss is not null-->
+	<!--			and rctn_drvn_fctr_for_artn_air_vlm is not null-->
+	<!--			and otlt_bod is not null-->
+	<!--			and out_toc is not null-->
+	<!--			and out_ss is not null-->
+	<!--			and out_tn is not null-->
+	<!--			and out_tp is not null-->
+	<!--			and otlt_esch_coli is not null-->
+	<!--			and sndbk_slg_dnsty is not null-->
+	<!--			and rtnslg_vol is not null-->
+	<!--			and ec_slg_vol is not null-->
+	<!--			UNION-->
+	<!--			SELECT-->
+	<!--			to_char(date,'yyyy-mm-dd') as date,-->
+	<!--			flag,-->
+	<!--			inflow_flux,-->
+	<!--			rain_vol,-->
+	<!--			inlt_bod,-->
+	<!--			in_toc,-->
+	<!--			in_ss,-->
+	<!--			in_tn,-->
+	<!--			in_tp,-->
+	<!--			inlt_esch_coli,-->
+	<!--			rctn_drvn_fctr_bod_vlmt_load,-->
+	<!--			srt,-->
+	<!--			wtr_temp,-->
+	<!--			do,-->
+	<!--			svi,-->
+	<!--			mlss,-->
+	<!--			rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--			otlt_bod,-->
+	<!--			out_toc,-->
+	<!--			out_ss,-->
+	<!--			out_tn,-->
+	<!--			out_tp,-->
+	<!--			otlt_esch_coli,-->
+	<!--			sndbk_slg_dnsty,-->
+	<!--			rtnslg_vol,-->
+	<!--			ec_slg_vol-->
+	<!--			FROM prcs_dgns_dlyd_rgst-->
+	<!--			where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
+	<!--			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+	<!--			and flag = #{flag}-->
+	<!--			and inflow_flux is not null-->
+	<!--			and rain_vol is not null-->
+	<!--			and inlt_bod is not null-->
+	<!--			and in_toc is not null-->
+	<!--			and in_ss is not null-->
+	<!--			and in_tn is not null-->
+	<!--			and in_tp is not null-->
+	<!--			and inlt_esch_coli is not null-->
+	<!--			and rctn_drvn_fctr_bod_vlmt_load is not null-->
+	<!--			and srt is not null-->
+	<!--			and wtr_temp is not null-->
+	<!--			and do is not null-->
+	<!--			and svi is not null-->
+	<!--			and mlss is not null-->
+	<!--			and rctn_drvn_fctr_for_artn_air_vlm is not null-->
+	<!--			and otlt_bod is not null-->
+	<!--			and out_toc is not null-->
+	<!--			and out_ss is not null-->
+	<!--			and out_tn is not null-->
+	<!--			and out_tp is not null-->
+	<!--			and otlt_esch_coli is not null-->
+	<!--			and sndbk_slg_dnsty is not null-->
+	<!--			and rtnslg_vol is not null-->
+	<!--			and ec_slg_vol is not null-->
+	<!--			)as A-->
+	<!--			order by A."date"-->
+	<!--		</if>-->
+	<!--		<if test='flag == "DeNiPho"'>-->
+	<!--			select * from-->
+	<!--			(-->
+	<!--			SELECT-->
+	<!--			to_char(date,'yyyy-mm-dd') as date,-->
+	<!--			flag,-->
+	<!--			inflow_flux,-->
+	<!--			rain_vol,-->
+	<!--			inlt_bod,-->
+	<!--			in_toc,-->
+	<!--			in_ss,-->
+	<!--			in_tn,-->
+	<!--			in_tp,-->
+	<!--			inlt_esch_coli,-->
+	<!--			rctn_drvn_fctr_bod_vlmt_load,-->
+	<!--			srt,-->
+	<!--			sndbk_rate,-->
+	<!--			wtr_temp,-->
+	<!--			do,-->
+	<!--			svi,-->
+	<!--			mlss,-->
+	<!--			rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--			otlt_bod,-->
+	<!--			out_toc,-->
+	<!--			out_ss,-->
+	<!--			out_tn,-->
+	<!--			out_tp,-->
+	<!--			otlt_esch_coli,-->
+	<!--			sndbk_slg_dnsty,-->
+	<!--			rtnslg_vol,-->
+	<!--			ec_slg_vol-->
+	<!--			FROM prcs_dgns_prdc_rgst-->
+	<!--			where date between to_timestamp(#{prdcStartDate},'yyyy-mm-dd') and to_timestamp(concat(#{prdcEndDate},'-->
+	<!--			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+	<!--			and flag = #{flag}-->
+	<!--			and inflow_flux is not null-->
+	<!--			and rain_vol is not null-->
+	<!--			and inlt_bod is not null-->
+	<!--			and in_toc is not null-->
+	<!--			and in_ss is not null-->
+	<!--			and in_tn is not null-->
+	<!--			and in_tp is not null-->
+	<!--			and inlt_esch_coli is not null-->
+	<!--			and rctn_drvn_fctr_bod_vlmt_load is not null-->
+	<!--			and srt is not null-->
+	<!--			and sndbk_rate is not null-->
+	<!--			and wtr_temp is not null-->
+	<!--			and do is not null-->
+	<!--			and svi is not null-->
+	<!--			and mlss is not null-->
+	<!--			and rctn_drvn_fctr_for_artn_air_vlm is not null-->
+	<!--			and otlt_bod is not null-->
+	<!--			and out_toc is not null-->
+	<!--			and out_ss is not null-->
+	<!--			and out_tn is not null-->
+	<!--			and out_tp is not null-->
+	<!--			and otlt_esch_coli is not null-->
+	<!--			and sndbk_slg_dnsty is not null-->
+	<!--			and rtnslg_vol is not null-->
+	<!--			and ec_slg_vol is not null-->
+	<!--			UNION-->
+	<!--			SELECT-->
+	<!--			to_char(date,'yyyy-mm-dd') as date,-->
+	<!--			flag,-->
+	<!--			inflow_flux,-->
+	<!--			rain_vol,-->
+	<!--			inlt_bod,-->
+	<!--			in_toc,-->
+	<!--			in_ss,-->
+	<!--			in_tn,-->
+	<!--			in_tp,-->
+	<!--			inlt_esch_coli,-->
+	<!--			rctn_drvn_fctr_bod_vlmt_load,-->
+	<!--			srt,-->
+	<!--			sndbk_rate,-->
+	<!--			wtr_temp,-->
+	<!--			do,-->
+	<!--			svi,-->
+	<!--			mlss,-->
+	<!--			rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--			otlt_bod,-->
+	<!--			out_toc,-->
+	<!--			out_ss,-->
+	<!--			out_tn,-->
+	<!--			out_tp,-->
+	<!--			otlt_esch_coli,-->
+	<!--			sndbk_slg_dnsty,-->
+	<!--			rtnslg_vol,-->
+	<!--			ec_slg_vol-->
+	<!--			FROM prcs_dgns_dlyd_rgst-->
+	<!--			where date between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
+	<!--			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+	<!--			and flag = 'DeNiPho'-->
+	<!--			and inflow_flux is not null-->
+	<!--			and rain_vol is not null-->
+	<!--			and inlt_bod is not null-->
+	<!--			and in_toc is not null-->
+	<!--			and in_ss is not null-->
+	<!--			and in_tn is not null-->
+	<!--			and in_tp is not null-->
+	<!--			and inlt_esch_coli is not null-->
+	<!--			and rctn_drvn_fctr_bod_vlmt_load is not null-->
+	<!--			and srt is not null-->
+	<!--			and sndbk_rate is not null-->
+	<!--			and wtr_temp is not null-->
+	<!--			and do is not null-->
+	<!--			and svi is not null-->
+	<!--			and mlss is not null-->
+	<!--			and rctn_drvn_fctr_for_artn_air_vlm is not null-->
+	<!--			and otlt_bod is not null-->
+	<!--			and out_toc is not null-->
+	<!--			and out_ss is not null-->
+	<!--			and out_tn is not null-->
+	<!--			and out_tp is not null-->
+	<!--			and otlt_esch_coli is not null-->
+	<!--			and sndbk_slg_dnsty is not null-->
+	<!--			and rtnslg_vol is not null-->
+	<!--			and ec_slg_vol is not null-->
+	<!--			)as A-->
+	<!--			order by A."date"-->
+	<!--		</if>-->
+	<!--	</sql>-->
+	<!--	<select id="getPrdcRgstSelectData" resultType="PreRgstDataVO" parameterType="string">-->
+	<!--		<include refid="getDefaultPrdcRgstData"/>;-->
+	<!--	</select>-->
+
+	<!--	<select id="getPrdcRgstNormalizaion" resultType="PreRgstDataVO" parameterType="string">-->
+	<!--		select-->
+	<!--		a.date,-->
+	<!--		a.flag,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.rain_vol) = 0 then a.rain_vol - avg(b.rain_vol)-->
+	<!--		else (a.rain_vol - avg(b.rain_vol))/stddev_pop(b.rain_vol) end as rain_vol,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.inlt_bod) = 0 then a.inlt_bod - avg(b.inlt_bod)-->
+	<!--		else (a.inlt_bod - avg(b.inlt_bod))/stddev_pop(b.inlt_bod) end as inlt_bod,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.in_toc) = 0 then a.in_toc - avg(b.in_toc)-->
+	<!--		else (a.in_toc - avg(b.in_toc))/stddev_pop(b.in_toc) end as in_toc,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.in_ss) = 0 then a.in_ss - avg(b.in_ss)-->
+	<!--		else (a.in_ss - avg(b.in_ss))/stddev_pop(b.in_ss) end as in_ss,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.in_tn) = 0 then a.in_tn - avg(b.in_tn)-->
+	<!--		else (a.in_tn - avg(b.in_tn))/stddev_pop(b.in_tn) end as in_tn,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.in_tp) = 0 then a.in_tp - avg(b.in_tp)-->
+	<!--		else (a.in_tp - avg(b.in_tp))/stddev_pop(b.in_tp) end as in_tp,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.wtr_temp) = 0 then a.wtr_temp - avg(b.wtr_temp)-->
+	<!--		else (a.wtr_temp - avg(b.wtr_temp))/stddev_pop(b.wtr_temp) end as-->
+	<!--		wtr_temp,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.do) = 0 then a.do - avg(b.do)-->
+	<!--		else (a.do - avg(b.do))/stddev_pop(b.do) end as do,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.svi) = 0 then a.svi - avg(b.svi)-->
+	<!--		else (a.svi - avg(b.svi))/stddev_pop(b.svi) end as-->
+	<!--		svi,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.mlss) = 0 then a.mlss - avg(b.mlss)-->
+	<!--		else (a.mlss - avg(b.mlss))/stddev_pop(b.mlss) end as-->
+	<!--		mlss,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) = 0 then a.rctn_drvn_fctr_for_artn_air_vlm - -->
+	<!--		avg(b.rctn_drvn_fctr_for_artn_air_vlm)-->
+	<!--		else (a.rctn_drvn_fctr_for_artn_air_vlm - -->
+	<!--		avg(b.rctn_drvn_fctr_for_artn_air_vlm))/stddev_pop(b.rctn_drvn_fctr_for_artn_air_vlm) end as-->
+	<!--		rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.otlt_bod) = 0 then a.otlt_bod - avg(b.otlt_bod)-->
+	<!--		else (a.otlt_bod - avg(b.otlt_bod))/stddev_pop(b.otlt_bod) end as otlt_bod,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.out_toc) = 0 then a.out_toc - avg(b.out_toc)-->
+	<!--		else (a.out_toc - avg(b.out_toc))/stddev_pop(b.out_toc) end as out_toc,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.out_ss) = 0 then a.out_ss - avg(b.out_ss)-->
+	<!--		else (a.out_ss - avg(b.out_ss))/stddev_pop(b.out_ss) end as out_ss,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.out_tn) = 0 then a.out_tn - avg(b.out_tn)-->
+	<!--		else (a.out_tn - avg(b.out_tn))/stddev_pop(b.out_tn) end as out_tn,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.out_tp) = 0 then a.out_tp - avg(b.out_tp)-->
+	<!--		else (a.out_tp - avg(b.out_tp))/stddev_pop(b.out_tp) end as out_tp,-->
+	<!--		case-->
+	<!--		when stddev_pop(b.ec_slg_vol) = 0 then a.ec_slg_vol - -->
+	<!--		avg(b.ec_slg_vol)-->
+	<!--		else (a.ec_slg_vol - -->
+	<!--		avg(b.ec_slg_vol))/stddev_pop(b.ec_slg_vol) end as-->
+	<!--		ec_slg_vol-->
+	<!--		<if test='flag == "DeNiPho"'>-->
+	<!--			,case-->
+	<!--			when stddev_pop(b.sndbk_rate) = 0 then a.sndbk_rate - -->
+	<!--			avg(b.sndbk_rate)-->
+	<!--			else (a.sndbk_rate - avg(b.sndbk_rate))/stddev_pop(b.sndbk_rate) end-->
+	<!--			as sndbk_rate-->
+	<!--		</if>-->
+	<!--		from-->
+	<!--		(<include refid="getDefaultPrdcRgstData"/>)a,-->
+	<!--		(<include refid="getDefaultPrdcRgstData"/>)b-->
+	<!--		group by-->
+	<!--		a.date, a.flag, a.rain_vol, a.inlt_bod, a.in_toc, a.in_ss, a.in_tn, a.in_tp,-->
+	<!--		a.wtr_temp, a.do, a.svi, a.mlss,-->
+	<!--		a.rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--		a.otlt_bod, a.out_toc, a.out_ss, a.out_tn, a.out_tp, a.ec_slg_vol-->
+	<!--		<if test='flag == "DeNiPho"'>-->
+	<!--			,a.sndbk_rate-->
+	<!--		</if>-->
+	<!--		;-->
+	<!--	</select>-->
+	<!--	-->
+	<!--	<insert id="insertRgstExcel" parameterType="PreRgstDataVO">-->
+	<!--		<foreach collection="list" item="item" separator=";">-->
+	<!--			INSERT-->
+	<!--			INTO prcs_dgns_dlyd_rgst(-->
+	<!--			"date",-->
+	<!--			flag,-->
+	<!--			inflow_flux,-->
+	<!--			rain_vol,-->
+	<!--			inlt_bod,-->
+	<!--			in_toc,-->
+	<!--			in_ss,-->
+	<!--			in_tn,-->
+	<!--			in_tp,-->
+	<!--			inlt_esch_coli,-->
+	<!--			rctn_drvn_fctr_bod_vlmt_load,-->
+	<!--			srt,-->
+	<!--			sndbk_rate,-->
+	<!--			wtr_temp,-->
+	<!--			do,-->
+	<!--			svi,-->
+	<!--			mlss,-->
+	<!--			rctn_drvn_fctr_for_artn_air_vlm,-->
+	<!--			otlt_bod,-->
+	<!--			out_toc,-->
+	<!--			out_ss,-->
+	<!--			out_tn,-->
+	<!--			out_tp,-->
+	<!--			otlt_esch_coli,-->
+	<!--			sndbk_slg_dnsty,-->
+	<!--			rtnslg_vol,-->
+	<!--			ec_slg_vol,-->
+	<!--			reg_id,-->
+	<!--			reg_dt,-->
+	<!--			updt_id,-->
+	<!--			updt_dt-->
+	<!--			)-->
+	<!--			VALUES-->
+	<!--			(-->
+	<!--			#{item.date},-->
+	<!--			#{item.flag},-->
+	<!--			#{item.inlt_rain_fall},-->
+	<!--			#{item.rain_vol},-->
+	<!--			#{item.inlt_bod},-->
+	<!--			#{item.inlt_toc},-->
+	<!--			#{item.inlt_ss},-->
+	<!--			#{item.inlt_tn},-->
+	<!--			#{item.inlt_tp},-->
+	<!--			#{item.inlt_esch_coli},-->
+	<!--			#{item.rctn_drvn_fctr_bod_vlmt_load},-->
+	<!--			#{item.rctn_drvn_fctr_srt},-->
+	<!--			#{item.rctn_drvn_fctr_bnc_rate},-->
+	<!--			#{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},-->
+	<!--			#{item.rctn_drvn_fctr_do},-->
+	<!--			#{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},-->
+	<!--			#{item.rctn_drvn_fctr_mlss},-->
+	<!--			#{item.rctn_drvn_fctr_for_artn_air_vlm},-->
+	<!--			#{item.otlt_bod},-->
+	<!--			#{item.otlt_toc},-->
+	<!--			#{item.otlt_ss},-->
+	<!--			#{item.otlt_tn},-->
+	<!--			#{item.otlt_tp},-->
+	<!--			#{item.otlt_esch_coli},-->
+	<!--			#{item.sldg_drwn_rtrn_cncn},-->
+	<!--			#{item.sldg_drwn_rtrn_vlm},-->
+	<!--			#{item.sldg_drwn_srpl_sldg_pull_out},-->
+	<!--			'admin',-->
+	<!--			now(),-->
+	<!--			null,-->
+	<!--			null-->
+	<!--			)-->
+	<!--			ON CONFLICT ON CONSTRAINT prcs_dgns_dlyd_rgst_un-->
+	<!--			DO UPDATE-->
+	<!--			SET-->
+	<!--			inflow_flux = #{item.inlt_rain_fall},-->
+	<!--			rain_vol = #{item.rain_vol},-->
+	<!--			inlt_bod = #{item.inlt_bod},-->
+	<!--			in_toc = #{item.inlt_toc},-->
+	<!--			in_ss = #{item.inlt_ss},-->
+	<!--			in_tn = #{item.inlt_tn},-->
+	<!--			in_tp = #{item.inlt_tp},-->
+	<!--			inlt_esch_coli = #{item.inlt_esch_coli},-->
+	<!--			rctn_drvn_fctr_bod_vlmt_load = #{item.rctn_drvn_fctr_bod_vlmt_load},-->
+	<!--			srt = #{item.rctn_drvn_fctr_srt},-->
+	<!--			sndbk_rate = #{item.rctn_drvn_fctr_bnc_rate},-->
+	<!--			wtr_temp = #{item.rctn_drvn_fctr_wtr_rctn_drvn_fctr_wtr_tmpr},-->
+	<!--			do = #{item.rctn_drvn_fctr_do},-->
+	<!--			svi = #{item.rctn_drvn_fctr_rctn_drvn_fctr_svi},-->
+	<!--			mlss = #{item.rctn_drvn_fctr_mlss},-->
+	<!--			rctn_drvn_fctr_for_artn_air_vlm = #{item.rctn_drvn_fctr_for_artn_air_vlm},-->
+	<!--			otlt_bod = #{item.otlt_bod},-->
+	<!--			out_toc = #{item.otlt_toc},-->
+	<!--			out_ss = #{item.otlt_ss},-->
+	<!--			out_tn = #{item.otlt_tn},-->
+	<!--			out_tp = #{item.otlt_tp},-->
+	<!--			otlt_esch_coli = #{item.otlt_esch_coli},-->
+	<!--			sndbk_slg_dnsty = #{item.sldg_drwn_rtrn_cncn},-->
+	<!--			rtnslg_vol = #{item.sldg_drwn_rtrn_vlm},-->
+	<!--			ec_slg_vol = #{item.sldg_drwn_srpl_sldg_pull_out},-->
+	<!--			updt_id = 'admin',-->
+	<!--			updt_dt = now()-->
+	<!--		</foreach>-->
+	<!--	</insert>-->
 </mapper>
