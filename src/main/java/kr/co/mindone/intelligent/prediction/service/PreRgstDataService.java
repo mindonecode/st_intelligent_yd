@@ -3,28 +3,29 @@ package kr.co.mindone.intelligent.prediction.service;
 import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.prediction.mapper.PreRgstDataMapper;
-import kr.co.mindone.intelligent.prediction.vo.PreDeniphoRgstVO;
-import kr.co.mindone.intelligent.prediction.vo.PreEffiRgstVO;
-import kr.co.mindone.intelligent.prediction.vo.PrePsbrRgstVO;
-import kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO;
+import kr.co.mindone.intelligent.prediction.vo.*;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.math3.stat.inference.OneWayAnova;
 import org.apache.poi.openxml4j.util.ZipSecureFile;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
+import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
 @Slf4j
 @AllArgsConstructor
-public class PreRgstDataService {
+public class PreRgstDataService extends OneWayAnova {
     PreRgstDataMapper preRgstDataMapper;
 
     PoiExcelParser<PreRgstDataVO> poiExcelParser;
@@ -120,47 +121,48 @@ public class PreRgstDataService {
     }
 
     public int setRgstExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-        Workbook workbook = poiExcelParser.getWorkBook(xlsxFile);
-        HashMap<String, Integer> map = new HashMap<>();
-        map.put("date", 0);
-        map.put("inlt_rain_fall", 1);
-        map.put("inlt_infl_flow", 2);
-        map.put("inlt_bod", 3);
-        map.put("inlt_toc", 4);
-        map.put("inlt_ss", 5);
-        map.put("inlt_tn", 6);
-        map.put("inlt_tp", 7);
-        map.put("inlt_esch_coli", 8);
-        map.put("rctn_drvn_fctr_bod_vlmt_load", 9);
-        map.put("rctn_drvn_fctr_srt", 10);
-        map.put("rctn_drvn_fctr_bnc_rate", 11);
-        map.put("rctn_drvn_fctr_wtr_tmpr", 12);
-        map.put("rctn_drvn_fctr_do", 13);
-        map.put("rctn_drvn_fctr_svi", 14);
-        map.put("rctn_drvn_fctr_mlss", 15);
-        map.put("rctn_drvn_fctr_for_artn_air_vlm", 16);
-        map.put("otlt_bod", 17);
-        map.put("otlt_toc", 18);
-        map.put("otlt_ss", 19);
-        map.put("otlt_tn", 20);
-        map.put("otlt_tp", 21);
-        map.put("otlt_esch_coli", 22);
-        map.put("sldg_drwn_rtrn_cncn", 23);
-        map.put("sldg_drwn_rtrn_vlm", 24);
-        map.put("sldg_drwn_srpl_sldg_pull_out", 25);
-        return poiExcelParser.insertData(PreRgstDataVO.class, workbook, map, 4, (insertObjs, sheetName) -> {
-            for (PreRgstDataVO insertObj : insertObjs) {
-                insertObj.flag = sheetName.split("_")[1];
-            }
-            log.debug("insertObjs : " + insertObjs.size());
-            return preRgstDataMapper.insertRgstExcel(insertObjs);
-        });
-
+//        Workbook workbook = poiExcelParser.getWorkBook(xlsxFile);
+//        HashMap<String, Integer> map = new HashMap<>();
+//        map.put("date", 0);
+//        map.put("inlt_rain_fall", 1);
+//        map.put("inlt_infl_flow", 2);
+//        map.put("inlt_bod", 3);
+//        map.put("inlt_toc", 4);
+//        map.put("inlt_ss", 5);
+//        map.put("inlt_tn", 6);
+//        map.put("inlt_tp", 7);
+//        map.put("inlt_esch_coli", 8);
+//        map.put("rctn_drvn_fctr_bod_vlmt_load", 9);
+//        map.put("rctn_drvn_fctr_srt", 10);
+//        map.put("rctn_drvn_fctr_bnc_rate", 11);
+//        map.put("rctn_drvn_fctr_wtr_tmpr", 12);
+//        map.put("rctn_drvn_fctr_do", 13);
+//        map.put("rctn_drvn_fctr_svi", 14);
+//        map.put("rctn_drvn_fctr_mlss", 15);
+//        map.put("rctn_drvn_fctr_for_artn_air_vlm", 16);
+//        map.put("otlt_bod", 17);
+//        map.put("otlt_toc", 18);
+//        map.put("otlt_ss", 19);
+//        map.put("otlt_tn", 20);
+//        map.put("otlt_tp", 21);
+//        map.put("otlt_esch_coli", 22);
+//        map.put("sldg_drwn_rtrn_cncn", 23);
+//        map.put("sldg_drwn_rtrn_vlm", 24);
+//        map.put("sldg_drwn_srpl_sldg_pull_out", 25);
+//        return poiExcelParser.insertData(PreRgstDataVO.class, workbook, map, 4, (insertObjs, sheetName) -> {
+//            for (PreRgstDataVO insertObj : insertObjs) {
+//                insertObj.flag = sheetName.split("_")[1];
+//            }
+//            log.debug("insertObjs : " + insertObjs.size());
+//            return preRgstDataMapper.insertRgstExcel(insertObjs);
+//        });
+        return 0; //임시 처리
     }
 
     public int setPreRgstExcelData(MultipartFile xlsxFile, String token) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
-        return setDeNiPhoExcelData(xlsxFile, userInfo) + setPsbrExcelData(xlsxFile, userInfo);
+        return setDeNiPhoExcelData(xlsxFile, userInfo) + setPsbrExcelData(xlsxFile, userInfo) + setEffiExcelData(xlsxFile);
+
     }
 
     public int setDeNiPhoExcelData(@NotNull MultipartFile xlsxFile, UserInfo userInfo) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
@@ -265,17 +267,39 @@ public class PreRgstDataService {
         HashMap<String, Integer> map1 = new HashMap<>();
         HashMap<String, Integer> map2 = new HashMap<>();
         map1.put("update_time", 0);
-        map1.put("fnl_efl_concn_toc", 7);
-        map1.put("fnl_efl_concn_ss", 8);
-        map1.put("fnl_efl_concn_tn", 9);
-        map1.put("fnl_efl_concn_tp", 10);
-        map1.put("pr_Inf_concn_toc", 98);
-        map1.put("pr_Inf_concn_ss", 99);
-        map1.put("pr_Inf_concn_tn", 100);
-        map1.put("pr_Inf_concn_tp", 101);
+        map1.put("pr_Inf_concn_toc", 7);
+        map1.put("pr_Inf_concn_ss", 8);
+        map1.put("pr_Inf_concn_tn", 9);
+        map1.put("pr_Inf_concn_tp", 10);
+        map1.put("init_Inf_incom_concn_toc", 18);
+        map1.put("init_Inf_incom_concn_ss", 19);
+        map1.put("init_Inf_incom_concn_tn", 20);
+        map1.put("init_Inf_incom_concn_tp", 21);
+        map1.put("chong_treat_concn_toc", 40);
+        map1.put("chong_treat_concn_ss", 41);
+        map1.put("chong_treat_concn_tn", 42);
+        map1.put("chong_treat_concn_tp", 43);
+        map1.put("psbr_incom_concn_toc", 54);
+        map1.put("psbr_incom_concn_ss", 55);
+        map1.put("psbr_incom_concn_tn", 56);
+        map1.put("psbr_incom_concn_tp", 57);
+        map1.put("psbr_outcom_concn_toc", 62);
+        map1.put("psbr_outcom_concn_ss", 63);
+        map1.put("psbr_outcom_concn_tn", 64);
+        map1.put("psbr_outcom_concn_tp", 65);
+        map1.put("fnl_efl_concn_toc", 98);
+        map1.put("fnl_efl_concn_ss", 99);
+        map1.put("fnl_efl_concn_tn", 100);
+        map1.put("fnl_efl_concn_tp", 101);
+
         map2.put("update_time", 0);
-        map2.put("inf_swg", 6);
-        map2.put("afrmlqd_trnsf_amnt", 15);
+        map2.put("incom_amount", 6);
+        map2.put("fnl_outcom_amount", 11);
+        map2.put("fir_incom_amount", 7);
+        map2.put("ferm_move_amount", 15);
+        map2.put("exce_slud_amount", 18);
+        map2.put("psbr_incom_amount", 8);
+        map2.put("psbr_treat_amount", 9);
 
         int result1 = poiExcelParserEffi.insertSheetData(PreEffiRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
             log.debug("insertObjs : " + insertObjs.size());
@@ -410,4 +434,86 @@ public class PreRgstDataService {
     public Map<String, Object> getFnlcCntr(String dgnsType) {
         return preRgstDataMapper.getFnlcCntr(dgnsType);
     }
+
+
+    public List<PreUtilizationVO>  getOnedayUtilization(String todayDate){
+
+        return preRgstDataMapper.getOnedayUtilization(todayDate);
+
+    }
+
+
+
+    public List<PreUtilizationVO>  getAvgWeekUtilization(String todayDate) {
+
+        HashMap<String, ArrayList<Double>> oneWeekMap = new HashMap<>();
+        HashMap<String, ArrayList<Double>> twoWeekMap = new HashMap<>();
+
+        String oneWeekAgoDate  = LocalDate.parse(todayDate).minusDays(7).toString();
+
+        List<PreUtilizationVO> oneWeekAgoVo = preRgstDataMapper.getAvgWeekUtilization(todayDate);
+        List<PreUtilizationVO> twoWeekAgoVo = preRgstDataMapper.getAvgWeekUtilization(oneWeekAgoDate);
+
+        objectToMapForAvgWeekUtilization(oneWeekAgoVo, oneWeekMap);
+        objectToMapForAvgWeekUtilization(twoWeekAgoVo, twoWeekMap);
+
+        PreUtilizationVO resultPreUtilizationVO = new PreUtilizationVO();
+        Collection<double[]> tempCollection = new ArrayList<double[]>();
+
+        double[] temp;
+
+        for (Field field : PreUtilizationVO.class.getFields()) {
+            
+            if(field.getType().toString().contains("Date")) continue;
+
+            tempCollection = new ArrayList<double[]>();
+            tempCollection.add(oneWeekMap.get(field.getName()).stream().mapToDouble(Double::doubleValue).toArray());
+            tempCollection.add(twoWeekMap.get(field.getName()).stream().mapToDouble(Double::doubleValue).toArray());
+
+            boolean anovaResult = anovaTest(tempCollection, 0.05);
+            try {
+                if(anovaResult){
+                    field.set(resultPreUtilizationVO, 0); //노란색
+                }else{
+
+                    //합산한 값에 대해서
+                    if(oneWeekMap.get(field.getName()).stream().mapToDouble(a -> a).sum() >=
+                       twoWeekMap.get(field.getName()).stream().mapToDouble(a -> a).sum())
+                    {
+                        field.set(resultPreUtilizationVO, 1);  //초록색
+                    }
+                    else
+                    {
+                        field.set(resultPreUtilizationVO, -1); //빨간색
+                    }
+                }
+            } catch (IllegalAccessException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        List<PreUtilizationVO> returnValue = new ArrayList<PreUtilizationVO>();
+        returnValue.add(resultPreUtilizationVO);
+
+        return returnValue;
+    }
+
+    private void objectToMapForAvgWeekUtilization(List<PreUtilizationVO> WeekAgoVo, HashMap<String, ArrayList<Double>> WeekMap) {
+        Double tempValue = Double.valueOf(0);
+        for (PreUtilizationVO preUtilizationVO : WeekAgoVo) {
+            for (Field field  : preUtilizationVO.getClass().getFields()) {
+                if(field.getType().toString() == "Date") continue;
+                try {
+                    tempValue = (Double) field.get(preUtilizationVO);
+                } catch (IllegalAccessException e) {
+                    throw new RuntimeException(e);
+                }
+                if(WeekMap.containsKey(field.getName())) WeekMap.get(field.getName()).add(tempValue);
+                else                                     WeekMap.put(field.getName(), new ArrayList<Double>(Collections.singleton(tempValue)));
+            }
+        }
+    }
+
+
+
 }

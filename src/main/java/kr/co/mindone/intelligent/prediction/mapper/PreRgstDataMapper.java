@@ -1,10 +1,7 @@
 package kr.co.mindone.intelligent.prediction.mapper;
 
 
-import kr.co.mindone.intelligent.prediction.vo.PreDeniphoRgstVO;
-import kr.co.mindone.intelligent.prediction.vo.PreEffiRgstVO;
-import kr.co.mindone.intelligent.prediction.vo.PrePsbrRgstVO;
-import kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO;
+import kr.co.mindone.intelligent.prediction.vo.*;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.HashMap;
@@ -68,5 +65,10 @@ public interface PreRgstDataMapper {
     List<PrePsbrRgstVO> getPrdcPsbrNormalizaion(String startDate, String endDate, String startPrdcDate, String endPrdcDate);
 
     List<PreDeniphoRgstVO> getPrdcDeniphoNormalizaion(String startDate, String endDate, String startPrdcDate, String endPrdcDate);
-    
+
+
+    List<PreUtilizationVO> getOnedayUtilization(String todayDate);
+
+    List<PreUtilizationVO> getAvgWeekUtilization(String startDate);
+
 }

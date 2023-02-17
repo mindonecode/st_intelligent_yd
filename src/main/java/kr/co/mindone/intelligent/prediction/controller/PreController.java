@@ -432,4 +432,26 @@ public class PreController extends BaseContoller {
     public ResponseObject<List<Map<String, Object>>> getPrdcPsbrCmnt(@PathVariable String startDate, @PathVariable String endDate,@PathVariable String startPrdcDate, @PathVariable String endPrdcDate) {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getPrdcPsbrCmnt(startDate, endDate, startPrdcDate, endPrdcDate));
     }
+
+    @ApiOperation(
+            value = "일자료 기반 처리효율",
+            notes = "일자료 기반 처리효율"
+    )
+    @GetMapping("/getOnedayUtilization/{todayDate}")
+    public ResponseObject<List<PreUtilizationVO>> getOnedayUtilization(@PathVariable String todayDate) {
+
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getOnedayUtilization(todayDate));
+    }
+
+
+
+    @ApiOperation(
+            value = "주단위 기반 처리효율",
+            notes = "주단위 기반 처리효율"
+    )
+    @GetMapping("/getAvgWeekUtilization/{todayDate}")
+    public ResponseObject<List<PreUtilizationVO>> getAvgWeekUtilization(@PathVariable String todayDate) {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getAvgWeekUtilization(todayDate));
+    }
+
 }
