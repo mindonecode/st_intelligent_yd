@@ -21,7 +21,7 @@
         FROM alarm_hst
         WHERE 1 =1
         <if test="action_yn != ''">
-            AND  actn_yn = ${action_yn}
+            AND  actn_yn = ${action_flag}
         </if>
         <if test="alrm_level != ''">
             AND  alrm_lvl = #{alrm_level}

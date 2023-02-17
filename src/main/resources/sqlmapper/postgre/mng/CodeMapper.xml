@@ -18,8 +18,8 @@
     <insert id="setGroupCommonCode" parameterType="CodeInfo">
         INSERT INTO st_intelligent_schema.cmmn_group_cd_info
         (
-        grp_cd,
-        grp_cd_nm,
+        group_cd,
+        group_cd_nm,
         use_yn,
         sort_ordr,
         reg_dt,
