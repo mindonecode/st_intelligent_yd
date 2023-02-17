@@ -21,7 +21,6 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.text.ParseException;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -151,16 +150,6 @@ public class PreController extends BaseContoller {
     }
 
     @ApiOperation(
-            value = "지정 날짜 일자료 등록항목 출력",
-            notes = "날짜 형식의 데이터 입력 2개"
-    )
-    @GetMapping("/getRgstData/{startDate}/{endDate}/{orderParam}")
-    public ResponseObject<List<PreRgstDataVO>> getRgstData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String orderParam) {
-        List<PreRgstDataVO> list = preRgstDataService.getPreRgstData(startDate, endDate, orderParam);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-    }
-
-    @ApiOperation(
             value = "PAC 투입량 예측 데이터 입력",
             notes = "PAC 투입량 예측 데이터"
     )
@@ -233,67 +222,6 @@ public class PreController extends BaseContoller {
         preSettlingService.setSettlingData(preSettling);
         String settlingJson = new Gson().toJson(preSettling);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, settlingJson);
-    }
-
-    @ApiOperation(
-            value = "지정 날짜 일자료 타입별 데이터 출력",
-            notes = "그리드 출력용 데이터"
-    )
-    @GetMapping("/getRgstSelectData/{startDate}/{endDate}/{flag}")
-    public ResponseObject<List<PreRgstDataVO>> getRgstSelectData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) {
-        List<PreRgstDataVO> list = preRgstDataService.getRgstSelectData(startDate, endDate, flag);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-    }
-
-    @ApiOperation(
-            value = "지정 날짜 일자료 타입별 데이터 정규화 후 주성분 계산",
-            notes = "리스트 형식 데이터 출력"
-    )
-    @GetMapping("/getRgstNormalizaion/{startDate}/{endDate}/{flag}/{kind}")
-    public ResponseObject<List<HashMap<String, Object>>> getRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag, @PathVariable String kind) {
-        List<HashMap<String, Object>> list = preRgstDataService.getRgstNormalizaion(startDate, endDate, flag, kind);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-    }
-
-    @ApiOperation(
-            value = "주성분 계산된 데이터 군집분석 판별함수로 계산",
-            notes = "날짜, 타입, 그룹번호 출력"
-    )
-    @PostMapping("/rgstDgnsClstAnly")
-    public ResponseObject<HashMap<String, Object>> rgstDgnsClstAnly(@RequestBody HashMap<String, Object> clstMap) {
-        HashMap<String, Object> map = preRgstDataService.rgstDgnsClstAnly(clstMap);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, map);
-    }
-
-    //    공정예측진단
-    @ApiOperation(
-            value = "지정 날짜 예측자료 타입별 데이터 출력",
-            notes = "그리드 출력용 데이터"
-    )
-    @GetMapping("/getPrdcRgstSelectData/{startDate}/{endDate}/{prdcStartDate}/{prdcEndDate}/{flag}")
-    public ResponseObject<List<PreRgstDataVO>> getPrdcRgstSelectData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String prdcStartDate, @PathVariable String prdcEndDate, @PathVariable String flag) {
-        List<PreRgstDataVO> list = preRgstDataService.getPrdcRgstSelectData(startDate, endDate, prdcStartDate, prdcEndDate, flag);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-    }
-
-    @ApiOperation(
-            value = "지정 날짜 예측자료 타입별 데이터 정규화 후 주성분 계산",
-            notes = "리스트 형식 데이터 출력"
-    )
-    @GetMapping("/getPrdcRgstNormalizaion/{startDate}/{endDate}/{prdcStartDate}/{prdcEndDate}/{flag}/{kind}")
-    public ResponseObject<List<HashMap<String, Object>>> getPrdcRgstNormalizaion(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String prdcStartDate, @PathVariable String prdcEndDate, @PathVariable String flag, @PathVariable String kind) {
-        List<HashMap<String, Object>> list = preRgstDataService.getPrdcRgstNormalizaion(startDate, endDate, prdcStartDate, prdcEndDate, flag, kind);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-    }
-
-    @ApiOperation(
-            value = "일자료 등록 현황 엑셀 데이터 입력",
-            notes = "DB 등록을 위한 자료 등록."
-    )
-    @PostMapping(path = "/postDgnsDlydRgstData", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseObject<Integer> setRgstExcelData(@Parameter(description = "multipart/form-data 형식의 이미지 리스트를 input으로 받습니다. 이때 key 값은 file 입니다.") @RequestPart("file") MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.setRgstExcelData(xlsxFile));
     }
 
     @GetMapping("/getPreAnlyTag/{time}/{flag}")
