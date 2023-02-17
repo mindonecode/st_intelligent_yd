@@ -41,93 +41,93 @@ public class PreController extends BaseContoller {
     PreRgstDataService preRgstDataService;
     PreAnlyTagService preAnlyTagService;
 
-    @ApiOperation(
-            value = "preStBlowVolume 지정날짜 이하의 1,000개 데이터 출력",
-            notes = "문자열 형식 데이터 입력"
-    )
-    @GetMapping("/getPreBlowData/{select_date}")
-    public ResponseObject<List<PreBlowVol>> getPreBlowData(@PathVariable String select_date) {
-        List<PreBlowVol> list = preBlowVolService.getPreBlowData(select_date);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-    }
+//    @ApiOperation(
+//            value = "preStBlowVolume 지정날짜 이하의 1,000개 데이터 출력",
+//            notes = "문자열 형식 데이터 입력"
+//    )
+//    @GetMapping("/getPreBlowData/{select_date}")
+//    public ResponseObject<List<PreBlowVol>> getPreBlowData(@PathVariable String select_date) {
+//        List<PreBlowVol> list = preBlowVolService.getPreBlowData(select_date);
+//        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+//    }
 
-    @ApiOperation(
-            value = "insert",
-            notes = "setBlowVolume"
-    )
-    @PostMapping("setStBlowVol")
-    public ResponseObject<String> preBlowRegister(@RequestBody PreBlowVol preBlowVol) {
-        preBlowVolService.savePreBlowInfo(preBlowVol);
-        String preBlowJson = new Gson().toJson(preBlowVol);
-        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, preBlowJson);
-    }
-
-
-    @ApiOperation(
-            value = "지정날짜 이후의 유입하수 데이터 출력",
-            notes = "유입하수 데이터"
-    )
-    @GetMapping("/preInflow/{time}/{flag}")
-    public ResponseObject<List<PreInflowVO>> getInflow(@PathVariable String time, @PathVariable String flag) throws ParseException {
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preinflowService.getInflow(time, flag));
-    }
-
-    @ApiOperation(
-            value = "유입하수 마지막 데이터 출력",
-            notes = "유입하수 마지막 데이터"
-    )
-    @GetMapping("/lastInflow/{flag}")
-    public ResponseObject<PreInflowVO> getLastInflow(@PathVariable String flag) {
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preinflowService.getLastInflow(flag));
-    }
-
-    @ApiOperation(
-            value = "유입하수 예측 데이터 입력",
-            notes = "유입하수 예측 데이터"
-    )
-    @PostMapping("setInflow")
-    public ResponseObject<String> setInflow(@RequestBody PreInflowVO preInflowVO) throws SQLException {
-        log.debug("setInflow : " + new Gson().toJson(preInflowVO));
-        int insertCnt = preinflowService.setInflow(preInflowVO);
-        //log.debug("register : "+insertCnt);
-        if (insertCnt > 0) {
-            String inflowJson = new Gson().toJson(preInflowVO);
-            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, inflowJson);
-        } else {
-            throw new SQLException(ResponseMessage.INSERT_FAILURE);
-        }
-    }
-
-    @ApiOperation(
-            value = "preAbnormalDetection 지정날짜 이하의 1000개 데이터 출력",
-            notes = "날짜 형식의 데이터 입력"
-    )
-    @GetMapping("/getAbnormalData/{select_date}")
-    public ResponseObject<List<PreAbnormal>> lastAbnormalDetect(@PathVariable String select_date) {
-        List<PreAbnormal> list = preAbnormalService.lastAbnormalDetect(select_date);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-    }
-
-    @ApiOperation(
-            value = "abnormal insert(a_ptime 제외)",
-            notes = "날짜 형식의 데이터 입력"
-    )
-    @PostMapping("setAbnormal")
-    public ResponseObject<String> setAbnormalData(@RequestBody PreAbnormal preAbnormal) {
-        preAbnormalService.setAbnormalData(preAbnormal);
-        String abnormalJson = new Gson().toJson(preAbnormal);
-        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, abnormalJson);
-    }
+//    @ApiOperation(
+//            value = "insert",
+//            notes = "setBlowVolume"
+//    )
+//    @PostMapping("setStBlowVol")
+//    public ResponseObject<String> preBlowRegister(@RequestBody PreBlowVol preBlowVol) {
+//        preBlowVolService.savePreBlowInfo(preBlowVol);
+//        String preBlowJson = new Gson().toJson(preBlowVol);
+//        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, preBlowJson);
+//    }
 
 
-    @ApiOperation(
-            value = "지정날짜 이후의 PAC 투입량 예측 데이터 출력",
-            notes = "PAC 투입량 예측 데이터"
-    )
-    @GetMapping("/prepacInput/{time}")
-    public ResponseObject<List<PrePacInputVO>> getPacInput(@PathVariable String time) throws ParseException {
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, prePacInputService.getPacInput(time));
-    }
+//    @ApiOperation(
+//            value = "지정날짜 이후의 유입하수 데이터 출력",
+//            notes = "유입하수 데이터"
+//    )
+//    @GetMapping("/preInflow/{time}/{flag}")
+//    public ResponseObject<List<PreInflowVO>> getInflow(@PathVariable String time, @PathVariable String flag) throws ParseException {
+//        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preinflowService.getInflow(time, flag));
+//    }
+
+//    @ApiOperation(
+//            value = "유입하수 마지막 데이터 출력",
+//            notes = "유입하수 마지막 데이터"
+//    )
+//    @GetMapping("/lastInflow/{flag}")
+//    public ResponseObject<PreInflowVO> getLastInflow(@PathVariable String flag) {
+//        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preinflowService.getLastInflow(flag));
+//    }
+
+//    @ApiOperation(
+//            value = "유입하수 예측 데이터 입력",
+//            notes = "유입하수 예측 데이터"
+//    )
+//    @PostMapping("setInflow")
+//    public ResponseObject<String> setInflow(@RequestBody PreInflowVO preInflowVO) throws SQLException {
+//        log.debug("setInflow : " + new Gson().toJson(preInflowVO));
+//        int insertCnt = preinflowService.setInflow(preInflowVO);
+//        //log.debug("register : "+insertCnt);
+//        if (insertCnt > 0) {
+//            String inflowJson = new Gson().toJson(preInflowVO);
+//            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, inflowJson);
+//        } else {
+//            throw new SQLException(ResponseMessage.INSERT_FAILURE);
+//        }
+//    }
+
+//    @ApiOperation(
+//            value = "preAbnormalDetection 지정날짜 이하의 1000개 데이터 출력",
+//            notes = "날짜 형식의 데이터 입력"
+//    )
+//    @GetMapping("/getAbnormalData/{select_date}")
+//    public ResponseObject<List<PreAbnormal>> lastAbnormalDetect(@PathVariable String select_date) {
+//        List<PreAbnormal> list = preAbnormalService.lastAbnormalDetect(select_date);
+//        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+//    }
+
+//    @ApiOperation(
+//            value = "abnormal insert(a_ptime 제외)",
+//            notes = "날짜 형식의 데이터 입력"
+//    )
+//    @PostMapping("setAbnormal")
+//    public ResponseObject<String> setAbnormalData(@RequestBody PreAbnormal preAbnormal) {
+//        preAbnormalService.setAbnormalData(preAbnormal);
+//        String abnormalJson = new Gson().toJson(preAbnormal);
+//        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, abnormalJson);
+//    }
+
+
+//    @ApiOperation(
+//            value = "지정날짜 이후의 PAC 투입량 예측 데이터 출력",
+//            notes = "PAC 투입량 예측 데이터"
+//    )
+//    @GetMapping("/prepacInput/{time}")
+//    public ResponseObject<List<PrePacInputVO>> getPacInput(@PathVariable String time) throws ParseException {
+//        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, prePacInputService.getPacInput(time));
+//    }
 
     @ApiOperation(
             value = "지정 날짜 settling 일일 데이터 출력",
@@ -143,86 +143,86 @@ public class PreController extends BaseContoller {
             value = "지정 날짜 Inflow 데이터 출력",
             notes = "지정 날짜 사이의 태그 값 전부를 출력"
     )
-    @GetMapping("/getInflowAll/{startDate}/{endDate}/{orderParam}")
-    public ResponseObject<List<PreInflowVO>> getInflowAll(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String orderParam) throws ParseException {
-        List<PreInflowVO> list = preinflowService.getInflowAll(startDate, endDate, orderParam);
+    @GetMapping("/getInflowAll/{startDate}/{endDate}/{flag}")
+    public ResponseObject<List<PreInflowVO>> getInflowAll(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+        List<PreInflowVO> list = preinflowService.getInflowAll(startDate, endDate, flag);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
     }
 
-    @ApiOperation(
-            value = "PAC 투입량 예측 데이터 입력",
-            notes = "PAC 투입량 예측 데이터"
-    )
+//    @ApiOperation(
+//            value = "PAC 투입량 예측 데이터 입력",
+//            notes = "PAC 투입량 예측 데이터"
+//    )
+//
+//    @PostMapping("setPacInput")
+//    public ResponseObject<String> setPacInput(@RequestBody PrePacInputVO prePacInputVO) throws SQLException {
+//        log.debug("setPacInput : " + new Gson().toJson(prePacInputVO));
+//        int insertCnt = prePacInputService.setPacInput(prePacInputVO);
+//        //log.debug("register : "+insertCnt);
+//        if (insertCnt > 0) {
+//            String PacInputJson = new Gson().toJson(prePacInputVO);
+//            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, PacInputJson);
+//        } else {
+//            throw new SQLException(ResponseMessage.INSERT_FAILURE);
+//        }
+//    }
 
-    @PostMapping("setPacInput")
-    public ResponseObject<String> setPacInput(@RequestBody PrePacInputVO prePacInputVO) throws SQLException {
-        log.debug("setPacInput : " + new Gson().toJson(prePacInputVO));
-        int insertCnt = prePacInputService.setPacInput(prePacInputVO);
-        //log.debug("register : "+insertCnt);
-        if (insertCnt > 0) {
-            String PacInputJson = new Gson().toJson(prePacInputVO);
-            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, PacInputJson);
-        } else {
-            throw new SQLException(ResponseMessage.INSERT_FAILURE);
-        }
-    }
+//    @ApiOperation(
+//            value = "지정날짜 이후의 유량 조정설비 데이터 출력",
+//            notes = "유량 조정설비 데이터"
+//    )
+//    @GetMapping("/preFlowAdj/{time}")
+//    public ResponseObject<List<PreFlowAdjVO>> getFlowAdj(@PathVariable String time) throws ParseException {
+//        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preFlowAdjService.getFlowAdj((time)));
+//    }
 
-    @ApiOperation(
-            value = "지정날짜 이후의 유량 조정설비 데이터 출력",
-            notes = "유량 조정설비 데이터"
-    )
-    @GetMapping("/preFlowAdj/{time}")
-    public ResponseObject<List<PreFlowAdjVO>> getFlowAdj(@PathVariable String time) throws ParseException {
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preFlowAdjService.getFlowAdj((time)));
-    }
+//    @ApiOperation(
+//            value = "유량 조정설비 데이터 입력",
+//            notes = "유량 조정설비 데이터"
+//    )
+//    @PostMapping("setFlowAdj")
+//    public ResponseObject<String> setFlowAdj(@RequestBody PreFlowAdjVO preFlowAdjVO) throws SQLException {
+//        int insertCnt = preFlowAdjService.setFlowAdj(preFlowAdjVO);
+//        //log.debug("register : "+insertCnt);
+//        if (insertCnt > 0) {
+//            String PreFlowJson = new Gson().toJson(preFlowAdjVO);
+//            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, PreFlowJson);
+//        } else {
+//            throw new SQLException(ResponseMessage.INSERT_FAILURE);
+//        }
+//    }
 
-    @ApiOperation(
-            value = "유량 조정설비 데이터 입력",
-            notes = "유량 조정설비 데이터"
-    )
-    @PostMapping("setFlowAdj")
-    public ResponseObject<String> setFlowAdj(@RequestBody PreFlowAdjVO preFlowAdjVO) throws SQLException {
-        int insertCnt = preFlowAdjService.setFlowAdj(preFlowAdjVO);
-        //log.debug("register : "+insertCnt);
-        if (insertCnt > 0) {
-            String PreFlowJson = new Gson().toJson(preFlowAdjVO);
-            return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, PreFlowJson);
-        } else {
-            throw new SQLException(ResponseMessage.INSERT_FAILURE);
-        }
-    }
+//    @ApiOperation(
+//            value = "지정 날짜 inflow 일일 데이터 출력",
+//            notes = "날짜 형식의 데이터 입력 2개"
+//    )
+//    @GetMapping("/inflowFind/{startDate}/{endDate}")
+//    public ResponseObject<List<PreInflowVO>> inflowFindList(@PathVariable String startDate, @PathVariable String endDate) {
+//        List<PreInflowVO> list = preinflowService.inflowFind(startDate, endDate);
+//        System.out.println(list);
+//        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+//    }
 
-    @ApiOperation(
-            value = "지정 날짜 inflow 일일 데이터 출력",
-            notes = "날짜 형식의 데이터 입력 2개"
-    )
-    @GetMapping("/inflowFind/{startDate}/{endDate}")
-    public ResponseObject<List<PreInflowVO>> inflowFindList(@PathVariable String startDate, @PathVariable String endDate) {
-        List<PreInflowVO> list = preinflowService.inflowFind(startDate, endDate);
-        System.out.println(list);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-    }
+//    @ApiOperation(
+//            value = "preSettlingTank 지정날짜 이하의 1000개 데이터 출력",
+//            notes = "날짜 형식의 데이터 입력"
+//    )
+//    @GetMapping("/getSettlingData/{select_date}")
+//    public ResponseObject<List<PreSettling>> getSettlingData(@PathVariable String select_date) {
+//        List<PreSettling> list = preSettlingService.getSettlingData(select_date);
+//        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
+//    }
 
-    @ApiOperation(
-            value = "preSettlingTank 지정날짜 이하의 1000개 데이터 출력",
-            notes = "날짜 형식의 데이터 입력"
-    )
-    @GetMapping("/getSettlingData/{select_date}")
-    public ResponseObject<List<PreSettling>> getSettlingData(@PathVariable String select_date) {
-        List<PreSettling> list = preSettlingService.getSettlingData(select_date);
-        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-    }
-
-    @ApiOperation(
-            value = "settling insert",
-            notes = "settling insert"
-    )
-    @PostMapping("setSettling")
-    public ResponseObject<String> setSettlingData(@RequestBody PreSettling preSettling) {
-        preSettlingService.setSettlingData(preSettling);
-        String settlingJson = new Gson().toJson(preSettling);
-        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, settlingJson);
-    }
+//    @ApiOperation(
+//            value = "settling insert",
+//            notes = "settling insert"
+//    )
+//    @PostMapping("setSettling")
+//    public ResponseObject<String> setSettlingData(@RequestBody PreSettling preSettling) {
+//        preSettlingService.setSettlingData(preSettling);
+//        String settlingJson = new Gson().toJson(preSettling);
+//        return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, settlingJson);
+//    }
 
     @GetMapping("/getPreAnlyTag/{time}/{flag}")
     public ResponseObject<List<PreAnlyTagVo>> getPreAnlyTag(@PathVariable String time, @PathVariable String flag) throws ParseException {
