@@ -3,7 +3,7 @@
 <mapper namespace="kr.co.mindone.intelligent.manage.mapper.CodeMapper">
     <!-- 공통코드 그룹 조회 -->
     <select id="getCommonCode" parameterType="CodeInfo" resultType="CodeInfo">
-        SELECT *
+        SELECT group_cd as grp_cd, group_cd_nm as grp_cd_nm, use_yn, indct_yn as dsply_yn, sort_ordr, reg_dt as regt_dt, reg_id as regt_id, updt_dt, updt_id, rm as remark
         FROM cmmn_group_cd_info
         WHERE 1=1
         <if test="grp_cd != null and grp_cd != ''.toString()">
