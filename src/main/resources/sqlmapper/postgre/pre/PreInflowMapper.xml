@@ -2,44 +2,88 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper">
     <select id="getInflow" parameterType="hashMap" resultType="PreInflowVO">
-        select *
-        from prcs_anly_infl
-        where update_time &lt;= #{time}
+        select infl_vol_tag_clct_id as prcs_anly_infl_id, recd_dt as update_time, flag,
+        fi102_ai_fl,
+        fi804_ai_fl,
+        p_fi102_ai_fl,
+        p_fi101_ai_fl,
+        fi201_ai_fl,
+        fi402_ai_fl,
+        lt201_ai_lev,
+        fte101_ai_fl,
+        fi101_ai_fl,
+        fi301_ai_fl,
+        ftn102_ai_fl,
+        ftn101_ai_fl,
+        lt101_ai_lev,
+        lte101a_ai_lev,
+        lte101a_ai_lev,
+        pfi1003_ai_fl
+        from infl_vol_tag_clct
+        where recd_dt &lt;= #{time}
         and flag=#{flag}
-        order by update_time
+        order by recd_dt
         limit 1000;
     </select>
     <select id="getInflowAll" parameterType="hashMap" resultType="PreInflowVO">
         with
         t1 as (
-            select update_time, lt101_ai_lev, fi102_ai_fl, fi301_ai_fl, lt201_ai_lev, fi201_ai_fl, fte101_ai_fl
-            from prcs_anly_infl
-            where update_time &lt;= #{endDate}
-            and update_time &gt;= #{startDate}
+            select recd_dt as update_time, lt101_ai_lev, fi102_ai_fl, fi301_ai_fl, lt201_ai_lev, fi201_ai_fl, fte101_ai_fl, ftn102_ai_fl, ftn101_ai_fl
+            from infl_vol_tag_clct
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
             and flag=#{flag}
         ), t2 as (
-            SELECT update_time, lte101a_ai_lev, lte101b_ai_lev
-            FROM st_intelligent_schema.prcs_anly_flow_adj
-            where update_time &lt;= #{endDate}
-            and update_time &gt;= #{startDate}
+            SELECT recd_dt as update_time, lte101a_ai_lev, lte101b_ai_lev
+            FROM st_intelligent_schema.flux_eqlt_eqp_tag_clct
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
+            and flag=#{flag}
+        ), t3 as (
+            SELECT recd_dt as update_time, fi402_ai_fl FROM st_intelligent_schema.wot_vol_tag_clct
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
+            and flag=#{flag}
+        ), t4 as (
+            SELECT recd_dt as update_time, pfi1003_ai_fl FROM st_intelligent_schema.pac_inpt_vol_predict_data
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
             and flag=#{flag}
         )
         select *
         from t1
         left join t2
         on t1.update_time = t2.update_time
+        left join t3
+        on t1.update_time = t3.update_time
         order by t1.update_time asc;
     </select>
     <select id="getLastInflow" parameterType="string" resultType="PreInflowVO">
-        select *
-        from prcs_anly_infl
+        select infl_vol_tag_clct_id as prcs_anly_infl_id, recd_dt as update_time, flag,
+        fi102_ai_fl,
+        fi804_ai_fl,
+        p_fi102_ai_fl,
+        p_fi101_ai_fl,
+        fi201_ai_fl,
+        fi402_ai_fl,
+        lt201_ai_lev,
+        fte101_ai_fl,
+        fi101_ai_fl,
+        fi301_ai_fl,
+        ftn102_ai_fl,
+        ftn101_ai_fl,
+        lt101_ai_lev,
+        lte101a_ai_lev,
+        lte101a_ai_lev,
+        pfi1003_ai_fl
+        from infl_vol_tag_clct
         where flag=#{flag}
-        order by update_time
+        order by recd_dt
         limit 1;
     </select>
     <insert id="setInflow" parameterType="PreInflowVO">
         insert into
-        prcs_anly_infl (
+        infl_vol_tag_clct (
         FI102_AI_FL,
         FI804_AI_FL,
         update_time,
@@ -70,12 +114,12 @@
     </insert>
     <select id="inflowFind" parameterType="string" resultType="PreInflowVO">
         SELECT
-        to_char(update_time,'yyyy-mm-dd') as update_time,
+        to_char(recd_dt,'yyyy-mm-dd') as update_time,
         sum(fi102_ai_fl) as fi102_ai_fl,
         sum(fi804_ai_fl) as fi804_ai_fl
-        FROM prcs_anly_infl
-        where update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by to_char(update_time,'yyyy-mm-dd')
-        order by to_char(update_time,'yyyy-mm-dd') desc;
+        FROM infl_vol_tag_clct
+        where recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        group by to_char(recd_dt,'yyyy-mm-dd')
+        order by to_char(recd_dt,'yyyy-mm-dd') desc;
     </select>
 </mapper>

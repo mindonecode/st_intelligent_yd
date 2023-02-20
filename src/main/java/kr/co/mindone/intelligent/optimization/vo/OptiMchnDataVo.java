@@ -6,7 +6,7 @@ import io.swagger.annotations.ApiModelProperty;
 @ApiModel(value = "모의 현황의 실제 데이터", description = "모의 현황에 필요한 데이터")
 public class OptiMchnDataVo {
 	@ApiModelProperty(value = "전체 전력량 평균")
-	public float ai_wh_avg;
+	public double ai_wh_avg;
 	@ApiModelProperty(value = "전력 발생 갯수")
 	public float ai_w_cnt;
 	@ApiModelProperty(value = "전체 토출량 평균")

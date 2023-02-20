@@ -16,6 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
 import java.text.ParseException;
 import java.text.ParsePosition;
 import java.util.*;
@@ -69,25 +70,6 @@ public class OptiService extends BaseService {
 		return res;
 	}
 
-	public OptiCntrCndtVo getOptiCntrCndt() {
-		OptiCntrCndtVo vo = optiMapper.getOptiCntrCndt();
-		HashMap<String, Object> map = new HashMap<>();
-		Calendar calendar = GregorianCalendar.getInstance();
-		calendar.set(Calendar.HOUR, 0);
-		calendar.set(Calendar.MINUTE, 0);
-		calendar.set(Calendar.SECOND, 0);
-		Calendar yCalendar = GregorianCalendar.getInstance();
-		yCalendar.set(Calendar.HOUR, 0);
-		yCalendar.set(Calendar.MINUTE, 0);
-		yCalendar.set(Calendar.SECOND, 0);
-		yCalendar.set(Calendar.DAY_OF_MONTH, (yCalendar.get(Calendar.DAY_OF_MONTH)-1));
-		map.put("startDate", yCalendar.getTime());
-		map.put("endDate", calendar.getTime());
-		vo.sldg_drwn_rtrn_cncn = optiMapper.getMlss(map);
-		vo.rctn_drvn_fctr_mlss = optiMapper.getSs(map);
-		return vo;
-	}
-
 	public List<OptiCntrCndtVo> getOptiCntrCndts(String endDate) throws ParseException {
 		HashMap<String, Object> params = new HashMap<>();
 		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
@@ -95,6 +77,14 @@ public class OptiService extends BaseService {
 		calendar.setTime(end);
 		calendar.set(GregorianCalendar.DAY_OF_MONTH, 1);
 		Date start = calendar.getTime();
+		params.put("startDate", start);
+		params.put("endDate", end);
+		return optiMapper.getOptiCntrCndts(params);
+	}
+	public List<OptiCntrCndtVo> getOptiCntrCndts(String startDate, String endDate) throws ParseException {
+		HashMap<String, Object> params = new HashMap<>();
+		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
+		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
 		params.put("startDate", start);
 		params.put("endDate", end);
 		return optiMapper.getOptiCntrCndts(params);
@@ -118,7 +108,10 @@ public class OptiService extends BaseService {
 		HashMap<String, Object> hashMap = new HashMap<>();
 		hashMap.put("startDate", start);
 		hashMap.put("endDate", end);
-		return optiMapper.getMchnData(hashMap);
+		OptiMchnDataVo vo = optiMapper.getMchnData(hashMap);
+		HashMap<String, BigDecimal> hm = optiMapper.getAiWh(hashMap);
+		vo.ai_wh_avg = hm.get("last_ai_wh").subtract(hm.get("first_ai_wh")).doubleValue();
+		return vo;
 	}
 
 	public int setMchnHmiExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {

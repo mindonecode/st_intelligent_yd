@@ -4,6 +4,7 @@ import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.optimization.vo.*;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -16,14 +17,12 @@ public interface OptiMapper {
 	List<AnlyPsbrStatVo> getPsbrStat(HashMap<String, Object> params);
 	OptiPsbrVo getOptiPsbr();
 	List<OptiRtrnVo> getOptiRtrns(HashMap<String, Object> params);
-	OptiCntrCndtVo getOptiCntrCndt();
-	double getMlss(HashMap<String, Object> params);
-	double getSs(HashMap<String, Object> params);
 	List<OptiCntrCndtVo> getOptiCntrCndts(HashMap<String, Object> params);
 	List<MonPacInptVo> getPacInpt(HashMap<String, Object> params);
 	List<OptiUseMlssVo> getOptiUseMlss();
 	List<OptiCntrPacPumpVo> getOptiCntrPacPump();
 	OptiMchnDataVo getMchnData(HashMap<String, Object> hashMap);
+	HashMap<String, BigDecimal> getAiWh(HashMap<String, Object> hashMap);
 	int insertHmi(List<HmiMchnVo> hmiMchnVos);
 	int insertOptiHmi(List<HmiMchnVo> hmiMchnVos);
 	List<HmiMchnVo> getHmiSample(HashMap<String, Object> mapMaker);
@@ -31,4 +30,5 @@ public interface OptiMapper {
 	List<DpthOpenVo> getDpthOpenVo();
 	List<DeniphoVo> getDenipho(Date date);
 	int updateDenipho(DeniphoVo deniphoVo);
+
 }

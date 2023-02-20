@@ -34,137 +34,11 @@ public class PreRgstDataService extends OneWayAnova {
     PoiExcelParser<PreEffiRgstVO> poiExcelParserEffi;
 
     JWTSecret jwtSecret;
-
-    public List<PreRgstDataVO> getPreRgstData(String startDate, String endDate, String orderParam) {
-        return preRgstDataMapper.getPreRgstData(startDate, endDate, orderParam);
-    }
-
-    public List<PreRgstDataVO> getRgstSelectData(String startDate, String endDate, String flag) {
-        return preRgstDataMapper.getRgstSelectData(startDate, endDate, flag);
-    }
-
-    public List<HashMap<String, Object>> getRgstNormalizaion(String startDate, String endDate, String flag, String kind) {
-        List<PreRgstDataVO> rgstNormalizaionList = preRgstDataMapper.getRgstNormalizaion(startDate, endDate, flag);
-        HashMap<String, Object> normalMap;
-        HashMap<String, Object> clstAnlyMap;
-        List<HashMap<String, Object>> normalList = new LinkedList<>();
-        List<HashMap<String, Object>> clstAnlyList = new LinkedList<>();
-        if (flag.equals("DeNiPho")) {
-            for (PreRgstDataVO rgstDataVO : rgstNormalizaionList) {
-                normalMap = preRgstDataMapper.getRgstDeNiPhoMainIngr(rgstDataVO);
-                normalList.add(normalMap);
-            }
-        } else {
-            for (PreRgstDataVO rgstDataVO : rgstNormalizaionList) {
-                normalMap = preRgstDataMapper.getRgstPSBRMainIngr(rgstDataVO);
-                normalList.add(normalMap);
-            }
-        }
-        if (kind.equals("clstAnly")) {
-            for (HashMap<String, Object> clstMap : normalList) {
-                clstAnlyMap = preRgstDataMapper.rgstDgnsClstAnly(clstMap);
-                clstAnlyList.add(clstAnlyMap);
-            }
-        }
-        normalList = normalList.stream().sorted(Comparator.comparing(o -> o.get("date").toString())).collect(Collectors.toList());
-        clstAnlyList = clstAnlyList.stream().sorted(Comparator.comparing(o -> o.get("date").toString())).collect(Collectors.toList());
-        if (kind.equals("normal")) {
-            return normalList;
-        } else {
-            return clstAnlyList;
-        }
-
-    }
-
-    public HashMap<String, Object> rgstDgnsClstAnly(HashMap<String, Object> clstMap) {
-        HashMap<String, Object> map = preRgstDataMapper.rgstDgnsClstAnly(clstMap);
-
-
-        return map;
-    }
-
-    public List<PreRgstDataVO> getPrdcRgstSelectData(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag) {
-        return preRgstDataMapper.getPrdcRgstSelectData(startDate, endDate, prdcStartDate, prdcEndDate, flag);
-    }
-
-    public List<HashMap<String, Object>> getPrdcRgstNormalizaion(String startDate, String endDate, String prdcStartDate, String prdcEndDate, String flag, String kind) {
-        List<PreRgstDataVO> rgstNormalizaionList = preRgstDataMapper.getPrdcRgstNormalizaion(startDate, endDate, prdcStartDate, prdcEndDate, flag);
-        HashMap<String, Object> normalMap;
-        HashMap<String, Object> clstAnlyMap;
-        List<HashMap<String, Object>> normalList = new LinkedList<>();
-        List<HashMap<String, Object>> clstAnlyList = new LinkedList<>();
-        if (flag.equals("DeNiPho")) {
-            for (PreRgstDataVO rgstDataVO : rgstNormalizaionList) {
-                normalMap = preRgstDataMapper.getRgstDeNiPhoMainIngr(rgstDataVO);
-                normalList.add(normalMap);
-            }
-        } else {
-            for (PreRgstDataVO rgstDataVO : rgstNormalizaionList) {
-                normalMap = preRgstDataMapper.getRgstPSBRMainIngr(rgstDataVO);
-                normalList.add(normalMap);
-            }
-        }
-        if (kind.equals("clstAnly")) {
-            for (HashMap<String, Object> clstMap : normalList) {
-                clstAnlyMap = preRgstDataMapper.rgstDgnsClstAnly(clstMap);
-                clstAnlyList.add(clstAnlyMap);
-            }
-        }
-        normalList = normalList.stream().sorted(Comparator.comparing(o -> o.get("date").toString())).collect(Collectors.toList());
-        clstAnlyList = clstAnlyList.stream().sorted(Comparator.comparing(o -> o.get("date").toString())).collect(Collectors.toList());
-        if (kind.equals("normal")) {
-            return normalList;
-        } else {
-            return clstAnlyList;
-        }
-
-    }
-
-    public int setRgstExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-//        Workbook workbook = poiExcelParser.getWorkBook(xlsxFile);
-//        HashMap<String, Integer> map = new HashMap<>();
-//        map.put("date", 0);
-//        map.put("inlt_rain_fall", 1);
-//        map.put("inlt_infl_flow", 2);
-//        map.put("inlt_bod", 3);
-//        map.put("inlt_toc", 4);
-//        map.put("inlt_ss", 5);
-//        map.put("inlt_tn", 6);
-//        map.put("inlt_tp", 7);
-//        map.put("inlt_esch_coli", 8);
-//        map.put("rctn_drvn_fctr_bod_vlmt_load", 9);
-//        map.put("rctn_drvn_fctr_srt", 10);
-//        map.put("rctn_drvn_fctr_bnc_rate", 11);
-//        map.put("rctn_drvn_fctr_wtr_tmpr", 12);
-//        map.put("rctn_drvn_fctr_do", 13);
-//        map.put("rctn_drvn_fctr_svi", 14);
-//        map.put("rctn_drvn_fctr_mlss", 15);
-//        map.put("rctn_drvn_fctr_for_artn_air_vlm", 16);
-//        map.put("otlt_bod", 17);
-//        map.put("otlt_toc", 18);
-//        map.put("otlt_ss", 19);
-//        map.put("otlt_tn", 20);
-//        map.put("otlt_tp", 21);
-//        map.put("otlt_esch_coli", 22);
-//        map.put("sldg_drwn_rtrn_cncn", 23);
-//        map.put("sldg_drwn_rtrn_vlm", 24);
-//        map.put("sldg_drwn_srpl_sldg_pull_out", 25);
-//        return poiExcelParser.insertData(PreRgstDataVO.class, workbook, map, 4, (insertObjs, sheetName) -> {
-//            for (PreRgstDataVO insertObj : insertObjs) {
-//                insertObj.flag = sheetName.split("_")[1];
-//            }
-//            log.debug("insertObjs : " + insertObjs.size());
-//            return preRgstDataMapper.insertRgstExcel(insertObjs);
-//        });
-        return 0; //임시 처리
-    }
-
     public int setPreRgstExcelData(MultipartFile xlsxFile, String token) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
         return setDeNiPhoExcelData(xlsxFile, userInfo) + setPsbrExcelData(xlsxFile, userInfo) + setEffiExcelData(xlsxFile);
 
     }
-
     public int setDeNiPhoExcelData(@NotNull MultipartFile xlsxFile, UserInfo userInfo) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         ZipSecureFile.setMinInflateRatio(0);
         Workbook workbook = poiExcelParserDenipho.getWorkBook(xlsxFile);
@@ -463,7 +337,7 @@ public class PreRgstDataService extends OneWayAnova {
         double[] temp;
 
         for (Field field : PreUtilizationVO.class.getFields()) {
-            
+
             if(field.getType().toString().contains("Date")) continue;
 
             tempCollection = new ArrayList<double[]>();
