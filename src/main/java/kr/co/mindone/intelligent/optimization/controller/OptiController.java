@@ -109,23 +109,23 @@ public class OptiController extends BaseContoller {
 	public ResponseObject<List<DpthOpenVo>> getDpthOpenVo(){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getDpthOpenVo());
 	}
-	@ApiOperation(value = "update", notes = "")
-	@GetMapping("updateDeniphoMonth/{dateStr}")
-	public ResponseObject<Integer> updateDenipho(String dateStr) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.updateDenipho(dateStr));
-	}
+//	@ApiOperation(value = "update", notes = "")
+//	@GetMapping("updateDeniphoMonth/{dateStr}")
+//	public ResponseObject<Integer> updateDenipho(String dateStr) throws ParseException {
+//		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.updateDenipho(dateStr));
+//	}
 
-	@ApiOperation(
-			value = "hmi 엑셀 데이터 입력",
-			notes = "모의현황을 위한 샘플 데이터 입력."
-	)
-	@PostMapping(path="/postHmiSample/{dataType}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	public ResponseObject<Integer> setMchnHmiExcelData(
-			@Parameter(description = "multipart/form-data hmi 샘플 정보 xls 파일")
-			@RequestPart("file")
-			MultipartFile xlsxFile, @PathVariable String dataType) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-		if(dataType.equals("hmi"))
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnHmiExcelData(xlsxFile));
-		else return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnOptiExcelData(xlsxFile));
-	}
+//	@ApiOperation(
+//			value = "hmi 엑셀 데이터 입력",
+//			notes = "모의현황을 위한 샘플 데이터 입력."
+//	)
+//	@PostMapping(path="/postHmiSample/{dataType}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+//	public ResponseObject<Integer> setMchnHmiExcelData(
+//			@Parameter(description = "multipart/form-data hmi 샘플 정보 xls 파일")
+//			@RequestPart("file")
+//			MultipartFile xlsxFile, @PathVariable String dataType) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+//		if(dataType.equals("hmi"))
+//		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnHmiExcelData(xlsxFile));
+//		else return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnOptiExcelData(xlsxFile));
+//	}
 }

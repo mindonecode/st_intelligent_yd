@@ -17,14 +17,14 @@
     </select>
 
     <select id="getSearchAlrmHistory" parameterType="AlarmVo" resultType="AlarmVo">
-        SELECT alrm_lvl as alrm_level, ctgry_knd as category, alarm_cn as content, alarm_hst_dt as update_time, idnty_dt as confirm_time, actn_dsctn as action_details, idfr_nm as confirmor_name, actn_yn as action_flag, alarm_id
+        SELECT alarm_lvl as alrm_level, ctgry_knd as category, alarm_cn as content, alarm_hst_dt as update_time, idnty_dt as confirm_time, actn_dsctn as action_details, idfr_nm as confirmor_name, actn_yn as action_flag, alarm_id
         FROM alarm_hst
         WHERE 1 =1
-        <if test="action_yn != ''">
+        <if test="action_flag != ''">
             AND  actn_yn = ${action_flag}
         </if>
         <if test="alrm_level != ''">
-            AND  alrm_lvl = #{alrm_level}
+            AND  alarm_lvl = #{alrm_level}
         </if>
         <if test="category != ''">
             AND  ctgry_knd = #{category}

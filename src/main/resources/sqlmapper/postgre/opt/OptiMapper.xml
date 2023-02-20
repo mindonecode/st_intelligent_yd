@@ -70,9 +70,9 @@
         on stng.flag = infl.flag;
     </select>
     <select id="getOptiUseMlss" resultType="OptiUseMlssVo">
-        select mm month, mlss_wghtval use_mlss, use_srt
+        select mm as month, mlss_wghtval use_mlss, use_srt
         from mnby_optmz_oprat_cnd
-        order by month asc;
+        order by mm asc;
     </select>
     <select id="getPacInpt" parameterType="HashMap" resultType="MonPacInptVo">
         select
@@ -90,36 +90,36 @@
     <select id="getOptiCntrCndts" resultType="OptiCntrCndtVo">
         with
         t1 as (
-            SELECT fi601_ai_fl, recd_dt FROM st_intelligent_schema.infl_vol_tag_clct
+            SELECT fi601_ai_fl, recd_dt update_time FROM st_intelligent_schema.infl_vol_tag_clct
             where recd_dt &lt;= #{endDate}
             and recd_dt &gt;= #{startDate}
             and flag = 'cur'
         ), t2 as(
-            SELECT fi501_ai_fl, fi502_ai_fl, fi1002_ai_fl, recd_dt  FROM st_intelligent_schema.frst_sdmt_tank_tag_clct
+            SELECT fi501_ai_fl, fi502_ai_fl, fi1002_ai_fl, recd_dt update_time FROM st_intelligent_schema.frst_sdmt_tank_tag_clct
             where recd_dt &lt;= #{endDate}
             and recd_dt &gt;= #{startDate}
             and flag = 'cur'
         ), t3 as(
-            SELECT mlss403a_ai_mlss, recd_dt  FROM st_intelligent_schema.wot_vol_tag_clct
+            SELECT mlss403a_ai_mlss, recd_dt update_time FROM st_intelligent_schema.wot_vol_tag_clct
             where recd_dt &lt;= #{endDate}
             and recd_dt &gt;= #{startDate}
             and flag = 'cur'
         ), t4 as(
-            SELECT ss501_ai_ss, new_eqp_tag_clct_dt  FROM st_intelligent_schema.new_eqp_tag_clct
-            where new_eqp_tag_clct_dt &lt;= #{endDate}
-            and new_eqp_tag_clct_dt &gt;= #{startDate}
+            SELECT ss501_ai_ss, recd_dt update_time FROM st_intelligent_schema.new_eqp_tag_clct
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
             and flag = 'cur'
         ), t5 as(
-            SELECT pfi1001_ai_fl, recd_dt FROM st_intelligent_schema.pac_inpt_vol_predict_data
+            SELECT pfi1001_ai_fl, recd_dt update_time FROM st_intelligent_schema.pac_inpt_vol_predict_data
             where recd_dt &lt;= #{endDate}
             and recd_dt &gt;= #{startDate}
             and flag = 'cur'
         )
         select * from t1
-        left outer join t2 on t1.recd_dt = t2.recd_dt
-        left outer join t3 on t1.recd_dt = t3.recd_dt
-        left outer join t4 on t1.recd_dt = t4.new_eqp_tag_clct_dt
-        left outer join t5 on t1.recd_dt = t5.recd_dt
+        left outer join t2 on t1.update_time = t2.update_time
+        left outer join t3 on t1.update_time = t3.update_time
+        left outer join t4 on t1.update_time = t4.update_time
+        left outer join t5 on t1.update_time = t5.update_time
     </select>
     <select id="getOptiPump" resultType="OptiPumpVo">
         select
@@ -170,7 +170,7 @@
             select row_number() over (), *
             from (
                 SELECT do1002_ai_do
-                FROM st_intelligent_schema.new_eqp_tag_clct order by new_eqp_tag_clct_dt desc limit 1
+                FROM st_intelligent_schema.new_eqp_tag_clct order by recd_dt desc limit 1
             ) as temp
         )
         select *
@@ -182,7 +182,7 @@
         with
         t1 as (
             SELECT
-                new_eqp_tag_clct_dt update_time, flag, nh1002_ai_nh4, no1002_ai_no3
+                recd_dt update_time, flag, nh1002_ai_nh4, no1002_ai_no3
                 do1002_ai_do
             FROM st_intelligent_schema.new_eqp_tag_clct
             where recd_dt &gt;= #{startDate}
@@ -204,9 +204,9 @@
             and flag=#{flag}
             order by recd_dt desc
         ), t4 as(
-            select nh4_tmp nh4_n_clss, DATE_TRUNC('minute',denipho_sers_msur_dnsty_dt) update_time from st_intelligent_schema.denipho_sers_msur_dnsty
-            where denipho_sers_msur_dnsty_dt &gt;= #{startDate}
-            and denipho_sers_msur_dnsty_dt &lt;= #{endDate}
+            select nh4_tmp nh4_n_clss, DATE_TRUNC('minute',recd_dt) update_time from st_intelligent_schema.denipho_sers_msur_dnsty
+            where recd_dt &gt;= #{startDate}
+            and recd_dt &lt;= #{endDate}
             and flag=#{flag}
         )
         select *
@@ -224,10 +224,10 @@
     t1 as (
         select row_number() over (), *
         from (
-            select ss501_ai_ss, new_eqp_tag_clct_dt update_time
+            select ss501_ai_ss, recd_dt update_time
             from new_eqp_tag_clct
-            where new_eqp_tag_clct_dt &gt;= #{startDate}
-            and new_eqp_tag_clct_dt &lt;= #{endDate}
+            where recd_dt &gt;= #{startDate}
+            and recd_dt &lt;= #{endDate}
             and flag=#{flag}
             order by recd_dt desc
         ) as temp
@@ -298,47 +298,47 @@
         from t1
         inner join t2
         on t1.update_time = t2.update_time
-        order by t1.recd_dt asc;
+        order by t1.update_time asc;
     </select>
     <insert id="putOptiPump" parameterType="OptiPumpVo">
         UPDATE st_intelligent_schema.pump_optmz_crtr_val
         SET infl_vol=#{infl_num}, pump_optmz_val_a=#{pump_a}, pump_optmz_val_b=#{pump_b}, pump_optmz_val_a=#{pump_c}, pump_optmz_val_d=#{pump_d}
         WHERE infl_vol=#{infl_num};
     </insert>
-    <insert id="insertHmi" parameterType="HmiMchnVo">
-        INSERT INTO tmpr_tag_val (
-            lt101_ai_lev,
-            fi102_ai_fl,
-            lt201_ai_lev,
-            fi301_ai_fl,
-            ftn101_ai_fl,
-            ftn102_ai_fl,
-            fi201_ai_fl,
-            fte101_ai_fl,
-            fi1001_ai_fl,
-            fi402_ai_fl,
-            data_cmpr_flag,
-            recd_dt
-        )
-        VALUES
-        <foreach collection="list" item="item" separator=",">
-            (
-            #{item.lt101_ai_lev},
-            #{item.fi102_ai_fl},
-            #{item.lt201_ai_lev},
-            #{item.fi301_ai_fl},
-            #{item.ftn101_ai_fl},
-            #{item.ftn102_ai_fl},
-            #{item.fi201_ai_fl},
-            #{item.fte101_ai_fl},
-            #{item.fi1001_ai_fl},
-            #{item.fi402_ai_fl},
-            'cur',
-            #{item.update_time}
-            )
-        </foreach>
-        ;
-    </insert>
+<!--    <insert id="insertHmi" parameterType="HmiMchnVo">-->
+<!--        INSERT INTO tmpr_tag_val (-->
+<!--            lt101_ai_lev,-->
+<!--            fi102_ai_fl,-->
+<!--            lt201_ai_lev,-->
+<!--            fi301_ai_fl,-->
+<!--            ftn101_ai_fl,-->
+<!--            ftn102_ai_fl,-->
+<!--            fi201_ai_fl,-->
+<!--            fte101_ai_fl,-->
+<!--            fi1001_ai_fl,-->
+<!--            fi402_ai_fl,-->
+<!--            data_cmpr_flag,-->
+<!--            recd_dt-->
+<!--        )-->
+<!--        VALUES-->
+<!--        <foreach collection="list" item="item" separator=",">-->
+<!--            (-->
+<!--            #{item.lt101_ai_lev},-->
+<!--            #{item.fi102_ai_fl},-->
+<!--            #{item.lt201_ai_lev},-->
+<!--            #{item.fi301_ai_fl},-->
+<!--            #{item.ftn101_ai_fl},-->
+<!--            #{item.ftn102_ai_fl},-->
+<!--            #{item.fi201_ai_fl},-->
+<!--            #{item.fte101_ai_fl},-->
+<!--            #{item.fi1001_ai_fl},-->
+<!--            #{item.fi402_ai_fl},-->
+<!--            'cur',-->
+<!--            #{item.update_time}-->
+<!--            )-->
+<!--        </foreach>-->
+<!--        ;-->
+<!--    </insert>-->
     <insert id="insertOptiHmi" parameterType="HmiMchnVo">
         INSERT INTO tmpr_tag_val (
             lt101_ai_lev,
@@ -401,7 +401,7 @@
             and recd_dt &lt;= #{endDate}
             and flag=#{flag}
         ), t2 as(
-            select nh4_dnsty nh4_n_cncn, no3_dnsty no3_n_cncn, nh4_tmp nh4_n_clss, no3_tmp no3_n_clss, DATE_TRUNC('minute',denipho_sers_msur_dnsty_dt) update_time
+            select nh4_dnsty nh4_n_cncn, no3_dnsty no3_n_cncn, nh4_tmp nh4_n_clss, no3_tmp no3_n_clss, DATE_TRUNC('minute',recd_dt) update_time
             from st_intelligent_schema.denipho_sers_msur_dnsty
             where recd_dt &gt;= #{startDate}
             and recd_dt &lt;= #{endDate}
@@ -422,25 +422,20 @@
         select *
         from t1
         left outer join t2
-        on t1.recd_dt = t2.recd_dt
+        on t1.update_time = t2.update_time
         left outer join t3
-        on t1.recd_dt = t3.recd_dt
+        on t1.update_time = t3.update_time
         left outer join t4
-        on t1.recd_dt = t4.recd_dt
-        order by t1.recd_dt asc;
+        on t1.update_time = t4.update_time
+        order by t1.update_time asc;
     </select>
     <select id="getDpthOpenVo" resultType="DpthOpenVo">
         SELECT inflow_pump_stt_dpwt wter_dpth, m207a, m207b FROM st_intelligent_schema.infl_pump_dpwt_opnng_rate
     </select>
     <select id="getDenipho" resultType="DeniphoVo" parameterType="Date">
-        select denipho_sers_msur_dnsty_id prcs_anly_denipho_id, nh4_dnsty nh4_n_cncn, no3_dnsty no3_n_cncn, nh4_tmp nh4_n_clss, no3_tmp no3_n_clss, flag, denipho_sers_msur_dnsty_dt + interval '1 months' as update_time
+        select denipho_sers_msur_dnsty_id prcs_anly_denipho_id, nh4_dnsty nh4_n_cncn, no3_dnsty no3_n_cncn, nh4_tmp nh4_n_clss, no3_tmp no3_n_clss, flag, recd_dt + interval '1 months' as update_time
         from st_intelligent_schema.denipho_sers_msur_dnsty
-        where denipho_sers_msur_dnsty_dt &lt;= #{date}
+        where recd_dt &lt;= #{date}
     </select>
-    <update id="updateDenipho" parameterType="DeniphoVo">
-        update st_intelligent_schema.denipho_sers_msur_dnsty
-        SET denipho_sers_msur_dnsty_id=#{prcs_anly_denipho_id}, nh4_dnsty=#{nh4_n_cncn}, no3_dnsty=#{no3_n_cncn}, nh4_tmp=#{nh4_n_clss},
-            no3_tmp=#{no3_n_clss}, flag=#{flag}, denipho_sers_msur_dnsty_dt=#{update_time}
-        where prcs_anly_denipho_id=#{prcs_anly_denipho_id}
-    </update>
+
 </mapper>
