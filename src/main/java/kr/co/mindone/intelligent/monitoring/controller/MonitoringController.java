@@ -184,7 +184,16 @@ public class MonitoringController extends BaseContoller {
 	)
 	@PostMapping("/postGisUsedInfo")
 	public ResponseObject<String> monPostGisUsedInfo(@RequestParam("file") MultipartFile xlsxFile) throws IOException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisUsedInfo(xlsxFile));
+		String result;
+		if(!GisService.gisUploadingFlag){
+			gisService.inputGisUsedInfo(xlsxFile);
+			result = "OK";
+		}
+		else{
+			result = "NG";
+		}
+
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,result );
 	}
 
 	@ApiOperation(
