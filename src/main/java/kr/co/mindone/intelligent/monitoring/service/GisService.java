@@ -11,6 +11,7 @@ import org.apache.poi.util.StringUtil;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.apache.tomcat.util.codec.binary.StringUtils;
 import org.jetbrains.annotations.NotNull;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,7 +27,7 @@ public class GisService {
 
     GisMapper gisMapper;
 
-    static boolean gisUploadingFlag = false;
+    public static boolean gisUploadingFlag = false;
     static int gisUploadingPercent = 0;
 
 
@@ -50,7 +51,7 @@ public class GisService {
         List<HashMap<String, Object>> list = xlsxFileToObject(xlsxFile);
         return "";
     }
-
+    @Async
     public String inputGisUsedInfo(MultipartFile xlsxFile) throws IOException {
 
         if(gisUploadingFlag == false){
