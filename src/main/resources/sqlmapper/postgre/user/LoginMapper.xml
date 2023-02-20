@@ -97,8 +97,6 @@
         reg_dt as regt_dt,
         updt_id,
         updt_dt
-        FROM usr_mng
-        order by regt_dt;
         FROM usr_mng where usr_acnt=#{id};
     </select>
 
@@ -159,7 +157,7 @@
     <insert id="tryLogin" parameterType="userInfo" >
         update usr_mng
         set
-        last_try_dtm = now()
-        where rcnt_try_dt=#{user_id}
+        rcnt_try_dt = now()
+        where usr_acnt=#{user_id}
     </insert>
 </mapper >

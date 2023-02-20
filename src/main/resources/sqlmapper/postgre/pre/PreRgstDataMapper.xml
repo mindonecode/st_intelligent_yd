@@ -63,7 +63,7 @@
 			"do" = #{item.rctn_drvn_fctr_do},
 			svi = #{item.rctn_drvn_fctr_svi},
 			mlss = #{item.rctn_drvn_fctr_mlss},
-			rctn_drvn_fctr_bnc_rate = #{item.rctn_drvn_fctr_bnc_rate},
+			sndbk_rate = #{item.rctn_drvn_fctr_bnc_rate},
 			out_toc = #{item.otlt_toc},
 			out_ss = #{item.otlt_ss},
 			out_tn = #{item.otlt_tn},
@@ -76,7 +76,7 @@
 		<foreach collection="list" item="item" separator=";">
 			INSERT
 			INTO denipho_oper_data(
-			update_time,
+			recd_dt,
 			inflow_flux,
 			sndbk_slg_dnsty,
 			rtnslg_vol,
@@ -185,8 +185,8 @@
 			psbr_trt_wt_dscamt,
 			tpfct_infl_vol,
 			last_dcwtr_vol,
-			regt_id,
-			regt_dt,
+			reg_id,
+			reg_dt,
 			updt_id,
 			updt_dt
 			)

@@ -179,10 +179,10 @@
         and infl.flag = #{flag}
         <if test="isRain  != null ">
             <if test="isRain == true">
-                and wthr.rn1 != '0'
+                and wthr.per_hr_prcpt_vol != '0'
             </if>
             <if test="isRain == false">
-                and wthr.rn1 = '0'
+                and wthr.per_hr_prcpt_vol = '0'
             </if>
         </if>
         group by TO_CHAR(infl.recd_dt, 'hh24')

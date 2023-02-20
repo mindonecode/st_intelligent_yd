@@ -38,7 +38,7 @@
                 SELECT
                 TIMESTAMP WITHOUT TIME ZONE 'epoch' +
                 INTERVAL '1 second' * round(extract('epoch' from clct_dt) / 60) * 60 as clctdt,
-                AVG(rn1::float) as rain_fall
+                AVG(per_hr_prcpt_vol::float) as rain_fall
                 FROM kma_srtpd_actl
                 where clct_dt &lt;= #{time}
                 GROUP BY
@@ -49,7 +49,7 @@
         select *
         from t1
         left join t2
-        on t1.recd_dt = t2.clctdt
+        on t1.update_time = t2.clctdt
         order by t1.row_number desc;
     </select>
     <select id="monitoringSum" parameterType="hashMap" resultType="MonInflowVo">
@@ -130,20 +130,30 @@
                 wot_vol_tag_clct_id as infl_vol_tag_clct_id,
                 recd_dt as update_time,
                 flag,
-                fi102_ai_fl,
-                fi804_ai_fl,
-                p_fi102_ai_fl,
-                p_fi101_ai_fl,
-                fi201_ai_fl,
-                lt201_ai_lev,
-                fte101_ai_fl,
-                fi101_ai_fl,
-                fi301_ai_fl,
-                lt101_ai_lev,
-                ftn101_ai_fl,
-                ftn102_ai_fl,
-                fi601_ai_fl,
-                fi701_ai_fl
+                fi1001_ai_fl,
+                fi402_ai_fl,
+                fi401a_ai_fl,
+                fi401b_ai_fl,
+                fi401c_ai_fl,
+                fi401d_ai_fl,
+                do401a_ai_do,
+                do401b_ai_do,
+                do401c_ai_do,
+                do401d_ai_do,
+                orp402a_ai_orp,
+                orp402b_ai_orp,
+                orp402c_ai_orp,
+                mlss403a_ai_mlss,
+                mlss403b_ai_mlss,
+                p_fi1001_ai_fl,
+                p_fi402_ai_fl,
+                do1001_ai_do,
+                orp1002_ai_orp,
+                mlss1003_ai_mlss,
+                slt1001_ai_ph,
+                dt404_ai_ph,
+                plt101_ai_lev,
+                tmp_0210_new
                 from wot_vol_tag_clct
                 where recd_dt &lt;= #{time}
                 and flag=#{flag}
@@ -163,8 +173,8 @@
             select row_number() over (), fi501_al_fl+fi502_al_fl AS fi501_al_fl$SUM$fi502_al_fl, *
             from (
                 select
-                prcs_anly_stng_tank_id as frst_sdmt_tank_tag_clct_id,
-                update_time	as	recd_dt,
+                frst_sdmt_tank_tag_clct_id as prcs_anly_stng_tank_id,
+                recd_dt	as update_time,
                 flag,
                 lt501_ai_lev,
                 fte203a_ai_fl,
@@ -197,20 +207,30 @@
                 wot_vol_tag_clct_id as infl_vol_tag_clct_id,
                 recd_dt as update_time,
                 flag,
-                fi102_ai_fl,
-                fi804_ai_fl,
-                p_fi102_ai_fl,
-                p_fi101_ai_fl,
-                fi201_ai_fl,
-                lt201_ai_lev,
-                fte101_ai_fl,
-                fi101_ai_fl,
-                fi301_ai_fl,
-                lt101_ai_lev,
-                ftn101_ai_fl,
-                ftn102_ai_fl,
-                fi601_ai_fl,
-                fi701_ai_fl
+                fi1001_ai_fl,
+                fi402_ai_fl,
+                fi401a_ai_fl,
+                fi401b_ai_fl,
+                fi401c_ai_fl,
+                fi401d_ai_fl,
+                do401a_ai_do,
+                do401b_ai_do,
+                do401c_ai_do,
+                do401d_ai_do,
+                orp402a_ai_orp,
+                orp402b_ai_orp,
+                orp402c_ai_orp,
+                mlss403a_ai_mlss,
+                mlss403b_ai_mlss,
+                p_fi1001_ai_fl,
+                p_fi402_ai_fl,
+                do1001_ai_do,
+                orp1002_ai_orp,
+                mlss1003_ai_mlss,
+                slt1001_ai_ph,
+                dt404_ai_ph,
+                plt101_ai_lev,
+                tmp_0210_new
                 from wot_vol_tag_clct
                 where recd_dt &lt;= #{time}
                 and flag=#{flag}
@@ -296,8 +316,8 @@
         FROM psbr_pnlv_stus
         where
         flag=#{flag}
-        order by recd_dt desc limit 36*60) A
-        order by recd_dt asc;
+        order by update_time desc limit 36*60) A
+        order by update_time asc;
     </select>
 
 
