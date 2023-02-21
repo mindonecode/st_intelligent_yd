@@ -28,7 +28,7 @@ public class GisService {
     GisMapper gisMapper;
 
     public static boolean gisUploadingFlag = false;
-    static int gisUploadingPercent = 0;
+    public static int gisUploadingPercent = 0;
 
 
     public List<GisManholeVo> gisManhole() {  return gisMapper.getGisManHole();  }
@@ -52,20 +52,25 @@ public class GisService {
         return "";
     }
     @Async
-    public String inputGisUsedInfo(MultipartFile xlsxFile) throws IOException {
+    public String inputGisUsedInfo(Workbook workbook)  {
+        try {
+            if (gisUploadingFlag == false) {
 
-        if(gisUploadingFlag == false){
+                gisUploadingFlag = true;
 
-            gisUploadingFlag = true;
+                // 1. 엑셀 > .inp 작업
+                xlsxFileToObjectForGisUsed(workbook);
+                // 2. inp > 프로그램 > rpt 작업
+                runWindowCmdProcess();
+                // 3. .rpt > text 추출 작업 (배열)
+                applyDBFromResultText();
 
-            // 1. 엑셀 > .inp 작업
-            xlsxFileToObjectForGisUsed(xlsxFile);
-            // 2. inp > 프로그램 > rpt 작업
-            runWindowCmdProcess();
-            // 3. .rpt > text 추출 작업 (배열)
-            applyDBFromResultText();
-
+                gisUploadingFlag = false;
+            }
+        }catch (Exception e){
+            e.printStackTrace();
             gisUploadingFlag = false;
+            gisUploadingPercent = -100;
         }
         return "";
     }
@@ -232,7 +237,7 @@ public class GisService {
         return rowDataList;
     }
 
-    private void xlsxFileToObjectForGisUsed(@NotNull MultipartFile xlsxFile) throws IOException {
+    private void xlsxFileToObjectForGisUsed(@NotNull Workbook workbook) throws IOException {
 
         gisUploadingPercent = 0;
 
@@ -240,7 +245,7 @@ public class GisService {
         List<Map<String,Object>> returnResult = new ArrayList<>();
         List<HashMap<String,Object>> rowDataList = new ArrayList<>();
         HashMap<String,Object> cellDatasMap = new HashMap<>();
-        Workbook workbook = null;
+//        Workbook workbook = null;
         double dirtyWaterTurnRate = 0;
         int dayOfMonth = 0;
         String usedMonth = "";
@@ -250,13 +255,7 @@ public class GisService {
         List<Map<String,String>> customerIdList = gisMapper.getGisCustomerIdList();
 
 
-        if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith(".xls")) {
-            workbook = new HSSFWorkbook(xlsxFile.getInputStream());
-        } else if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith("xlsx")) {
-            workbook = new XSSFWorkbook(xlsxFile.getInputStream());
-        } else {
-            System.out.println("workbook = " + workbook);
-        }
+
         //첫번째 sheet를 선택
         //Sheet sheet = workbook.getSheetAt(0);
 

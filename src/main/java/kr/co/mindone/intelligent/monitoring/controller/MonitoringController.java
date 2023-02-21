@@ -13,6 +13,9 @@ import kr.co.mindone.intelligent.monitoring.vo.*;
 import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -182,11 +185,23 @@ public class MonitoringController extends BaseContoller {
 			value = "GIS 사용량 정보 엑셀 문서",
 			notes = "GIS 사용량 정보 엑셀 업로드"
 	)
-	@PostMapping("/postGisUsedInfo")
-	public ResponseObject<String> monPostGisUsedInfo(@RequestParam("file") MultipartFile xlsxFile) throws IOException {
+	@PostMapping(path="/postGisUsedInfo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ResponseObject<String> monPostGisUsedInfo(@Parameter(description = "multipart/form-data ")
+			@RequestPart("file") MultipartFile xlsxFile) throws IOException {
 		String result;
 		if(!GisService.gisUploadingFlag){
-			gisService.inputGisUsedInfo(xlsxFile);
+			Workbook workbook = null;
+			if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith(".xls")) {
+				workbook = new HSSFWorkbook(xlsxFile.getInputStream());
+			} else if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith("xlsx")) {
+				workbook = new XSSFWorkbook(xlsxFile.getInputStream());
+			} else {
+				GisService.gisUploadingPercent = -100;
+				System.out.println("workbook = " + workbook);
+			}
+			if(workbook != null) {
+				gisService.inputGisUsedInfo(workbook);
+			}
 			result = "OK";
 		}
 		else{
@@ -200,8 +215,9 @@ public class MonitoringController extends BaseContoller {
 			value = "GIS 정보 엑셀 문서",
 			notes = "GIS 정보 엑셀 업로드"
 	)
-	@PostMapping("/postGisInfo")
-	public ResponseObject<String> monPostGisInfo(@RequestParam("file") MultipartFile xlsxFile) throws IOException {
+	@PostMapping(path="/postGisInfo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ResponseObject<String> monPostGisInfo(@Parameter(description = "multipart/form-data ")
+													 @RequestPart("file") MultipartFile xlsxFile) throws IOException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisInfo(xlsxFile));
 	}
 
