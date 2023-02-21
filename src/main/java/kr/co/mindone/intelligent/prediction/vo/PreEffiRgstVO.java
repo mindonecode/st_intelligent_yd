@@ -8,18 +8,18 @@ import java.util.Date;
 @ApiModel(value = "처리효율 측정 데이터", description = "prcs_mntr_treat_effi Domain Class")
 public class PreEffiRgstVO {
     @ApiModelProperty(value = "기록일자")  public Date update_time;
-    @ApiModelProperty(value = "침사지-순수유입수 농도_toc") public double pr_Inf_concn_toc;
-    @ApiModelProperty(value = "침사지-순수유입수 농도_ss") public double pr_Inf_concn_ss;
-    @ApiModelProperty(value = "침사지-순수유입수 농도_tn") public double pr_Inf_concn_tn;
-    @ApiModelProperty(value = "침사지-순수유입수 농도_tp") public double pr_Inf_concn_tp;
+    @ApiModelProperty(value = "침사지-순수유입수 농도_toc") public double pr_inf_concn_toc;
+    @ApiModelProperty(value = "침사지-순수유입수 농도_ss") public double pr_inf_concn_ss;
+    @ApiModelProperty(value = "침사지-순수유입수 농도_tn") public double pr_inf_concn_tn;
+    @ApiModelProperty(value = "침사지-순수유입수 농도_tp") public double pr_inf_concn_tp;
     @ApiModelProperty(value = "최종방류수 농도_toc") public double fnl_efl_concn_toc;
     @ApiModelProperty(value = "최종방류수 농도_ss") public double fnl_efl_concn_ss;
     @ApiModelProperty(value = "최종방류수 농도_tn") public double fnl_efl_concn_tn;
     @ApiModelProperty(value = "최종방류수 농도_tp") public double fnl_efl_concn_tp;
-    @ApiModelProperty(value = "최초침전지 유입수 농도_toc") public double init_Inf_incom_concn_toc;
-    @ApiModelProperty(value = "최초침전지 유입수 농도_ss") public double init_Inf_incom_concn_ss;
-    @ApiModelProperty(value = "최초침전지 유입수 농도_tn") public double init_Inf_incom_concn_tn;
-    @ApiModelProperty(value = "최초침전지 유입수 농도_tp") public double init_Inf_incom_concn_tp;
+    @ApiModelProperty(value = "최초침전지 유입수 농도_toc") public double init_inf_incom_concn_toc;
+    @ApiModelProperty(value = "최초침전지 유입수 농도_ss") public double init_inf_incom_concn_ss;
+    @ApiModelProperty(value = "최초침전지 유입수 농도_tn") public double init_inf_incom_concn_tn;
+    @ApiModelProperty(value = "최초침전지 유입수 농도_tp") public double init_inf_incom_concn_tp;
     @ApiModelProperty(value = "종침처리수 농도_toc") public double chong_treat_concn_toc;
     @ApiModelProperty(value = "종침처리수 농도_ss") public double chong_treat_concn_ss;
     @ApiModelProperty(value = "종침처리수 농도_tn") public double chong_treat_concn_tn;
