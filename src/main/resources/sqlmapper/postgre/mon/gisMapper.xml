@@ -143,7 +143,7 @@
 	            wtr_usg_mm_4 as	month04,
 	            wtr_usg_mm_5 as	month05,
 	            wtr_usg_mm_6 as	month06,
-	            wtr_usg_mm_7 s	month07,
+	            wtr_usg_mm_7 as	month07,
 	            wtr_usg_mm_8 as	month08,
 	            wtr_usg_mm_9 as	month09,
 	            wtr_usg_mm_10 as month10,
@@ -157,15 +157,15 @@
 
     <select id="GisAddrList" parameterType="GisAddrListVo" resultType="java.util.HashMap">
         select
-	    rcptr_no	as	dmnd_no	,
-	    xcnts	as	x_coord	,
-	    ydnts	as	y_coord	,
-	    rcptr_addr	as	dmnd_addr	,
-	    mnhl_id	as	manh_id	,
-	    prcs_dvsn_nm	as	treatment_area
+	    rcptr_no as dmnd_no,
+	    xcnts as x_coord,
+	    ydnts as y_coord,
+	    rcptr_addr as dmnd_addr,
+	    mnhl_id	as manh_id,
+	    prcs_dvsn_nm as	treatment_area
         from rcptr_info
         where dmnd_addr like '%${inputAddr}%'
-            limit 100;
+        limit 100;
     </select>
 
 
@@ -229,7 +229,7 @@
             #{item.hour24}
             )
         </foreach>
-        ON CONFLICT (recd_dt, id)
+        ON CONFLICT (recd_dt, mnhl_id)
         DO NOTHING;
     </insert>
 
@@ -293,7 +293,7 @@
             #{item.hour24}
             )
         </foreach>
-        ON CONFLICT (recd_dt, id)
+        ON CONFLICT (recd_dt, ppline_wtr_usg_id)
         DO NOTHING;
     </insert>
 
@@ -301,7 +301,7 @@
         WITH input_table as (
             <foreach collection="list" item="item" separator="union all">
                SELECT
-				#{item.update_time} as recd_dt,
+				#{item.update_time} as update_time,
 				#{item.dmnd_no} as dmnd_no,
 				${item.month_value} as ${column_name}
             </foreach>
@@ -317,11 +317,11 @@
 	            SET ${column_name} = EXCLUDED.${column_name}
 	            RETURNING recd_dt, rcptr_id, ${column_name}
 	        )
-	        select mnhl_id, sum(${column_name})
+	        select mnhl_id as id, sum(${column_name})
 	        from insert_result ir
 	        join  rcptr_info gi
 	        on ir.id = gi.rcptr_no
-	        group by mnhl_id;
+	        group by id;
     </select>
 
     <select id="getGisCustomerIdList" resultType="java.util.HashMap">

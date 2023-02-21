@@ -2548,34 +2548,34 @@
 	<insert id="insertEffiExcelSheet1" parameterType="PreEffiRgstVO">
 		<foreach collection="list" item="item" separator=";">
 			INSERT
-			INTO prcs_mntr_treat_effi(
-			update_time,
-			pr_Inf_concn_toc,
-			pr_Inf_concn_ss,
-			pr_Inf_concn_tn,
-			pr_Inf_concn_tp,
-			fnl_efl_concn_toc,
-			fnl_efl_concn_ss,
-			fnl_efl_concn_tn,
-			fnl_efl_concn_tp,
-			init_Inf_incom_concn_toc,
-			init_Inf_incom_concn_ss,
-			init_Inf_incom_concn_tn,
-			init_Inf_incom_concn_tp,
-			chong_treat_concn_toc,
-			chong_treat_concn_ss,
-			chong_treat_concn_tn,
-			chong_treat_concn_tp,
-			psbr_incom_concn_toc,
-			psbr_incom_concn_ss,
-			psbr_incom_concn_tn,
-			psbr_incom_concn_tp,
-			psbr_outcom_concn_toc,
-			psbr_outcom_concn_ss,
-			psbr_outcom_concn_tn,
-			psbr_outcom_concn_tp,
-			regt_id,
-			regt_dt,
+			INTO procs_mntrg_prcs_efc(
+			recd_dt,
+			gtcb_purity_infwtr_toc,
+			gtcb_purity_infwtr_ss,
+			gtcb_purity_infwtr_tn,
+			gtcb_purity_infwtr_tp,
+			last_eflec_toc,
+			last_eflec_ss,
+			last_eflec_tn,
+			last_eflec_tp,
+			frst_inflow_dnsty_toc,
+			frst_inflow_dnsty_ss,
+			frst_inflow_dnsty_tn,
+			frst_inflow_dnsty_tp,
+			last_trt_wt_dnsty_toc,
+			last_trt_wt_dnsty_ss,
+			last_trt_wt_dnsty_tn,
+			last_trt_wt_dnsty_tp,
+			psbr_inflow_dnsty_toc,
+			psbr_inflow_dnsty_ss,
+			psbr_inflow_dnsty_tn,
+			psbr_inflow_dnsty_tp,
+			psbr_eflec_dnsty_toc,
+			psbr_eflec_dnsty_ss,
+			psbr_eflec_dnsty_tn,
+			psbr_eflec_dnsty_tp,
+			reg_id,
+			reg_dt,
 			updt_id,
 			updt_dt
 			)
@@ -2611,17 +2611,33 @@
 			null,
 			null
 			)
-			ON CONFLICT ON CONSTRAINT prcs_mntr_treat_effi_update_time_key
+			ON CONFLICT ON CONSTRAINT procs_mntrg_prcs_efc_update_time_key
 			DO UPDATE
 			SET
-			fnl_efl_concn_toc = #{item.fnl_efl_concn_toc},
-			fnl_efl_concn_ss = #{item.fnl_efl_concn_ss},
-			fnl_efl_concn_tn = #{item.fnl_efl_concn_tn},
-			fnl_efl_concn_tp = #{item.fnl_efl_concn_tp},
-			pr_Inf_concn_toc = #{item.pr_Inf_concn_toc},
-			pr_Inf_concn_ss = #{item.pr_Inf_concn_ss},
-			pr_Inf_concn_tn = #{item.pr_Inf_concn_tn},
-			pr_Inf_concn_tp = #{item.pr_Inf_concn_tp},
+			gtcb_purity_infwtr_toc = #{gtcb_purity_infwtr_toc},
+			gtcb_purity_infwtr_ss =	#{gtcb_purity_infwtr_ss},
+			gtcb_purity_infwtr_tn =	#{gtcb_purity_infwtr_tn},
+			gtcb_purity_infwtr_tp =	#{gtcb_purity_infwtr_tp},
+			last_eflec_toc = #{fnl_efl_concn_toc},
+			last_eflec_ss =	#{fnl_efl_concn_ss},
+			last_eflec_tn =	#{fnl_efl_concn_tn},
+			last_eflec_tp =	#{fnl_efl_concn_tp},
+			frst_inflow_dnsty_toc =	#{init_inf_incom_concn_toc},
+			frst_inflow_dnsty_ss = #{init_inf_incom_concn_ss},
+			frst_inflow_dnsty_tn = #{init_inf_incom_concn_tn},
+			frst_inflow_dnsty_tp = #{init_inf_incom_concn_tp},
+			last_trt_wt_dnsty_toc =	#{chong_treat_concn_toc},
+			last_trt_wt_dnsty_ss = #{chong_treat_concn_ss},
+			last_trt_wt_dnsty_tn = #{chong_treat_concn_tn},
+			last_trt_wt_dnsty_tp = #{chong_treat_concn_tp},
+			psbr_inflow_dnsty_toc =	#{psbr_incom_concn_toc},
+			psbr_inflow_dnsty_ss = #{psbr_incom_concn_ss},
+			psbr_inflow_dnsty_tn = #{psbr_incom_concn_tn},
+			psbr_inflow_dnsty_tp = #{psbr_incom_concn_tp},
+			psbr_eflec_dnsty_toc = #{psbr_outcom_concn_toc},
+			psbr_eflec_dnsty_ss	= #{psbr_outcom_concn_ss},
+			psbr_eflec_dnsty_tn	= #{psbr_outcom_concn_tn},
+			psbr_eflec_dnsty_tp	= #{psbr_outcom_concn_tp},
 			updt_id = 'admin',
 			updt_dt = now()
 		</foreach>
@@ -2629,18 +2645,18 @@
 	<insert id="insertEffiExcelSheet2" parameterType="PreEffiRgstVO">
 		<foreach collection="list" item="item" separator=";">
 			INSERT
-			INTO prcs_mntr_treat_effi(
-			update_time,
-			incom_amount,
-			fnl_outcom_amount,
-			fir_incom_amount,
-			ferm_move_amount,
-			exce_slud_amount,
-			psbr_incom_amount,
-			psbr_treat_amount,
-			regt_id,
-			regt_dt,
-			updt_id,
+			INTO procs_mntrg_prcs_efc(
+			recd_dt	,
+			inflow_swge_vol	,
+			last_dcwtr_vol	,
+			frst_inflow_swge_vol	,
+			fermn_liqid_trsf_vol	,
+			ec_slg_vol	,
+			psbr_inflow_swge_vol	,
+			psbr_trt_wt_dscamt	,
+			reg_id	,
+			reg_dt	,
+			updt_id	,
 			updt_dt
 			)
 			VALUES
@@ -2658,16 +2674,16 @@
 			null,
 			null
 			)
-			ON CONFLICT ON CONSTRAINT prcs_mntr_treat_effi_update_time_key
+			ON CONFLICT ON CONSTRAINT procs_mntrg_prcs_efc_update_time_key
 			DO UPDATE
 			SET
-			incom_amount = #{item.incom_amount},
-			fnl_outcom_amount = #{item.fnl_outcom_amount},
-			fir_incom_amount = #{item.fir_incom_amount},
-			ferm_move_amount = #{item.ferm_move_amount},
-			exce_slud_amount = #{item.exce_slud_amount},
-			psbr_incom_amount = #{item.psbr_incom_amount},
-			psbr_treat_amount = #{item.psbr_treat_amount},
+			inflow_swge_vol	= #{item.incom_amount},
+			last_dcwtr_vol = #{item.fnl_outcom_amount},
+			frst_inflow_swge_vol = #{item.fir_incom_amount},
+			fermn_liqid_trsf_vol = #{item.ferm_move_amount},
+			ec_slg_vol = #{item.exce_slud_amount},
+			psbr_inflow_swge_vol = #{item.psbr_incom_amount},
+			psbr_trt_wt_dscamt = #{item.psbr_treat_amount},
 			updt_id = 'admin',
 			updt_dt = now()
 		</foreach>
@@ -2676,41 +2692,41 @@
 
 	<select id="getOnedayUtilization" resultType="PreUtilizationVO" parameterType="string">
 		select
-				trunc((pr_Inf_concn_toc * incom_amount - fnl_efl_concn_toc * fnl_outcom_amount ) / NULLIF(pr_Inf_concn_toc* incom_amount,0),2) * 100  as disposal_toc,
-				trunc((pr_Inf_concn_ss  * incom_amount - fnl_efl_concn_ss  * fnl_outcom_amount ) / NULLIF(pr_Inf_concn_ss * incom_amount,0),2) * 100  as disposal_ss,
-				trunc((pr_Inf_concn_tn  * incom_amount - fnl_efl_concn_tn  * fnl_outcom_amount ) / NULLIF(pr_Inf_concn_tn * incom_amount,0),2) * 100  as disposal_tn,
-				trunc((pr_Inf_concn_tp  * incom_amount - fnl_efl_concn_tp  * fnl_outcom_amount ) / NULLIF(pr_Inf_concn_tp * incom_amount,0),2) * 100  as disposal_tp,
-				trunc((init_Inf_incom_concn_ss  * psbr_incom_amount - chong_treat_concn_ss  * (fir_incom_amount - ferm_move_amount - exce_slud_amount)) / NULLIF(psbr_incom_concn_toc * fir_incom_amount, 0),2) * 100 as denipho_toc,
-				trunc((init_Inf_incom_concn_toc * psbr_incom_amount - chong_treat_concn_toc * (fir_incom_amount - ferm_move_amount - exce_slud_amount)) / NULLIF(psbr_incom_concn_ss  * fir_incom_amount, 0) ,2) * 100 as denipho_ss,
-				trunc((init_Inf_incom_concn_tn  * psbr_incom_amount - chong_treat_concn_tn  * (fir_incom_amount - ferm_move_amount - exce_slud_amount)) / NULLIF(psbr_incom_concn_tn  * fir_incom_amount, 0) ,2) * 100 as denipho_tn,
-				trunc((init_Inf_incom_concn_tp  * psbr_incom_amount - chong_treat_concn_tp  * (fir_incom_amount - ferm_move_amount - exce_slud_amount)) / NULLIF(psbr_incom_concn_tp  * fir_incom_amount, 0) ,2) * 100 as denipho_tp,
-				trunc((psbr_incom_concn_toc * psbr_incom_amount - psbr_outcom_concn_toc * psbr_treat_amount) / NULLIF(psbr_incom_concn_toc * psbr_incom_amount,0),2) * 100 as psbr_toc,
-				trunc((psbr_incom_concn_ss  * psbr_incom_amount - psbr_outcom_concn_ss  * psbr_treat_amount) / NULLIF(psbr_incom_concn_toc * psbr_incom_amount,0),2) * 100 as psbr_ss,
-				trunc((psbr_incom_concn_tn  * psbr_incom_amount - psbr_outcom_concn_tn  * psbr_treat_amount) / NULLIF(psbr_incom_concn_toc * psbr_incom_amount,0),2) * 100 as psbr_tn,
-				trunc((psbr_incom_concn_tp  * psbr_incom_amount - psbr_outcom_concn_tp  * psbr_treat_amount) / NULLIF(psbr_incom_concn_toc * psbr_incom_amount,0),2) * 100 as psbr_tp
-		from prcs_mntr_treat_effi
-		where update_time =  CAST(#{todayDate} AS DATE);
+				trunc((gtcb_purity_infwtr_toc * inflow_swge_vol - last_eflec_toc * last_dcwtr_vol ) / NULLIF(gtcb_purity_infwtr_toc * inflow_swge_vol,0),2) * 100  as disposal_toc,
+				trunc((gtcb_purity_infwtr_ss  * inflow_swge_vol - last_eflec_ss  * last_dcwtr_vol ) / NULLIF(gtcb_purity_infwtr_ss * inflow_swge_vol,0),2) * 100  as disposal_ss,
+				trunc((gtcb_purity_infwtr_tn  * inflow_swge_vol - last_eflec_tn  * last_dcwtr_vol ) / NULLIF(gtcb_purity_infwtr_tn * inflow_swge_vol,0),2) * 100  as disposal_tn,
+				trunc((gtcb_purity_infwtr_tp  * inflow_swge_vol - last_eflec_tp  * last_dcwtr_vol ) / NULLIF(gtcb_purity_infwtr_tp * inflow_swge_vol,0),2) * 100  as disposal_tp,
+				trunc((frst_inflow_dnsty_ss  * psbr_inflow_swge_vol - last_trt_wt_dnsty_ss  * (frst_inflow_swge_vol - fermn_liqid_trsf_vol - ec_slg_vol)) / NULLIF(psbr_inflow_dnsty_toc * frst_inflow_swge_vol, 0),2) * 100 as denipho_toc,
+				trunc((frst_inflow_dnsty_toc * psbr_inflow_swge_vol - last_trt_wt_dnsty_toc * (frst_inflow_swge_vol - fermn_liqid_trsf_vol - ec_slg_vol)) / NULLIF(psbr_inflow_dnsty_ss  * frst_inflow_swge_vol, 0) ,2) * 100 as denipho_ss,
+				trunc((frst_inflow_dnsty_tn  * psbr_inflow_swge_vol - last_trt_wt_dnsty_tn  * (frst_inflow_swge_vol - fermn_liqid_trsf_vol - ec_slg_vol)) / NULLIF(psbr_inflow_dnsty_tn  * frst_inflow_swge_vol, 0) ,2) * 100 as denipho_tn,
+				trunc((frst_inflow_dnsty_tp  * psbr_inflow_swge_vol - last_trt_wt_dnsty_tp  * (frst_inflow_swge_vol - fermn_liqid_trsf_vol - ec_slg_vol)) / NULLIF(psbr_inflow_dnsty_tp  * frst_inflow_swge_vol, 0) ,2) * 100 as denipho_tp,
+				trunc((psbr_inflow_dnsty_toc * psbr_inflow_swge_vol - psbr_eflec_dnsty_toc * psbr_trt_wt_dscamt) / NULLIF(psbr_inflow_dnsty_toc * psbr_inflow_swge_vol,0),2) * 100 as psbr_toc,
+				trunc((psbr_inflow_dnsty_ss  * psbr_inflow_swge_vol - psbr_eflec_dnsty_ss  * psbr_trt_wt_dscamt) / NULLIF(psbr_inflow_dnsty_toc * psbr_inflow_swge_vol,0),2) * 100 as psbr_ss,
+				trunc((psbr_inflow_dnsty_tn  * psbr_inflow_swge_vol - psbr_eflec_dnsty_tn  * psbr_trt_wt_dscamt) / NULLIF(psbr_inflow_dnsty_toc * psbr_inflow_swge_vol,0),2) * 100 as psbr_tn,
+				trunc((psbr_inflow_dnsty_tp  * psbr_inflow_swge_vol - psbr_eflec_dnsty_tp  * psbr_trt_wt_dscamt) / NULLIF(psbr_inflow_dnsty_toc * psbr_inflow_swge_vol,0),2) * 100 as psbr_tp
+		from procs_mntrg_prcs_efc
+		where recd_dt =  CAST(#{todayDate} AS DATE);
 
 	</select>
 
 
 	<select id="getAvgWeekUtilization" resultType="PreUtilizationVO" parameterType="string">
 		select
-		trunc((pr_Inf_concn_toc * incom_amount - fnl_efl_concn_toc * fnl_outcom_amount ) / NULLIF(pr_Inf_concn_toc* incom_amount,0),2) * 100  as disposal_toc,
-		trunc((pr_Inf_concn_ss  * incom_amount - fnl_efl_concn_ss  * fnl_outcom_amount ) / NULLIF(pr_Inf_concn_ss * incom_amount,0),2) * 100  as disposal_ss,
-		trunc((pr_Inf_concn_tn  * incom_amount - fnl_efl_concn_tn  * fnl_outcom_amount ) / NULLIF(pr_Inf_concn_tn * incom_amount,0),2) * 100  as disposal_tn,
-		trunc((pr_Inf_concn_tp  * incom_amount - fnl_efl_concn_tp  * fnl_outcom_amount ) / NULLIF(pr_Inf_concn_tp * incom_amount,0),2) * 100  as disposal_tp,
-		trunc((init_Inf_incom_concn_ss  * psbr_incom_amount - chong_treat_concn_ss  * (fir_incom_amount - ferm_move_amount - exce_slud_amount)) / NULLIF(psbr_incom_concn_toc * fir_incom_amount, 0),2) * 100 as denipho_toc,
-		trunc((init_Inf_incom_concn_toc * psbr_incom_amount - chong_treat_concn_toc * (fir_incom_amount - ferm_move_amount - exce_slud_amount)) / NULLIF(psbr_incom_concn_ss  * fir_incom_amount, 0) ,2) * 100 as denipho_ss,
-		trunc((init_Inf_incom_concn_tn  * psbr_incom_amount - chong_treat_concn_tn  * (fir_incom_amount - ferm_move_amount - exce_slud_amount)) / NULLIF(psbr_incom_concn_tn  * fir_incom_amount, 0) ,2) * 100 as denipho_tn,
-		trunc((init_Inf_incom_concn_tp  * psbr_incom_amount - chong_treat_concn_tp  * (fir_incom_amount - ferm_move_amount - exce_slud_amount)) / NULLIF(psbr_incom_concn_tp  * fir_incom_amount, 0) ,2) * 100 as denipho_tp,
-		trunc((psbr_incom_concn_toc * psbr_incom_amount - psbr_outcom_concn_toc * psbr_treat_amount) / NULLIF(psbr_incom_concn_toc * psbr_incom_amount,0),2) * 100 as psbr_toc,
-		trunc((psbr_incom_concn_ss  * psbr_incom_amount - psbr_outcom_concn_ss  * psbr_treat_amount) / NULLIF(psbr_incom_concn_toc * psbr_incom_amount,0),2) * 100 as psbr_ss,
-		trunc((psbr_incom_concn_tn  * psbr_incom_amount - psbr_outcom_concn_tn  * psbr_treat_amount) / NULLIF(psbr_incom_concn_toc * psbr_incom_amount,0),2) * 100 as psbr_tn,
-		trunc((psbr_incom_concn_tp  * psbr_incom_amount - psbr_outcom_concn_tp  * psbr_treat_amount) / NULLIF(psbr_incom_concn_toc * psbr_incom_amount,0),2) * 100 as psbr_tp
-		from prcs_mntr_treat_effi
-		where update_time &lt;= CAST(#{todayDate} AS DATE)
-		order by update_time desc
+		trunc((gtcb_purity_infwtr_toc * inflow_swge_vol - last_eflec_toc * last_dcwtr_vol ) / NULLIF(gtcb_purity_infwtr_toc* inflow_swge_vol,0),2) * 100  as disposal_toc,
+		trunc((gtcb_purity_infwtr_ss  * inflow_swge_vol - last_eflec_ss  * last_dcwtr_vol ) / NULLIF(gtcb_purity_infwtr_ss * inflow_swge_vol,0),2) * 100  as disposal_ss,
+		trunc((gtcb_purity_infwtr_tn  * inflow_swge_vol - last_eflec_tn  * last_dcwtr_vol ) / NULLIF(gtcb_purity_infwtr_tn * inflow_swge_vol,0),2) * 100  as disposal_tn,
+		trunc((gtcb_purity_infwtr_tp  * inflow_swge_vol - last_eflec_tp  * last_dcwtr_vol ) / NULLIF(gtcb_purity_infwtr_tp * inflow_swge_vol,0),2) * 100  as disposal_tp,
+		trunc((frst_inflow_dnsty_ss  * psbr_inflow_swge_vol - last_trt_wt_dnsty_ss  * (frst_inflow_swge_vol - fermn_liqid_trsf_vol - ec_slg_vol)) / NULLIF(psbr_inflow_dnsty_toc * frst_inflow_swge_vol, 0),2) * 100 as denipho_toc,
+		trunc((frst_inflow_dnsty_toc * psbr_inflow_swge_vol - last_trt_wt_dnsty_toc * (frst_inflow_swge_vol - fermn_liqid_trsf_vol - ec_slg_vol)) / NULLIF(psbr_inflow_dnsty_ss  * frst_inflow_swge_vol, 0) ,2) * 100 as denipho_ss,
+		trunc((frst_inflow_dnsty_tn  * psbr_inflow_swge_vol - last_trt_wt_dnsty_tn  * (frst_inflow_swge_vol - fermn_liqid_trsf_vol - ec_slg_vol)) / NULLIF(psbr_inflow_dnsty_tn  * frst_inflow_swge_vol, 0) ,2) * 100 as denipho_tn,
+		trunc((frst_inflow_dnsty_tp  * psbr_inflow_swge_vol - last_trt_wt_dnsty_tp  * (frst_inflow_swge_vol - fermn_liqid_trsf_vol - ec_slg_vol)) / NULLIF(psbr_inflow_dnsty_tp  * frst_inflow_swge_vol, 0) ,2) * 100 as denipho_tp,
+		trunc((psbr_inflow_dnsty_toc * psbr_inflow_swge_vol - psbr_eflec_dnsty_toc * psbr_trt_wt_dscamt) / NULLIF(psbr_inflow_dnsty_toc * psbr_inflow_swge_vol,0),2) * 100 as psbr_toc,
+		trunc((psbr_inflow_dnsty_ss  * psbr_inflow_swge_vol - psbr_eflec_dnsty_ss  * psbr_trt_wt_dscamt) / NULLIF(psbr_inflow_dnsty_toc * psbr_inflow_swge_vol,0),2) * 100 as psbr_ss,
+		trunc((psbr_inflow_dnsty_tn  * psbr_inflow_swge_vol - psbr_eflec_dnsty_tn  * psbr_trt_wt_dscamt) / NULLIF(psbr_inflow_dnsty_toc * psbr_inflow_swge_vol,0),2) * 100 as psbr_tn,
+		trunc((psbr_inflow_dnsty_tp  * psbr_inflow_swge_vol - psbr_eflec_dnsty_tp  * psbr_trt_wt_dscamt) / NULLIF(psbr_inflow_dnsty_toc * psbr_inflow_swge_vol,0),2) * 100 as psbr_tp
+		from procs_mntrg_prcs_efc
+		where recd_dt &lt;= CAST(#{todayDate} AS DATE)
+		order by recd_dt desc
 		limit 5;
 
 	</select>
