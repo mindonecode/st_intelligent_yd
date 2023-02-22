@@ -49,4 +49,4 @@ jobs:
         username: ${{ secrets.user }}
         port: ${{ secrets.port }}
         password: ${{ secrets.password }}
-        script: sh server_restart.sh
+        script: sh /server_restart.sh
