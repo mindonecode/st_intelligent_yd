@@ -48,5 +48,5 @@ jobs:
         host: ${{ secrets.host }}
         username: ${{ secrets.user }}
         port: ${{ secrets.port }}
-        password: ${{ secrets.password }}
+        password: ${{ secrets.PASSWORD_CODE }}
         script: sh /server_restart.sh
