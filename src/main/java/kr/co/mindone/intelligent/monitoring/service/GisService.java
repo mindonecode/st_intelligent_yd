@@ -7,10 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.*;
-
-import org.apache.poi.util.StringUtil;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-import org.apache.tomcat.util.codec.binary.StringUtils;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -19,7 +16,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.*;
 import java.text.DecimalFormat;
 import java.util.*;
-
 import static java.lang.Float.parseFloat;
 
 @Service
@@ -334,8 +330,9 @@ public class GisService {
                         usedMonth = "0" + usedMonth;
                     }
 
-                    columnName = "month" + usedMonth;
-                } else {     // row index가 1이상
+                    columnName = "wtr_usg_mm_" + usedMonth;
+                }
+                else{     // row index가 1이상
                     //초기화
                     cellDatasMap = new HashMap<>();
                     cellDatasMap.put("update_time", usedYear);

@@ -301,27 +301,27 @@
         WITH input_table as (
             <foreach collection="list" item="item" separator="union all">
                SELECT
-				#{item.update_time} as update_time,
-				#{item.dmnd_no} as dmnd_no,
+				#{item.update_time} as recd_dt,
+				#{item.dmnd_no} as rcptr_id,
 				${item.month_value} as ${column_name}
             </foreach>
 	        )
 	        , insert_result as (
 	            INSERT
 	            INTO rcptr_wtr_usg (recd_dt, rcptr_id, ${column_name})
-	            SELECT it.recd_dt, it.rcptr_no, it.${column_name}
+	            SELECT it.recd_dt, it.rcptr_id, it.${column_name}
 	                FROM rcptr_info gci
-	                JOIN input_table it on gci.rcptr_no = it.dmnd_no
+	                JOIN input_table it on gci.rcptr_no = it.rcptr_id
 	                ON CONFLICT (recd_dt, rcptr_id)
 	            DO UPDATE
 	            SET ${column_name} = EXCLUDED.${column_name}
 	            RETURNING recd_dt, rcptr_id, ${column_name}
 	        )
-	        select mnhl_id as id, sum(${column_name})
+	        select mnhl_id as manh_id, sum(${column_name})
 	        from insert_result ir
 	        join  rcptr_info gi
-	        on ir.id = gi.rcptr_no
-	        group by id;
+	        on ir.rcptr_id = gi.rcptr_no
+	        group by mnhl_id;
     </select>
 
     <select id="getGisCustomerIdList" resultType="java.util.HashMap">
