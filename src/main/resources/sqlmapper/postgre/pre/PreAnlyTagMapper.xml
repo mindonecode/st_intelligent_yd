@@ -7,10 +7,10 @@
             select row_number() over (), *
             from (
                 select fi102_ai_fl, lt201_ai_lev, fi301_ai_fl, fi102_ai_fl - fi301_ai_fl as fi199_ai_fl
-                from prcs_anly_infl
-                where update_time &lt;= #{time}
+                from infl_vol_tag_clct
+                where recd_dt &lt;= #{time}
                 and flag=#{flag}
-                order by update_time desc
+                order by recd_dt desc
                 limit 12
             )as temp
         ),
@@ -18,10 +18,10 @@
             select row_number() over (), *
             from (
                 select ss201_ai_ss
-                from prcs_anly_new_fclt
-                where update_time &lt;= #{time}
+                from new_eqp_tag_clct
+                where recd_dt &lt;= #{time}
                 and flag=#{flag}
-                order by update_time desc
+                order by recd_dt desc
                 limit 12
         )as temp
         ),
@@ -29,10 +29,10 @@
             select row_number() over (), *
             from (
                 select pfi1003_ai_fl
-                from prcs_anly_pac_inpt
-                where update_time &lt;= #{time}
+                from pac_inpt_vol_predict_data
+                where recd_dt &lt;= #{time}
                 and flag=#{flag}
-                order by update_time desc
+                order by recd_dt desc
                 limit 12
             )as temp
         ),
@@ -40,10 +40,10 @@
             select row_number() over (), *
             from (
                 select p_fi1001_ai_fl,p_fi402_ai_fl,fi401a_ai_fl,fi1001_ai_fl
-                from prcs_anly_blow_vol
-                where update_time &lt;= #{time}
+                from wot_vol_tag_clct
+                where recd_dt &lt;= #{time}
                 and flag=#{flag}
-                order by update_time desc
+                order by recd_dt desc
                 limit 12
             )as temp
         ),
@@ -51,10 +51,10 @@
             select row_number() over (), *
             from (
                 select dt501_ai_ph, fi501_al_fl
-                from prcs_anly_stng_tank
-                where update_time &lt;= #{time}
+                from frst_sdmt_tank_tag_clct
+                where recd_dt &lt;= #{time}
                 and flag=#{flag}
-                order by update_time desc
+                order by recd_dt desc
                 limit 12
             )as temp
         )

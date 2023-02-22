@@ -420,7 +420,7 @@
 	<sql id="getWhIntgData">
 		with pwr_wh as (
 			select
-			to_char(update_time,'yyyy-mm-dd hh24:mi:ss') as update_time,
+			to_char(recd_dt,'yyyy-mm-dd hh24:mi:ss') as recd_dt,
 			m117a_ai_w,
 			m117b_ai_w,
 			m117c_ai_w,
@@ -436,91 +436,91 @@
 			m505a_ai_w,
 			m505c_ai_w,
 			case
-				when m117a_ai_wh != 0 and lag(m117a_ai_wh, 1) over(order by update_time) != 0 then m117a_ai_wh - lag(m117a_ai_wh, 1) over(order by update_time)
+				when m117a_ai_wh != 0 and lag(m117a_ai_wh, 1) over(order by recd_dt) != 0 then m117a_ai_wh - lag(m117a_ai_wh, 1) over(order by recd_dt)
 				when m117a_ai_w != 0 then m117a_ai_w / 1000 / 60
 				else 0.0
 				end as m117a_ai_wh,
 			case
-				when m117b_ai_wh != 0 and lag(m117b_ai_wh, 1) over(order by update_time) != 0 then m117b_ai_wh - lag(m117b_ai_wh, 1) over(order by update_time)
+				when m117b_ai_wh != 0 and lag(m117b_ai_wh, 1) over(order by recd_dt) != 0 then m117b_ai_wh - lag(m117b_ai_wh, 1) over(order by recd_dt)
 				when m117b_ai_w != 0 then m117b_ai_w / 1000 / 60
 				else 0.0
 				end as m117b_ai_wh,
 			case
-				when m117c_ai_wh != 0 and lag(m117c_ai_wh, 1) over(order by update_time) != 0 then m117c_ai_wh - lag(m117c_ai_wh, 1) over(order by update_time)
+				when m117c_ai_wh != 0 and lag(m117c_ai_wh, 1) over(order by recd_dt) != 0 then m117c_ai_wh - lag(m117c_ai_wh, 1) over(order by recd_dt)
 				when m117c_ai_w != 0 then m117c_ai_w / 1000 / 60
 				else 0.0
 				end as m117c_ai_wh,
 			case
-				when m118_ai_wh != 0 and lag(m118_ai_wh, 1) over(order by update_time) != 0 then m118_ai_wh - lag(m118_ai_wh, 1) over(order by update_time)
+				when m118_ai_wh != 0 and lag(m118_ai_wh, 1) over(order by recd_dt) != 0 then m118_ai_wh - lag(m118_ai_wh, 1) over(order by recd_dt)
 				when m118_ai_w != 0 then m118_ai_w / 1000 / 60
 				else 0.0
 				end as m118_ai_wh,
 			case
-				when m405a_ai_wh != 0 and lag(m405a_ai_wh, 1) over(order by update_time) != 0 then m405a_ai_wh - lag(m405a_ai_wh, 1) over(order by update_time)
+				when m405a_ai_wh != 0 and lag(m405a_ai_wh, 1) over(order by recd_dt) != 0 then m405a_ai_wh - lag(m405a_ai_wh, 1) over(order by recd_dt)
 				when m405a_ai_w != 0 then m405a_ai_w / 1000 / 60
 				else 0.0
 				end as m405a_ai_wh,
 			case
-				when m405b_ai_wh != 0 and lag(m405b_ai_wh, 1) over(order by update_time) != 0 then m405b_ai_wh - lag(m405b_ai_wh, 1) over(order by update_time)
+				when m405b_ai_wh != 0 and lag(m405b_ai_wh, 1) over(order by recd_dt) != 0 then m405b_ai_wh - lag(m405b_ai_wh, 1) over(order by recd_dt)
 				when m405b_ai_w != 0 then m405b_ai_w / 1000 / 60
 				else 0.0
 				end as m405b_ai_wh,
 			case
-				when m1002a_ai_wh != 0 and lag(m1002a_ai_wh, 1) over(order by update_time) != 0 then m1002a_ai_wh - lag(m1002a_ai_wh, 1) over(order by update_time)
+				when m1002a_ai_wh != 0 and lag(m1002a_ai_wh, 1) over(order by recd_dt) != 0 then m1002a_ai_wh - lag(m1002a_ai_wh, 1) over(order by recd_dt)
 				when m1002a_ai_w != 0 then m1002a_ai_w / 1000 / 60
 				else 0.0
 				end as m1002a_ai_wh,
 			case
-				when m1002b_ai_wh != 0 and lag(m1002b_ai_wh, 1) over(order by update_time) != 0 then m1002b_ai_wh - lag(m1002b_ai_wh, 1) over(order by update_time)
+				when m1002b_ai_wh != 0 and lag(m1002b_ai_wh, 1) over(order by recd_dt) != 0 then m1002b_ai_wh - lag(m1002b_ai_wh, 1) over(order by recd_dt)
 				when m1002b_ai_w != 0 then m1002b_ai_w / 1000 / 60
 				else 0.0
 				end as m1002b_ai_wh,
 			case
-				when m820a_ai_wh != 0 and lag(m820a_ai_wh, 1) over(order by update_time) != 0 then m820a_ai_wh - lag(m820a_ai_wh, 1) over(order by update_time)
+				when m820a_ai_wh != 0 and lag(m820a_ai_wh, 1) over(order by recd_dt) != 0 then m820a_ai_wh - lag(m820a_ai_wh, 1) over(order by recd_dt)
 				when m820a_ai_w != 0 then m820a_ai_w / 1000 / 60
 				else 0.0
 				end as m820a_ai_wh,
 			case
-				when m820b_ai_wh != 0 and lag(m820b_ai_wh, 1) over(order by update_time) != 0 then m820b_ai_wh - lag(m820b_ai_wh, 1) over(order by update_time)
+				when m820b_ai_wh != 0 and lag(m820b_ai_wh, 1) over(order by recd_dt) != 0 then m820b_ai_wh - lag(m820b_ai_wh, 1) over(order by recd_dt)
 				when m820b_ai_w != 0 then m820b_ai_w / 1000 / 60
 				else 0.0
 				end as m820b_ai_wh,
 			case
-				when m805a_ai_wh != 0 and lag(m805a_ai_wh, 1) over(order by update_time) != 0 then m805a_ai_wh - lag(m805a_ai_wh, 1) over(order by update_time)
+				when m805a_ai_wh != 0 and lag(m805a_ai_wh, 1) over(order by recd_dt) != 0 then m805a_ai_wh - lag(m805a_ai_wh, 1) over(order by recd_dt)
 				when m805a_ai_w != 0 then m805a_ai_w / 1000 / 60
 				else 0.0
 				end as m805a_ai_wh,
 			case
-				when m805b_ai_wh != 0 and lag(m805b_ai_wh, 1) over(order by update_time) != 0 then m805b_ai_wh - lag(m805b_ai_wh, 1) over(order by update_time)
+				when m805b_ai_wh != 0 and lag(m805b_ai_wh, 1) over(order by recd_dt) != 0 then m805b_ai_wh - lag(m805b_ai_wh, 1) over(order by recd_dt)
 				when m805b_ai_w != 0 then m805b_ai_w / 1000 / 60
 				else 0.0
 				end as m805b_ai_wh,
 			case
-				when m505a_ai_wh != 0 and lag(m505a_ai_wh, 1) over(order by update_time) != 0 then m505a_ai_wh - lag(m505a_ai_wh, 1) over(order by update_time)
+				when m505a_ai_wh != 0 and lag(m505a_ai_wh, 1) over(order by recd_dt) != 0 then m505a_ai_wh - lag(m505a_ai_wh, 1) over(order by recd_dt)
 				when m505a_ai_w != 0 then m505a_ai_w / 1000 / 60
 				else 0.0
 				end as m505a_ai_wh,
 			case
-				when m505c_ai_wh != 0 and lag(m505c_ai_wh, 1) over(order by update_time) != 0 then m505c_ai_wh - lag(m505c_ai_wh, 1) over(order by update_time)
+				when m505c_ai_wh != 0 and lag(m505c_ai_wh, 1) over(order by recd_dt) != 0 then m505c_ai_wh - lag(m505c_ai_wh, 1) over(order by recd_dt)
 				when m505c_ai_w != 0 then m505c_ai_w / 1000 / 60
 				else 0.0
 				end as m505c_ai_wh
 			from
-			prcs_anly_pwr
+			pwrer_tag_clct
 			where
 			flag = 'cur'
 			and
-			update_time between (#{startDate}::timestamp - '1 minute'::interval)::timestamp  and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
+			recd_dt between (#{startDate}::timestamp - '1 minute'::interval)::timestamp  and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
 		)
 	</sql>
 	<sql id="setEnergyUsageMinuteWh">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(update_time::timestamp, 'hh24:mi') as date,
+		to_char(recd_dt::timestamp, 'hh24:mi') as date,
 		<include refid="getWhAvgEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
 		hh24:mi:ss')
 		group by
 		date
@@ -532,11 +532,11 @@
 	<sql id="setEnergyUsageHourWh">
 		<include refid="getWhIntgData"/>
 		select
-		date_part('hour',update_time::timestamp) as hour,
+		date_part('hour',recd_dt::timestamp) as hour,
 		<include refid="getWhAvgEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		hour
@@ -547,11 +547,11 @@
 	<sql id="setEnergyUsageWeekWh">
 		<include refid="getWhIntgData"/>
 		select
-		date_part('dow',update_time::timestamp) as week,
+		date_part('dow',recd_dt::timestamp) as week,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		week
@@ -563,14 +563,14 @@
 		<include refid="getWhIntgData"/>
 		select
 		case
-		when date_part('MONTH',update_time::timestamp) &gt;= 3 and date_part('MONTH',update_time::timestamp) &lt;= 5 then '1'
-		when date_part('MONTH',update_time::timestamp) &gt;= 6 and date_part('MONTH',update_time::timestamp) &lt;= 8 then '2'
-		when date_part('MONTH',update_time::timestamp) &gt;= 9 and date_part('MONTH',update_time::timestamp) &lt;= 11 then '3'
-		when date_part('MONTH',update_time::timestamp) &gt;= 12 or date_part('MONTH',update_time::timestamp) &lt;= 2 then '4' end as season,
+		when date_part('MONTH',recd_dt::timestamp) &gt;= 3 and date_part('MONTH',recd_dt::timestamp) &lt;= 5 then '1'
+		when date_part('MONTH',recd_dt::timestamp) &gt;= 6 and date_part('MONTH',recd_dt::timestamp) &lt;= 8 then '2'
+		when date_part('MONTH',recd_dt::timestamp) &gt;= 9 and date_part('MONTH',recd_dt::timestamp) &lt;= 11 then '3'
+		when date_part('MONTH',recd_dt::timestamp) &gt;= 12 or date_part('MONTH',recd_dt::timestamp) &lt;= 2 then '4' end as season,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		season
@@ -581,11 +581,11 @@
 	<sql id="setEnergyUsageDayWh">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(update_time::timestamp, 'yy.mm.dd') as date,
+		to_char(recd_dt::timestamp, 'yy.mm.dd') as date,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -596,11 +596,11 @@
 	<sql id="setEnergyUsageMonthWh">
 		<include refid="getWhIntgData"/>
 		select
-		date_part('MONTH',update_time::timestamp) as date,
+		date_part('MONTH',recd_dt::timestamp) as date,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -611,11 +611,11 @@
 	<sql id="setEnergyUsageYearWh">
 		<include refid="getWhIntgData"/>
 		select
-		date_part('year',update_time::timestamp) as date,
+		date_part('year',recd_dt::timestamp) as date,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -625,13 +625,13 @@
 
 	<sql id="setEnergyUsageMinuteW">
 		select
-		to_char(update_time, 'hh24:mi') as date,
+		to_char(recd_dt, 'hh24:mi') as date,
 		<include refid="getEnergyWData"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'cur'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
 		hh24:mi:ss')
 		group by
 		date
@@ -641,13 +641,13 @@
 
 	<sql id="setEnergyUsageHourW">
 		select
-		date_part('hour',update_time) as hour,
+		date_part('hour',recd_dt) as hour,
 		<include refid="getEnergyWData"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		hour
@@ -657,13 +657,13 @@
 
 	<sql id="setEnergyUsageWeekW">
 		select
-		date_part('dow',update_time) as week,
+		date_part('dow',recd_dt) as week,
 		<include refid="getEnergyWData"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		week
@@ -674,16 +674,16 @@
 	<sql id="setEnergyUsageSeasonW">
 		select
 		case
-		when date_part('MONTH',update_time) &gt;= 3 and date_part('MONTH',update_time) &lt;= 5 then '1'
-		when date_part('MONTH',update_time) &gt;= 6 and date_part('MONTH',update_time) &lt;= 8 then '2'
-		when date_part('MONTH',update_time) &gt;= 9 and date_part('MONTH',update_time) &lt;= 11 then '3'
-		when date_part('MONTH',update_time) &gt;= 12 or date_part('MONTH',update_time) &lt;= 2 then '4' end as season,
+		when date_part('MONTH',recd_dt) &gt;= 3 and date_part('MONTH',recd_dt) &lt;= 5 then '1'
+		when date_part('MONTH',recd_dt) &gt;= 6 and date_part('MONTH',recd_dt) &lt;= 8 then '2'
+		when date_part('MONTH',recd_dt) &gt;= 9 and date_part('MONTH',recd_dt) &lt;= 11 then '3'
+		when date_part('MONTH',recd_dt) &gt;= 12 or date_part('MONTH',recd_dt) &lt;= 2 then '4' end as season,
 		<include refid="getEnergyWData"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		season
@@ -693,13 +693,13 @@
 
 	<sql id="setEnergyUsageDayW">
 		select
-		to_char(update_time, 'yy.mm.dd') as date,
+		to_char(recd_dt, 'yy.mm.dd') as date,
 		<include refid="getEnergyWData"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -709,13 +709,13 @@
 
 	<sql id="setEnergyUsageMonthW">
 		select
-		date_part('MONTH',update_time) as date,
+		date_part('MONTH',recd_dt) as date,
 		<include refid="getEnergyWData"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -725,13 +725,13 @@
 
 	<sql id="setEnergyUsageYearW">
 		select
-		date_part('year',update_time) as date,
+		date_part('year',recd_dt) as date,
 		<include refid="getEnergyWData"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -823,42 +823,42 @@
 		select
 		avg(pfi1001_ai_fl) / 60
 		from
-		st_intelligent_schema.prcs_anly_pac_inpt
+		pac_inpt_vol_predict_data
 		where
 		flag='cur'
 		and
 		pfi1001_ai_fl != 0
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
 		hh24:mi:ss')
 	</sql>
 
 	<sql id="getThroughput">
 		select
 		<if test='type == "minute"'>
-			to_char(update_time, 'hh24:mi') as date,
+			to_char(recd_dt, 'hh24:mi') as date,
 		</if>
 		<if test='type == "hour"'>
-			date_part('hour',update_time) as hour,
+			date_part('hour',recd_dt) as hour,
 		</if>
 		<if test='type == "day"'>
-			to_char(update_time,'yy.mm.dd') as date,
+			to_char(recd_dt,'yy.mm.dd') as date,
 		</if>
 		<if test='type == "month"'>
-			date_part('MONTH',update_time) as date,
+			date_part('MONTH',recd_dt) as date,
 		</if>
 		<if test='type == "year"'>
-			date_part('year',update_time) as date,
+			date_part('year',recd_dt) as date,
 		</if>
 		<if test='type == "week"'>
-			date_part('dow',update_time) as week,
+			date_part('dow',recd_dt) as week,
 		</if>
 		<if test='type == "season"'>
 			case
-			when date_part('MONTH',update_time) &gt;= 3 and date_part('MONTH',update_time) &lt;= 5 then '1'
-			when date_part('MONTH',update_time) &gt;= 6 and date_part('MONTH',update_time) &lt;= 8 then '2'
-			when date_part('MONTH',update_time) &gt;= 9 and date_part('MONTH',update_time) &lt;= 11 then '3'
-			when date_part('MONTH',update_time) &gt;= 12 or date_part('MONTH',update_time) &lt;= 2 then '4' end as
+			when date_part('MONTH',recd_dt) &gt;= 3 and date_part('MONTH',recd_dt) &lt;= 5 then '1'
+			when date_part('MONTH',recd_dt) &gt;= 6 and date_part('MONTH',recd_dt) &lt;= 8 then '2'
+			when date_part('MONTH',recd_dt) &gt;= 9 and date_part('MONTH',recd_dt) &lt;= 11 then '3'
+			when date_part('MONTH',recd_dt) &gt;= 12 or date_part('MONTH',recd_dt) &lt;= 2 then '4' end as
 			season,
 		</if>
 		<if test='type == "hour" or type == "week" or type == "minute"'>
@@ -871,7 +871,7 @@
 			when sum(pfi1001_ai_fl) = 0.0 then (<include refid="getAvgThroughput"/>)
 			when sum(pfi1001_ai_fl) != 0.0 then sum(pfi1001_ai_fl) end as day_cnt
 		</if>
-		FROM prcs_anly_pac_inpt
+		FROM pac_inpt_vol_predict_data
 		where
 		<if test='type == "minute"'>
 			flag = 'cur'
@@ -880,7 +880,7 @@
 			flag = 'avg'
 		</if>
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
 		hh24:mi:ss')
 		group by
 		<if test='type == "minute"'>date</if>
@@ -974,26 +974,26 @@
 
 	<select id="getEnergyDayActual" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(update_time, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm/dd hh24:00') as date,
 		<include refid="setEnergyCnvMinute"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
 		order by
 		date desc
 		limit 24;
 	</select>
 	<select id="getEnergyPrdct" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(update_time, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm/dd hh24:00') as date,
 		<include refid="setEnergyCnvMinute"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'pre' <!--이후 태그값 변경-->
 		and
-		update_time &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
 		order by
 		date
 		limit 12;
@@ -1001,23 +1001,25 @@
 	<select id="getEnergyHourActual" parameterType="String" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(update_time::timestamp, 'mm/dd hh24:00') as date,
+		to_char(recd_dt::timestamp, 'mm/dd hh24:00') as date,
 		<include refid="getWhAvgEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		group by
+		date
 		order by
 		date asc;
 	</select>
 	<select id="getEnergyDateActual" parameterType="String" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(update_time::timestamp, 'yy.mm.dd') as date,
+		to_char(recd_dt::timestamp, 'yy.mm.dd') as date,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -1028,11 +1030,11 @@
 	<select id="getEnergyMinuteActual" parameterType="String" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(update_time::timestamp, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt::timestamp, 'mm/dd hh24:mi') as date,
 		<include refid="getWhCurEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
 		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
 		order by
 		date asc;
@@ -1042,12 +1044,12 @@
 		<include refid="getWhIntgData"/>
 		select
 		case
-		when date_part('hour',update_time::timestamp) &lt; 10 then concat('0',date_part('hour',update_time::timestamp),':00')
-		when date_part('hour',update_time::timestamp) &gt;= 10 then concat(date_part('hour',update_time::timestamp),':00') end as date,
+		when date_part('hour',recd_dt::timestamp) &lt; 10 then concat('0',date_part('hour',recd_dt::timestamp),':00')
+		when date_part('hour',recd_dt::timestamp) &gt;= 10 then concat(date_part('hour',recd_dt::timestamp),':00') end as date,
 		<include refid="getWhAvgEnergyData"/>
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -1447,26 +1449,26 @@
 	</sql>
 	<select id="getElectricCurrentData" parameterType="String" resultMap="electricCurrentMap">
 		select
-		to_char(update_time, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm/dd hh24:00') as date,
 		<include refid="electricCurrentSelect"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
 		order by
 		date desc
 		limit 24;
 	</select>
 	<select id="getElectricCurrentPrdct" parameterType="String" resultMap="electricCurrentMap">
 		select
-		to_char(update_time, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm/dd hh24:00') as date,
 		<include refid="electricCurrentSelect"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'pre' <!--이후 태그값 변경-->
 		and
-		update_time &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
 		order by
 		date
 		limit 12;
@@ -1706,13 +1708,13 @@
 
 	<select id="getElectricPattern" parameterType="String" resultMap="electricCurrentMap">
 		select
-		date_part('hour',update_time) as date,
+		date_part('hour',recd_dt) as date,
 		<include refid="electricPatternSelect"/>
-		from prcs_anly_pwr
+		from pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as
+		recd_dt between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as
 		date), ' ', '00:00:00.000'),'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(concat((date_trunc('MONTH',
 		to_timestamp(#{selectTime}, 'yyyy-mm-dd')) + INTERVAL '1 MONTH - 1 day')::date, ' ','23:59:59.999'), 'yyyy-mm-dd
 		hh24:mi:ss.ms')
@@ -1723,26 +1725,26 @@
 	</select>
 	<select id="getElectricMinuteCurrentData" parameterType="String" resultMap="electricCurrentMap">
 		select
-		to_char(update_time, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt, 'mm/dd hh24:mi') as date,
 		<include refid="electricCurrentSelect"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'cur'
 		and
-		update_time &gt;= to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt &gt;= to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
 		order by
 		date
 	</select>
 	<select id="getElectricMinutePattern" parameterType="String" resultMap="electricCurrentMap">
 		select
-		to_char(update_time,'hh24:mi') as date,
+		to_char(recd_dt,'hh24:mi') as date,
 		<include refid="electricPatternSelect"/>
 		from
-		prcs_anly_pwr
+		pwrer_tag_clct
 		where
 		flag = 'cur'
 		and
-		update_time between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as
+		recd_dt between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as
 		date), ' ', '00:00:00.000'), 'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(concat((date_trunc('MONTH',
 		to_timestamp(#{selectTime}, 'yyyy-mm-dd')) + interval '1 MONTH - 1 day')::date, ' ', '23:59:59.999'),
 		'yyyy-mm-dd hh24:mi:ss.ms')
@@ -1754,7 +1756,7 @@
 
 	<select id="getEnergyMinuteWh" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(update_time, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt, 'mm/dd hh24:mi') as date,
 		m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
 		+ m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
 		+ m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
@@ -1767,11 +1769,11 @@
 		m1002a_ai_wh + m1002b_ai_wh as psbr_result_wh,
 		m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as sldg_result_wh,
 		m505a_ai_wh + m505c_ai_wh as fnls_result_wh
-		FROM st_intelligent_schema.prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'cur'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
 		hh24:mi:ss.ms')
 		group by
 		date, all_result_wh, infl_a_result_wh, infl_b_result_wh, infl_c_result_wh, infl_d_result_wh,
@@ -1781,13 +1783,13 @@
 	</select>
 	<select id="getMinuteCnt" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(update_time, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt, 'mm/dd hh24:mi') as date,
 		pfi1001_ai_fl as day_cnt
-		FROM st_intelligent_schema.prcs_anly_pac_inpt
+		FROM pac_inpt_vol_predict_data
 		where
 		flag = 'cur'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
 		hh24:mi:ss.ms')
 		group by
 		date, day_cnt
@@ -1796,13 +1798,13 @@
 	</select>
 	<select id="getEnergyDateActualW" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(update_time, 'yy.mm.dd') as date,
+		to_char(recd_dt, 'yy.mm.dd') as date,
 		<include refid="getEnergyWData"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -1813,13 +1815,13 @@
 
 	<select id="getEnergyMinuteActualW" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(update_time, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt, 'mm/dd hh24:mi') as date,
 		<include refid="getEnergyWData"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'cur'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
 		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -1829,14 +1831,14 @@
 	<select id="getEnergyHourAvgW" parameterType="String" resultMap="EnergyUsageMap">
 		select
 		case
-		when date_part('hour',update_time) &lt; 10 then concat('0',date_part('hour',update_time),':00')
-		when date_part('hour',update_time) &gt;= 10 then concat(date_part('hour',update_time),':00') end as date,
+		when date_part('hour',recd_dt) &lt; 10 then concat('0',date_part('hour',recd_dt),':00')
+		when date_part('hour',recd_dt) &gt;= 10 then concat(date_part('hour',recd_dt),':00') end as date,
 		<include refid="getEnergyWData"/>
-		FROM prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'avg'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
@@ -1855,11 +1857,11 @@
 		avg(m805b_ai_w)/1000 as dhyd_b_result_w,
 		avg(m505a_ai_w)/1000 as fnls_a_result_w,
 		avg(m505c_ai_w)/1000 as fnls_b_result_w
-		FROM st_intelligent_schema.prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'cur'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
 		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
 	</select>
 
@@ -1877,7 +1879,7 @@
 		AVG(m505c_ai_w) as fnls_b_result_wh
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
 		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
 	</select>
 	<sql id="setEnergymxmnAvrg">
@@ -2063,7 +2065,7 @@
 		(
 			<include refid="getWhIntgData"/>
 			select
-			to_char(update_time::timestamp, 'yyyy-mm-dd') as date,
+			to_char(recd_dt::timestamp, 'yyyy-mm-dd') as date,
 			avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
 			m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 as all_result_w,
 			sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh +
@@ -2073,32 +2075,32 @@
 			sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
 			from pwr_wh
 			where
-			update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+			recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 			group by date
 		) as a;
 		<!--		select-->
 <!--		<include refid="setEnergymxmnAvrg"/>-->
 <!--		from-->
-<!--		prcs_anly_pwr-->
+<!--		pwrer_tag_clct-->
 <!--		where-->
 <!--		flag = 'cur'-->
 <!--		and-->
-<!--		update_time between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
+<!--		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
 <!--		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms');-->
 	</select>
 
 	<select id="getEnergyUsageMinute2" parameterType="string" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(update_time::timestamp, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt::timestamp, 'mm/dd hh24:mi') as date,
 		AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
 		AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
 		AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
 		AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
 		hh24:mi:ss')
 		group by
 		date
@@ -2113,11 +2115,11 @@
 		avg(m118_ai_w) / 1000 as infl_d_result_w,
 		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w,
 		(avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 as psbr_result_w
-		FROM st_intelligent_schema.prcs_anly_pwr
+		FROM pwrer_tag_clct
 		where
 		flag = 'cur'
 		and
-		update_time between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
 		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
 	</select>
 	<select id="getEnergyPrcnDataWh2" parameterType="String" resultMap="EnergyUsageMap">
@@ -2131,7 +2133,7 @@
 		AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
 		FROM pwr_wh
 		where
-		update_time::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
 		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
 	</select>
 </mapper>

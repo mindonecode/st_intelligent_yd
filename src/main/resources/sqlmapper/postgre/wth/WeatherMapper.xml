@@ -5,13 +5,23 @@
         with t1 as(
             select row_number() over (), *
             from (
-                SELECT * FROM st_intelligent_schema.godt_wthr_cnd
+                SELECT
+                    srtpd_actl_id wthr_cnd_id,
+                    ara_cd rgn_area_cd,
+                    tmprt t1h,
+                    per_hr_prcpt_vol rn1,
+                    hd reh,
+                    wind_drc vec,
+                    wind_ve wsd,
+                    prcpt_type pty,
+                    clct_dt
+                FROM st_intelligent_schema.kma_srtpd_actl
                 ORDER BY clct_dt DESC limit 1
             ) as temp
         ), t2 as(
             select row_number() over (), *
             from (
-                SELECT nh4_n_clss, update_time FROM st_intelligent_schema.prcs_anly_denipho
+                SELECT nh4_tmp nh4_n_clss, recd_dt update_time FROM st_intelligent_schema.denipho_sers_msur_dnsty
                 ORDER BY update_time desc limit 1
             ) as temp
         )

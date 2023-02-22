@@ -3,26 +3,26 @@
 <mapper namespace="kr.co.mindone.intelligent.manage.mapper.MenuMapper">
 <!--    메뉴 목록 조회-->
     <select id="getMenuList" resultType="MenuVo">
-        select *
-        from syst_mngm_menu_info
+        select menu_cd, menu_nm, use_yn, reg_id as regt_id, reg_dt as regt_dt, updt_id, updt_dt
+        from menu_info
         ;
     </select>
 <!--    프로그램 목록 조회-->
     <select id="getProgmList" resultType="MenuVo">
-        select *
-        from syst_mngm_progm_info
+        select menu_cd, pgm_cd as progm_cd, pgm_nm as progm_nm, pgm_addr as progm_url, use_yn, reg_id as regt_id, reg_dt as regt_dt, updt_id, updt_dt
+        from pgm_info
         where menu_cd=#{menu_cd}
         ;
     </select>
 <!--    메뉴 목록 추가 및 수정-->
     <insert id="setMenuList" parameterType="MenuVo">
-        INSERT INTO st_intelligent_schema.syst_mngm_menu_info
+        INSERT INTO st_intelligent_schema.menu_info
         (
         menu_cd,
         menu_nm,
         use_yn,
-        regt_dt,
-        regt_id
+        reg_dt,
+        reg_id
         )
         VALUES
         (
@@ -43,27 +43,27 @@
         ;
     </insert>
     <insert id="updateMenuList" parameterType="MenuVo">
-        update st_intelligent_schema.syst_mngm_menu_info
+        update st_intelligent_schema.menu_info
         set
         menu_cd=#{menu_cd},
         menu_nm=#{menu_nm},
         use_yn=#{use_yn},
-        regt_dt=now(),
-        regt_id=#{regt_id}
+        reg_dt=now(),
+        reg_id=#{regt_id}
         where menu_cd=#{menu_cd};
         ;
     </insert>
 <!--프로그램 목록 추가 및 수정-->
     <insert id="setProgmList" parameterType="MenuVo">
-        INSERT INTO st_intelligent_schema.syst_mngm_progm_info
+        INSERT INTO st_intelligent_schema.pgm_info
         (
         menu_cd,
-        progm_cd,
-        progm_nm,
-        progm_url,
+        pgm_cd,
+        pgm_nm,
+        pgm_url,
         use_yn,
-        regt_dt,
-        regt_id
+        reg_dt,
+        reg_id
         )
         VALUES
         (
@@ -79,21 +79,21 @@
         do update
         set
         menu_cd=#{menu_cd},
-        progm_cd=#{progm_cd},
-        progm_nm=#{progm_nm},
-        progm_url=#{progm_url},
+        pgm_cd=#{progm_cd},
+        pgm_nm=#{progm_nm},
+        pgm_url=#{progm_url},
         use_yn=#{use_yn},
         updt_dt=now(),
         updt_id=#{updt_id}
         ;
     </insert>
     <delete id="deleteMenuList" parameterType="MenuVo">
-        delete from syst_mngm_menu_info
+        delete from menu_info
         where menu_cd=#{menu_cd};
     </delete>
 
     <delete id="deleteProgmList" parameterType="MenuVo">
-        delete from syst_mngm_progm_info
-        where progm_cd=#{progm_cd};
+        delete from pgm_info
+        where pgm_cd=#{pgm_cd};
     </delete>
 </mapper>

@@ -1,16 +1,15 @@
 package kr.co.mindone.intelligent.monitoring.service;
 
+import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.mapper.GisMapper;
 import kr.co.mindone.intelligent.monitoring.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.*;
-
-import org.apache.poi.util.StringUtil;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-import org.apache.tomcat.util.codec.binary.StringUtils;
 import org.jetbrains.annotations.NotNull;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,19 +25,25 @@ public class GisService {
 
     GisMapper gisMapper;
 
-    static boolean gisUploadingFlag = false;
-    static int gisUploadingPercent = 0;
+    public static boolean gisUploadingFlag = false;
+    public static int gisUploadingPercent = 0;
 
 
-    public List<GisManholeVo> gisManhole() {  return gisMapper.getGisManHole();  }
+    public List<GisManholeVo> gisManhole() {
+        return gisMapper.getGisManHole();
+    }
+
     public List<GisPipeVo> gisPipe() {
         return gisMapper.getGisPipe();
     }
 
     public HashMap<String, Object> gisUploadState() {
-        HashMap<String,Object> uploadSateMap = new HashMap<String, Object>();
+        HashMap<String, Object> uploadSateMap = new HashMap<String, Object>();
         uploadSateMap.put("flag", gisUploadingFlag);
         uploadSateMap.put("percent", gisUploadingPercent);
+        if (gisUploadingPercent < 0) {
+            gisUploadingPercent = 0;
+        }
         return uploadSateMap;
     }
 
@@ -46,25 +51,35 @@ public class GisService {
         return gisMapper.getGisCustomer();
     }
 
-    public String inputGisInfo(MultipartFile xlsxFile) throws IOException {
+    public String inputGisInfo(MultipartFile xlsxFile) throws IOException, ExcelParsingException {
         List<HashMap<String, Object>> list = xlsxFileToObject(xlsxFile);
         return "";
     }
 
-    public String inputGisUsedInfo(MultipartFile xlsxFile) throws IOException {
+    @Async
+    public String inputGisUsedInfo(Workbook workbook) {
+        try {
+            if (gisUploadingFlag == false) {
 
-        if(gisUploadingFlag == false){
+                gisUploadingFlag = true;
 
-            gisUploadingFlag = true;
+                // 1. 엑셀 > .inp 작업
+                xlsxFileToObjectForGisUsed(workbook);
+                // 2. inp > 프로그램 > rpt 작업
+                runWindowCmdProcess();
+                // 3. .rpt > text 추출 작업 (배열)
+                applyDBFromResultText();
 
-            // 1. 엑셀 > .inp 작업
-            xlsxFileToObjectForGisUsed(xlsxFile);
-            // 2. inp > 프로그램 > rpt 작업
-            runWindowCmdProcess();
-            // 3. .rpt > text 추출 작업 (배열)
-            applyDBFromResultText();
-
+                gisUploadingFlag = false;
+            }
+        } catch (IllegalStateException le) {
+            le.printStackTrace();
             gisUploadingFlag = false;
+            gisUploadingPercent = -20;
+        } catch (Exception e) {
+            e.printStackTrace();
+            gisUploadingFlag = false;
+            gisUploadingPercent = -90;
         }
         return "";
     }
@@ -103,13 +118,12 @@ public class GisService {
         while ((fileLineText = bufferedReader.readLine()) != null) {
 
             datasMap = new HashMap<>();
-            if(fileLineText.contains("<<< Node")){    //manhole
+            if (fileLineText.contains("<<< Node")) {    //manhole
 //                System.out.println("fileLineText = " + fileLineText);
                 getFileDataList(bufferedReader, fileLineText, resultDataList, datasMap, 5);
-            }
-            else if(fileLineText.contains("<<< Link")){ //pipe
+            } else if (fileLineText.contains("<<< Link")) { //pipe
 //                System.out.println("fileLineText = " + fileLineText);
-                if(firstLinkCase == true){
+                if (firstLinkCase == true) {
                     firstLinkCase = false;
                     gisMapper.inputGisCmdResultManholeInfo(resultDataList);  //멘홀 DB insert 진행
                     resultDataList = new ArrayList<>();      //초기화
@@ -118,7 +132,7 @@ public class GisService {
             }
         }
 
-        if(resultDataList.size() != 0){
+        if (resultDataList.size() != 0) {
             // 4. 배열/객체 DB insert/update 작업
             //관로 DB insert 진행
             gisMapper.inputGisCmdResultPipeInfo(resultDataList);
@@ -135,17 +149,20 @@ public class GisService {
         String[] IdParts = fileLineText.split(" ");
         datasMap.put("id", IdParts[4]);
 
-        bufferedReader.readLine();  bufferedReader.readLine();  bufferedReader.readLine();  bufferedReader.readLine();
+        bufferedReader.readLine();
+        bufferedReader.readLine();
+        bufferedReader.readLine();
+        bufferedReader.readLine();
 
         for (int i = 0; i < 24; i++) {
             // 결과 Data
             fileLineText = bufferedReader.readLine();
-            if(fileLineText.trim().length() == 0) break;
+            if (fileLineText.trim().length() == 0) break;
 
             String[] DataParts = fileLineText.split("\\s+");
 
-            datasMap.put("update_time", DataParts[1].substring(6,10) + "-" +  DataParts[1].substring(0,2)); // 01/01/2021 01:00:00
-            datasMap.put("hour" + (i+1), (parseFloat(DataParts[selectDataIndex])* 3.6));
+            datasMap.put("update_time", DataParts[1].substring(6, 10) + "-" + DataParts[1].substring(0, 2)); // 01/01/2021 01:00:00
+            datasMap.put("hour" + (i + 1), (parseFloat(DataParts[selectDataIndex]) * 3.6));
         }
         resultDataList.add(datasMap);
     }
@@ -159,12 +176,12 @@ public class GisService {
         return gisMapper.GisAddrList(gisAddrListVo);
     }
 
-    private List<HashMap<String,Object>> xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException {
+    private List<HashMap<String, Object>> xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException, ExcelParsingException {
 
         ArrayList<String> titleArrList;
-        List<HashMap<String,Object>> rowDataList = new ArrayList<>();
+        List<HashMap<String, Object>> rowDataList = new ArrayList<>();
         Workbook workbook = null;
-        HashMap<String,Object> cellDatasMap;
+        HashMap<String, Object> cellDatasMap;
 
         if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith(".xls")) {
             workbook = new HSSFWorkbook(xlsxFile.getInputStream());
@@ -178,6 +195,8 @@ public class GisService {
         //Sheet sheet = workbook.getSheetAt(0);
 
         String sheetName;
+        boolean isMh = false, isPipe = false, isCustomer = false;
+
         for (Sheet sheet : workbook) {
 
             sheetName = sheet.getSheetName();
@@ -185,7 +204,7 @@ public class GisService {
             titleArrList = new ArrayList<>();
 
             for (Row row : sheet) {
-                if(row .getRowNum() == 0){  // row index가 0 : title을 의미
+                if (row.getRowNum() == 0) {  // row index가 0 : title을 의미
                     Iterator<Cell> cellIterator = row.cellIterator();
                     while (cellIterator.hasNext()) {
                         Cell cell = cellIterator.next();
@@ -193,8 +212,7 @@ public class GisService {
                             titleArrList.add(cell.getStringCellValue());
                         }
                     }
-                }
-                else{     // row index가 1이상
+                } else {     // row index가 1이상
                     //초기화
                     cellDatasMap = new HashMap<>();
                     for (int i = 0; i < titleArrList.size(); i++) {
@@ -203,59 +221,93 @@ public class GisService {
                             cellDatasMap.put(titleArrList.get(i), "");
                         } else {
                             switch (cell.getCellType()) {
-                                case STRING:  cellDatasMap.put(titleArrList.get(i), cell.getStringCellValue());  break;
-                                case NUMERIC: cellDatasMap.put(titleArrList.get(i), cell.getNumericCellValue()); break;
-                                case BLANK:   cellDatasMap.put(titleArrList.get(i), "");                         break;
-                                default:      System.out.println("cell.getCellType() = " + cell.getCellType());  break;
+                                case STRING:
+                                    cellDatasMap.put(titleArrList.get(i), cell.getStringCellValue());
+                                    break;
+                                case NUMERIC:
+                                    cellDatasMap.put(titleArrList.get(i), cell.getNumericCellValue());
+                                    break;
+                                case BLANK:
+                                    cellDatasMap.put(titleArrList.get(i), "");
+                                    break;
+                                default:
+                                    System.out.println("cell.getCellType() = " + cell.getCellType());
+                                    break;
                             }
                         }
                     }
                     rowDataList.add(cellDatasMap);
                 }
 
-                if(rowDataList.size() == 1000)
-                {
-                    insertDataList(rowDataList, sheetName);
+                if (rowDataList.size() == 1000) {
+                    switch (sheetName) {
+                        case "맨홀":
+                            gisMapper.inputGisManholeInfo(rowDataList);
+                            isMh = true;
+                            break;
+                        case "관로":
+                            gisMapper.inputGisPipeInfo(rowDataList);
+                            isPipe = true;
+                            break;
+                        case "수용가":
+                            gisMapper.inputGisCustomerInfo(rowDataList);
+                            isCustomer = true;
+                            break;
+                        case "II분석결과":
+                            break;
+                    }
                     rowDataList = new ArrayList<>();
                 }
             } //end row for
 
-            if(rowDataList.size() > 0)
-            {
-                insertDataList(rowDataList, sheetName);
+            if (rowDataList.size() > 0) {
+                switch (sheetName) {
+                    case "맨홀":
+                        gisMapper.inputGisManholeInfo(rowDataList);
+                        isMh = true;
+                        break;
+                    case "관로":
+                        gisMapper.inputGisPipeInfo(rowDataList);
+                        isPipe = true;
+                        break;
+                    case "수용가":
+                        gisMapper.inputGisCustomerInfo(rowDataList);
+                        isCustomer = true;
+                        break;
+                    case "II분석결과":
+                        break;
+                }
                 rowDataList = new ArrayList<>();
             }
-        }  // end sheet for
 
+
+
+        }  // end sheet for
+        if (!isMh || !isPipe || !isCustomer) {
+            throw new ExcelParsingException();
+        }
         //row 별로 진행
         return rowDataList;
     }
 
-    private void xlsxFileToObjectForGisUsed(@NotNull MultipartFile xlsxFile) throws IOException {
+    private void xlsxFileToObjectForGisUsed(@NotNull Workbook workbook) throws IOException {
 
         gisUploadingPercent = 0;
 
         ArrayList<String> titleArrList;
-        List<Map<String,Object>> returnResult = new ArrayList<>();
-        List<HashMap<String,Object>> rowDataList = new ArrayList<>();
-        HashMap<String,Object> cellDatasMap = new HashMap<>();
-        Workbook workbook = null;
+        List<Map<String, Object>> returnResult = new ArrayList<>();
+        List<HashMap<String, Object>> rowDataList = new ArrayList<>();
+        HashMap<String, Object> cellDatasMap = new HashMap<>();
+//        Workbook workbook = null;
         double dirtyWaterTurnRate = 0;
         int dayOfMonth = 0;
         String usedMonth = "";
         String usedYear = "";
         Calendar calendar = Calendar.getInstance();
 
-        List<Map<String,String>> customerIdList = gisMapper.getGisCustomerIdList();
+        List<Map<String, String>> customerIdList = gisMapper.getGisCustomerIdList();
 
 
-        if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith(".xls")) {
-            workbook = new HSSFWorkbook(xlsxFile.getInputStream());
-        } else if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith("xlsx")) {
-            workbook = new XSSFWorkbook(xlsxFile.getInputStream());
-        } else {
-            System.out.println("workbook = " + workbook);
-        }
         //첫번째 sheet를 선택
         //Sheet sheet = workbook.getSheetAt(0);
 
@@ -267,16 +319,18 @@ public class GisService {
             titleArrList.add("dmnd_no");
             titleArrList.add("month_value");
             for (Row row : sheet) {
-                if(row .getRowNum() == 0){
+                if (row.getRowNum() == 0) {
                     dirtyWaterTurnRate = row.getCell(4).getNumericCellValue();
                     calendar.setTime(row.getCell(6).getDateCellValue());
-                    usedYear  = String.valueOf(calendar.get(Calendar.YEAR));
-                    usedMonth = String.valueOf(calendar.get(Calendar.MONTH)+1);
+                    usedYear = String.valueOf(calendar.get(Calendar.YEAR));
+                    usedMonth = String.valueOf(calendar.get(Calendar.MONTH) + 1);
                     dayOfMonth = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
 
-                    if(usedMonth.length() == 1) { usedMonth = "0" + usedMonth; }
+                    if (usedMonth.length() == 1) {
+                        usedMonth = "0" + usedMonth;
+                    }
 
-                    columnName = "month" + usedMonth;
+                    columnName = "wtr_usg_mm_" + usedMonth;
                 }
                 else{     // row index가 1이상
                     //초기화
@@ -291,17 +345,25 @@ public class GisService {
                             cellDatasMap.put(titleArrList.get(i), "");
                         } else {
                             switch (cell.getCellType()) {
-                                case STRING:  cellDatasMap.put(titleArrList.get(i), cell.getStringCellValue());  break;
-                                case NUMERIC: cellDatasMap.put(titleArrList.get(i), cell.getNumericCellValue()); break;
-                                case BLANK:   cellDatasMap.put(titleArrList.get(i), "");                         break;
-                                default:      System.out.println("cell.getCellType() = " + cell.getCellType());  break;
+                                case STRING:
+                                    cellDatasMap.put(titleArrList.get(i), cell.getStringCellValue());
+                                    break;
+                                case NUMERIC:
+                                    cellDatasMap.put(titleArrList.get(i), cell.getNumericCellValue());
+                                    break;
+                                case BLANK:
+                                    cellDatasMap.put(titleArrList.get(i), "");
+                                    break;
+                                default:
+                                    System.out.println("cell.getCellType() = " + cell.getCellType());
+                                    break;
                             }
 
-                            if(i == 0){   //수용가 번호 존재하는지 확인
+                            if (i == 0) {   //수용가 번호 존재하는지 확인
                                 String dmndNo = String.valueOf(cellDatasMap.get(titleArrList.get(0)));
 
                                 for (Map<String, String> customerId : customerIdList) {
-                                    if(dmndNo.equals(customerId.get("dmnd_no"))){
+                                    if (dmndNo.equals(customerId.get("dmnd_no"))) {
                                         existFlag = true;
                                         break;
                                     }
@@ -310,7 +372,7 @@ public class GisService {
                         }
                     }
 
-                    if(existFlag){
+                    if (existFlag) {
                         rowDataList.add(cellDatasMap);
                     }
                 }
@@ -319,9 +381,8 @@ public class GisService {
 
             gisUploadingPercent = 10;
 
-            if(rowDataList.size() > 0)
-            {
-                returnResult =  gisMapper.inputGisCmdResultCustomerInfo(rowDataList, columnName);
+            if (rowDataList.size() > 0) {
+                returnResult = gisMapper.inputGisCmdResultCustomerInfo(rowDataList, columnName);
             }
         }  // end sheet for
 
@@ -339,23 +400,26 @@ public class GisService {
 
         while ((fileLineText = br.readLine()) != null) {
 
-            if     (fileLineText.startsWith("START_DATE")){        bw.write(String.format("START_DATE          \t%s/01/%s\n", usedMonth, usedYear));   }
-            else if(fileLineText.startsWith("REPORT_START_DATE")){   bw.write(String.format("REPORT_START_DATE   \t%s/01/%s\n", usedMonth, usedYear));   }
-            else if(fileLineText.startsWith("END_DATE")){            bw.write(String.format("END_DATE            \t%s/02/%s\n", usedMonth, usedYear));   }
-            else if(fileLineText.contains("[DWF]")){    //manhole
+            if (fileLineText.startsWith("START_DATE")) {
+                bw.write(String.format("START_DATE          \t%s/01/%s\n", usedMonth, usedYear));
+            } else if (fileLineText.startsWith("REPORT_START_DATE")) {
+                bw.write(String.format("REPORT_START_DATE   \t%s/01/%s\n", usedMonth, usedYear));
+            } else if (fileLineText.startsWith("END_DATE")) {
+                bw.write(String.format("END_DATE            \t%s/02/%s\n", usedMonth, usedYear));
+            } else if (fileLineText.contains("[DWF]")) {    //manhole
 
                 bw.write(fileLineText + "\n");
                 bw.write(";;Node          \tConstituent     \tBaseline  \tPatterns  \n");
                 bw.write(";;--------------\t----------------\t----------\t----------\n");
 
                 StringBuilder makedText = new StringBuilder();
-                String tempString ="";
+                String tempString = "";
 
                 //수식 : (멘홀 물사용량 * 오수전환률) / (일수 * 86.4) = baseline 값
                 for (Map<String, Object> stringObjectMap : returnResult) {
                     DecimalFormat df = new DecimalFormat("#.#########");
                     double calculateResult = (Double.valueOf(String.valueOf(stringObjectMap.get("sum"))) * dirtyWaterTurnRate) / (dayOfMonth * 86.4);
-                    tempString = String.valueOf(stringObjectMap.get("manh_id")) + "\tFLOW\t\t\t\t" +  df.format(calculateResult) + "\tYD_hrly\n";
+                    tempString = String.valueOf(stringObjectMap.get("manh_id")) + "\tFLOW\t\t\t\t" + df.format(calculateResult) + "\tYD_hrly\n";
                     makedText.append(tempString);
                 }
                 bw.write(makedText.toString());
@@ -363,13 +427,13 @@ public class GisService {
                 bw.flush();
                 skipFlag = true;
 
-            }else{
-                if(skipFlag == true){
-                    if(fileLineText.contains("[CURVES]")){
+            } else {
+                if (skipFlag == true) {
+                    if (fileLineText.contains("[CURVES]")) {
                         skipFlag = false;
                         bw.write(fileLineText + "\n");
                     }
-                }else{
+                } else {
                     bw.write(fileLineText + "\n");
                     bw.flush();
                 }
@@ -378,14 +442,16 @@ public class GisService {
 
     }
 
-    private void insertDataList(List<HashMap<String, Object>> rowDataList, String sheetName) {
-        switch (sheetName) {
-            case "맨홀":       gisMapper.inputGisManholeInfo(rowDataList);        break;
-            case "관로":       gisMapper.inputGisPipeInfo(rowDataList);           break;
-            case "수용가":     gisMapper.inputGisCustomerInfo(rowDataList);       break;
-            case "II분석결과":                                                     break;
-        }
-    }
+
+//    private void insertDataList(List<HashMap<String, Object>> rowDataList, String sheetName) {
+//        switch (sheetName) {
+//            case "맨홀":       gisMapper.inputGisManholeInfo(rowDataList);   isMh=true;     break;
+//            case "관로":       gisMapper.inputGisPipeInfo(rowDataList);       isPipe=true;    break;
+//            case "수용가":     gisMapper.inputGisCustomerInfo(rowDataList);   isCustomer=true;    break;
+//            case "II분석결과":                                                     break;
+//        }
+//
+//    }
 
 }
 

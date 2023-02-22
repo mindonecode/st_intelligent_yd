@@ -33,6 +33,7 @@
         <typeAlias alias="PrePacInputVO" type="kr.co.mindone.intelligent.prediction.vo.PrePacInputVO" />
         <typeAlias alias="PreAbnormal" type="kr.co.mindone.intelligent.prediction.vo.PreAbnormal" />
         <typeAlias alias="PreFlowAdjVO" type="kr.co.mindone.intelligent.prediction.vo.PreFlowAdjVO" />
+        <typeAlias alias="PreUtilizationVO" type="kr.co.mindone.intelligent.prediction.vo.PreUtilizationVO" />
         <typeAlias alias="PreSettling" type="kr.co.mindone.intelligent.prediction.vo.PreSettling" />
         <typeAlias alias="PreRgstDataVO" type="kr.co.mindone.intelligent.prediction.vo.PreRgstDataVO" />
         <typeAlias alias="PreAnlyTagVo" type="kr.co.mindone.intelligent.prediction.vo.PreAnlyTagVo" />

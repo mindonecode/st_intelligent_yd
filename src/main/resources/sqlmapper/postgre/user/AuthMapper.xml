@@ -3,53 +3,103 @@
 <mapper namespace="kr.co.mindone.intelligent.user.mapper.AuthMapper">
 
     <select id="getAuthList" resultType="AuthInfo">
-        SELECT *
-        FROM syst_mngm_auth_info
+        SELECT
+        auth_cd,
+        auth_nm,
+        use_yn,
+        reg_id as regt_id,
+        reg_dt as regt_dt	,
+        updt_id,
+        updt_dt
+        FROM auth_info
         order by auth_cd;
     </select>
     <select id="getAuthMenuList" parameterType="string" resultType="AuthMenu">
-        SELECT *
-        FROM syst_mngm_auth_menu_info where auth_cd=#{auth_cd}
+        SELECT
+        auth_cd,
+        menu_cd,
+        inqr_yn	as select_yn,
+        reg_yn	as insert_yn,
+        updt_yn	as update_yn,
+        del_yn	as delete_yn,
+        reg_id	as regt_id,
+        reg_dt	as regt_dt,
+        updt_id,
+        updt_dt
+        FROM auth_menu_info where auth_cd=#{auth_cd}
     </select>
     <select id="getAuthMenu" parameterType="string" resultType="AuthMenu">
-        SELECT *
-        FROM syst_mngm_auth_menu_info where auth_cd=#{auth_cd} and menu_cd=#{menu_cd};
+        SELECT
+        auth_cd,
+        menu_cd,
+        inqr_yn	as select_yn,
+        reg_yn	as insert_yn,
+        updt_yn	as update_yn,
+        del_yn	as delete_yn,
+        reg_id	as regt_id,
+        reg_dt	as regt_dt,
+        updt_id,
+        updt_dt
+        FROM auth_menu_info where auth_cd=#{auth_cd} and menu_cd=#{menu_cd};
     </select>
     <insert id="saveFullAuthInfoMenu" parameterType="AuthMenu">
-        INSERT INTO syst_mngm_auth_menu_info(
-        auth_cd, menu_cd, select_yn, insert_yn, update_yn, delete_yn, regt_id, regt_dt, updt_id, updt_dt)
-        select #{auth_cd}, menu_cd, #{select_yn}, #{insert_yn}, #{update_yn}, #{delete_yn}, #{regt_id}, now(), null, null from syst_mngm_menu_info;
+        INSERT INTO auth_menu_info(
+        auth_cd,
+        menu_cd,
+        inqr_yn,
+        reg_yn,
+        updt_yn,
+        del_yn,
+        reg_id,
+        reg_dt,
+        updt_id,
+        updt_dt
+        )
+        select #{auth_cd}, menu_cd, #{select_yn}, #{insert_yn}, #{update_yn}, #{delete_yn}, #{regt_id}, now(), null, null from menu_info;
     </insert>
     <update id="updateAuthMenu" parameterType="AuthMenu">
-        UPDATE syst_mngm_auth_menu_info
-        SET select_yn = #{select_yn}, insert_yn = #{insert_yn}, update_yn = #{update_yn}, delete_yn = #{delete_yn}, updt_id = #{updt_id}, updt_dt = now()
+        UPDATE auth_menu_info
+        SET inqr_yn = #{select_yn},
+        reg_yn = #{insert_yn},
+        updt_yn = #{update_yn},
+        del_yn = #{delete_yn}, updt_id = #{updt_id}, updt_dt = now()
         WHERE auth_cd = #{auth_cd} AND menu_cd = #{menu_cd};
     </update>
     <insert id="saveAuthInfo" parameterType="AuthInfo">
-        INSERT INTO syst_mngm_auth_info
-        (auth_cd, auth_nm, use_yn, regt_id, regt_dt)
+        INSERT INTO auth_info
+        (auth_cd, auth_nm, use_yn, reg_id, reg_dt)
         VALUES
         ((SELECT
         concat('AU',lpad(cast(max(cast(substring(auth_cd,3) as integer))+1 as text),8,'0'))
-        FROM syst_mngm_auth_info),
+        FROM auth_info),
         #{auth_nm}, #{use_yn}, #{regt_id}, now());
 
         <selectKey keyProperty="auth_cd" resultType="string">
             select concat('AU',max(substring(auth_cd,3))) as auth_cd
-            FROM syst_mngm_auth_info;
+            FROM auth_info;
         </selectKey>
     </insert>
     <select id="getLastAuthCode" resultType="string">
         select concat('AU',max(substring(auth_cd,3))) as auth_cd
-        FROM st_intelligent_schema.syst_mngm_auth_info;
+        FROM auth_info;
     </select>
     <insert id="settingAuthInfoMenu" parameterType="AuthMenu">
-        INSERT INTO syst_mngm_auth_menu_info(
-        auth_cd, menu_cd, select_yn, insert_yn, update_yn, delete_yn, regt_id, regt_dt, updt_id, updt_dt)
-        select #{auth_cd}, menu_cd, 'n', 'n', 'n', 'n', #{regt_id}, now(), null, null from syst_mngm_menu_info;
+        INSERT INTO auth_menu_info(
+        auth_cd,
+        menu_cd,
+        inqr_yn,
+        reg_yn,
+        updt_yn,
+        del_yn,
+        reg_id,
+        reg_dt,
+        updt_id,
+        updt_dt
+        )
+        select #{auth_cd}, menu_cd, 'n', 'n', 'n', 'n', #{regt_id}, now(), null, null from menu_info;
     </insert>
     <update id="updateAuthInfo" parameterType="AuthInfo">
-        UPDATE syst_mngm_auth_info
+        UPDATE auth_info
         SET use_yn = #{use_yn}, updt_id = #{updt_id}, updt_dt = now()
         WHERE auth_cd = #{auth_cd};
     </update>
@@ -71,18 +121,18 @@
         a.auth_cd as auth_cd,
         a.menu_cd as menu_cd,
         m.menu_nm as menu_nm,
-        a.select_yn as select_yn,
-        a.insert_yn as insert_yn,
-        a.update_yn as update_yn,
-        a.delete_yn as delete_yn,
-        a.regt_id as regt_id,
-        a.regt_dt as regt_dt,
+        a.inqr_yn as select_yn,
+        a.reg_yn as insert_yn,
+        a.updt_yn as update_yn,
+        a.del_yn as delete_yn,
+        a.reg_id as regt_id,
+        a.reg_dt as regt_dt,
         a.updt_id as updt_id,
         a.updt_dt as updt_dt
         from
-        syst_mngm_auth_menu_info a
+        auth_menu_info a
         inner join
-        syst_mngm_menu_info m
+        menu_info m
         on
         a.menu_cd = m.menu_cd
         and
