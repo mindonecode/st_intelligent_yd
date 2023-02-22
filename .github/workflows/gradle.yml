@@ -49,6 +49,4 @@ jobs:
         username: ${{ secrets.user }}
         port: ${{ secrets.port }}
         password: ${{ secrets.password }}
-        script: |
-          echo '${{ secrets.password }}' | sudo -S rm -Rf ${{secrets.target}}/intelligent-0.0.1
-          echo '${{ secrets.password }}' | sudo -S service tomcat9 restart
+        script: sh server_restart.sh
