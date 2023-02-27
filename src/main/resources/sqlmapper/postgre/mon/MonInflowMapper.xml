@@ -1366,4 +1366,17 @@
     </select>
 
 
+    <select id="getMonInflVolForAvg" resultType="MonInfoVolAvgVo">
+        SELECT
+            date_trunc('day', recd_dt) as recd_dt,
+            ROUND(SUM(fi301_ai_fl) / 60, 2)      as fi301_ai_fl_avg,
+            ROUND(SUM(fi201_ai_fl) / 60, 2)      as fi201_ai_fl_avg,
+            ROUND(SUM(fte101_ai_fl) / 60, 2)     as fte101_ai_fl_avg
+        FROM infl_vol_tag_clct
+        WHERE recd_dt > now() - interval '15 days'
+        GROUP BY date_trunc('day', recd_dt)
+        ORDER BY date_trunc('day', recd_dt)
+        limit 15;
+    </select>
+
 </mapper>

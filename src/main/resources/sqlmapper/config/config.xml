@@ -41,6 +41,7 @@
         <typeAlias alias="PrePsbrRgstVO" type="kr.co.mindone.intelligent.prediction.vo.PrePsbrRgstVO" />
         <typeAlias alias="PreEffiRgstVO" type="kr.co.mindone.intelligent.prediction.vo.PreEffiRgstVO" />
         <typeAlias alias="MonInflowVo" type="kr.co.mindone.intelligent.monitoring.vo.MonInflowVo" />
+        <typeAlias alias="MonInfoVolAvgVo" type="kr.co.mindone.intelligent.monitoring.vo.MonInfoVolAvgVo" />
         <typeAlias alias="MonReactionTankVo" type="kr.co.mindone.intelligent.monitoring.vo.MonReactionTankVo" />
         <typeAlias alias="MonSettlingTankVo" type="kr.co.mindone.intelligent.monitoring.vo.MonSettlingTankVo" />
         <typeAlias alias="MonPacInptVo" type="kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo" />
