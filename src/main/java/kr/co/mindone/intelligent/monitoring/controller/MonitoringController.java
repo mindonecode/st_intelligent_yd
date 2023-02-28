@@ -322,4 +322,14 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonHighLowVbrtNew(selectTime, flag));
 	}
 
+
+	@ApiOperation(
+			value = "직전 15일 일평균 유입량 및 처리비율",
+			notes = "직전 15일 일평균 유입량 및 처리비율"
+	)
+	@GetMapping("/getMonInflVolForAvg")
+	public ResponseObject<List<MonInfoVolAvgVo>> getMonInflVolForAvg() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonInflVolForAvg());
+	}
+
 }

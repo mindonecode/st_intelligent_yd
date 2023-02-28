@@ -218,4 +218,9 @@ public class MonitoringService {
     public List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag) {
         return monitoringMapper.getMonHighLowVbrtNew(selectTime, flag);
     }
+
+    public List<MonInfoVolAvgVo> getMonInflVolForAvg() {
+        return monitoringMapper.getMonInflVolForAvg();
+    }
+
 }
