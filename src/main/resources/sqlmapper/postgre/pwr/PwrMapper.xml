@@ -1007,8 +1007,6 @@
 		where
 		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		group by
-		date
 		order by
 		date asc;
 	</select>
@@ -1455,10 +1453,9 @@
 		where
 		flag = 'avg'
 		and
-		recd_dt &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		order by
-		date desc
-		limit 24;
+		date desc;
 	</select>
 	<select id="getElectricCurrentPrdct" parameterType="String" resultMap="electricCurrentMap">
 		select
@@ -1468,10 +1465,9 @@
 		where
 		flag = 'pre' <!--이후 태그값 변경-->
 		and
-		recd_dt &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		order by
-		date
-		limit 12;
+		date;
 	</select>
 
 
@@ -1731,7 +1727,7 @@
 		where
 		flag = 'cur'
 		and
-		recd_dt &gt;= to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		order by
 		date
 	</select>
@@ -1868,15 +1864,15 @@
 	<select id="getEnergyPrcnDataWh" parameterType="String" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w) as all_infl_result_wh,
-		AVG(m405a_ai_w + m405b_ai_w) as denipho_result_wh,
-		AVG(m1002a_ai_w + m1002b_ai_w) as psbr_result_wh,
-		AVG(m820a_ai_w) as cncn_a_result_wh,
-		AVG(m820b_ai_w) as cncn_b_result_wh,
-		AVG(m805a_ai_w) as dhyd_a_result_wh,
-		AVG(m805b_ai_w) as dhyd_b_result_wh,
-		AVG(m505a_ai_w) as fnls_a_result_wh,
-		AVG(m505c_ai_w) as fnls_b_result_wh
+		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+		sum(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+		sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+		sum(m820a_ai_wh) as cncn_a_result_wh,
+		sum(m820b_ai_wh) as cncn_b_result_wh,
+		sum(m805a_ai_wh) as dhyd_a_result_wh,
+		sum(m805b_ai_wh) as dhyd_b_result_wh,
+		sum(m505a_ai_wh) as fnls_a_result_wh,
+		sum(m505c_ai_wh) as fnls_b_result_wh
 		FROM pwr_wh
 		where
 		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
@@ -2058,8 +2054,14 @@
 		min(all_result_wh) as all_result_wh_min,
 		avg(all_result_wh) as all_result_wh_avg,
 		sum(all_result_wh) as all_result_wh_sum,
+		max(all_infl_result_wh) as all_infl_result_wh_max,
+		min(all_infl_result_wh) as all_infl_result_wh_min,
 		sum(all_infl_result_wh) as all_infl_result_wh_sum,
+		max(denipho_result_wh) as denipho_result_wh_max,
+		min(denipho_result_wh) as denipho_result_wh_min,
 		sum(denipho_result_wh) as denipho_result_wh_sum,
+		max(psbr_result_wh) as psbr_result_wh_max,
+		min(psbr_result_wh) as psbr_result_wh_min,
 		sum(psbr_result_wh) as psbr_result_wh_sum
 		from
 		(
@@ -2100,8 +2102,8 @@
 		AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
 		FROM pwr_wh
 		where
-		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
-		hh24:mi:ss')
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
 		order by

@@ -143,8 +143,8 @@ public class PwrService extends BaseService {
 
     }
 
-    public List<HashMap<String, Object>> getElectricMinuteCurrentData(String selectTime) {
-        return pwrMapper.getElectricMinuteCurrentData(selectTime);
+    public List<HashMap<String, Object>> getElectricMinuteCurrentData(String startDate, String endDate) {
+        return pwrMapper.getElectricMinuteCurrentData(startDate, endDate);
     }
 
     public List<HashMap<String, Object>> getElectricMinutePattern(String selectTime) {
@@ -180,12 +180,12 @@ public class PwrService extends BaseService {
         return pwrMapper.getEnergyPrdct(selectTime);
     }
 
-    public List<HashMap<String, Object>> getElectricCurrentData(String selectTime) {
-        return pwrMapper.getElectricCurrentData(selectTime);
+    public List<HashMap<String, Object>> getElectricCurrentData(String startDate, String endDate) {
+        return pwrMapper.getElectricCurrentData(startDate, endDate);
     }
 
-    public List<HashMap<String, Object>> getElectricCurrentPrdct(String selectTime) {
-        return pwrMapper.getElectricCurrentPrdct(selectTime);
+    public List<HashMap<String, Object>> getElectricCurrentPrdct(String startDate, String endDate) {
+        return pwrMapper.getElectricCurrentPrdct(startDate, endDate);
     }
 
     public List<HashMap<String, Object>> getElectricPattern(String selectTime) {

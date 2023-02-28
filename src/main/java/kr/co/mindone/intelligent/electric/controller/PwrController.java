@@ -73,17 +73,17 @@ public class PwrController extends BaseContoller {
    			value = "전류데이터 실측값 현재 시간 이전 24시간 데이터 출력",
    			notes = "R상, S상, T상 전류데이터 전체 출력"
    	)
-   	@GetMapping("/getElectricCurrentData/{selectTime}")
-   	public ResponseObject<List<HashMap<String, Object>>> getElectricCurrentData(@PathVariable String selectTime){
-   		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getElectricCurrentData(selectTime));
+   	@GetMapping("/getElectricCurrentData/{startDate}/{endDate}")
+   	public ResponseObject<List<HashMap<String, Object>>> getElectricCurrentData(@PathVariable String startDate, @PathVariable String endDate){
+   		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getElectricCurrentData(startDate, endDate));
    	}
    	@ApiOperation(
    			value = "전류데이터 예측값 현재 시간 이후 12시간 데이터 출력",
    			notes = "R상, S상, T상 전류데이터 전체 출력"
    	)
-   	@GetMapping("/getElectricCurrentPrdct/{selectTime}")
-   	public ResponseObject<List<HashMap<String, Object>>> getElectricCurrentPrdct(@PathVariable String selectTime){
-   		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getElectricCurrentPrdct(selectTime));
+   	@GetMapping("/getElectricCurrentPrdct/{startDate}/{endDate}")
+   	public ResponseObject<List<HashMap<String, Object>>> getElectricCurrentPrdct(@PathVariable String startDate, @PathVariable String endDate){
+   		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getElectricCurrentPrdct(startDate, endDate));
    
    	}
    	@ApiOperation(
@@ -172,9 +172,9 @@ public class PwrController extends BaseContoller {
    			value = "전류데이터 실측값 현재 시간 이전 24시간 데이터 분단위 출력",
    			notes = "R상, S상, T상 전류데이터 전체 출력"
    	)
-   	@GetMapping("/getElectricMinuteCurrentData/{selectTime}")
-   	public ResponseObject<List<HashMap<String, Object>>> getElectricMinuteCurrentData(@PathVariable String selectTime){
-   		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getElectricMinuteCurrentData(selectTime));
+   	@GetMapping("/getElectricMinuteCurrentData/{startDate}/{endDate}")
+   	public ResponseObject<List<HashMap<String, Object>>> getElectricMinuteCurrentData(@PathVariable String startDate, @PathVariable String endDate){
+   		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getElectricMinuteCurrentData(startDate, endDate));
    	}
    
    	@ApiOperation(
