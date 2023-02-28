@@ -49,7 +49,7 @@ public class OptiService extends BaseService {
 		return optiMapper.getOptiDenipho();
 	}
 
-	public OptiPsbrVo getOptiPsbr() {
+	public OptiDeniVo getOptiPsbr() {
 		return optiMapper.getOptiPsbr();
 	}
 

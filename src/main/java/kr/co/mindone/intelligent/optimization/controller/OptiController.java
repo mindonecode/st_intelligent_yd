@@ -59,7 +59,7 @@ public class OptiController extends BaseContoller {
 	}
 	@ApiOperation(value = "psbr에 최적화를 하기 위한 수질 정보", notes = "psbr에 들어온 do, no3, 수온 정보에 따라 최적화가 되도록 해주는 정보.")
 	@GetMapping("psbr/")
-	public ResponseObject<OptiPsbrVo> getOptiPsbr() {
+	public ResponseObject<OptiDeniVo> getOptiPsbr() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiPsbr());
 	}
 
