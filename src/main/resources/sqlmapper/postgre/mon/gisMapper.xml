@@ -128,14 +128,14 @@
 	            ppline_flux_hr_21 as hour21,
 	            ppline_flux_hr_22 as hour22,
 	            ppline_flux_hr_23 as hour23,
-	            ppline_flux_hr_24 as hour24,
+	            ppline_flux_hr_24 as hour24
                 FROM ppline_wtr_usg
                 WHERE recd_dt = #{date}
                 AND ppline_wtr_usg_id = #{id}
             </if>
             <if test="elementType == 'Customer'">
                 SELECT
-	            reg_ptm	as update_time,
+	            recd_dt	as update_time,
 	            rcptr_id as	id,
 	            wtr_usg_mm_1 as	month01,
 	            wtr_usg_mm_2 as	month02,
