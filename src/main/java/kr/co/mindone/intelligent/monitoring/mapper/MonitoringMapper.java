@@ -33,4 +33,5 @@ public interface MonitoringMapper {
 	List<MonVbrtVo> monitoringVbrtNew(HashMap<String, Object> map);
 	List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag);
 	List<HashMap<String, Object>> getMonHighLowVbrt(String selectTime, String flag);
+	List<MonInfoVolAvgVo> getMonInflVolForAvg();
 }
