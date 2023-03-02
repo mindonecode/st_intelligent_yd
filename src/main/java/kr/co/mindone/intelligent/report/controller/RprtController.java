@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
 import java.util.List;
 
 @Api(tags = "Report")
@@ -40,5 +41,14 @@ public class RprtController extends BaseContoller {
     @GetMapping("/getReportChartData/{startDate}/{endDate}/{type}")
     public ResponseObject<List<RprtVo>> getReportChartData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String type) {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, rprtService.getReportChartData(startDate, endDate, type));
+    }
+
+    @ApiOperation(
+            value = "계측통계 보고서를 위한 태그데이터 집합 출력",
+            notes = "기간 별 태그데이터 출력"
+    )
+    @GetMapping("/getRprtData/{startDate}/{endDate}/{type}")
+    public ResponseObject<HashMap<String, Object>> getRprtData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String type){
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, rprtService.getRprtData(startDate, endDate, type));
     }
 }

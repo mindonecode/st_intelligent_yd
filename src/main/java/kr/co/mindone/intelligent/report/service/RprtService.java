@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
 
 @Slf4j
@@ -20,5 +21,20 @@ public class RprtService {
 
     public List<RprtVo> getReportChartData(String startDate, String endDate, String type) {
         return rprtMapper.getReportChartData(startDate,endDate,type);
+    }
+
+    public HashMap<String, Object> getRprtData(String startDate, String endDate, String type) {
+        HashMap<String, Object> rprtMap = new HashMap<>();
+        rprtMap.put("rprtTagData", rprtMapper.getRprtData(startDate, endDate));
+        rprtMap.put("rprtSigmaData", rprtMapper.getRprtSigmaData(endDate));
+        HashMap<String, Object> rprtChartAllMap = new HashMap<>();
+        rprtChartAllMap.put("chartDataInfl",rprtMapper.getRprtChartDataInfl(startDate, endDate, type));
+        rprtChartAllMap.put("chartDataNewEqp",rprtMapper.getRprtChartDataNewEqp(startDate, endDate, type));
+        rprtChartAllMap.put("chartDataWotVol",rprtMapper.getRprtChartDataWotVol(startDate, endDate, type));
+        rprtChartAllMap.put("chartDataFrstSdmt",rprtMapper.getRprtChartDataFrstSdmt(startDate, endDate, type));
+        rprtChartAllMap.put("chartDataFluxEqlt",rprtMapper.getRprtChartDataFluxEqlt(startDate, endDate, type));
+        rprtMap.put("rprtChartMap",rprtChartAllMap);
+
+        return rprtMap;
     }
 }

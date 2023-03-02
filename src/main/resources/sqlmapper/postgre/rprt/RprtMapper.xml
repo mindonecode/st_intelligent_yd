@@ -1172,4 +1172,758 @@
 				group by date, grp, srt, expl, tag_id, unit, avrg, mxmm, mnmm, stnd_dvtn
 			    order by date, grp, srt;
 	</select>
+	<select id="getRprtData" parameterType="String" resultType="hashMap">
+		with rprt_1 as(
+			select
+				count(FI102_AI_FL) as FI102_AI_FL_cnt,
+				avg(FI102_AI_FL) as FI102_AI_FL_avg,
+				max(FI102_AI_FL) as FI102_AI_FL_max,
+				min(FI102_AI_FL) as FI102_AI_FL_min,
+				stddev(FI102_AI_FL) as FI102_AI_FL_stddev,
+				count(FI101_AI_FL) as FI101_AI_FL_cnt,
+				avg(FI101_AI_FL) as FI101_AI_FL_avg,
+				max(FI101_AI_FL) as FI101_AI_FL_max,
+				min(FI101_AI_FL) as FI101_AI_FL_min,
+				stddev(FI101_AI_FL) as FI101_AI_FL_stddev,
+				count(LT101_AI_LEV) as LT101_AI_LEV_cnt,
+				avg(LT101_AI_LEV) as LT101_AI_LEV_avg,
+				max(LT101_AI_LEV) as LT101_AI_LEV_max,
+				min(LT101_AI_LEV) as LT101_AI_LEV_min,
+				stddev(LT101_AI_LEV) as LT101_AI_LEV_stddev,
+				count(LT201_AI_LEV) as LT201_AI_LEV_cnt,
+				avg(LT201_AI_LEV) as LT201_AI_LEV_avg,
+				max(LT201_AI_LEV) as LT201_AI_LEV_max,
+				min(LT201_AI_LEV) as LT201_AI_LEV_min,
+				stddev(LT201_AI_LEV) as LT201_AI_LEV_stddev,
+				count(FTE101_AI_FL) as FTE101_AI_FL_cnt,
+				avg(FTE101_AI_FL) as FTE101_AI_FL_avg,
+				max(FTE101_AI_FL) as FTE101_AI_FL_max,
+				min(FTE101_AI_FL) as FTE101_AI_FL_min,
+				stddev(FTE101_AI_FL) as FTE101_AI_FL_stddev,
+				count(FI301_AI_FL) as FI301_AI_FL_cnt,
+				avg(FI301_AI_FL) as FI301_AI_FL_avg,
+				max(FI301_AI_FL) as FI301_AI_FL_max,
+				min(FI301_AI_FL) as FI301_AI_FL_min,
+				stddev(FI301_AI_FL) as FI301_AI_FL_stddev,
+				count(FTN101_AI_FL) as FTN101_AI_FL_cnt,
+				avg(FTN101_AI_FL) as FTN101_AI_FL_avg,
+				max(FTN101_AI_FL) as FTN101_AI_FL_max,
+				min(FTN101_AI_FL) as FTN101_AI_FL_min,
+				stddev(FTN101_AI_FL) as FTN101_AI_FL_stddev,
+				count(FTN102_AI_FL) as FTN102_AI_FL_cnt,
+				avg(FTN102_AI_FL) as FTN102_AI_FL_avg,
+				max(FTN102_AI_FL) as FTN102_AI_FL_max,
+				min(FTN102_AI_FL) as FTN102_AI_FL_min,
+				stddev(FTN102_AI_FL) as FTN102_AI_FL_stddev,
+				count(fi601_ai_fl) as fi601_ai_fl_cnt,
+				avg(fi601_ai_fl) as fi601_ai_fl_avg,
+				max(fi601_ai_fl) as fi601_ai_fl_max,
+				min(fi601_ai_fl) as fi601_ai_fl_min,
+				stddev(fi601_ai_fl) as fi601_ai_fl_stddev
+			from
+				infl_vol_tag_clct
+			where
+				flag = 'cur'
+				and
+				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				and	FI102_AI_FL	> 0
+				and	FI101_AI_FL	> 0
+				and	LT101_AI_LEV	> 0
+				and	LT201_AI_LEV	> 0
+				and	FTE101_AI_FL	> 0
+				and	FI301_AI_FL	> 0
+				and	FTN101_AI_FL	> 0
+				and	FTN102_AI_FL	> 0
+				and	fi601_ai_fl	> 0
+		),
+		rprt_2 as(
+			select
+				count(SS201_AI_SS) as SS201_AI_SS_cnt,
+				avg(SS201_AI_SS) as SS201_AI_SS_avg,
+				max(SS201_AI_SS) as SS201_AI_SS_max,
+				min(SS201_AI_SS) as SS201_AI_SS_min,
+				stddev(SS201_AI_SS) as SS201_AI_SS_stddev,
+				count(TOC301_AI_TOC) as TOC301_AI_TOC_cnt,
+				avg(TOC301_AI_TOC) as TOC301_AI_TOC_avg,
+				max(TOC301_AI_TOC) as TOC301_AI_TOC_max,
+				min(TOC301_AI_TOC) as TOC301_AI_TOC_min,
+				stddev(TOC301_AI_TOC) as TOC301_AI_TOC_stddev,
+				count(SS501_AI_SS) as SS501_AI_SS_cnt,
+				avg(SS501_AI_SS) as SS501_AI_SS_avg,
+				max(SS501_AI_SS) as SS501_AI_SS_max,
+				min(SS501_AI_SS) as SS501_AI_SS_min,
+				stddev(SS501_AI_SS) as SS501_AI_SS_stddev,
+				count(SLT502A_AI_SLT) as SLT502A_AI_SLT_cnt,
+				avg(SLT502A_AI_SLT) as SLT502A_AI_SLT_avg,
+				max(SLT502A_AI_SLT) as SLT502A_AI_SLT_max,
+				min(SLT502A_AI_SLT) as SLT502A_AI_SLT_min,
+				stddev(SLT502A_AI_SLT) as SLT502A_AI_SLT_stddev,
+				count(SLT502B_AI_SLT) as SLT502B_AI_SLT_cnt,
+				avg(SLT502B_AI_SLT) as SLT502B_AI_SLT_avg,
+				max(SLT502B_AI_SLT) as SLT502B_AI_SLT_max,
+				min(SLT502B_AI_SLT) as SLT502B_AI_SLT_min,
+				stddev(SLT502B_AI_SLT) as SLT502B_AI_SLT_stddev,
+				count(SLT502C_AI_SLT) as SLT502C_AI_SLT_cnt,
+				avg(SLT502C_AI_SLT) as SLT502C_AI_SLT_avg,
+				max(SLT502C_AI_SLT) as SLT502C_AI_SLT_max,
+				min(SLT502C_AI_SLT) as SLT502C_AI_SLT_min,
+				stddev(SLT502C_AI_SLT) as SLT502C_AI_SLT_stddev,
+				count(DO1002_AI_DO) as DO1002_AI_DO_cnt,
+				avg(DO1002_AI_DO) as DO1002_AI_DO_avg,
+				max(DO1002_AI_DO) as DO1002_AI_DO_max,
+				min(DO1002_AI_DO) as DO1002_AI_DO_min,
+				stddev(DO1002_AI_DO) as DO1002_AI_DO_stddev,
+				count(NH1002_AI_NH4) as NH1002_AI_NH4_cnt,
+				avg(NH1002_AI_NH4) as NH1002_AI_NH4_avg,
+				max(NH1002_AI_NH4) as NH1002_AI_NH4_max,
+				min(NH1002_AI_NH4) as NH1002_AI_NH4_min,
+				stddev(NH1002_AI_NH4) as NH1002_AI_NH4_stddev,
+				count(NO1002_AI_NO3) as NO1002_AI_NO3_cnt,
+				avg(NO1002_AI_NO3) as NO1002_AI_NO3_avg,
+				max(NO1002_AI_NO3) as NO1002_AI_NO3_max,
+				min(NO1002_AI_NO3) as NO1002_AI_NO3_min,
+				stddev(NO1002_AI_NO3) as NO1002_AI_NO3_stddev,
+				count(SS1002_AI_SS) as SS1002_AI_SS_cnt,
+				avg(SS1002_AI_SS) as SS1002_AI_SS_avg,
+				max(SS1002_AI_SS) as SS1002_AI_SS_max,
+				min(SS1002_AI_SS) as SS1002_AI_SS_min,
+				stddev(SS1002_AI_SS) as SS1002_AI_SS_stddev
+			from
+				new_eqp_tag_clct
+			where
+				flag = 'cur'
+				and
+				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				and	SS201_AI_SS	> 0
+				and	TOC301_AI_TOC	> 0
+				and	SS501_AI_SS	> 0
+				and	SLT502A_AI_SLT	> 0
+				and	SLT502B_AI_SLT	> 0
+				and	SLT502C_AI_SLT	> 0
+				and	DO1002_AI_DO	> 0
+				and	NH1002_AI_NH4	> 0
+				and	NO1002_AI_NO3	> 0
+				and	SS1002_AI_SS	> 0
+		),
+		rprt_3 as(
+			select
+				count(FI402_AI_FL) as FI402_AI_FL_cnt,
+				avg(FI402_AI_FL) as FI402_AI_FL_avg,
+				max(FI402_AI_FL) as FI402_AI_FL_max,
+				min(FI402_AI_FL) as FI402_AI_FL_min,
+				stddev(FI402_AI_FL) as FI402_AI_FL_stddev,
+				count(ORP402A_AI_ORP) as ORP402A_AI_ORP_cnt,
+				avg(ORP402A_AI_ORP) as ORP402A_AI_ORP_avg,
+				max(ORP402A_AI_ORP) as ORP402A_AI_ORP_max,
+				min(ORP402A_AI_ORP) as ORP402A_AI_ORP_min,
+				stddev(ORP402A_AI_ORP) as ORP402A_AI_ORP_stddev,
+				count(ORP402B_AI_ORP) as ORP402B_AI_ORP_cnt,
+				avg(ORP402B_AI_ORP) as ORP402B_AI_ORP_avg,
+				max(ORP402B_AI_ORP) as ORP402B_AI_ORP_max,
+				min(ORP402B_AI_ORP) as ORP402B_AI_ORP_min,
+				stddev(ORP402B_AI_ORP) as ORP402B_AI_ORP_stddev,
+				count(ORP402C_AI_ORP) as ORP402C_AI_ORP_cnt,
+				avg(ORP402C_AI_ORP) as ORP402C_AI_ORP_avg,
+				max(ORP402C_AI_ORP) as ORP402C_AI_ORP_max,
+				min(ORP402C_AI_ORP) as ORP402C_AI_ORP_min,
+				stddev(ORP402C_AI_ORP) as ORP402C_AI_ORP_stddev,
+				count(DO401A_AI_DO) as DO401A_AI_DO_cnt,
+				avg(DO401A_AI_DO) as DO401A_AI_DO_avg,
+				max(DO401A_AI_DO) as DO401A_AI_DO_max,
+				min(DO401A_AI_DO) as DO401A_AI_DO_min,
+				stddev(DO401A_AI_DO) as DO401A_AI_DO_stddev,
+				count(DO401B_AI_DO) as DO401B_AI_DO_cnt,
+				avg(DO401B_AI_DO) as DO401B_AI_DO_avg,
+				max(DO401B_AI_DO) as DO401B_AI_DO_max,
+				min(DO401B_AI_DO) as DO401B_AI_DO_min,
+				stddev(DO401B_AI_DO) as DO401B_AI_DO_stddev,
+				count(DO401C_AI_DO) as DO401C_AI_DO_cnt,
+				avg(DO401C_AI_DO) as DO401C_AI_DO_avg,
+				max(DO401C_AI_DO) as DO401C_AI_DO_max,
+				min(DO401C_AI_DO) as DO401C_AI_DO_min,
+				stddev(DO401C_AI_DO) as DO401C_AI_DO_stddev,
+				count(DO401D_AI_DO) as DO401D_AI_DO_cnt,
+				avg(DO401D_AI_DO) as DO401D_AI_DO_avg,
+				max(DO401D_AI_DO) as DO401D_AI_DO_max,
+				min(DO401D_AI_DO) as DO401D_AI_DO_min,
+				stddev(DO401D_AI_DO) as DO401D_AI_DO_stddev,
+				count(MLSS403A_AI_MLSS) as MLSS403A_AI_MLSS_cnt,
+				avg(MLSS403A_AI_MLSS) as MLSS403A_AI_MLSS_avg,
+				max(MLSS403A_AI_MLSS) as MLSS403A_AI_MLSS_max,
+				min(MLSS403A_AI_MLSS) as MLSS403A_AI_MLSS_min,
+				stddev(MLSS403A_AI_MLSS) as MLSS403A_AI_MLSS_stddev,
+				count(MLSS403B_AI_MLSS) as MLSS403B_AI_MLSS_cnt,
+				avg(MLSS403B_AI_MLSS) as MLSS403B_AI_MLSS_avg,
+				max(MLSS403B_AI_MLSS) as MLSS403B_AI_MLSS_max,
+				min(MLSS403B_AI_MLSS) as MLSS403B_AI_MLSS_min,
+				stddev(MLSS403B_AI_MLSS) as MLSS403B_AI_MLSS_stddev,
+				count(DT404_AI_PH) as DT404_AI_PH_cnt,
+				avg(DT404_AI_PH) as DT404_AI_PH_avg,
+				max(DT404_AI_PH) as DT404_AI_PH_max,
+				min(DT404_AI_PH) as DT404_AI_PH_min,
+				stddev(DT404_AI_PH) as DT404_AI_PH_stddev,
+				count(ORP1002_AI_ORP) as ORP1002_AI_ORP_cnt,
+				avg(ORP1002_AI_ORP) as ORP1002_AI_ORP_avg,
+				max(ORP1002_AI_ORP) as ORP1002_AI_ORP_max,
+				min(ORP1002_AI_ORP) as ORP1002_AI_ORP_min,
+				stddev(ORP1002_AI_ORP) as ORP1002_AI_ORP_stddev,
+				count(DO1001_AI_DO) as DO1001_AI_DO_cnt,
+				avg(DO1001_AI_DO) as DO1001_AI_DO_avg,
+				max(DO1001_AI_DO) as DO1001_AI_DO_max,
+				min(DO1001_AI_DO) as DO1001_AI_DO_min,
+				stddev(DO1001_AI_DO) as DO1001_AI_DO_stddev,
+				count(SLT1001_AI_PH) as SLT1001_AI_PH_cnt,
+				avg(SLT1001_AI_PH) as SLT1001_AI_PH_avg,
+				max(SLT1001_AI_PH) as SLT1001_AI_PH_max,
+				min(SLT1001_AI_PH) as SLT1001_AI_PH_min,
+				stddev(SLT1001_AI_PH) as SLT1001_AI_PH_stddev,
+				count(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS_cnt,
+				avg(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS_avg,
+				max(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS_max,
+				min(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS_min,
+				stddev(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS_stddev,
+				count(FI1001_AI_FL) as FI1001_AI_FL_cnt,
+				avg(FI1001_AI_FL) as FI1001_AI_FL_avg,
+				max(FI1001_AI_FL) as FI1001_AI_FL_max,
+				min(FI1001_AI_FL) as FI1001_AI_FL_min,
+				stddev(FI1001_AI_FL) as FI1001_AI_FL_stddev
+			from
+				wot_vol_tag_clct
+			where
+				flag = 'cur'
+				and
+				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				and	FI402_AI_FL	> 0
+				and	ORP402A_AI_ORP	> 0
+				and	ORP402B_AI_ORP	> 0
+				and	ORP402C_AI_ORP	> 0
+				and	DO401A_AI_DO	> 0
+				and	DO401B_AI_DO	> 0
+				and	DO401C_AI_DO	> 0
+				and	DO401D_AI_DO	> 0
+				and	MLSS403A_AI_MLSS	> 0
+				and	MLSS403B_AI_MLSS	> 0
+				and	DT404_AI_PH	> 0
+				and	ORP1002_AI_ORP	> 0
+				and	DO1001_AI_DO	> 0
+				and	SLT1001_AI_PH	> 0
+				and	MLSS1003_AI_MLSS	> 0
+				and	FI1001_AI_FL	> 0
+		),
+		rprt_4 as(
+			select
+				count(fi501_ai_fl) as fi501_ai_fl_cnt,
+				avg(fi501_ai_fl) as fi501_ai_fl_avg,
+				max(fi501_ai_fl) as fi501_ai_fl_max,
+				min(fi501_ai_fl) as fi501_ai_fl_min,
+				stddev(fi501_ai_fl) as fi501_ai_fl_stddev,
+				count(FI502_AI_FL) as FI502_AI_FL_cnt,
+				avg(FI502_AI_FL) as FI502_AI_FL_avg,
+				max(FI502_AI_FL) as FI502_AI_FL_max,
+				min(FI502_AI_FL) as FI502_AI_FL_min,
+				stddev(FI502_AI_FL) as FI502_AI_FL_stddev,
+				count(DT501_AI_PH) as DT501_AI_PH_cnt,
+				avg(DT501_AI_PH) as DT501_AI_PH_avg,
+				max(DT501_AI_PH) as DT501_AI_PH_max,
+				min(DT501_AI_PH) as DT501_AI_PH_min,
+				stddev(DT501_AI_PH) as DT501_AI_PH_stddev,
+				count(LT501_AI_LEV) as LT501_AI_LEV_cnt,
+				avg(LT501_AI_LEV) as LT501_AI_LEV_avg,
+				max(LT501_AI_LEV) as LT501_AI_LEV_max,
+				min(LT501_AI_LEV) as LT501_AI_LEV_min,
+				stddev(LT501_AI_LEV) as LT501_AI_LEV_stddev,
+				count(FI1003_AI_FL) as FI1003_AI_FL_cnt,
+				avg(FI1003_AI_FL) as FI1003_AI_FL_avg,
+				max(FI1003_AI_FL) as FI1003_AI_FL_max,
+				min(FI1003_AI_FL) as FI1003_AI_FL_min,
+				stddev(FI1003_AI_FL) as FI1003_AI_FL_stddev,
+				count(FI1004_AI_FL) as FI1004_AI_FL_cnt,
+				avg(FI1004_AI_FL) as FI1004_AI_FL_avg,
+				max(FI1004_AI_FL) as FI1004_AI_FL_max,
+				min(FI1004_AI_FL) as FI1004_AI_FL_min,
+				stddev(FI1004_AI_FL) as FI1004_AI_FL_stddev,
+				count(FI1002_AI_FL) as FI1002_AI_FL_cnt,
+				avg(FI1002_AI_FL) as FI1002_AI_FL_avg,
+				max(FI1002_AI_FL) as FI1002_AI_FL_max,
+				min(FI1002_AI_FL) as FI1002_AI_FL_min,
+				stddev(FI1002_AI_FL) as FI1002_AI_FL_stddev
+			from
+				frst_sdmt_tank_tag_clct
+			where
+				flag = 'cur'
+				and
+				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				and	fi501_ai_fl	> 0
+				and	FI502_AI_FL	> 0
+				and	DT501_AI_PH	> 0
+				and	LT501_AI_LEV	> 0
+				and	FI1003_AI_FL	> 0
+				and	FI1004_AI_FL	> 0
+				and	FI1002_AI_FL	> 0
+		),
+		rprt_5 as(
+			select
+				count(FI201_AI_FL) as FI201_AI_FL_cnt,
+				avg(FI201_AI_FL) as FI201_AI_FL_avg,
+				max(FI201_AI_FL) as FI201_AI_FL_max,
+				min(FI201_AI_FL) as FI201_AI_FL_min,
+				stddev(FI201_AI_FL) as FI201_AI_FL_stddev,
+				count(LT1001_AI_LEV) as LT1001_AI_LEV_cnt,
+				avg(LT1001_AI_LEV) as LT1001_AI_LEV_avg,
+				max(LT1001_AI_LEV) as LT1001_AI_LEV_max,
+				min(LT1001_AI_LEV) as LT1001_AI_LEV_min,
+				stddev(LT1001_AI_LEV) as LT1001_AI_LEV_stddev
+			from
+				flux_eqlt_eqp_tag_clct
+			where
+				flag = 'cur'
+				and
+				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				and	FI201_AI_FL	> 0
+				and	LT1001_AI_LEV	> 0
+		)
+		select
+			*
+		from
+			rprt_1,
+			rprt_2,
+			rprt_3,
+			rprt_4,
+			rprt_5;
+	</select>
+
+	<select id="getRprtSigmaData" parameterType="String" resultType="hashMap">
+		with rprt_1 as(
+			select
+				stddev(FI102_AI_FL) * 3 as FI102_AI_FL_stddev,
+				stddev(FI101_AI_FL) * 3 as FI101_AI_FL_stddev,
+				stddev(LT101_AI_LEV) * 3 as LT101_AI_LEV_stddev,
+				stddev(LT201_AI_LEV) * 3 as LT201_AI_LEV_stddev,
+				stddev(FTE101_AI_FL) * 3 as FTE101_AI_FL_stddev,
+				stddev(FI301_AI_FL) * 3 as FI301_AI_FL_stddev,
+				stddev(FTN101_AI_FL) * 3 as FTN101_AI_FL_stddev,
+				stddev(FTN102_AI_FL) * 3 as FTN102_AI_FL_stddev,
+				stddev(fi601_ai_fl) * 3 as fi601_ai_fl_stddev
+			from
+				infl_vol_tag_clct
+			where
+				flag = 'cur'
+				and
+				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				and	FI102_AI_FL	> 0
+				and	FI101_AI_FL	> 0
+				and	LT101_AI_LEV	> 0
+				and	LT201_AI_LEV	> 0
+				and	FTE101_AI_FL	> 0
+				and	FI301_AI_FL	> 0
+				and	FTN101_AI_FL	> 0
+				and	FTN102_AI_FL	> 0
+				and	fi601_ai_fl	> 0
+		),
+		rprt_2 as(
+			select
+				stddev(SS201_AI_SS) * 3 as SS201_AI_SS_stddev,
+				stddev(TOC301_AI_TOC) * 3 as TOC301_AI_TOC_stddev,
+				stddev(SS501_AI_SS) * 3 as SS501_AI_SS_stddev,
+				stddev(SLT502A_AI_SLT) * 3 as SLT502A_AI_SLT_stddev,
+				stddev(SLT502B_AI_SLT) * 3 as SLT502B_AI_SLT_stddev,
+				stddev(SLT502C_AI_SLT) * 3 as SLT502C_AI_SLT_stddev,
+				stddev(DO1002_AI_DO) * 3 as DO1002_AI_DO_stddev,
+				stddev(NH1002_AI_NH4) * 3 as NH1002_AI_NH4_stddev,
+				stddev(NO1002_AI_NO3) * 3 as NO1002_AI_NO3_stddev,
+				stddev(SS1002_AI_SS) * 3 as SS1002_AI_SS_stddev
+			from
+				new_eqp_tag_clct
+			where
+				flag = 'cur'
+				and
+				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				and	SS201_AI_SS	> 0
+				and	TOC301_AI_TOC	> 0
+				and	SS501_AI_SS	> 0
+				and	SLT502A_AI_SLT	> 0
+				and	SLT502B_AI_SLT	> 0
+				and	SLT502C_AI_SLT	> 0
+				and	DO1002_AI_DO	> 0
+				and	NH1002_AI_NH4	> 0
+				and	NO1002_AI_NO3	> 0
+				and	SS1002_AI_SS	> 0
+		),
+		rprt_3 as(
+			select
+				stddev(FI402_AI_FL) *3 as FI402_AI_FL_stddev,
+				stddev(ORP402A_AI_ORP) *3 as ORP402A_AI_ORP_stddev,
+				stddev(ORP402B_AI_ORP) *3 as ORP402B_AI_ORP_stddev,
+				stddev(ORP402C_AI_ORP) *3 as ORP402C_AI_ORP_stddev,
+				stddev(DO401A_AI_DO) *3 as DO401A_AI_DO_stddev,
+				stddev(DO401B_AI_DO) *3 as DO401B_AI_DO_stddev,
+				stddev(DO401C_AI_DO) *3 as DO401C_AI_DO_stddev,
+				stddev(DO401D_AI_DO) *3 as DO401D_AI_DO_stddev,
+				stddev(MLSS403A_AI_MLSS) *3 as MLSS403A_AI_MLSS_stddev,
+				stddev(MLSS403B_AI_MLSS) *3 as MLSS403B_AI_MLSS_stddev,
+				stddev(DT404_AI_PH) *3 as DT404_AI_PH_stddev,
+				stddev(ORP1002_AI_ORP) *3 as ORP1002_AI_ORP_stddev,
+				stddev(DO1001_AI_DO) *3 as DO1001_AI_DO_stddev,
+				stddev(SLT1001_AI_PH) *3 as SLT1001_AI_PH_stddev,
+				stddev(MLSS1003_AI_MLSS) *3 as MLSS1003_AI_MLSS_stddev,
+				stddev(FI1001_AI_FL) *3 as FI1001_AI_FL_stddev
+			from
+				wot_vol_tag_clct
+			where
+				flag = 'cur'
+				and
+				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				and	FI402_AI_FL	> 0
+				and	ORP402A_AI_ORP	> 0
+				and	ORP402B_AI_ORP	> 0
+				and	ORP402C_AI_ORP	> 0
+				and	DO401A_AI_DO	> 0
+				and	DO401B_AI_DO	> 0
+				and	DO401C_AI_DO	> 0
+				and	DO401D_AI_DO	> 0
+				and	MLSS403A_AI_MLSS	> 0
+				and	MLSS403B_AI_MLSS	> 0
+				and	DT404_AI_PH	> 0
+				and	ORP1002_AI_ORP	> 0
+				and	DO1001_AI_DO	> 0
+				and	SLT1001_AI_PH	> 0
+				and	MLSS1003_AI_MLSS	> 0
+				and	FI1001_AI_FL	> 0
+		),
+		rprt_4 as(
+			select
+				stddev(fi501_ai_fl) *3 as fi501_ai_fl_stddev,
+				stddev(FI502_AI_FL) *3 as FI502_AI_FL_stddev,
+				stddev(DT501_AI_PH) *3 as DT501_AI_PH_stddev,
+				stddev(LT501_AI_LEV) *3 as LT501_AI_LEV_stddev,
+				stddev(FI1003_AI_FL) *3 as FI1003_AI_FL_stddev,
+				stddev(FI1004_AI_FL) *3 as FI1004_AI_FL_stddev,
+				stddev(FI1002_AI_FL) *3 as FI1002_AI_FL_stddev
+			from
+				frst_sdmt_tank_tag_clct
+			where
+				flag = 'cur'
+				and
+				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				and	fi501_ai_fl	> 0
+				and	FI502_AI_FL	> 0
+				and	DT501_AI_PH	> 0
+				and	LT501_AI_LEV	> 0
+				and	FI1003_AI_FL	> 0
+				and	FI1004_AI_FL	> 0
+				and	FI1002_AI_FL	> 0
+		),
+		rprt_5 as(
+			select
+				stddev(FI201_AI_FL) *3 as FI201_AI_FL_stddev,
+				stddev(LT1001_AI_LEV) *3 as LT1001_AI_LEV_stddev
+			from
+				flux_eqlt_eqp_tag_clct
+			where
+				flag = 'cur'
+				and
+				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				and	FI201_AI_FL	> 0
+				and	LT1001_AI_LEV	> 0
+		)
+		select
+			*
+		from
+			rprt_1,
+			rprt_2,
+			rprt_3,
+			rprt_4,
+			rprt_5;
+	</select>
+	<sql id="dateType">
+		<if test='type == "hour"'>
+            date_part('hour',recd_dt) as date_type,
+        </if>
+        <if test='type == "week"'>
+            date_part('dow',recd_dt) as date_type,
+        </if>
+        <if test='type == "month"'>
+            date_part('month',recd_dt) as date_type,
+        </if>
+	</sql>
+	<sql id="dateGroupType">
+		<if test='type == "hour"'>
+            group by
+			date_type
+			order by
+			date_type
+        </if>
+        <if test='type == "week"'>
+	        group by
+	        date_type
+            order by
+	        date_type
+        </if>
+        <if test='type == "month"'>
+	        group by
+	        date_type
+            order by
+	        date_type
+        </if>
+	</sql>
+<!--	<select id="getRprtChartData" parameterType="String" resultType="hashMap">-->
+<!--		with rprt_1 as(-->
+<!--				select-->
+<!--					<include refid="dateType"/>-->
+<!--					avg(FI102_AI_FL) as FI102_AI_FL_avg,-->
+<!--					avg(FI101_AI_FL) as FI101_AI_FL_avg,-->
+<!--					avg(LT101_AI_LEV) as LT101_AI_LEV_avg,-->
+<!--					avg(LT201_AI_LEV) as LT201_AI_LEV_avg,-->
+<!--					avg(FTE101_AI_FL) as FTE101_AI_FL_avg,-->
+<!--					avg(FI301_AI_FL) as FI301_AI_FL_avg,-->
+<!--					avg(FTN101_AI_FL) as FTN101_AI_FL_avg,-->
+<!--					avg(FTN102_AI_FL) as FTN102_AI_FL_avg,-->
+<!--					avg(fi601_ai_fl) as fi601_ai_fl_avg-->
+<!--				from-->
+<!--					infl_vol_tag_clct-->
+<!--				where-->
+<!--					flag = 'cur'-->
+<!--					and-->
+<!--					recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+<!--					and	FI102_AI_FL	> 0-->
+<!--					and	FI101_AI_FL	> 0-->
+<!--					and	LT101_AI_LEV	> 0-->
+<!--					and	LT201_AI_LEV	> 0-->
+<!--					and	FTE101_AI_FL	> 0-->
+<!--					and	FI301_AI_FL	> 0-->
+<!--					and	FTN101_AI_FL	> 0-->
+<!--					and	FTN102_AI_FL	> 0-->
+<!--					and	fi601_ai_fl	> 0-->
+<!--					group by-->
+<!--						recd_dt-->
+<!--			),-->
+<!--			rprt_2 as(-->
+<!--				select-->
+<!--					<include refid="dateType"/>-->
+<!--					avg(SS201_AI_SS) as SS201_AI_SS_avg,-->
+<!--					avg(TOC301_AI_TOC) as TOC301_AI_TOC_avg,-->
+<!--					avg(SS501_AI_SS) as SS501_AI_SS_avg,-->
+<!--					avg(SLT502A_AI_SLT) as SLT502A_AI_SLT_avg,-->
+<!--					avg(SLT502B_AI_SLT) as SLT502B_AI_SLT_avg,-->
+<!--					avg(SLT502C_AI_SLT) as SLT502C_AI_SLT_avg,-->
+<!--					avg(DO1002_AI_DO) as DO1002_AI_DO_avg,-->
+<!--					avg(NH1002_AI_NH4) as NH1002_AI_NH4_avg,-->
+<!--					avg(NO1002_AI_NO3) as NO1002_AI_NO3_avg,-->
+<!--					avg(SS1002_AI_SS) as SS1002_AI_SS_avg-->
+<!--				from-->
+<!--					new_eqp_tag_clct-->
+<!--				where-->
+<!--					flag = 'cur'-->
+<!--					and-->
+<!--					recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+<!--					and	SS201_AI_SS	> 0-->
+<!--					and	TOC301_AI_TOC	> 0-->
+<!--					and	SS501_AI_SS	> 0-->
+<!--					and	SLT502A_AI_SLT	> 0-->
+<!--					and	SLT502B_AI_SLT	> 0-->
+<!--					and	SLT502C_AI_SLT	> 0-->
+<!--					and	DO1002_AI_DO	> 0-->
+<!--					and	NH1002_AI_NH4	> 0-->
+<!--					and	NO1002_AI_NO3	> 0-->
+<!--					and	SS1002_AI_SS	> 0-->
+<!--					group by-->
+<!--						recd_dt-->
+<!--			),-->
+<!--			rprt_3 as(-->
+<!--				select-->
+<!--					<include refid="dateType"/>-->
+<!--					avg(FI402_AI_FL) as FI402_AI_FL_avg,-->
+<!--					avg(ORP402A_AI_ORP) as ORP402A_AI_ORP_avg,-->
+<!--					avg(ORP402B_AI_ORP) as ORP402B_AI_ORP_avg,-->
+<!--					avg(ORP402C_AI_ORP) as ORP402C_AI_ORP_avg,-->
+<!--					avg(DO401A_AI_DO) as DO401A_AI_DO_avg,-->
+<!--					avg(DO401B_AI_DO) as DO401B_AI_DO_avg,-->
+<!--					avg(DO401C_AI_DO) as DO401C_AI_DO_avg,-->
+<!--					avg(DO401D_AI_DO) as DO401D_AI_DO_avg,-->
+<!--					avg(MLSS403A_AI_MLSS) as MLSS403A_AI_MLSS_avg,-->
+<!--					avg(MLSS403B_AI_MLSS) as MLSS403B_AI_MLSS_avg,-->
+<!--					avg(DT404_AI_PH) as DT404_AI_PH_avg,-->
+<!--					avg(ORP1002_AI_ORP) as ORP1002_AI_ORP_avg,-->
+<!--					avg(DO1001_AI_DO) as DO1001_AI_DO_avg,-->
+<!--					avg(SLT1001_AI_PH) as SLT1001_AI_PH_avg,-->
+<!--					avg(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS_avg,-->
+<!--					avg(FI1001_AI_FL) as FI1001_AI_FL_avg-->
+<!--				from-->
+<!--					wot_vol_tag_clct-->
+<!--				where-->
+<!--					flag = 'cur'-->
+<!--					and-->
+<!--					recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+<!--					and	FI402_AI_FL	> 0-->
+<!--					and	ORP402A_AI_ORP	> 0-->
+<!--					and	ORP402B_AI_ORP	> 0-->
+<!--					and	ORP402C_AI_ORP	> 0-->
+<!--					and	DO401A_AI_DO	> 0-->
+<!--					and	DO401B_AI_DO	> 0-->
+<!--					and	DO401C_AI_DO	> 0-->
+<!--					and	DO401D_AI_DO	> 0-->
+<!--					and	MLSS403A_AI_MLSS	> 0-->
+<!--					and	MLSS403B_AI_MLSS	> 0-->
+<!--					and	DT404_AI_PH	> 0-->
+<!--					and	ORP1002_AI_ORP	> 0-->
+<!--					and	DO1001_AI_DO	> 0-->
+<!--					and	SLT1001_AI_PH	> 0-->
+<!--					and	MLSS1003_AI_MLSS	> 0-->
+<!--					and	FI1001_AI_FL	> 0-->
+<!--					group by-->
+<!--						recd_dt-->
+<!--			),-->
+<!--			rprt_4 as(-->
+<!--				select-->
+<!--					<include refid="dateType"/>-->
+<!--					avg(fi501_ai_fl) as fi501_ai_fl_avg,-->
+<!--					avg(FI502_AI_FL) as FI502_AI_FL_avg,-->
+<!--					avg(DT501_AI_PH) as DT501_AI_PH_avg,-->
+<!--					avg(LT501_AI_LEV) as LT501_AI_LEV_avg,-->
+<!--					avg(FI1003_AI_FL) as FI1003_AI_FL_avg,-->
+<!--					avg(FI1004_AI_FL) as FI1004_AI_FL_avg,-->
+<!--					avg(FI1002_AI_FL) as FI1002_AI_FL_avg-->
+<!--				from-->
+<!--					frst_sdmt_tank_tag_clct-->
+<!--				where-->
+<!--					flag = 'cur'-->
+<!--					and-->
+<!--					recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+<!--					and	fi501_ai_fl	> 0-->
+<!--					and	FI502_AI_FL	> 0-->
+<!--					and	DT501_AI_PH	> 0-->
+<!--					and	LT501_AI_LEV	> 0-->
+<!--					and	FI1003_AI_FL	> 0-->
+<!--					and	FI1004_AI_FL	> 0-->
+<!--					and	FI1002_AI_FL	> 0-->
+<!--				group by-->
+<!--					recd_dt-->
+<!--			),-->
+<!--			rprt_5 as(-->
+<!--				select-->
+<!--					<include refid="dateType"/>-->
+<!--					avg(FI201_AI_FL) as FI201_AI_FL_avg,-->
+<!--					avg(LT1001_AI_LEV) as LT1001_AI_LEV_avg-->
+<!--				from-->
+<!--					flux_eqlt_eqp_tag_clct-->
+<!--				where-->
+<!--					flag = 'cur'-->
+<!--					and-->
+<!--					recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
+<!--					and	FI201_AI_FL	> 0-->
+<!--					and	LT1001_AI_LEV	> 0-->
+<!--				group by-->
+<!--				recd_dt-->
+<!--			)-->
+<!--			select-->
+<!--				*-->
+<!--			from-->
+<!--				rprt_1,-->
+<!--				rprt_2,-->
+<!--				rprt_3,-->
+<!--				rprt_4,-->
+<!--				rprt_5-->
+<!--			group by-->
+<!--				recd_dt;-->
+<!--	</select>-->
+
+	<select id="getRprtChartDataInfl" parameterType="String" resultType="hashMap">
+		select
+			<include refid="dateType"/>
+			avg(FI102_AI_FL) as FI102_AI_FL_avg,
+			avg(FI101_AI_FL) as FI101_AI_FL_avg,
+			avg(LT101_AI_LEV) as LT101_AI_LEV_avg,
+			avg(LT201_AI_LEV) as LT201_AI_LEV_avg,
+			avg(FTE101_AI_FL) as FTE101_AI_FL_avg,
+			avg(FI301_AI_FL) as FI301_AI_FL_avg,
+			avg(FTN101_AI_FL) as FTN101_AI_FL_avg,
+			avg(FTN102_AI_FL) as FTN102_AI_FL_avg,
+			avg(fi601_ai_fl) as fi601_ai_fl_avg
+		from
+			infl_vol_tag_clct
+		where
+			flag = 'cur'
+			and
+			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		<include refid="dateGroupType"/>
+	</select>
+	<select id="getRprtChartDataNewEqp" parameterType="String" resultType="hashMap">
+		select
+			<include refid="dateType"/>
+			avg(SS201_AI_SS) as SS201_AI_SS_avg,
+			avg(TOC301_AI_TOC) as TOC301_AI_TOC_avg,
+			avg(SS501_AI_SS) as SS501_AI_SS_avg,
+			avg(SLT502A_AI_SLT) as SLT502A_AI_SLT_avg,
+			avg(SLT502B_AI_SLT) as SLT502B_AI_SLT_avg,
+			avg(SLT502C_AI_SLT) as SLT502C_AI_SLT_avg,
+			avg(DO1002_AI_DO) as DO1002_AI_DO_avg,
+			avg(NH1002_AI_NH4) as NH1002_AI_NH4_avg,
+			avg(NO1002_AI_NO3) as NO1002_AI_NO3_avg,
+			avg(SS1002_AI_SS) as SS1002_AI_SS_avg
+		from
+			new_eqp_tag_clct
+		where
+			flag = 'cur'
+			and
+			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		<include refid="dateGroupType"/>
+	</select>
+	<select id="getRprtChartDataWotVol" parameterType="String" resultType="hashMap">
+		select
+			<include refid="dateType"/>
+			avg(FI402_AI_FL) as FI402_AI_FL_avg,
+			avg(ORP402A_AI_ORP) as ORP402A_AI_ORP_avg,
+			avg(ORP402B_AI_ORP) as ORP402B_AI_ORP_avg,
+			avg(ORP402C_AI_ORP) as ORP402C_AI_ORP_avg,
+			avg(DO401A_AI_DO) as DO401A_AI_DO_avg,
+			avg(DO401B_AI_DO) as DO401B_AI_DO_avg,
+			avg(DO401C_AI_DO) as DO401C_AI_DO_avg,
+			avg(DO401D_AI_DO) as DO401D_AI_DO_avg,
+			avg(MLSS403A_AI_MLSS) as MLSS403A_AI_MLSS_avg,
+			avg(MLSS403B_AI_MLSS) as MLSS403B_AI_MLSS_avg,
+			avg(DT404_AI_PH) as DT404_AI_PH_avg,
+			avg(ORP1002_AI_ORP) as ORP1002_AI_ORP_avg,
+			avg(DO1001_AI_DO) as DO1001_AI_DO_avg,
+			avg(SLT1001_AI_PH) as SLT1001_AI_PH_avg,
+			avg(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS_avg,
+			avg(FI1001_AI_FL) as FI1001_AI_FL_avg
+		from
+			wot_vol_tag_clct
+		where
+			flag = 'cur'
+			and
+			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		<include refid="dateGroupType"/>
+	</select>
+	<select id="getRprtChartDataFrstSdmt" parameterType="String" resultType="hashMap">
+		select
+			<include refid="dateType"/>
+			avg(fi501_ai_fl) as fi501_ai_fl_avg,
+			avg(FI502_AI_FL) as FI502_AI_FL_avg,
+			avg(DT501_AI_PH) as DT501_AI_PH_avg,
+			avg(LT501_AI_LEV) as LT501_AI_LEV_avg,
+			avg(FI1003_AI_FL) as FI1003_AI_FL_avg,
+			avg(FI1004_AI_FL) as FI1004_AI_FL_avg,
+			avg(FI1002_AI_FL) as FI1002_AI_FL_avg
+		from
+			frst_sdmt_tank_tag_clct
+		where
+			flag = 'cur'
+			and
+			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		<include refid="dateGroupType"/>
+	</select>
+	<select id="getRprtChartDataFluxEqlt" parameterType="String" resultType="hashMap">
+		select
+			<include refid="dateType"/>
+			avg(FI201_AI_FL) as FI201_AI_FL_avg,
+			avg(LT1001_AI_LEV) as LT1001_AI_LEV_avg
+		from
+			flux_eqlt_eqp_tag_clct
+		where
+			flag = 'cur'
+			and
+			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		<include refid="dateGroupType"/>
+	</select>
 </mapper>
