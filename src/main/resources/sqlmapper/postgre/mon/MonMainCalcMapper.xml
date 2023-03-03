@@ -167,12 +167,14 @@
     </select>
     <select id="getHoursAvg" resultType="RainFallVo" parameterType="HashMap">
         select
-        TO_CHAR(infl.recd_dt, 'hh24') hour_time,
+        date_trunc('hour', infl.recd_dt) hour_time,
         avg(infl.fi102_ai_fl) fi102_ai_fl,
         avg(infl.fi301_ai_fl) fi301_ai_fl
         from infl_vol_tag_clct infl
-        join kma_srtpd_actl wthr
-        on wthr.clct_dt = infl.recd_dt
+        <if test="isRain  != null ">
+            left outer join kma_srtpd_actl wthr
+            on wthr.clct_dt = infl.recd_dt
+        </if>
         where
         infl.recd_dt &gt;= #{startDate}
         and infl.recd_dt &lt;= #{endDate}
@@ -185,8 +187,7 @@
                 and wthr.per_hr_prcpt_vol = '0'
             </if>
         </if>
-        group by TO_CHAR(infl.recd_dt, 'hh24')
-        order by hour_time asc
+        group by hour_time order by hour_time asc
     </select>
     <select id="getAvg" resultType="RainFallVo" parameterType="HashMap">
         select
