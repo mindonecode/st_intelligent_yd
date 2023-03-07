@@ -1226,15 +1226,6 @@
 				flag = 'cur'
 				and
 				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-				and	FI102_AI_FL	> 0
-				and	FI101_AI_FL	> 0
-				and	LT101_AI_LEV	> 0
-				and	LT201_AI_LEV	> 0
-				and	FTE101_AI_FL	> 0
-				and	FI301_AI_FL	> 0
-				and	FTN101_AI_FL	> 0
-				and	FTN102_AI_FL	> 0
-				and	fi601_ai_fl	> 0
 		),
 		rprt_2 as(
 			select
@@ -1294,16 +1285,6 @@
 				flag = 'cur'
 				and
 				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-				and	SS201_AI_SS	> 0
-				and	TOC301_AI_TOC	> 0
-				and	SS501_AI_SS	> 0
-				and	SLT502A_AI_SLT	> 0
-				and	SLT502B_AI_SLT	> 0
-				and	SLT502C_AI_SLT	> 0
-				and	DO1002_AI_DO	> 0
-				and	NH1002_AI_NH4	> 0
-				and	NO1002_AI_NO3	> 0
-				and	SS1002_AI_SS	> 0
 		),
 		rprt_3 as(
 			select
@@ -1393,22 +1374,6 @@
 				flag = 'cur'
 				and
 				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-				and	FI402_AI_FL	> 0
-				and	ORP402A_AI_ORP	> 0
-				and	ORP402B_AI_ORP	> 0
-				and	ORP402C_AI_ORP	> 0
-				and	DO401A_AI_DO	> 0
-				and	DO401B_AI_DO	> 0
-				and	DO401C_AI_DO	> 0
-				and	DO401D_AI_DO	> 0
-				and	MLSS403A_AI_MLSS	> 0
-				and	MLSS403B_AI_MLSS	> 0
-				and	DT404_AI_PH	> 0
-				and	ORP1002_AI_ORP	> 0
-				and	DO1001_AI_DO	> 0
-				and	SLT1001_AI_PH	> 0
-				and	MLSS1003_AI_MLSS	> 0
-				and	FI1001_AI_FL	> 0
 		),
 		rprt_4 as(
 			select
@@ -1453,13 +1418,6 @@
 				flag = 'cur'
 				and
 				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-				and	fi501_ai_fl	> 0
-				and	FI502_AI_FL	> 0
-				and	DT501_AI_PH	> 0
-				and	LT501_AI_LEV	> 0
-				and	FI1003_AI_FL	> 0
-				and	FI1004_AI_FL	> 0
-				and	FI1002_AI_FL	> 0
 		),
 		rprt_5 as(
 			select
@@ -1479,8 +1437,30 @@
 				flag = 'cur'
 				and
 				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-				and	FI201_AI_FL	> 0
-				and	LT1001_AI_LEV	> 0
+		),
+		rprt_6 as(
+			select
+				count(PFI1001_AI_FL) as PFI1001_AI_FL_count,
+				avg(PFI1001_AI_FL) as PFI1001_AI_FL_avg,
+				max(PFI1001_AI_FL) as PFI1001_AI_FL_max,
+				min(PFI1001_AI_FL) as PFI1001_AI_FL_min,
+				stddev(PFI1001_AI_FL) as PFI1001_AI_FL_stddev,
+				count(PLT101_AI_LEV) as PLT101_AI_LEV_count,
+				avg(PLT101_AI_LEV) as PLT101_AI_LEV_avg,
+				max(PLT101_AI_LEV) as PLT101_AI_LEV_max,
+				min(PLT101_AI_LEV) as PLT101_AI_LEV_min,
+				stddev(PLT101_AI_LEV) as PLT101_AI_LEV_stddev,
+				count(PFI1003_AI_FL) as PFI1003_AI_FL_count,
+				avg(PFI1003_AI_FL) as PFI1003_AI_FL_avg,
+				max(PFI1003_AI_FL) as PFI1003_AI_FL_max,
+				min(PFI1003_AI_FL) as PFI1003_AI_FL_min,
+				stddev(PFI1003_AI_FL) as PFI1003_AI_FL_stddev
+			from
+				pac_inpt_vol_predict_data
+			where
+				flag = 'cur'
+				and
+				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		)
 		select
 			*
@@ -1489,7 +1469,8 @@
 			rprt_2,
 			rprt_3,
 			rprt_4,
-			rprt_5;
+			rprt_5,
+			rprt_6;
 	</select>
 
 	<select id="getRprtSigmaData" parameterType="String" resultType="hashMap">
@@ -1510,15 +1491,6 @@
 				flag = 'cur'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-				and	FI102_AI_FL	> 0
-				and	FI101_AI_FL	> 0
-				and	LT101_AI_LEV	> 0
-				and	LT201_AI_LEV	> 0
-				and	FTE101_AI_FL	> 0
-				and	FI301_AI_FL	> 0
-				and	FTN101_AI_FL	> 0
-				and	FTN102_AI_FL	> 0
-				and	fi601_ai_fl	> 0
 		),
 		rprt_2 as(
 			select
@@ -1538,16 +1510,6 @@
 				flag = 'cur'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-				and	SS201_AI_SS	> 0
-				and	TOC301_AI_TOC	> 0
-				and	SS501_AI_SS	> 0
-				and	SLT502A_AI_SLT	> 0
-				and	SLT502B_AI_SLT	> 0
-				and	SLT502C_AI_SLT	> 0
-				and	DO1002_AI_DO	> 0
-				and	NH1002_AI_NH4	> 0
-				and	NO1002_AI_NO3	> 0
-				and	SS1002_AI_SS	> 0
 		),
 		rprt_3 as(
 			select
@@ -1573,22 +1535,6 @@
 				flag = 'cur'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-				and	FI402_AI_FL	> 0
-				and	ORP402A_AI_ORP	> 0
-				and	ORP402B_AI_ORP	> 0
-				and	ORP402C_AI_ORP	> 0
-				and	DO401A_AI_DO	> 0
-				and	DO401B_AI_DO	> 0
-				and	DO401C_AI_DO	> 0
-				and	DO401D_AI_DO	> 0
-				and	MLSS403A_AI_MLSS	> 0
-				and	MLSS403B_AI_MLSS	> 0
-				and	DT404_AI_PH	> 0
-				and	ORP1002_AI_ORP	> 0
-				and	DO1001_AI_DO	> 0
-				and	SLT1001_AI_PH	> 0
-				and	MLSS1003_AI_MLSS	> 0
-				and	FI1001_AI_FL	> 0
 		),
 		rprt_4 as(
 			select
@@ -1605,13 +1551,6 @@
 				flag = 'cur'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-				and	fi501_ai_fl	> 0
-				and	FI502_AI_FL	> 0
-				and	DT501_AI_PH	> 0
-				and	LT501_AI_LEV	> 0
-				and	FI1003_AI_FL	> 0
-				and	FI1004_AI_FL	> 0
-				and	FI1002_AI_FL	> 0
 		),
 		rprt_5 as(
 			select
@@ -1623,8 +1562,18 @@
 				flag = 'cur'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-				and	FI201_AI_FL	> 0
-				and	LT1001_AI_LEV	> 0
+		),
+		rprt_6 as(
+			select
+				stddev(PFI1001_AI_FL) * 3 as PFI1001_AI_FL_stddev,
+				stddev(PLT101_AI_LEV) * 3 as PLT101_AI_LEV_stddev,
+				stddev(PFI1003_AI_FL) * 3 as PFI1003_AI_FL_stddev
+			from
+				pac_inpt_vol_predict_data
+			where
+				flag = 'cur'
+				and
+				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		)
 		select
 			*
@@ -1633,7 +1582,8 @@
 			rprt_2,
 			rprt_3,
 			rprt_4,
-			rprt_5;
+			rprt_5,
+			rprt_6;
 	</select>
 	<sql id="dateType">
 		<if test='type == "hour"'>
@@ -1685,17 +1635,8 @@
 <!--					flag = 'cur'-->
 <!--					and-->
 <!--					recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
-<!--					and	FI102_AI_FL	> 0-->
-<!--					and	FI101_AI_FL	> 0-->
-<!--					and	LT101_AI_LEV	> 0-->
-<!--					and	LT201_AI_LEV	> 0-->
-<!--					and	FTE101_AI_FL	> 0-->
-<!--					and	FI301_AI_FL	> 0-->
-<!--					and	FTN101_AI_FL	> 0-->
-<!--					and	FTN102_AI_FL	> 0-->
-<!--					and	fi601_ai_fl	> 0-->
-<!--					group by-->
-<!--						recd_dt-->
+<!--				group by-->
+<!--					date_type-->
 <!--			),-->
 <!--			rprt_2 as(-->
 <!--				select-->
@@ -1716,18 +1657,8 @@
 <!--					flag = 'cur'-->
 <!--					and-->
 <!--					recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
-<!--					and	SS201_AI_SS	> 0-->
-<!--					and	TOC301_AI_TOC	> 0-->
-<!--					and	SS501_AI_SS	> 0-->
-<!--					and	SLT502A_AI_SLT	> 0-->
-<!--					and	SLT502B_AI_SLT	> 0-->
-<!--					and	SLT502C_AI_SLT	> 0-->
-<!--					and	DO1002_AI_DO	> 0-->
-<!--					and	NH1002_AI_NH4	> 0-->
-<!--					and	NO1002_AI_NO3	> 0-->
-<!--					and	SS1002_AI_SS	> 0-->
-<!--					group by-->
-<!--						recd_dt-->
+<!--				group by-->
+<!--					date_type-->
 <!--			),-->
 <!--			rprt_3 as(-->
 <!--				select-->
@@ -1754,24 +1685,8 @@
 <!--					flag = 'cur'-->
 <!--					and-->
 <!--					recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
-<!--					and	FI402_AI_FL	> 0-->
-<!--					and	ORP402A_AI_ORP	> 0-->
-<!--					and	ORP402B_AI_ORP	> 0-->
-<!--					and	ORP402C_AI_ORP	> 0-->
-<!--					and	DO401A_AI_DO	> 0-->
-<!--					and	DO401B_AI_DO	> 0-->
-<!--					and	DO401C_AI_DO	> 0-->
-<!--					and	DO401D_AI_DO	> 0-->
-<!--					and	MLSS403A_AI_MLSS	> 0-->
-<!--					and	MLSS403B_AI_MLSS	> 0-->
-<!--					and	DT404_AI_PH	> 0-->
-<!--					and	ORP1002_AI_ORP	> 0-->
-<!--					and	DO1001_AI_DO	> 0-->
-<!--					and	SLT1001_AI_PH	> 0-->
-<!--					and	MLSS1003_AI_MLSS	> 0-->
-<!--					and	FI1001_AI_FL	> 0-->
-<!--					group by-->
-<!--						recd_dt-->
+<!--				group by-->
+<!--					date_type-->
 <!--			),-->
 <!--			rprt_4 as(-->
 <!--				select-->
@@ -1789,15 +1704,8 @@
 <!--					flag = 'cur'-->
 <!--					and-->
 <!--					recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
-<!--					and	fi501_ai_fl	> 0-->
-<!--					and	FI502_AI_FL	> 0-->
-<!--					and	DT501_AI_PH	> 0-->
-<!--					and	LT501_AI_LEV	> 0-->
-<!--					and	FI1003_AI_FL	> 0-->
-<!--					and	FI1004_AI_FL	> 0-->
-<!--					and	FI1002_AI_FL	> 0-->
 <!--				group by-->
-<!--					recd_dt-->
+<!--					date_type-->
 <!--			),-->
 <!--			rprt_5 as(-->
 <!--				select-->
@@ -1810,10 +1718,8 @@
 <!--					flag = 'cur'-->
 <!--					and-->
 <!--					recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')-->
-<!--					and	FI201_AI_FL	> 0-->
-<!--					and	LT1001_AI_LEV	> 0-->
 <!--				group by-->
-<!--				recd_dt-->
+<!--					date_type-->
 <!--			)-->
 <!--			select-->
 <!--				*-->
@@ -1824,7 +1730,7 @@
 <!--				rprt_4,-->
 <!--				rprt_5-->
 <!--			group by-->
-<!--				recd_dt;-->
+<!--				date_type;-->
 <!--	</select>-->
 
 	<select id="getRprtChartDataInfl" parameterType="String" resultType="hashMap">
@@ -1920,6 +1826,20 @@
 			avg(LT1001_AI_LEV) as LT1001_AI_LEV_avg
 		from
 			flux_eqlt_eqp_tag_clct
+		where
+			flag = 'cur'
+			and
+			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		<include refid="dateGroupType"/>
+	</select>
+	<select id="getRprtChartDataPacInpt" resultType="hashMap" parameterType="String">
+		select
+			<include refid="dateType"/>
+			avg(PFI1001_AI_FL) as PFI1001_AI_FL_avg,
+			avg(PLT101_AI_LEV) as PLT101_AI_LEV_avg,
+			avg(PFI1003_AI_FL) as PFI1003_AI_FL_avg
+		from
+			pac_inpt_vol_predict_data
 		where
 			flag = 'cur'
 			and

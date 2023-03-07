@@ -27,4 +27,6 @@ public interface RprtMapper {
     List<HashMap<String, Object>> getRprtChartDataFrstSdmt(String startDate, String endDate, String type);
 
     List<HashMap<String, Object>> getRprtChartDataFluxEqlt(String startDate, String endDate, String type);
+
+    List<HashMap<String, Object>> getRprtChartDataPacInpt(String startDate, String endDate, String type);
 }

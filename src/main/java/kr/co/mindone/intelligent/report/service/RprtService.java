@@ -6,8 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 @Slf4j
 @Service
@@ -33,6 +32,7 @@ public class RprtService {
         rprtChartAllMap.put("chartDataWotVol",rprtMapper.getRprtChartDataWotVol(startDate, endDate, type));
         rprtChartAllMap.put("chartDataFrstSdmt",rprtMapper.getRprtChartDataFrstSdmt(startDate, endDate, type));
         rprtChartAllMap.put("chartDataFluxEqlt",rprtMapper.getRprtChartDataFluxEqlt(startDate, endDate, type));
+        rprtChartAllMap.put("chartDataPacInpt",rprtMapper.getRprtChartDataPacInpt(startDate, endDate, type));
         rprtMap.put("rprtChartMap",rprtChartAllMap);
 
         return rprtMap;
