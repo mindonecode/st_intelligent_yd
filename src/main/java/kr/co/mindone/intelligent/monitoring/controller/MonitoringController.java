@@ -8,6 +8,7 @@ import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.service.GisService;
+import kr.co.mindone.intelligent.monitoring.service.MainMonService;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import kr.co.mindone.intelligent.monitoring.vo.*;
@@ -38,6 +39,8 @@ public class MonitoringController extends BaseContoller {
 	MonitoringService monitoringService;
 	WeatherService weatherService;
 	GisService gisService;
+
+	MainMonService mainMonService;
 	@ApiOperation(
 			value = "유입하수 모니터링 테이블만의 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
@@ -330,6 +333,19 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/getMonInflVolForAvg")
 	public ResponseObject<List<MonInfoVolAvgVo>> getMonInflVolForAvg() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonInflVolForAvg());
+	}
+	@ApiOperation(
+			value = "공정 감시 금일 펌프별 전력량, 직전 15일 전력량, 직전 30일 전력량",
+			notes = "공정 감시 금일 펌프별 전력량, 직전 15일 전력량, 직전 30일 전력량"
+	)
+	@GetMapping("/getInflMntrData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getInflMntrData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getInflMntrData(nowDate));
+	}
+
+	@GetMapping("/getDstrTankData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getDstrTankData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getDstrTankData(nowDate));
 	}
 
 }
