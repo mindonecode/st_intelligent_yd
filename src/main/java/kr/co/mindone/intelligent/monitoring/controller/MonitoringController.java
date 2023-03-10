@@ -375,4 +375,22 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonSixPwrTag(startDate, endDate));
 
 	}
+	@ApiOperation(
+			value = "일별 PAC 투입량 ",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonPacInptForAvg/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonPacInptForAvg(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonPacInptForAvg(startDate, endDate, flag));
+
+	}
+	@ApiOperation(
+			value = "일별 PO4P 투입량 ",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonPo4pInptForAvg/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonPo4pInptForAvg(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonPo4pInptForAvg(startDate, endDate, flag));
+
+	}
 }

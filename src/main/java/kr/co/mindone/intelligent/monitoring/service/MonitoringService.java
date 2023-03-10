@@ -241,4 +241,10 @@ public class MonitoringService {
     public List<HashMap<String, Object>> getMonSixPwrTag(String startDate, String endDate) {
         return monitoringMapper.getMonSixPwrTag(startDate, endDate);
     }
+    public List<HashMap<String, Object>> getMonPacInptForAvg(String startDate, String endDate, String flag) {
+        return monitoringMapper.getMonPacInptForAvg(startDate, endDate, flag);
+    }
+    public List<HashMap<String, Object>> getMonPo4pInptForAvg(String startDate, String endDate, String flag) {
+        return monitoringMapper.getMonPo4pInptForAvg(startDate, endDate, flag);
+    }
 }
