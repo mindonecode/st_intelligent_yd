@@ -37,10 +37,10 @@
 	<select id="wtgPmdayData" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
-		sum(m117a_ai_wh) as m117a_ai_wh,
-		sum(m117b_ai_wh) as m117b_ai_wh,
-		sum(m117c_ai_wh) as m117c_ai_wh,
-		sum(m118_ai_wh) as m118_ai_wh
+		sum(m117a_ai_wh) as infl_wh_a,
+		sum(m117b_ai_wh) as infl_wh_b,
+		sum(m117c_ai_wh) as infl_wh_c,
+		sum(m118_ai_wh) as infl_wh_d
 		from
 		pwr_wh
 		where
@@ -50,7 +50,7 @@
 	<select id="ttpmpPowerData" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'yy.mm.dd') as date,
+		to_char(recd_dt::timestamp, 'yy년 mm월 dd일') as date,
 		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh
 		from
 		pwr_wh
@@ -60,10 +60,11 @@
 		order by date;
 	</select>
 
-	<select id="get1stClrfInflData" parameterType="String" resultType="hashMap">
+	<select id="getFlowTankInflData" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'yy.mm.dd') as date,
-		avg(fi301_ai_fl) * 24 as clrfInfl1stData
+		to_char(recd_dt, 'yy년 mm월 dd일') as date,
+		avg(fi301_ai_fl) * 24 as clrf_infl,
+		(avg(fi102_ai_fl) * 24) - (avg(fi301_ai_fl) * 24) as flow_rate
 		from
 		infl_vol_tag_clct
 		where
@@ -74,10 +75,12 @@
 		order by date;
 	</select>
 
-	<select id="getFlowAdjsTankInflData" parameterType="String" resultType="hashMap">
+
+	<select id="getinflVlmData" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'yy.mm.dd') as date,
-		(avg(fi102_ai_fl) * 24) - (avg(fi301_ai_fl) * 24) as flowRate
+		to_char(recd_dt, 'yy년 mm월 dd일') as date,
+		avg(fi201_ai_fl) * 24 as psbr_infl,
+		avg(fte101_ai_fl) * 24 as mbr_infl
 		from
 		infl_vol_tag_clct
 		where
@@ -87,6 +90,19 @@
 		group by date
 		order by date;
 	</select>
-	
 
+	<select id="getBypassData" parameterType="String" resultType="hashMap">
+		select
+		to_char(recd_dt, 'yy년 mm월 dd일') as date,
+		avg(ftn102_ai_fl) * 24 as bypass_dsch_flow,
+		avg(ftn101_ai_fl) * 24 as bypass_infl
+		from
+		infl_vol_tag_clct
+		where
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		flag = 'cur'
+		group by date
+		order by date;
+	</select>
 </mapper>

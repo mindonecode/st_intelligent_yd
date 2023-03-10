@@ -12,7 +12,10 @@ public interface MainMonMapper {
 
 	List<HashMap<String, Object>> ttpmpPowerData(String startDate, String endDate);
 
-    List<HashMap<String, Object>> get1stClrfInflData(String startDate, String endDate);
+    List<HashMap<String, Object>> getFlowTankInflData(String startDate, String endDate);
 
-    List<HashMap<String, Object>> getFlowAdjsTankInflData(String startDate, String endDate);
+    List<HashMap<String, Object>> getinflVlmData(String startDate, String endDate);
+
+
+    List<HashMap<String, Object>> getBypassData(String startDate, String endDate);
 }

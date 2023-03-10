@@ -335,17 +335,38 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonInflVolForAvg());
 	}
 	@ApiOperation(
-			value = "공정 감시 금일 펌프별 전력량, 직전 15일 전력량, 직전 30일 전력량",
-			notes = "공정 감시 금일 펌프별 전력량, 직전 15일 전력량, 직전 30일 전력량"
+			value = "메인페이지 - 3D보기 - 유입침사 데이터 API",
+			notes = "금일 펌프별 전력량, 직전 15일 전력량, 직전 30일 전력량"
 	)
-	@GetMapping("/getInflMntrData/{nowDate}")
-	public ResponseObject<HashMap<String, Object>> getInflMntrData(@PathVariable String nowDate){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getInflMntrData(nowDate));
+	@GetMapping("/getInltSdmnData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getInltSdmnData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getInltSdmnData(nowDate));
 	}
 
+	@ApiOperation(
+				value = "메인페이지 - 3D보기 - 분배조 데이터 API",
+				notes = "분배조 현재 차단율, 직전 15일 1차 침전지 유입량, 직전 15일 유량조정조 유입량"
+	)
 	@GetMapping("/getDstrTankData/{nowDate}")
 	public ResponseObject<HashMap<String, Object>> getDstrTankData(@PathVariable String nowDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getDstrTankData(nowDate));
 	}
 
+	@ApiOperation(
+				value = "메인페이지 - 3D보기 - 유량조정조 데이터 API",
+				notes = "유량조정조 현재 차단율, 직전 15일 1차 침전지 유입량, 직전 15일 유량조정조 유입량"
+	)
+	@GetMapping("/getFlowCntrTankData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getFlowCntrTankData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getFlowCntrTankData(nowDate));
+	}
+
+	@ApiOperation(
+					value = "메인페이지 - 3D보기 - 1차 침전지 데이터 API",
+					notes = "1차침전지 유입량 , bypass 방류유량, bypass 유입유량"
+	)
+	@GetMapping("/getPrmrClrfData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getPrmrClrfData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getPrmrClrfData(nowDate));
+	}
 }
