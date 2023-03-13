@@ -347,176 +347,6 @@
         limit 1;
     </select>
 
-
-    <resultMap id="VbrtMap" type="HashMap">
-        <id column="avg_m1002a" property="avg_m1002a"/>
-        <id column="avg_m1002b" property="avg_m1002b"/>
-        <id column="avg_m1007a" property="avg_m1007a"/>
-        <id column="avg_m1007b" property="avg_m1007b"/>
-        <id column="avg_m1201a" property="avg_m1201a"/>
-        <id column="avg_m1201b" property="avg_m1201b"/>
-        <id column="avg_m1207a" property="avg_m1207a"/>
-        <id column="avg_m1207b" property="avg_m1207b"/>
-        <id column="avg_m405a" property="avg_m405a"/>
-        <id column="avg_m405b" property="avg_m405b"/>
-        <id column="avg_m505a" property="avg_m505a"/>
-        <id column="avg_m505b" property="avg_m505b"/>
-        <id column="avg_m805a" property="avg_m805a"/>
-        <id column="avg_m805b" property="avg_m805b"/>
-        <id column="avg_m820a" property="avg_m820a"/>
-        <id column="avg_m820b" property="avg_m820b"/>
-        <id column="pre_m1002a" property="pre_m1002a"/>
-        <id column="pre_m1002b" property="pre_m1002b"/>
-        <id column="pre_m1007a" property="pre_m1007a"/>
-        <id column="pre_m1007b" property="pre_m1007b"/>
-        <id column="pre_m1201a" property="pre_m1201a"/>
-        <id column="pre_m1201b" property="pre_m1201b"/>
-        <id column="pre_m1207a" property="pre_m1207a"/>
-        <id column="pre_m1207b" property="pre_m1207b"/>
-        <id column="pre_m405a" property="pre_m405a"/>
-        <id column="pre_m405b" property="pre_m405b"/>
-        <id column="pre_m505a" property="pre_m505a"/>
-        <id column="pre_m505b" property="pre_m505b"/>
-        <id column="pre_m805a" property="pre_m805a"/>
-        <id column="pre_m805b" property="pre_m805b"/>
-        <id column="pre_m820a" property="pre_m820a"/>
-        <id column="pre_m820b" property="pre_m820b"/>
-    </resultMap>
-    <select id="monitoringVbrt" parameterType="hashMap" resultMap="VbrtMap">
-        select
-        <if test='flag == "avg"'>
-            m1002a_ai_kx as avg_m1002a,
-            m1002b_ai_kx as avg_m1002b,
-            m1007a_ai_kx as avg_m1007a,
-            m1007b_ai_kx as avg_m1007b,
-            m1201a_ai_kx as avg_m1201a,
-            m1201b_ai_kx as avg_m1201b,
-            m1207a_ai_kx as avg_m1207a,
-            m1207b_ai_kx as avg_m1207b,
-            m405a_ai_kx as avg_m405a,
-            m405b_ai_kx as avg_m405b,
-            m505a_ai_kx as avg_m505a,
-            m505b_ai_kx as avg_m505b,
-            m805a_ai_kx as avg_m805a,
-            m805b_ai_kx as avg_m805b,
-            m820a_ai_kx as avg_m820a,
-            m820b_ai_kx as avg_m820b
-        </if>
-        <if test='flag == "pre"'>
-            m1002a_ai_kx as pre_m1002a,
-            m1002b_ai_kx as pre_m1002b,
-            m1007a_ai_kx as pre_m1007a,
-            m1007b_ai_kx as pre_m1007b,
-            m1201a_ai_kx as pre_m1201a,
-            m1201b_ai_kx as pre_m1201b,
-            m1207a_ai_kx as pre_m1207a,
-            m1207b_ai_kx as pre_m1207b,
-            m405a_ai_kx as pre_m405a,
-            m405b_ai_kx as pre_m405b,
-            m505a_ai_kx as pre_m505a,
-            m505b_ai_kx as pre_m505b,
-            m805a_ai_kx as pre_m805a,
-            m805b_ai_kx as pre_m805b,
-            m820a_ai_kx as pre_m820a,
-            m820b_ai_kx as pre_m820b
-        </if>
-        <if test='flag == "cur"'>
-            *
-        </if>
-        from vibrat_tag_clct
-        where recd_dt &lt;= #{time}
-        and flag=#{flag}
-        order by recd_dt desc
-        <if test='flag == "avg"'>
-            limit 24;
-        </if>
-        <if test='flag == "pre"'>
-            limit 36;
-        </if>
-        <if test='flag == "cur"'>
-            limit 1440;
-        </if>
-    </select>
-
-    <resultMap id="vbrtHighLowMap" type="HashMap">
-        <id column="time" property="'time"/>
-        <id column="high_m1002a" property="high_m1002a"/>
-        <id column="high_m1002b" property="high_m1002b"/>
-        <id column="high_m1007a" property="high_m1007a"/>
-        <id column="high_m1007b" property="high_m1007b"/>
-        <id column="high_m1201a" property="high_m1201a"/>
-        <id column="high_m1201b" property="high_m1201b"/>
-        <id column="high_m1207a" property="high_m1207a"/>
-        <id column="high_m1207b" property="high_m1207b"/>
-        <id column="high_m405a" property="high_m405a"/>
-        <id column="high_m405b" property="high_m405b"/>
-        <id column="high_m505a" property="high_m505a"/>
-        <id column="high_m505b" property="high_m505b"/>
-        <id column="high_m805a" property="high_m805a"/>
-        <id column="high_m805b" property="high_m805b"/>
-        <id column="high_m820a" property="high_m820a"/>
-        <id column="high_m820b" property="high_m820b"/>
-        <id column="low_m1002a" property="low_m1002a"/>
-        <id column="low_m1002b" property="low_m1002b"/>
-        <id column="low_m1007a" property="low_m1007a"/>
-        <id column="low_m1007b" property="low_m1007b"/>
-        <id column="low_m1201a" property="low_m1201a"/>
-        <id column="low_m1201b" property="low_m1201b"/>
-        <id column="low_m1207a" property="low_m1207a"/>
-        <id column="low_m1207b" property="low_m1207b"/>
-        <id column="low_m405a" property="low_m405a"/>
-        <id column="low_m405b" property="low_m405b"/>
-        <id column="low_m505a" property="low_m505a"/>
-        <id column="low_m505b" property="low_m505b"/>
-        <id column="low_m805a" property="low_m805a"/>
-        <id column="low_m805b" property="low_m805b"/>
-        <id column="low_m820a" property="low_m820a"/>
-        <id column="low_m820b" property="low_m820b"/>
-    </resultMap>
-
-    <select id="getMonHighLowVbrt" parameterType="String" resultMap="vbrtHighLowMap">
-        select
-            to_char(recd_dt,'yyyymmhh24:mi') as basetime,
-            avg(m1002a_ai_kx)+(3*stddev_pop(m1002a_ai_kx)) as high_m1002a,
-            avg(m1002b_ai_kx)+(3*stddev_pop(m1002b_ai_kx)) as high_m1002b,
-            avg(m1007a_ai_kx)+(3*stddev_pop(m1007a_ai_kx)) as high_m1007a,
-            avg(m1007b_ai_kx)+(3*stddev_pop(m1007b_ai_kx)) as high_m1007b,
-            avg(m1201a_ai_kx)+(3*stddev_pop(m1201a_ai_kx)) as high_m1201a,
-            avg(m1201b_ai_kx)+(3*stddev_pop(m1201b_ai_kx)) as high_m1201b,
-            avg(m1207a_ai_kx)+(3*stddev_pop(m1207a_ai_kx)) as high_m1207a,
-            avg(m1207b_ai_kx)+(3*stddev_pop(m1207b_ai_kx)) as high_m1207b,
-            avg(m405a_ai_kx)+(3*stddev_pop(m405a_ai_kx)) as high_m405a,
-            avg(m405b_ai_kx)+(3*stddev_pop(m405b_ai_kx)) as high_m405b,
-            avg(m505a_ai_kx)+(3*stddev_pop(m505a_ai_kx)) as high_m505a,
-            avg(m505b_ai_kx)+(3*stddev_pop(m505b_ai_kx)) as high_m505b,
-            avg(m805a_ai_kx)+(3*stddev_pop(m805a_ai_kx)) as high_m805a,
-            avg(m805b_ai_kx)+(3*stddev_pop(m805b_ai_kx)) as high_m805b,
-            avg(m820a_ai_kx)+(3*stddev_pop(m820a_ai_kx)) as high_m820a,
-            avg(m820b_ai_kx)+(3*stddev_pop(m820b_ai_kx)) as high_m820b,
-            avg(m1002a_ai_kx)-(3*stddev_pop(m1002a_ai_kx)) as low_m1002a,
-            avg(m1002b_ai_kx)-(3*stddev_pop(m1002b_ai_kx)) as low_m1002b,
-            avg(m1007a_ai_kx)-(3*stddev_pop(m1007a_ai_kx)) as low_m1007a,
-            avg(m1007b_ai_kx)-(3*stddev_pop(m1007b_ai_kx)) as low_m1007b,
-            avg(m1201a_ai_kx)-(3*stddev_pop(m1201a_ai_kx)) as low_m1201a,
-            avg(m1201b_ai_kx)-(3*stddev_pop(m1201b_ai_kx)) as low_m1201b,
-            avg(m1207a_ai_kx)-(3*stddev_pop(m1207a_ai_kx)) as low_m1207a,
-            avg(m1207b_ai_kx)-(3*stddev_pop(m1207b_ai_kx)) as low_m1207b,
-            avg(m405a_ai_kx)-(3*stddev_pop(m405a_ai_kx)) as low_m405a,
-            avg(m405b_ai_kx)-(3*stddev_pop(m405b_ai_kx)) as low_m405b,
-            avg(m505a_ai_kx)-(3*stddev_pop(m505a_ai_kx)) as low_m505a,
-            avg(m505b_ai_kx)-(3*stddev_pop(m505b_ai_kx)) as low_m505b,
-            avg(m805a_ai_kx)-(3*stddev_pop(m805a_ai_kx)) as low_m805a,
-            avg(m805b_ai_kx)-(3*stddev_pop(m805b_ai_kx)) as low_m805b,
-            avg(m820a_ai_kx)-(3*stddev_pop(m820a_ai_kx)) as low_m820a,
-            avg(m820b_ai_kx)-(3*stddev_pop(m820b_ai_kx)) as low_m820b
-        from vibrat_tag_clct
-        where recd_dt between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as date), ' ', '00:00:00.000'),'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(concat((date_trunc('MONTH', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) + INTERVAL '1 MONTH - 1 day')::date, ' ','23:59:59.999'), 'yyyy-mm-dd hh24:mi:ss.ms')
-        and flag=#{flag}
-        group by to_char(recd_dt,'yyyymmhh24:mi')
-        order by to_char(recd_dt,'yyyymmhh24:mi')
-    </select>
-
-
     <select id="getMonthInflow" resultType="MonInflowVo" parameterType="HashMap">
         select
         infl_vol_tag_clct_id as infl_vol_tag_clct_id,
@@ -736,6 +566,7 @@
         <id column="pre_m820b_rax" property="pre_m820b_rax"/>
         <id column="pre_m820b_ray" property="pre_m820b_ray"/>
         <id column="pre_m820b_raz" property="pre_m820b_raz"/>
+        <id column="update_time" property="update_time"/>
     </resultMap>
     <select id="monitoringVbrtNew" parameterType="hashMap" resultMap="VbrtMapNew">
         select
@@ -835,7 +666,8 @@
             m820b_ai_pvz as avg_m820b_pvz,
             m820b_ai_rax as avg_m820b_rax,
             m820b_ai_ray as avg_m820b_ray,
-            m820b_ai_raz as avg_m820b_raz
+            m820b_ai_raz as avg_m820b_raz,
+            recd_dt as update_time
         </if>
         <if test='flag == "pre"'>
             m1002a_ai_pvx as pre_m1002a_pvx,
@@ -933,7 +765,8 @@
             m820b_ai_pvz as pre_m820b_pvz,
             m820b_ai_rax as pre_m820b_rax,
             m820b_ai_ray as pre_m820b_ray,
-            m820b_ai_raz as pre_m820b_raz
+            m820b_ai_raz as pre_m820b_raz,
+            recd_dt as update_time
         </if>
         <if test='flag == "cur"'>
             *
@@ -1161,6 +994,7 @@
         <id column="low_m820b_rax" property="low_m820b_rax"/>
         <id column="low_m820b_ray" property="low_m820b_ray"/>
         <id column="low_m820b_raz" property="low_m820b_raz"/>
+        <id column="update_time" property="update_time"/>
     </resultMap>
 
     <select id="getMonHighLowVbrtNew" parameterType="String" resultMap="vbrtHighLowMapNew">
