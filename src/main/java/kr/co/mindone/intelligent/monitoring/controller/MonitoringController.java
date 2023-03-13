@@ -8,6 +8,7 @@ import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.service.GisService;
+import kr.co.mindone.intelligent.monitoring.service.MainMonService;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import kr.co.mindone.intelligent.monitoring.vo.*;
@@ -38,6 +39,8 @@ public class MonitoringController extends BaseContoller {
 	MonitoringService monitoringService;
 	WeatherService weatherService;
 	GisService gisService;
+
+	MainMonService mainMonService;
 	@ApiOperation(
 			value = "유입하수 모니터링 테이블만의 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
@@ -311,6 +314,14 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<MonInfoVolAvgVo>> getMonInflVolForAvg() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonInflVolForAvg());
 	}
+	@ApiOperation(
+			value = "메인페이지 - 3D보기 - 유입침사 데이터 API",
+			notes = "금일 펌프별 전력량, 직전 15일 전력량, 직전 30일 전력량"
+	)
+	@GetMapping("/getInltSdmnData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getInltSdmnData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getInltSdmnData(nowDate));
+	}
 
 	@ApiOperation(
 			value = "날짜별 송풍량",
@@ -391,6 +402,31 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/getMonPo4pInptForAvg/{startDate}/{endDate}/{flag}")
 	public ResponseObject<List<HashMap<String, Object>>> getMonPo4pInptForAvg(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonPo4pInptForAvg(startDate, endDate, flag));
+	}
+	@ApiOperation(
+				value = "메인페이지 - 3D보기 - 분배조 데이터 API",
+				notes = "분배조 현재 차단율, 직전 15일 1차 침전지 유입량, 직전 15일 유량조정조 유입량"
+	)
+	@GetMapping("/getDstrTankData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getDstrTankData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getDstrTankData(nowDate));
+	}
 
+	@ApiOperation(
+				value = "메인페이지 - 3D보기 - 유량조정조 데이터 API",
+				notes = "유량조정조 현재 차단율, 직전 15일 1차 침전지 유입량, 직전 15일 유량조정조 유입량"
+	)
+	@GetMapping("/getFlowCntrTankData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getFlowCntrTankData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getFlowCntrTankData(nowDate));
+	}
+
+	@ApiOperation(
+					value = "메인페이지 - 3D보기 - 1차 침전지 데이터 API",
+					notes = "1차침전지 유입량 , bypass 방류유량, bypass 유입유량"
+	)
+	@GetMapping("/getPrmrClrfData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getPrmrClrfData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getPrmrClrfData(nowDate));
 	}
 }
