@@ -25,8 +25,8 @@ public class MainMonService {
     public HashMap<String, Object> getInltSdmnData(String nowDate) {
         HashMap<String, Object> inltSdmnMap = new HashMap<>();
         inltSdmnMap.put("wtgPmdayData", mainMonMapper.wtgPmdayData(nowDate, nowDate));
-        inltSdmnMap.put("ttpmpPowerData15", mainMonMapper.ttpmpPowerData(dateFommeterTool(nowDate, 15), nowDate));
-        inltSdmnMap.put("ttpmpPowerData30", mainMonMapper.ttpmpPowerData(dateFommeterTool(nowDate, 30), nowDate));
+        inltSdmnMap.put("ttpmpPowerData15", mainMonMapper.ttpmpPowerData(dateFommeterTool(nowDate, 16), dateFommeterTool(nowDate, 2)));
+        inltSdmnMap.put("ttpmpPowerData30", mainMonMapper.ttpmpPowerData(dateFommeterTool(nowDate, 31), dateFommeterTool(nowDate, 2)));
 
         return inltSdmnMap;
     }
@@ -34,7 +34,7 @@ public class MainMonService {
     public HashMap<String, Object> getDstrTankData(String nowDate) {
         HashMap<String, Object> dstrTankMap = new HashMap<>();
 
-        dstrTankMap.put("flowTankInflData",mainMonMapper.getFlowTankInflData(dateFommeterTool(nowDate, 15), nowDate));
+        dstrTankMap.put("flowTankInflData",mainMonMapper.getFlowTankInflData(dateFommeterTool(nowDate, 16), dateFommeterTool(nowDate, 2)));
 
         return dstrTankMap;
 
@@ -43,8 +43,8 @@ public class MainMonService {
     public HashMap<String, Object> getFlowCntrTankData(String nowDate) {
         HashMap<String, Object> flowCntrTankMap = new HashMap<>();
 
-        flowCntrTankMap.put("flowTankInflData", mainMonMapper.getFlowTankInflData(dateFommeterTool(nowDate, 30), nowDate));
-        flowCntrTankMap.put("inflVlmData", mainMonMapper.getinflVlmData(dateFommeterTool(nowDate, 15), nowDate));
+        flowCntrTankMap.put("flowTankInflData", mainMonMapper.getFlowTankInflData(dateFommeterTool(nowDate, 31), dateFommeterTool(nowDate, 2)));
+        flowCntrTankMap.put("inflVlmData", mainMonMapper.getinflVlmData(dateFommeterTool(nowDate, 16), dateFommeterTool(nowDate, 2)));
 
         return flowCntrTankMap;
     }
@@ -52,8 +52,8 @@ public class MainMonService {
     public HashMap<String, Object> getPrmrClrfData(String nowDate) {
         HashMap<String, Object> prmrClrfMap = new HashMap<>();
 
-        prmrClrfMap.put("flowTankInflData", mainMonMapper.getFlowTankInflData(dateFommeterTool(nowDate, 30), nowDate));
-        prmrClrfMap.put("bypassData", mainMonMapper.getBypassData(dateFommeterTool(nowDate, 15), nowDate));
+        prmrClrfMap.put("flowTankInflData", mainMonMapper.getFlowTankInflData(dateFommeterTool(nowDate, 31), dateFommeterTool(nowDate, 2)));
+        prmrClrfMap.put("bypassData", mainMonMapper.getBypassData(dateFommeterTool(nowDate, 16), dateFommeterTool(nowDate, 2)));
 
         return prmrClrfMap;
 
