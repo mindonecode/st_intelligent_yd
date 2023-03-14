@@ -4,30 +4,30 @@
     <select id="mainWhKx" parameterType="hashMap" resultType="MonMainVo">
         with
         t1 as (
-            select
-            (m117a_ai_wh+m117b_ai_wh+m117c_ai_wh+m118_ai_wh) pump_ai_wh,
-            (m820a_ai_wh+m820b_ai_wh) rotary_concent,
-            (m805a_ai_wh+m805b_ai_wh) rotary_dehy,
-            (m505a_ai_wh+m505c_ai_wh) return_sludge,
-            (m405a_ai_wh+m405b_ai_wh) denipho_ai_wh,
-            (m1002a_ai_wh+m1002b_ai_wh) psbr_ai_wh,
-            flag,
-            recd_dt
-            from pwrer_tag_clct
-            where recd_dt&gt;=#{time}
-            and flag=#{flag}
+        select
+        (m117a_ai_wh+m117b_ai_wh+m117c_ai_wh+m118_ai_wh) pump_ai_wh,
+        (m820a_ai_wh+m820b_ai_wh) rotary_concent,
+        (m805a_ai_wh+m805b_ai_wh) rotary_dehy,
+        (m505a_ai_wh+m505c_ai_wh) return_sludge,
+        (m405a_ai_wh+m405b_ai_wh) denipho_ai_wh,
+        (m1002a_ai_wh+m1002b_ai_wh) psbr_ai_wh,
+        flag,
+        recd_dt
+        from pwrer_tag_clct
+        where recd_dt&gt;=#{time}
+        and flag=#{flag}
         ),
         t2 as (
-            select
-            (m1201a_ai_kx+m1201b_ai_kx+m1207a_ai_kx+m1207b_ai_kx) manu_ai_kx,
-            (m805a_ai_kx+m805b_ai_kx+m820a_ai_kx+m820b_ai_kx) ss_ai_kx,
-            (m405a_ai_kx+m405b_ai_kx+m505a_ai_kx+m505b_ai_kx) denipho_ai_kx,
-            (m1002a_ai_kx+m1002b_ai_kx+m1007a_ai_kx+m1007b_ai_kx) psbr_ai_kx,
-            flag,
-            recd_dt
-            from vibrat_tag_clct
-            where recd_dt&gt;=#{time}
-            and flag=#{flag}
+        select
+        (m1201a_ai_kx+m1201b_ai_kx+m1207a_ai_kx+m1207b_ai_kx) manu_ai_kx,
+        (m805a_ai_kx+m805b_ai_kx+m820a_ai_kx+m820b_ai_kx) ss_ai_kx,
+        (m405a_ai_kx+m405b_ai_kx+m505a_ai_kx+m505b_ai_kx) denipho_ai_kx,
+        (m1002a_ai_kx+m1002b_ai_kx+m1007a_ai_kx+m1007b_ai_kx) psbr_ai_kx,
+        flag,
+        recd_dt
+        from vibrat_tag_clct
+        where recd_dt&gt;=#{time}
+        and flag=#{flag}
         )
         select *
         from t1
@@ -71,38 +71,38 @@
     </select>
     <select id="getGraph2Data" resultType="HashMap">
         select
-            (SELECT fi301_ai_fl
-            FROM infl_vol_tag_clct
-            where flag='cur'
-            order by recd_dt desc limit 1) fi301_ai_fl,
-            (SELECT sum(fi301_ai_fl)/60
-            FROM infl_vol_tag_clct
-            where flag='cur'
-            and recd_dt&gt;=now() - interval '1 day'
-            group by flag) fi301_ai_fl_sum,
-            (SELECT fi102_ai_fl-fi301_ai_fl
-            FROM infl_vol_tag_clct
-            where flag='cur'
-            order by recd_dt desc limit 1) infl_tank,
-            (SELECT sum(fi102_ai_fl-fi301_ai_fl)/60
-            FROM infl_vol_tag_clct
-            where flag='cur'
-            and recd_dt&gt;=now() - interval '1 day'
-            group by flag) infl_tank_sum,
+        (SELECT fi301_ai_fl
+        FROM infl_vol_tag_clct
+        where flag='cur'
+        order by recd_dt desc limit 1) fi301_ai_fl,
+        (SELECT sum(fi301_ai_fl)/60
+        FROM infl_vol_tag_clct
+        where flag='cur'
+        and recd_dt&gt;=now() - interval '1 day'
+        group by flag) fi301_ai_fl_sum,
+        (SELECT fi102_ai_fl-fi301_ai_fl
+        FROM infl_vol_tag_clct
+        where flag='cur'
+        order by recd_dt desc limit 1) infl_tank,
+        (SELECT sum(fi102_ai_fl-fi301_ai_fl)/60
+        FROM infl_vol_tag_clct
+        where flag='cur'
+        and recd_dt&gt;=now() - interval '1 day'
+        group by flag) infl_tank_sum,
         (
-        (   (SELECT fi301_ai_fl
-            FROM infl_vol_tag_clct
-            where flag='cur'
-            order by recd_dt desc limit 1) -
-            (select ss201_ai_ss from new_eqp_tag_clct
-            where flag='cur' order by recd_dt desc limit 1)
+        ( (SELECT fi301_ai_fl
+        FROM infl_vol_tag_clct
+        where flag='cur'
+        order by recd_dt desc limit 1) -
+        (select ss201_ai_ss from new_eqp_tag_clct
+        where flag='cur' order by recd_dt desc limit 1)
         )/1000) as first_sedi,
 
-        ((  (SELECT sum(fi301_ai_fl)
-            FROM infl_vol_tag_clct
-            where flag='cur'
-            and recd_dt&gt;=now() - interval '1 day'
-            group by flag
+        (( (SELECT sum(fi301_ai_fl)
+        FROM infl_vol_tag_clct
+        where flag='cur'
+        and recd_dt&gt;=now() - interval '1 day'
+        group by flag
         ) *
         (select sum(ss201_ai_ss) from new_eqp_tag_clct
         where flag='cur'
@@ -137,27 +137,27 @@
         insert into eflec_pnlv(recd_dt, eflec_pnlv_ss, eflec_pnlv_toc, eflec_pnlv_tn, eflec_pnlv_tp)
         values
         <foreach collection="list" item="item" separator=",">
-        ( #{item.updateTime}, #{item.tmsSS}, #{item.tmsToc}, #{item.tmsTn}, #{item.tmsTp})
+            ( #{item.updateTime}, #{item.tmsSS}, #{item.tmsToc}, #{item.tmsTn}, #{item.tmsTp})
         </foreach>
     </insert>
     <insert id="insertInflow" parameterType="MonInflowVo">
         insert into infl_vol_tag_clct(recd_dt, fi102_ai_fl, fi301_ai_fl, flag)
         values
         <foreach collection="list" item="item" separator=",">
-        ( #{item.recd_dt}, #{item.fi102_ai_fl}, #{item.fi301_ai_fl}, #{item.flag})
+            ( #{item.recd_dt}, #{item.fi102_ai_fl}, #{item.fi301_ai_fl}, #{item.flag})
         </foreach>
     </insert>
     <insert id="insertRainFall" parameterType="RainFallVo">
         insert into kma_srtpd_actl(clct_dt, ara_cd, per_hr_prcpt_vol)
         values
         <foreach collection="list" item="item" separator=",">
-        ( #{item.clct_dt}, #{item.rgn_area_cd}, #{item.rn1})
+            ( #{item.clct_dt}, #{item.rgn_area_cd}, #{item.rn1})
         </foreach>
     </insert>
     <select id="getTmsInfo" resultType="TmsVo" parameterType="HashMap">
         select
         eflec_pnlv_id as prcs_tms_id,
-        recd_dt	as update_time,
+        recd_dt as update_time,
         eflec_pnlv_ss as tms_ss,
         eflec_pnlv_toc as tms_toc,
         eflec_pnlv_tn as tms_tn,
@@ -191,15 +191,126 @@
     </select>
     <select id="getAvg" resultType="RainFallVo" parameterType="HashMap">
         select
-            date_part(#{dateType},recd_dt) hour_time,
-            avg(fi102_ai_fl) fi102_ai_fl,
-            avg(fi301_ai_fl) fi301_ai_fl
+        date_part(#{dateType},recd_dt) hour_time,
+        avg(fi102_ai_fl) fi102_ai_fl,
+        avg(fi301_ai_fl) fi301_ai_fl
         from infl_vol_tag_clct
-        where
-            recd_dt &gt;= #{startDate}
-            and recd_dt &lt;= #{endDate}
-            and flag = #{flag}
+        where recd_dt &gt;= #{startDate}
+        and recd_dt &lt;= #{endDate}
+        and flag = #{flag}
         group by hour_time
         order by hour_time asc
     </select>
+    <resultMap id="MainMapVo" type="HashMap">
+        <id column="day_fi402" property="day_fi402"/>
+        <id column="sum_m405a" property="sum_m405a"/>
+        <id column="day_fi1001" property="day_fi1001"/>
+        <id column="sum_m1002a" property="sum_m1002a"/>
+    </resultMap>
+    <select id="getMonWotVolForMain" resultMap="MainMapVo" parameterType="String">
+        select sum(fi402_ai_fl)/60 as day_fi402, DATE_TRUNC('day',recd_dt) recd_day
+        from st_intelligent_schema.wot_vol_tag_clct
+        where recd_dt &gt;= #{startDate}::timestamp
+        and recd_dt &lt; #{endDate}::timestamp
+        and flag = 'sum'
+         group by recd_day
+        order by recd_day
+    </select>
+
+    <select id="getMonPwrTagForMain" resultMap="MainMapVo" parameterType="String">
+        select m405a_ai_wh + m405b_ai_wh - lag(m405a_ai_wh+m405b_ai_wh,1) over(order by recd_dt) as sum_405a
+        from st_intelligent_schema.pwrer_tag_clct
+        where recd_dt &gt;= #{startDate}::timestamp
+        and recd_dt &lt; #{endDate}::timestamp
+        and TO_CHAR(recd_dt, 'hh24:mi:ss') = '00:00:00'
+        and flag ='cur'
+        order by recd_dt
+    </select>
+
+    <select id="getMonWotVolForMainSecond" resultMap="MainMapVo" parameterType="String">
+        select sum(fi1001_ai_fl)/60 as day_fi1001, DATE_TRUNC('day',recd_dt) recd_day
+        from st_intelligent_schema.wot_vol_tag_clct
+        where recd_dt &gt;= #{startDate}::timestamp
+        and recd_dt &lt; #{endDate}::timestamp
+        and flag = 'sum'
+        group by recd_day
+        order by recd_day
+    </select>
+
+    <select id="getMonPwrTagForMainSecond" resultMap="MainMapVo" parameterType="String">
+        select m1002a_ai_wh + m1002b_ai_wh - lag(m1002a_ai_wh+m1002b_ai_wh,1) over(order by recd_dt) as sum_1002a
+        from st_intelligent_schema.pwrer_tag_clct
+        where recd_dt &gt;= #{startDate}::timestamp
+        and recd_dt &lt; #{endDate}::timestamp
+        and TO_CHAR(recd_dt, 'hh24:mi:ss') = '00:00:00'
+        and flag ='cur'
+        order by recd_dt
+    </select>
+
+    <select id="getMonIndPwrTag" resultType="hashMap" parameterType="String">
+        with
+        t1 AS (
+        select m505a_ai_wh + m505c_ai_wh as sum_m505, m805a_ai_wh + m805b_ai_wh as sum_m805, m820a_ai_wh + m820b_ai_wh as sum_m820, recd_dt
+        from st_intelligent_schema.pwrer_tag_clct
+        where flag ='cur'
+        and m505a_ai_wh != 0
+        and m805a_ai_wh != 0
+        and m820a_ai_wh != 0
+        order by recd_dt desc
+        limit 1
+        ),
+        t2 as (
+        select m505a_ai_wh + m505c_ai_wh as sum_m505, m805a_ai_wh + m805b_ai_wh as sum_m805, m820a_ai_wh + m820b_ai_wh as sum_m820
+        from st_intelligent_schema.pwrer_tag_clct
+        where recd_dt = #{startDate}::timestamp
+        and TO_CHAR(recd_dt, 'hh24:mi:ss') = '00:00:00'
+        and flag ='cur'
+        order by recd_dt
+        )
+        select t1.sum_m505 - t2.sum_m505 as ind_m505 , t1.sum_m805 - t2.sum_m805 as ind_m805 , t1.sum_m820 - t2.sum_m820 as ind_m820
+        from t1,t2
+    </select>
+
+    <select id="getMonSltTag" resultType="hashMap" parameterType="String">
+        select slt502a_ai_slt, slt502b_ai_slt, slt502c_ai_slt
+        from new_eqp_tag_clct
+        where flag = 'cur'
+        and (slt502a_ai_slt !=0
+        or slt502b_ai_slt  !=0
+        or slt502c_ai_slt !=0)
+        order by recd_dt desc
+        limit 1
+    </select>
+
+    <select id="getMonSixPwrTag" resultType="hashMap" parameterType="String">
+        select
+        (m505a_ai_wh + m505c_ai_wh + m805a_ai_wh + m805b_ai_wh + m820a_ai_wh + m820b_ai_wh)
+        - lag(m505a_ai_wh + m505c_ai_wh + m805a_ai_wh + m805b_ai_wh + m820a_ai_wh + m820b_ai_wh,1) over(order by recd_dt) as six_ai_wh
+        from st_intelligent_schema.pwrer_tag_clct
+        where recd_dt &gt;= #{startDate}::timestamp
+        and recd_dt &lt; #{endDate}::timestamp
+        and TO_CHAR(recd_dt, 'hh24:mi:ss') = '00:00:00'
+        and flag ='cur'
+        order by recd_dt
+    </select>
+
+    <select id="getMonPacInptForAvg" resultType="hashMap" parameterType="String">
+        select sum(pfi1003_ai_fl) as pfi1003_ai_fl, DATE_TRUNC('day',recd_dt) recd_day
+        from st_intelligent_schema.pac_inpt_vol_predict_data
+        where recd_dt &gt;= #{startDate}::timestamp
+        and recd_dt &lt; #{endDate}::timestamp
+        and flag = #{flag}
+        group by recd_day
+        order by recd_day
+    </select>
+
+    <select id="getMonPo4pInptForAvg" resultType="hashMap" parameterType="String">
+        select pfi1001_ai_po4p
+        from st_intelligent_schema.pac_inpt_vol_predict_data
+        where recd_dt &gt;= #{startDate}::timestamp
+        and recd_dt &lt; #{endDate}::timestamp
+        and flag = #{flag}
+        order by recd_dt
+    </select>
+
 </mapper>
