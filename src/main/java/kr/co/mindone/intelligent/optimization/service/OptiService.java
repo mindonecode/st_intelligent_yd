@@ -48,8 +48,11 @@ public class OptiService extends BaseService {
 	public OptiDeniVo getOptiDenipho() {
 		return optiMapper.getOptiDenipho();
 	}
+	public List<OptiDeniVo> getOptiCntrAll() {
+		return optiMapper.getOptiCntrAll();
+	}
 
-	public OptiPsbrVo getOptiPsbr() {
+	public OptiDeniVo getOptiPsbr() {
 		return optiMapper.getOptiPsbr();
 	}
 
@@ -158,4 +161,11 @@ public class OptiService extends BaseService {
 		return optiMapper.getDpthOpenVo();
 	}
 
+	public OptiCntrDeniphoVo lastDeniphoVo(){
+		return optiMapper.lastDeniphoVo();
+	}
+	public List<OptiDeniVo> setOptiCntrAll(List<OptiDeniVo> vos) {
+		int row = optiMapper.setOptiCntrAll(vos);
+		return row>0?vos:null;
+	}
 }

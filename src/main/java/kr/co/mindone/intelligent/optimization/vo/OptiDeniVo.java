@@ -13,12 +13,16 @@ public class OptiDeniVo {
 	public float modal_do;
 	@ApiModelProperty(value = "최적화에 필요한 NO3 정보")
 	public float modal_no3;
+	@ApiModelProperty(value = "최적화에 필요한 NH3 정보")
+	public float modal_nh3;
 	@ApiModelProperty(value = "최적화에 필요한 수온 정보")
 	public float modal_temperature;
-	@ApiModelProperty(value = "시작시간")
-	public float start_time;
-	@ApiModelProperty(value = "종료시간")
-	public int end_time;
+	@ApiModelProperty(value = "시간")
+	public String time;
 	@ApiModelProperty(value = "현재 DO 정보")
 	public float do401a_ai_do;
+	@ApiModelProperty(value = "재실행할 DO 정보")
+	public float optmz_do_low_val;
+	@ApiModelProperty(value = "최적화된 데이터의 기관정보")
+	public String flag;
 }
