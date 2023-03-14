@@ -19,7 +19,7 @@ public interface PwrMapper {
 
     List<HashMap<String, Object>> getEnergyMinuteActual(String startDate, String endDate);
 
-    List<HashMap<String, Object>> getElectricMinuteCurrentData(String selectTime);
+    List<HashMap<String, Object>> getElectricMinuteCurrentData(String startDate, String endDate);
 
     List<HashMap<String, Object>> getElectricMinutePattern(String selectTime);
 
@@ -63,9 +63,9 @@ public interface PwrMapper {
 
     List<HashMap<String, Object>> getEnergyPrdct(String selectTime);
 
-    List<HashMap<String, Object>> getElectricCurrentData(String selectTime);
+    List<HashMap<String, Object>> getElectricCurrentData(String startDate, String endDate);
 
-    List<HashMap<String, Object>> getElectricCurrentPrdct(String selectTime);
+    List<HashMap<String, Object>> getElectricCurrentPrdct(String startDate, String endDate);
 
     List<HashMap<String, Object>> getElectricPattern(String selectTime);
 
@@ -76,7 +76,7 @@ public interface PwrMapper {
     List<HashMap<String, Object>> getEnergyHourAvg(String startDate, String endDate);
     List<HashMap<String, Object>> getEnergyUsageWeek(String startDate, String endDate);
 
-   	List<HashMap<String, Object>> getEnergyUsageSeason(String startDate, String endDate);
+    List<HashMap<String, Object>> getEnergyUsageSeason(String startDate, String endDate);
 
 
     List<HashMap<String, Object>> getEnergyUsageHour(String startDate, String endDate);
