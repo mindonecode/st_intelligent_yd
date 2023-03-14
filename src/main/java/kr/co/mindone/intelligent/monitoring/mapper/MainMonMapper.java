@@ -18,4 +18,14 @@ public interface MainMonMapper {
 
 
     List<HashMap<String, Object>> getBypassData(String startDate, String endDate);
+
+    Double getPumpWtrDpth();
+
+    List<HashMap<String, Object>> getDailyInflow(String startDate, String endDate);
+
+    HashMap<String, Double> getEnrgyCnsmp(String startDate, String endDate);
+
+    HashMap<String, Object> getPrcsEfc();
+
+    List<HashMap<String, Double>> getDepthWaterData();
 }

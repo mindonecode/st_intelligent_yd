@@ -33,9 +33,9 @@ public class MainMonService {
 
     public HashMap<String, Object> getDstrTankData(String nowDate) {
         HashMap<String, Object> dstrTankMap = new HashMap<>();
-
+        dstrTankMap.put("pumpWtrDpthData", mainMonMapper.getPumpWtrDpth());
         dstrTankMap.put("flowTankInflData",mainMonMapper.getFlowTankInflData(dateFommeterTool(nowDate, 16), dateFommeterTool(nowDate, 2)));
-
+        dstrTankMap.put("depthWaterData", mainMonMapper.getDepthWaterData());
         return dstrTankMap;
 
     }
@@ -57,5 +57,23 @@ public class MainMonService {
 
         return prmrClrfMap;
 
+    }
+
+    public HashMap<String, Object> getPumpWtrDepth(String nowDate) {
+        HashMap<String, Object> pumpWtrDepthMap = new HashMap<>();
+
+        pumpWtrDepthMap.put("pumpWtrDpthData", mainMonMapper.getPumpWtrDpth());
+
+        return pumpWtrDepthMap;
+    }
+
+    public HashMap<String, Object> getMainChartData(String nowDate) {
+        HashMap<String, Object> hashMap = new HashMap<>();
+
+        hashMap.put("dailyInflowData", mainMonMapper.getDailyInflow(dateFommeterTool(nowDate, 16), dateFommeterTool(nowDate, 2)));
+        hashMap.put("enrgyCnsmpData", mainMonMapper.getEnrgyCnsmp(dateFommeterTool(nowDate, 2), dateFommeterTool(nowDate, 2)));
+        hashMap.put("prcsEfcData", mainMonMapper.getPrcsEfc());
+
+        return hashMap;
     }
 }
