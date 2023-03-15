@@ -516,7 +516,7 @@
 	<sql id="setEnergyUsageMinuteWh">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'hh24:mi') as date,
+		to_char(recd_dt::timestamp, 'hh24시 mi분') as date,
 		<include refid="getWhAvgEnergyData"/>
 		FROM pwr_wh
 		where
@@ -581,7 +581,7 @@
 	<sql id="setEnergyUsageDayWh">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'yy.mm.dd') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일') as date,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
@@ -625,7 +625,7 @@
 
 	<sql id="setEnergyUsageMinuteW">
 		select
-		to_char(recd_dt, 'hh24:mi') as date,
+		to_char(recd_dt, 'hh24시 mi분') as date,
 		<include refid="getEnergyWData"/>
 		FROM pwrer_tag_clct
 		where
@@ -693,7 +693,7 @@
 
 	<sql id="setEnergyUsageDayW">
 		select
-		to_char(recd_dt, 'yy.mm.dd') as date,
+		to_char(recd_dt, 'mm월 dd일') as date,
 		<include refid="getEnergyWData"/>
 		FROM pwrer_tag_clct
 		where
@@ -836,13 +836,13 @@
 	<sql id="getThroughput">
 		select
 		<if test='type == "minute"'>
-			to_char(recd_dt, 'hh24:mi') as date,
+			to_char(recd_dt, 'hh24시 mi분') as date,
 		</if>
 		<if test='type == "hour"'>
 			date_part('hour',recd_dt) as hour,
 		</if>
 		<if test='type == "day"'>
-			to_char(recd_dt,'yy.mm.dd') as date,
+			to_char(recd_dt,'mm월 dd일') as date,
 		</if>
 		<if test='type == "month"'>
 			date_part('MONTH',recd_dt) as date,
@@ -974,7 +974,7 @@
 
 	<select id="getEnergyDayActual" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시') as date,
 		<include refid="setEnergyCnvMinute"/>
 		FROM pwrer_tag_clct
 		where
@@ -987,7 +987,7 @@
 	</select>
 	<select id="getEnergyPrdct" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시') as date,
 		<include refid="setEnergyCnvMinute"/>
 		FROM pwrer_tag_clct
 		where
@@ -1001,7 +1001,7 @@
 	<select id="getEnergyHourActual" parameterType="String" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'mm/dd hh24:00') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일 hh24시') as date,
 		<include refid="getWhAvgEnergyData"/>
 		FROM pwr_wh
 		where
@@ -1013,7 +1013,7 @@
 	<select id="getEnergyDateActual" parameterType="String" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'yy.mm.dd') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일') as date,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
@@ -1028,7 +1028,7 @@
 	<select id="getEnergyMinuteActual" parameterType="String" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일 hh24시 mi분') as date,
 		<include refid="getWhCurEnergyData"/>
 		FROM pwr_wh
 		where
@@ -1447,7 +1447,7 @@
 	</sql>
 	<select id="getElectricCurrentData" parameterType="String" resultMap="electricCurrentMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시') as date,
 		<include refid="electricCurrentSelect"/>
 		FROM pwrer_tag_clct
 		where
@@ -1459,7 +1459,7 @@
 	</select>
 	<select id="getElectricCurrentPrdct" parameterType="String" resultMap="electricCurrentMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시') as date,
 		<include refid="electricCurrentSelect"/>
 		FROM pwrer_tag_clct
 		where
@@ -1752,7 +1752,7 @@
 
 	<select id="getEnergyMinuteWh" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시 mi분') as date,
 		m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
 		+ m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
 		+ m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
@@ -1779,7 +1779,7 @@
 	</select>
 	<select id="getMinuteCnt" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시 mi분') as date,
 		pfi1001_ai_fl as day_cnt
 		FROM pac_inpt_vol_predict_data
 		where
@@ -1794,7 +1794,7 @@
 	</select>
 	<select id="getEnergyDateActualW" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(recd_dt, 'yy.mm.dd') as date,
+		to_char(recd_dt, 'mm월 dd일') as date,
 		<include refid="getEnergyWData"/>
 		FROM pwrer_tag_clct
 		where
@@ -1811,7 +1811,7 @@
 
 	<select id="getEnergyMinuteActualW" parameterType="String" resultMap="EnergyUsageMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시 mi분') as date,
 		<include refid="getEnergyWData"/>
 		FROM pwrer_tag_clct
 		where
@@ -2067,7 +2067,7 @@
 		(
 			<include refid="getWhIntgData"/>
 			select
-			to_char(recd_dt::timestamp, 'yyyy-mm-dd') as date,
+			to_char(recd_dt::timestamp, 'mm월 dd일') as date,
 			avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
 			m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 as all_result_w,
 			sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh +
@@ -2095,7 +2095,7 @@
 	<select id="getEnergyUsageMinute2" parameterType="string" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일 hh24시 mi분') as date,
 		AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
 		AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
 		AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
