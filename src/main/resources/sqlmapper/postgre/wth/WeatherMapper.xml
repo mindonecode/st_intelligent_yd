@@ -22,6 +22,8 @@
             select row_number() over (), *
             from (
                 SELECT nh4_tmp nh4_n_clss, recd_dt update_time FROM st_intelligent_schema.denipho_sers_msur_dnsty
+                where
+                flag = 'cur'
                 ORDER BY update_time desc limit 1
             ) as temp
         )
