@@ -419,98 +419,98 @@
 	</sql>
 	<sql id="getWhIntgData">
 		with pwr_wh as (
-			select
-			to_char(recd_dt,'yyyy-mm-dd hh24:mi:ss') as recd_dt,
-			m117a_ai_w,
-			m117b_ai_w,
-			m117c_ai_w,
-			m118_ai_w,
-			m405a_ai_w,
-			m405b_ai_w,
-			m1002a_ai_w,
-			m1002b_ai_w,
-			m820a_ai_w,
-			m820b_ai_w,
-			m805a_ai_w,
-			m805b_ai_w,
-			m505a_ai_w,
-			m505c_ai_w,
-			case
-				when m117a_ai_wh != 0 and lag(m117a_ai_wh, 1) over(order by recd_dt) != 0 then m117a_ai_wh - lag(m117a_ai_wh, 1) over(order by recd_dt)
-				when m117a_ai_w != 0 then m117a_ai_w / 1000 / 60
-				else 0.0
-				end as m117a_ai_wh,
-			case
-				when m117b_ai_wh != 0 and lag(m117b_ai_wh, 1) over(order by recd_dt) != 0 then m117b_ai_wh - lag(m117b_ai_wh, 1) over(order by recd_dt)
-				when m117b_ai_w != 0 then m117b_ai_w / 1000 / 60
-				else 0.0
-				end as m117b_ai_wh,
-			case
-				when m117c_ai_wh != 0 and lag(m117c_ai_wh, 1) over(order by recd_dt) != 0 then m117c_ai_wh - lag(m117c_ai_wh, 1) over(order by recd_dt)
-				when m117c_ai_w != 0 then m117c_ai_w / 1000 / 60
-				else 0.0
-				end as m117c_ai_wh,
-			case
-				when m118_ai_wh != 0 and lag(m118_ai_wh, 1) over(order by recd_dt) != 0 then m118_ai_wh - lag(m118_ai_wh, 1) over(order by recd_dt)
-				when m118_ai_w != 0 then m118_ai_w / 1000 / 60
-				else 0.0
-				end as m118_ai_wh,
-			case
-				when m405a_ai_wh != 0 and lag(m405a_ai_wh, 1) over(order by recd_dt) != 0 then m405a_ai_wh - lag(m405a_ai_wh, 1) over(order by recd_dt)
-				when m405a_ai_w != 0 then m405a_ai_w / 1000 / 60
-				else 0.0
-				end as m405a_ai_wh,
-			case
-				when m405b_ai_wh != 0 and lag(m405b_ai_wh, 1) over(order by recd_dt) != 0 then m405b_ai_wh - lag(m405b_ai_wh, 1) over(order by recd_dt)
-				when m405b_ai_w != 0 then m405b_ai_w / 1000 / 60
-				else 0.0
-				end as m405b_ai_wh,
-			case
-				when m1002a_ai_wh != 0 and lag(m1002a_ai_wh, 1) over(order by recd_dt) != 0 then m1002a_ai_wh - lag(m1002a_ai_wh, 1) over(order by recd_dt)
-				when m1002a_ai_w != 0 then m1002a_ai_w / 1000 / 60
-				else 0.0
-				end as m1002a_ai_wh,
-			case
-				when m1002b_ai_wh != 0 and lag(m1002b_ai_wh, 1) over(order by recd_dt) != 0 then m1002b_ai_wh - lag(m1002b_ai_wh, 1) over(order by recd_dt)
-				when m1002b_ai_w != 0 then m1002b_ai_w / 1000 / 60
-				else 0.0
-				end as m1002b_ai_wh,
-			case
-				when m820a_ai_wh != 0 and lag(m820a_ai_wh, 1) over(order by recd_dt) != 0 then m820a_ai_wh - lag(m820a_ai_wh, 1) over(order by recd_dt)
-				when m820a_ai_w != 0 then m820a_ai_w / 1000 / 60
-				else 0.0
-				end as m820a_ai_wh,
-			case
-				when m820b_ai_wh != 0 and lag(m820b_ai_wh, 1) over(order by recd_dt) != 0 then m820b_ai_wh - lag(m820b_ai_wh, 1) over(order by recd_dt)
-				when m820b_ai_w != 0 then m820b_ai_w / 1000 / 60
-				else 0.0
-				end as m820b_ai_wh,
-			case
-				when m805a_ai_wh != 0 and lag(m805a_ai_wh, 1) over(order by recd_dt) != 0 then m805a_ai_wh - lag(m805a_ai_wh, 1) over(order by recd_dt)
-				when m805a_ai_w != 0 then m805a_ai_w / 1000 / 60
-				else 0.0
-				end as m805a_ai_wh,
-			case
-				when m805b_ai_wh != 0 and lag(m805b_ai_wh, 1) over(order by recd_dt) != 0 then m805b_ai_wh - lag(m805b_ai_wh, 1) over(order by recd_dt)
-				when m805b_ai_w != 0 then m805b_ai_w / 1000 / 60
-				else 0.0
-				end as m805b_ai_wh,
-			case
-				when m505a_ai_wh != 0 and lag(m505a_ai_wh, 1) over(order by recd_dt) != 0 then m505a_ai_wh - lag(m505a_ai_wh, 1) over(order by recd_dt)
-				when m505a_ai_w != 0 then m505a_ai_w / 1000 / 60
-				else 0.0
-				end as m505a_ai_wh,
-			case
-				when m505c_ai_wh != 0 and lag(m505c_ai_wh, 1) over(order by recd_dt) != 0 then m505c_ai_wh - lag(m505c_ai_wh, 1) over(order by recd_dt)
-				when m505c_ai_w != 0 then m505c_ai_w / 1000 / 60
-				else 0.0
-				end as m505c_ai_wh
-			from
-			pwrer_tag_clct
-			where
-			flag = 'cur'
-			and
-			recd_dt between (#{startDate}::timestamp - '1 minute'::interval)::timestamp  and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
+		select
+		to_char(recd_dt,'yyyy-mm-dd hh24:mi:ss') as recd_dt,
+		m117a_ai_w,
+		m117b_ai_w,
+		m117c_ai_w,
+		m118_ai_w,
+		m405a_ai_w,
+		m405b_ai_w,
+		m1002a_ai_w,
+		m1002b_ai_w,
+		m820a_ai_w,
+		m820b_ai_w,
+		m805a_ai_w,
+		m805b_ai_w,
+		m505a_ai_w,
+		m505c_ai_w,
+		case
+		when m117a_ai_wh != 0 and lag(m117a_ai_wh, 1) over(order by recd_dt) != 0 then m117a_ai_wh - lag(m117a_ai_wh, 1) over(order by recd_dt)
+		when m117a_ai_w != 0 then m117a_ai_w / 1000 / 60
+		else 0.0
+		end as m117a_ai_wh,
+		case
+		when m117b_ai_wh != 0 and lag(m117b_ai_wh, 1) over(order by recd_dt) != 0 then m117b_ai_wh - lag(m117b_ai_wh, 1) over(order by recd_dt)
+		when m117b_ai_w != 0 then m117b_ai_w / 1000 / 60
+		else 0.0
+		end as m117b_ai_wh,
+		case
+		when m117c_ai_wh != 0 and lag(m117c_ai_wh, 1) over(order by recd_dt) != 0 then m117c_ai_wh - lag(m117c_ai_wh, 1) over(order by recd_dt)
+		when m117c_ai_w != 0 then m117c_ai_w / 1000 / 60
+		else 0.0
+		end as m117c_ai_wh,
+		case
+		when m118_ai_wh != 0 and lag(m118_ai_wh, 1) over(order by recd_dt) != 0 then m118_ai_wh - lag(m118_ai_wh, 1) over(order by recd_dt)
+		when m118_ai_w != 0 then m118_ai_w / 1000 / 60
+		else 0.0
+		end as m118_ai_wh,
+		case
+		when m405a_ai_wh != 0 and lag(m405a_ai_wh, 1) over(order by recd_dt) != 0 then m405a_ai_wh - lag(m405a_ai_wh, 1) over(order by recd_dt)
+		when m405a_ai_w != 0 then m405a_ai_w / 1000 / 60
+		else 0.0
+		end as m405a_ai_wh,
+		case
+		when m405b_ai_wh != 0 and lag(m405b_ai_wh, 1) over(order by recd_dt) != 0 then m405b_ai_wh - lag(m405b_ai_wh, 1) over(order by recd_dt)
+		when m405b_ai_w != 0 then m405b_ai_w / 1000 / 60
+		else 0.0
+		end as m405b_ai_wh,
+		case
+		when m1002a_ai_wh != 0 and lag(m1002a_ai_wh, 1) over(order by recd_dt) != 0 then m1002a_ai_wh - lag(m1002a_ai_wh, 1) over(order by recd_dt)
+		when m1002a_ai_w != 0 then m1002a_ai_w / 1000 / 60
+		else 0.0
+		end as m1002a_ai_wh,
+		case
+		when m1002b_ai_wh != 0 and lag(m1002b_ai_wh, 1) over(order by recd_dt) != 0 then m1002b_ai_wh - lag(m1002b_ai_wh, 1) over(order by recd_dt)
+		when m1002b_ai_w != 0 then m1002b_ai_w / 1000 / 60
+		else 0.0
+		end as m1002b_ai_wh,
+		case
+		when m820a_ai_wh != 0 and lag(m820a_ai_wh, 1) over(order by recd_dt) != 0 then m820a_ai_wh - lag(m820a_ai_wh, 1) over(order by recd_dt)
+		when m820a_ai_w != 0 then m820a_ai_w / 1000 / 60
+		else 0.0
+		end as m820a_ai_wh,
+		case
+		when m820b_ai_wh != 0 and lag(m820b_ai_wh, 1) over(order by recd_dt) != 0 then m820b_ai_wh - lag(m820b_ai_wh, 1) over(order by recd_dt)
+		when m820b_ai_w != 0 then m820b_ai_w / 1000 / 60
+		else 0.0
+		end as m820b_ai_wh,
+		case
+		when m805a_ai_wh != 0 and lag(m805a_ai_wh, 1) over(order by recd_dt) != 0 then m805a_ai_wh - lag(m805a_ai_wh, 1) over(order by recd_dt)
+		when m805a_ai_w != 0 then m805a_ai_w / 1000 / 60
+		else 0.0
+		end as m805a_ai_wh,
+		case
+		when m805b_ai_wh != 0 and lag(m805b_ai_wh, 1) over(order by recd_dt) != 0 then m805b_ai_wh - lag(m805b_ai_wh, 1) over(order by recd_dt)
+		when m805b_ai_w != 0 then m805b_ai_w / 1000 / 60
+		else 0.0
+		end as m805b_ai_wh,
+		case
+		when m505a_ai_wh != 0 and lag(m505a_ai_wh, 1) over(order by recd_dt) != 0 then m505a_ai_wh - lag(m505a_ai_wh, 1) over(order by recd_dt)
+		when m505a_ai_w != 0 then m505a_ai_w / 1000 / 60
+		else 0.0
+		end as m505a_ai_wh,
+		case
+		when m505c_ai_wh != 0 and lag(m505c_ai_wh, 1) over(order by recd_dt) != 0 then m505c_ai_wh - lag(m505c_ai_wh, 1) over(order by recd_dt)
+		when m505c_ai_w != 0 then m505c_ai_w / 1000 / 60
+		else 0.0
+		end as m505c_ai_wh
+		from
+		pwrer_tag_clct
+		where
+		flag = 'cur'
+		and
+		recd_dt between (#{startDate}::timestamp - '1 minute'::interval)::timestamp  and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
 		)
 	</sql>
 	<sql id="setEnergyUsageMinuteWh">
@@ -1007,8 +1007,6 @@
 		where
 		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
 		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		group by
-		date
 		order by
 		date asc;
 	</select>
@@ -1455,10 +1453,9 @@
 		where
 		flag = 'avg'
 		and
-		recd_dt &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		order by
-		date desc
-		limit 24;
+		date desc;
 	</select>
 	<select id="getElectricCurrentPrdct" parameterType="String" resultMap="electricCurrentMap">
 		select
@@ -1468,10 +1465,9 @@
 		where
 		flag = 'pre' <!--이후 태그값 변경-->
 		and
-		recd_dt &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		order by
-		date
-		limit 12;
+		date;
 	</select>
 
 
@@ -1731,7 +1727,7 @@
 		where
 		flag = 'cur'
 		and
-		recd_dt &gt;= to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		order by
 		date
 	</select>
@@ -1868,15 +1864,15 @@
 	<select id="getEnergyPrcnDataWh" parameterType="String" resultMap="EnergyUsageMap">
 		<include refid="getWhIntgData"/>
 		select
-		AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w) as all_infl_result_wh,
-		AVG(m405a_ai_w + m405b_ai_w) as denipho_result_wh,
-		AVG(m1002a_ai_w + m1002b_ai_w) as psbr_result_wh,
-		AVG(m820a_ai_w) as cncn_a_result_wh,
-		AVG(m820b_ai_w) as cncn_b_result_wh,
-		AVG(m805a_ai_w) as dhyd_a_result_wh,
-		AVG(m805b_ai_w) as dhyd_b_result_wh,
-		AVG(m505a_ai_w) as fnls_a_result_wh,
-		AVG(m505c_ai_w) as fnls_b_result_wh
+		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+		sum(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+		sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+		sum(m820a_ai_wh) as cncn_a_result_wh,
+		sum(m820b_ai_wh) as cncn_b_result_wh,
+		sum(m805a_ai_wh) as dhyd_a_result_wh,
+		sum(m805b_ai_wh) as dhyd_b_result_wh,
+		sum(m505a_ai_wh) as fnls_a_result_wh,
+		sum(m505c_ai_wh) as fnls_b_result_wh
 		FROM pwr_wh
 		where
 		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
@@ -1895,159 +1891,159 @@
 		m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 / 60 as all_result_wh_min,
 		avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
 		m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 / 60 as all_result_wh_avg
-<!--		(max(m117a_ai_w) + max(m117b_ai_w) + max(m117c_ai_w) + max(m118_ai_w)) / 1000 as all_infl_result_w_max,-->
-<!--		(min(m117a_ai_w) + min(m117b_ai_w) + min(m117c_ai_w) + min(m118_ai_w)) / 1000 as all_infl_result_w_min,-->
-<!--		(avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 as all_infl_result_w_avg,-->
-<!--		max(m117a_ai_w) / 1000 as infl_a_result_w_max,-->
-<!--		min(m117a_ai_w) / 1000 as infl_a_result_w_min,-->
-<!--		avg(m117a_ai_w) / 1000 as infl_a_result_w_avg,-->
-<!--		max(m117b_ai_w) / 1000 as infl_b_result_w_max,-->
-<!--		min(m117b_ai_w) / 1000 as infl_b_result_w_min,-->
-<!--		avg(m117b_ai_w) / 1000 as infl_b_result_w_avg,-->
-<!--		max(m117c_ai_w) / 1000 as infl_c_result_w_max,-->
-<!--		min(m117c_ai_w) / 1000 as infl_c_result_w_min,-->
-<!--		avg(m117c_ai_w) / 1000 as infl_c_result_w_avg,-->
-<!--		max(m118_ai_w) / 1000 as infl_d_result_w_max,-->
-<!--		min(m118_ai_w) / 1000 as infl_d_result_w_min,-->
-<!--		avg(m118_ai_w) / 1000 as infl_d_result_w_avg,-->
-<!--		(max(m405a_ai_w) + max(m405b_ai_w)) / 1000 as denipho_result_w_max,-->
-<!--		(min(m405a_ai_w) + min(m405b_ai_w)) / 1000 as denipho_result_w_min,-->
-<!--		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w_avg,-->
-<!--		(max(m1002a_ai_w) + max(m1002b_ai_w)) / 1000 as psbr_result_w_max,-->
-<!--		(min(m1002a_ai_w) + min(m1002b_ai_w)) / 1000 as psbr_result_w_min,-->
-<!--		(avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 as psbr_result_w_avg,-->
-<!--		(max(m820a_ai_w) + max(m820b_ai_w) + max(m805a_ai_w) + max(m805b_ai_w)) / 1000 as sldg_result_w_max,-->
-<!--		(min(m820a_ai_w) + min(m820b_ai_w) + min(m805a_ai_w) + min(m805b_ai_w)) / 1000 as sldg_result_w_min,-->
-<!--		(avg(m820a_ai_w) + avg(m820b_ai_w) + avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 as sldg_result_w_avg,-->
-<!--		(max(m820a_ai_w) + max(m820b_ai_w)) / 1000 as all_cncn_result_w_max,-->
-<!--		(min(m820a_ai_w) + min(m820b_ai_w)) / 1000 as all_cncn_result_w_min,-->
-<!--		(avg(m820a_ai_w) + avg(m820b_ai_w)) / 1000 as all_cncn_result_w_avg,-->
-<!--		(max(m805a_ai_w) + max(m805b_ai_w)) / 1000 as all_dhyd_result_w_max,-->
-<!--		(min(m805a_ai_w) + min(m805b_ai_w)) / 1000 as all_dhyd_result_w_min,-->
-<!--		(avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 as all_dhyd_result_w_avg,-->
-<!--		max(m820a_ai_w) / 1000 as cncn_a_result_w_max,-->
-<!--		min(m820a_ai_w) / 1000 as cncn_a_result_w_min,-->
-<!--		avg(m820a_ai_w) / 1000 as cncn_a_result_w_avg,-->
-<!--		max(m820b_ai_w) / 1000 as cncn_b_result_w_max,-->
-<!--		min(m820b_ai_w) / 1000 as cncn_b_result_w_min,-->
-<!--		avg(m820b_ai_w) / 1000 as cncn_b_result_w_avg,-->
-<!--		max(m805a_ai_w) / 1000 as dhyd_a_result_w_max,-->
-<!--		min(m805a_ai_w) / 1000 as dhyd_a_result_w_min,-->
-<!--		avg(m805a_ai_w) / 1000 as dhyd_a_result_w_avg,-->
-<!--		max(m805b_ai_w) / 1000 as dhyd_b_result_w_max,-->
-<!--		min(m805b_ai_w) / 1000 as dhyd_b_result_w_min,-->
-<!--		avg(m805b_ai_w) / 1000 as dhyd_b_result_w_avg,-->
-<!--		(max(m505a_ai_w) + max(m505c_ai_w)) / 1000 as fnls_result_w_max,-->
-<!--		(min(m505a_ai_w) + min(m505c_ai_w)) / 1000 as fnls_result_w_min,-->
-<!--		(avg(m505a_ai_w) + avg(m505c_ai_w)) / 1000 as fnls_result_w_avg,-->
-<!--		max(m505a_ai_w) / 1000 as fnls_a_result_w_max,-->
-<!--		min(m505a_ai_w) / 1000 as fnls_a_result_w_min,-->
-<!--		avg(m505a_ai_w) / 1000 as fnls_a_result_w_avg,-->
-<!--		max(m505c_ai_w) / 1000 as fnls_b_result_w_max,-->
-<!--		min(m505c_ai_w) / 1000 as fnls_b_result_w_min,-->
-<!--		avg(m505c_ai_w) / 1000 as fnls_b_result_w_avg,-->
-<!--		max(m117a_ai_wh) + max(m117b_ai_wh) + max(m117c_ai_wh) + max(m118_ai_wh) as all_infl_result_wh_max,-->
-<!--		min(m117a_ai_wh) + min(m117b_ai_wh) + min(m117c_ai_wh) + min(m118_ai_wh) as all_infl_result_wh_min,-->
-<!--		avg(m117a_ai_wh) + avg(m117b_ai_wh) + avg(m117c_ai_wh) + avg(m118_ai_wh) as all_infl_result_wh_avg,-->
-<!--		max(m117a_ai_wh) as infl_a_result_wh_max,-->
-<!--		min(m117a_ai_wh) as infl_a_result_wh_min,-->
-<!--		avg(m117a_ai_wh) as infl_a_result_wh_avg,-->
-<!--		max(m117b_ai_wh) as infl_b_result_wh_max,-->
-<!--		min(m117b_ai_wh) as infl_b_result_wh_min,-->
-<!--		avg(m117b_ai_wh) as infl_b_result_wh_avg,-->
-<!--		max(m117c_ai_wh) as infl_c_result_wh_max,-->
-<!--		min(m117c_ai_wh) as infl_c_result_wh_min,-->
-<!--		avg(m117c_ai_wh) as infl_c_result_wh_avg,-->
-<!--		max(m118_ai_wh) as infl_d_result_wh_max,-->
-<!--		min(m118_ai_wh) as infl_d_result_wh_min,-->
-<!--		avg(m118_ai_wh) as infl_d_result_wh_avg,-->
-<!--		max(m405a_ai_wh) + max(m405b_ai_wh) as denipho_result_wh_max,-->
-<!--		min(m405a_ai_wh) + min(m405b_ai_wh) as denipho_result_wh_min,-->
-<!--		avg(m405a_ai_wh) + avg(m405b_ai_wh) as denipho_result_wh_avg,-->
-<!--		max(m1002a_ai_wh) + max(m1002b_ai_wh) as psbr_result_wh_max,-->
-<!--		min(m1002a_ai_wh) + min(m1002b_ai_wh) as psbr_result_wh_min,-->
-<!--		avg(m1002a_ai_wh) + avg(m1002b_ai_wh) as psbr_result_wh_avg,-->
-<!--		max(m820a_ai_wh) + max(m820b_ai_wh) + max(m805a_ai_wh) + max(m805b_ai_wh) as sldg_result_wh_max,-->
-<!--		min(m820a_ai_wh) + min(m820b_ai_wh) + min(m805a_ai_wh) + min(m805b_ai_wh) as sldg_result_wh_min,-->
-<!--		avg(m820a_ai_wh) + avg(m820b_ai_wh) + avg(m805a_ai_wh) + avg(m805b_ai_wh) as sldg_result_wh_avg,-->
-<!--		max(m820a_ai_wh) + max(m820b_ai_wh) as all_cncn_result_wh_max,-->
-<!--		min(m820a_ai_wh) + min(m820b_ai_wh) as all_cncn_result_wh_min,-->
-<!--		avg(m820a_ai_wh) + avg(m820b_ai_wh) as all_cncn_result_wh_avg,-->
-<!--		max(m805a_ai_wh) + max(m805b_ai_wh) as all_dhyd_result_wh_max,-->
-<!--		min(m805a_ai_wh) + min(m805b_ai_wh) as all_dhyd_result_wh_min,-->
-<!--		avg(m805a_ai_wh) + avg(m805b_ai_wh) as all_dhyd_result_wh_avg,-->
-<!--		max(m820a_ai_wh) as cncn_a_result_wh_max,-->
-<!--		min(m820a_ai_wh) as cncn_a_result_wh_min,-->
-<!--		avg(m820a_ai_wh) as cncn_a_result_wh_avg,-->
-<!--		max(m820b_ai_wh) as cncn_b_result_wh_max,-->
-<!--		min(m820b_ai_wh) as cncn_b_result_wh_min,-->
-<!--		avg(m820b_ai_wh) as cncn_b_result_wh_avg,-->
-<!--		max(m805a_ai_wh) as dhyd_a_result_wh_max,-->
-<!--		min(m805a_ai_wh) as dhyd_a_result_wh_min,-->
-<!--		avg(m805a_ai_wh) as dhyd_a_result_wh_avg,-->
-<!--		max(m805b_ai_wh) as dhyd_b_result_wh_max,-->
-<!--		min(m805b_ai_wh) as dhyd_b_result_wh_min,-->
-<!--		avg(m805b_ai_wh) as dhyd_b_result_wh_avg,-->
-<!--		max(m505a_ai_wh) + max(m505c_ai_wh) as fnls_result_wh_max,-->
-<!--		min(m505a_ai_wh) + min(m505c_ai_wh) as fnls_result_wh_min,-->
-<!--		avg(m505a_ai_wh) + avg(m505c_ai_wh) as fnls_result_wh_avg,-->
-<!--		max(m505a_ai_wh) as fnls_a_result_wh_max,-->
-<!--		min(m505a_ai_wh) as fnls_a_result_wh_min,-->
-<!--		avg(m505a_ai_wh) as fnls_a_result_wh_avg,-->
-<!--		max(m505c_ai_wh) as fnls_b_result_wh_max,-->
-<!--		min(m505c_ai_wh) as fnls_b_result_wh_min,-->
-<!--		avg(m505c_ai_wh) as fnls_b_result_wh_avg-->
-<!--		(max(m117a_ai_w) + max(m117b_ai_w) + max(m117c_ai_w) + max(m118_ai_w)) / 1000 / 60 as all_infl_result_wh_max,-->
-<!--		(min(m117a_ai_w) + min(m117b_ai_w) + min(m117c_ai_w) + min(m118_ai_w)) / 1000 / 60 as all_infl_result_wh_min,-->
-<!--		(avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 / 60 as all_infl_result_wh_avg,-->
-<!--		max(m117a_ai_w) / 1000 / 60 as infl_a_result_wh_max,-->
-<!--		min(m117a_ai_w) / 1000 / 60 as infl_a_result_wh_min,-->
-<!--		avg(m117a_ai_w) / 1000 / 60 as infl_a_result_wh_avg,-->
-<!--		max(m117b_ai_w) / 1000 / 60 as infl_b_result_wh_max,-->
-<!--		min(m117b_ai_w) / 1000 / 60 as infl_b_result_wh_min,-->
-<!--		avg(m117b_ai_w) / 1000 / 60 as infl_b_result_wh_avg,-->
-<!--		max(m117c_ai_w) / 1000 / 60 as infl_c_result_wh_max,-->
-<!--		min(m117c_ai_w) / 1000 / 60 as infl_c_result_wh_min,-->
-<!--		avg(m117c_ai_w) / 1000 / 60 as infl_c_result_wh_avg,-->
-<!--		max(m118_ai_w) / 1000 / 60 as infl_d_result_wh_max,-->
-<!--		min(m118_ai_w) / 1000 / 60 as infl_d_result_wh_min,-->
-<!--		avg(m118_ai_w) / 1000 / 60 as infl_d_result_wh_avg,-->
-<!--		(max(m405a_ai_w) + max(m405b_ai_w)) / 1000 / 60 as denipho_result_wh_max,-->
-<!--		(min(m405a_ai_w) + min(m405b_ai_w)) / 1000 / 60 as denipho_result_wh_min,-->
-<!--		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 / 60 as denipho_result_wh_avg,-->
-<!--		(max(m1002a_ai_w) + max(m1002b_ai_w)) / 1000 / 60 as psbr_result_wh_max,-->
-<!--		(min(m1002a_ai_w) + min(m1002b_ai_w)) / 1000 / 60 as psbr_result_wh_min,-->
-<!--		(avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 / 60 as psbr_result_wh_avg,-->
-<!--		(max(m820a_ai_w) + max(m820b_ai_w) + max(m805a_ai_w) + max(m805b_ai_w)) / 1000 / 60 as sldg_result_wh_max,-->
-<!--		(min(m820a_ai_w) + min(m820b_ai_w) + min(m805a_ai_w) + min(m805b_ai_w)) / 1000 / 60 as sldg_result_wh_min,-->
-<!--		(avg(m820a_ai_w) + avg(m820b_ai_w) + avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 / 60 as sldg_result_wh_avg,-->
-<!--		(max(m820a_ai_w) + max(m820b_ai_w)) / 1000 / 60 as all_cncn_result_wh_max,-->
-<!--		(min(m820a_ai_w) + min(m820b_ai_w)) / 1000 / 60 as all_cncn_result_wh_min,-->
-<!--		(avg(m820a_ai_w) + avg(m820b_ai_w)) / 1000 / 60 as all_cncn_result_wh_avg,-->
-<!--		(max(m805a_ai_w) + max(m805b_ai_w)) / 1000 / 60 as all_dhyd_result_wh_max,-->
-<!--		(min(m805a_ai_w) + min(m805b_ai_w)) / 1000 / 60 as all_dhyd_result_wh_min,-->
-<!--		(avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 / 60 as all_dhyd_result_wh_avg,-->
-<!--		max(m820a_ai_w) / 1000 / 60 as cncn_a_result_wh_max,-->
-<!--		min(m820a_ai_w) / 1000 / 60 as cncn_a_result_wh_min,-->
-<!--		avg(m820a_ai_w) / 1000 / 60 as cncn_a_result_wh_avg,-->
-<!--		max(m820b_ai_w) / 1000 / 60 as cncn_b_result_wh_max,-->
-<!--		min(m820b_ai_w) / 1000 / 60 as cncn_b_result_wh_min,-->
-<!--		avg(m820b_ai_w) / 1000 / 60 as cncn_b_result_wh_avg,-->
-<!--		max(m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh_max,-->
-<!--		min(m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh_min,-->
-<!--		avg(m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh_avg,-->
-<!--		max(m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh_max,-->
-<!--		min(m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh_min,-->
-<!--		avg(m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh_avg,-->
-<!--		(max(m505a_ai_w) + max(m505c_ai_w)) / 1000 / 60 as fnls_result_wh_max,-->
-<!--		(min(m505a_ai_w) + min(m505c_ai_w)) / 1000 / 60 as fnls_result_wh_min,-->
-<!--		(avg(m505a_ai_w) + avg(m505c_ai_w)) / 1000 / 60 as fnls_result_wh_avg,-->
-<!--		max(m505a_ai_w) / 1000 / 60 as fnls_a_result_wh_max,-->
-<!--		min(m505a_ai_w) / 1000 / 60 as fnls_a_result_wh_min,-->
-<!--		avg(m505a_ai_w) / 1000 / 60 as fnls_a_result_wh_avg,-->
-<!--		max(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_max,-->
-<!--		min(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_min,-->
-<!--		avg(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_avg-->
+		<!--		(max(m117a_ai_w) + max(m117b_ai_w) + max(m117c_ai_w) + max(m118_ai_w)) / 1000 as all_infl_result_w_max,-->
+		<!--		(min(m117a_ai_w) + min(m117b_ai_w) + min(m117c_ai_w) + min(m118_ai_w)) / 1000 as all_infl_result_w_min,-->
+		<!--		(avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 as all_infl_result_w_avg,-->
+		<!--		max(m117a_ai_w) / 1000 as infl_a_result_w_max,-->
+		<!--		min(m117a_ai_w) / 1000 as infl_a_result_w_min,-->
+		<!--		avg(m117a_ai_w) / 1000 as infl_a_result_w_avg,-->
+		<!--		max(m117b_ai_w) / 1000 as infl_b_result_w_max,-->
+		<!--		min(m117b_ai_w) / 1000 as infl_b_result_w_min,-->
+		<!--		avg(m117b_ai_w) / 1000 as infl_b_result_w_avg,-->
+		<!--		max(m117c_ai_w) / 1000 as infl_c_result_w_max,-->
+		<!--		min(m117c_ai_w) / 1000 as infl_c_result_w_min,-->
+		<!--		avg(m117c_ai_w) / 1000 as infl_c_result_w_avg,-->
+		<!--		max(m118_ai_w) / 1000 as infl_d_result_w_max,-->
+		<!--		min(m118_ai_w) / 1000 as infl_d_result_w_min,-->
+		<!--		avg(m118_ai_w) / 1000 as infl_d_result_w_avg,-->
+		<!--		(max(m405a_ai_w) + max(m405b_ai_w)) / 1000 as denipho_result_w_max,-->
+		<!--		(min(m405a_ai_w) + min(m405b_ai_w)) / 1000 as denipho_result_w_min,-->
+		<!--		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w_avg,-->
+		<!--		(max(m1002a_ai_w) + max(m1002b_ai_w)) / 1000 as psbr_result_w_max,-->
+		<!--		(min(m1002a_ai_w) + min(m1002b_ai_w)) / 1000 as psbr_result_w_min,-->
+		<!--		(avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 as psbr_result_w_avg,-->
+		<!--		(max(m820a_ai_w) + max(m820b_ai_w) + max(m805a_ai_w) + max(m805b_ai_w)) / 1000 as sldg_result_w_max,-->
+		<!--		(min(m820a_ai_w) + min(m820b_ai_w) + min(m805a_ai_w) + min(m805b_ai_w)) / 1000 as sldg_result_w_min,-->
+		<!--		(avg(m820a_ai_w) + avg(m820b_ai_w) + avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 as sldg_result_w_avg,-->
+		<!--		(max(m820a_ai_w) + max(m820b_ai_w)) / 1000 as all_cncn_result_w_max,-->
+		<!--		(min(m820a_ai_w) + min(m820b_ai_w)) / 1000 as all_cncn_result_w_min,-->
+		<!--		(avg(m820a_ai_w) + avg(m820b_ai_w)) / 1000 as all_cncn_result_w_avg,-->
+		<!--		(max(m805a_ai_w) + max(m805b_ai_w)) / 1000 as all_dhyd_result_w_max,-->
+		<!--		(min(m805a_ai_w) + min(m805b_ai_w)) / 1000 as all_dhyd_result_w_min,-->
+		<!--		(avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 as all_dhyd_result_w_avg,-->
+		<!--		max(m820a_ai_w) / 1000 as cncn_a_result_w_max,-->
+		<!--		min(m820a_ai_w) / 1000 as cncn_a_result_w_min,-->
+		<!--		avg(m820a_ai_w) / 1000 as cncn_a_result_w_avg,-->
+		<!--		max(m820b_ai_w) / 1000 as cncn_b_result_w_max,-->
+		<!--		min(m820b_ai_w) / 1000 as cncn_b_result_w_min,-->
+		<!--		avg(m820b_ai_w) / 1000 as cncn_b_result_w_avg,-->
+		<!--		max(m805a_ai_w) / 1000 as dhyd_a_result_w_max,-->
+		<!--		min(m805a_ai_w) / 1000 as dhyd_a_result_w_min,-->
+		<!--		avg(m805a_ai_w) / 1000 as dhyd_a_result_w_avg,-->
+		<!--		max(m805b_ai_w) / 1000 as dhyd_b_result_w_max,-->
+		<!--		min(m805b_ai_w) / 1000 as dhyd_b_result_w_min,-->
+		<!--		avg(m805b_ai_w) / 1000 as dhyd_b_result_w_avg,-->
+		<!--		(max(m505a_ai_w) + max(m505c_ai_w)) / 1000 as fnls_result_w_max,-->
+		<!--		(min(m505a_ai_w) + min(m505c_ai_w)) / 1000 as fnls_result_w_min,-->
+		<!--		(avg(m505a_ai_w) + avg(m505c_ai_w)) / 1000 as fnls_result_w_avg,-->
+		<!--		max(m505a_ai_w) / 1000 as fnls_a_result_w_max,-->
+		<!--		min(m505a_ai_w) / 1000 as fnls_a_result_w_min,-->
+		<!--		avg(m505a_ai_w) / 1000 as fnls_a_result_w_avg,-->
+		<!--		max(m505c_ai_w) / 1000 as fnls_b_result_w_max,-->
+		<!--		min(m505c_ai_w) / 1000 as fnls_b_result_w_min,-->
+		<!--		avg(m505c_ai_w) / 1000 as fnls_b_result_w_avg,-->
+		<!--		max(m117a_ai_wh) + max(m117b_ai_wh) + max(m117c_ai_wh) + max(m118_ai_wh) as all_infl_result_wh_max,-->
+		<!--		min(m117a_ai_wh) + min(m117b_ai_wh) + min(m117c_ai_wh) + min(m118_ai_wh) as all_infl_result_wh_min,-->
+		<!--		avg(m117a_ai_wh) + avg(m117b_ai_wh) + avg(m117c_ai_wh) + avg(m118_ai_wh) as all_infl_result_wh_avg,-->
+		<!--		max(m117a_ai_wh) as infl_a_result_wh_max,-->
+		<!--		min(m117a_ai_wh) as infl_a_result_wh_min,-->
+		<!--		avg(m117a_ai_wh) as infl_a_result_wh_avg,-->
+		<!--		max(m117b_ai_wh) as infl_b_result_wh_max,-->
+		<!--		min(m117b_ai_wh) as infl_b_result_wh_min,-->
+		<!--		avg(m117b_ai_wh) as infl_b_result_wh_avg,-->
+		<!--		max(m117c_ai_wh) as infl_c_result_wh_max,-->
+		<!--		min(m117c_ai_wh) as infl_c_result_wh_min,-->
+		<!--		avg(m117c_ai_wh) as infl_c_result_wh_avg,-->
+		<!--		max(m118_ai_wh) as infl_d_result_wh_max,-->
+		<!--		min(m118_ai_wh) as infl_d_result_wh_min,-->
+		<!--		avg(m118_ai_wh) as infl_d_result_wh_avg,-->
+		<!--		max(m405a_ai_wh) + max(m405b_ai_wh) as denipho_result_wh_max,-->
+		<!--		min(m405a_ai_wh) + min(m405b_ai_wh) as denipho_result_wh_min,-->
+		<!--		avg(m405a_ai_wh) + avg(m405b_ai_wh) as denipho_result_wh_avg,-->
+		<!--		max(m1002a_ai_wh) + max(m1002b_ai_wh) as psbr_result_wh_max,-->
+		<!--		min(m1002a_ai_wh) + min(m1002b_ai_wh) as psbr_result_wh_min,-->
+		<!--		avg(m1002a_ai_wh) + avg(m1002b_ai_wh) as psbr_result_wh_avg,-->
+		<!--		max(m820a_ai_wh) + max(m820b_ai_wh) + max(m805a_ai_wh) + max(m805b_ai_wh) as sldg_result_wh_max,-->
+		<!--		min(m820a_ai_wh) + min(m820b_ai_wh) + min(m805a_ai_wh) + min(m805b_ai_wh) as sldg_result_wh_min,-->
+		<!--		avg(m820a_ai_wh) + avg(m820b_ai_wh) + avg(m805a_ai_wh) + avg(m805b_ai_wh) as sldg_result_wh_avg,-->
+		<!--		max(m820a_ai_wh) + max(m820b_ai_wh) as all_cncn_result_wh_max,-->
+		<!--		min(m820a_ai_wh) + min(m820b_ai_wh) as all_cncn_result_wh_min,-->
+		<!--		avg(m820a_ai_wh) + avg(m820b_ai_wh) as all_cncn_result_wh_avg,-->
+		<!--		max(m805a_ai_wh) + max(m805b_ai_wh) as all_dhyd_result_wh_max,-->
+		<!--		min(m805a_ai_wh) + min(m805b_ai_wh) as all_dhyd_result_wh_min,-->
+		<!--		avg(m805a_ai_wh) + avg(m805b_ai_wh) as all_dhyd_result_wh_avg,-->
+		<!--		max(m820a_ai_wh) as cncn_a_result_wh_max,-->
+		<!--		min(m820a_ai_wh) as cncn_a_result_wh_min,-->
+		<!--		avg(m820a_ai_wh) as cncn_a_result_wh_avg,-->
+		<!--		max(m820b_ai_wh) as cncn_b_result_wh_max,-->
+		<!--		min(m820b_ai_wh) as cncn_b_result_wh_min,-->
+		<!--		avg(m820b_ai_wh) as cncn_b_result_wh_avg,-->
+		<!--		max(m805a_ai_wh) as dhyd_a_result_wh_max,-->
+		<!--		min(m805a_ai_wh) as dhyd_a_result_wh_min,-->
+		<!--		avg(m805a_ai_wh) as dhyd_a_result_wh_avg,-->
+		<!--		max(m805b_ai_wh) as dhyd_b_result_wh_max,-->
+		<!--		min(m805b_ai_wh) as dhyd_b_result_wh_min,-->
+		<!--		avg(m805b_ai_wh) as dhyd_b_result_wh_avg,-->
+		<!--		max(m505a_ai_wh) + max(m505c_ai_wh) as fnls_result_wh_max,-->
+		<!--		min(m505a_ai_wh) + min(m505c_ai_wh) as fnls_result_wh_min,-->
+		<!--		avg(m505a_ai_wh) + avg(m505c_ai_wh) as fnls_result_wh_avg,-->
+		<!--		max(m505a_ai_wh) as fnls_a_result_wh_max,-->
+		<!--		min(m505a_ai_wh) as fnls_a_result_wh_min,-->
+		<!--		avg(m505a_ai_wh) as fnls_a_result_wh_avg,-->
+		<!--		max(m505c_ai_wh) as fnls_b_result_wh_max,-->
+		<!--		min(m505c_ai_wh) as fnls_b_result_wh_min,-->
+		<!--		avg(m505c_ai_wh) as fnls_b_result_wh_avg-->
+		<!--		(max(m117a_ai_w) + max(m117b_ai_w) + max(m117c_ai_w) + max(m118_ai_w)) / 1000 / 60 as all_infl_result_wh_max,-->
+		<!--		(min(m117a_ai_w) + min(m117b_ai_w) + min(m117c_ai_w) + min(m118_ai_w)) / 1000 / 60 as all_infl_result_wh_min,-->
+		<!--		(avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 / 60 as all_infl_result_wh_avg,-->
+		<!--		max(m117a_ai_w) / 1000 / 60 as infl_a_result_wh_max,-->
+		<!--		min(m117a_ai_w) / 1000 / 60 as infl_a_result_wh_min,-->
+		<!--		avg(m117a_ai_w) / 1000 / 60 as infl_a_result_wh_avg,-->
+		<!--		max(m117b_ai_w) / 1000 / 60 as infl_b_result_wh_max,-->
+		<!--		min(m117b_ai_w) / 1000 / 60 as infl_b_result_wh_min,-->
+		<!--		avg(m117b_ai_w) / 1000 / 60 as infl_b_result_wh_avg,-->
+		<!--		max(m117c_ai_w) / 1000 / 60 as infl_c_result_wh_max,-->
+		<!--		min(m117c_ai_w) / 1000 / 60 as infl_c_result_wh_min,-->
+		<!--		avg(m117c_ai_w) / 1000 / 60 as infl_c_result_wh_avg,-->
+		<!--		max(m118_ai_w) / 1000 / 60 as infl_d_result_wh_max,-->
+		<!--		min(m118_ai_w) / 1000 / 60 as infl_d_result_wh_min,-->
+		<!--		avg(m118_ai_w) / 1000 / 60 as infl_d_result_wh_avg,-->
+		<!--		(max(m405a_ai_w) + max(m405b_ai_w)) / 1000 / 60 as denipho_result_wh_max,-->
+		<!--		(min(m405a_ai_w) + min(m405b_ai_w)) / 1000 / 60 as denipho_result_wh_min,-->
+		<!--		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 / 60 as denipho_result_wh_avg,-->
+		<!--		(max(m1002a_ai_w) + max(m1002b_ai_w)) / 1000 / 60 as psbr_result_wh_max,-->
+		<!--		(min(m1002a_ai_w) + min(m1002b_ai_w)) / 1000 / 60 as psbr_result_wh_min,-->
+		<!--		(avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 / 60 as psbr_result_wh_avg,-->
+		<!--		(max(m820a_ai_w) + max(m820b_ai_w) + max(m805a_ai_w) + max(m805b_ai_w)) / 1000 / 60 as sldg_result_wh_max,-->
+		<!--		(min(m820a_ai_w) + min(m820b_ai_w) + min(m805a_ai_w) + min(m805b_ai_w)) / 1000 / 60 as sldg_result_wh_min,-->
+		<!--		(avg(m820a_ai_w) + avg(m820b_ai_w) + avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 / 60 as sldg_result_wh_avg,-->
+		<!--		(max(m820a_ai_w) + max(m820b_ai_w)) / 1000 / 60 as all_cncn_result_wh_max,-->
+		<!--		(min(m820a_ai_w) + min(m820b_ai_w)) / 1000 / 60 as all_cncn_result_wh_min,-->
+		<!--		(avg(m820a_ai_w) + avg(m820b_ai_w)) / 1000 / 60 as all_cncn_result_wh_avg,-->
+		<!--		(max(m805a_ai_w) + max(m805b_ai_w)) / 1000 / 60 as all_dhyd_result_wh_max,-->
+		<!--		(min(m805a_ai_w) + min(m805b_ai_w)) / 1000 / 60 as all_dhyd_result_wh_min,-->
+		<!--		(avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 / 60 as all_dhyd_result_wh_avg,-->
+		<!--		max(m820a_ai_w) / 1000 / 60 as cncn_a_result_wh_max,-->
+		<!--		min(m820a_ai_w) / 1000 / 60 as cncn_a_result_wh_min,-->
+		<!--		avg(m820a_ai_w) / 1000 / 60 as cncn_a_result_wh_avg,-->
+		<!--		max(m820b_ai_w) / 1000 / 60 as cncn_b_result_wh_max,-->
+		<!--		min(m820b_ai_w) / 1000 / 60 as cncn_b_result_wh_min,-->
+		<!--		avg(m820b_ai_w) / 1000 / 60 as cncn_b_result_wh_avg,-->
+		<!--		max(m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh_max,-->
+		<!--		min(m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh_min,-->
+		<!--		avg(m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh_avg,-->
+		<!--		max(m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh_max,-->
+		<!--		min(m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh_min,-->
+		<!--		avg(m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh_avg,-->
+		<!--		(max(m505a_ai_w) + max(m505c_ai_w)) / 1000 / 60 as fnls_result_wh_max,-->
+		<!--		(min(m505a_ai_w) + min(m505c_ai_w)) / 1000 / 60 as fnls_result_wh_min,-->
+		<!--		(avg(m505a_ai_w) + avg(m505c_ai_w)) / 1000 / 60 as fnls_result_wh_avg,-->
+		<!--		max(m505a_ai_w) / 1000 / 60 as fnls_a_result_wh_max,-->
+		<!--		min(m505a_ai_w) / 1000 / 60 as fnls_a_result_wh_min,-->
+		<!--		avg(m505a_ai_w) / 1000 / 60 as fnls_a_result_wh_avg,-->
+		<!--		max(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_max,-->
+		<!--		min(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_min,-->
+		<!--		avg(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_avg-->
 	</sql>
 	<select id="getEnergymxmnAvrg" parameterType="string" resultMap="EnergyUsageMap">
 		select
@@ -2058,36 +2054,42 @@
 		min(all_result_wh) as all_result_wh_min,
 		avg(all_result_wh) as all_result_wh_avg,
 		sum(all_result_wh) as all_result_wh_sum,
+		max(all_infl_result_wh) as all_infl_result_wh_max,
+		min(all_infl_result_wh) as all_infl_result_wh_min,
 		sum(all_infl_result_wh) as all_infl_result_wh_sum,
+		max(denipho_result_wh) as denipho_result_wh_max,
+		min(denipho_result_wh) as denipho_result_wh_min,
 		sum(denipho_result_wh) as denipho_result_wh_sum,
+		max(psbr_result_wh) as psbr_result_wh_max,
+		min(psbr_result_wh) as psbr_result_wh_min,
 		sum(psbr_result_wh) as psbr_result_wh_sum
 		from
 		(
-			<include refid="getWhIntgData"/>
-			select
-			to_char(recd_dt::timestamp, 'yyyy-mm-dd') as date,
-			avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
-			m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 as all_result_w,
-			sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh +
-			m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as all_result_wh,
-			sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
-			sum(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
-			sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
-			from pwr_wh
-			where
-			recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-			group by date
+		<include refid="getWhIntgData"/>
+		select
+		to_char(recd_dt::timestamp, 'yyyy-mm-dd') as date,
+		avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
+		m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 as all_result_w,
+		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh +
+		m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as all_result_wh,
+		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+		sum(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+		sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
+		from pwr_wh
+		where
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		group by date
 		) as a;
 		<!--		select-->
-<!--		<include refid="setEnergymxmnAvrg"/>-->
-<!--		from-->
-<!--		pwrer_tag_clct-->
-<!--		where-->
-<!--		flag = 'cur'-->
-<!--		and-->
-<!--		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
-<!--		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms');-->
+		<!--		<include refid="setEnergymxmnAvrg"/>-->
+		<!--		from-->
+		<!--		pwrer_tag_clct-->
+		<!--		where-->
+		<!--		flag = 'cur'-->
+		<!--		and-->
+		<!--		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'-->
+		<!--		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms');-->
 	</select>
 
 	<select id="getEnergyUsageMinute2" parameterType="string" resultMap="EnergyUsageMap">
@@ -2100,8 +2102,8 @@
 		AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
 		FROM pwr_wh
 		where
-		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
-		hh24:mi:ss')
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		group by
 		date
 		order by

@@ -14,7 +14,7 @@ import java.util.List;
 @AllArgsConstructor
 public class PwrService extends BaseService {
     PwrMapper pwrMapper;
-    
+
     public List<HashMap<String, Object>> getEnergyUsageHour(String startDate, String endDate) {
         String dateKey = "hour";
         List<HashMap<String, Object>> hourList =
@@ -53,7 +53,7 @@ public class PwrService extends BaseService {
         List<HashMap<String, Object>> seasonUnitLvl = pwrMapper.getEnergyUnitLvl(startDate, endDate, "season");
         return listSumTool(seasonList, seasonUnitLvl, dateKey);
     }
-    
+
     public List<HashMap<String, Object>> getEnergyDateActual(String startDate, String endDate) {
         return listSumTool(
                 pwrMapper.getEnergyDateActual(startDate, endDate),
@@ -126,7 +126,7 @@ public class PwrService extends BaseService {
                         dateKey
                 );
         List<HashMap<String, Object>> minuteUnitLvl = pwrMapper.getEnergyUnitLvl(startDate, endDate, "minute");
-        
+
         return listSumTool(minuteList, minuteUnitLvl, dateKey);
     }
 
@@ -143,14 +143,14 @@ public class PwrService extends BaseService {
 
     }
 
-    public List<HashMap<String, Object>> getElectricMinuteCurrentData(String selectTime) {
-        return pwrMapper.getElectricMinuteCurrentData(selectTime);
+    public List<HashMap<String, Object>> getElectricMinuteCurrentData(String startDate, String endDate) {
+        return pwrMapper.getElectricMinuteCurrentData(startDate, endDate);
     }
 
     public List<HashMap<String, Object>> getElectricMinutePattern(String selectTime) {
         return pwrMapper.getElectricMinutePattern(selectTime);
     }
-    
+
     public HashMap<String, Object> getEnergyPrcnDataW(String startDate, String endDate) {
         return pwrMapper.getEnergyPrcnDataW(startDate, endDate);
     }
@@ -180,12 +180,12 @@ public class PwrService extends BaseService {
         return pwrMapper.getEnergyPrdct(selectTime);
     }
 
-    public List<HashMap<String, Object>> getElectricCurrentData(String selectTime) {
-        return pwrMapper.getElectricCurrentData(selectTime);
+    public List<HashMap<String, Object>> getElectricCurrentData(String startDate, String endDate) {
+        return pwrMapper.getElectricCurrentData(startDate, endDate);
     }
 
-    public List<HashMap<String, Object>> getElectricCurrentPrdct(String selectTime) {
-        return pwrMapper.getElectricCurrentPrdct(selectTime);
+    public List<HashMap<String, Object>> getElectricCurrentPrdct(String startDate, String endDate) {
+        return pwrMapper.getElectricCurrentPrdct(startDate, endDate);
     }
 
     public List<HashMap<String, Object>> getElectricPattern(String selectTime) {
