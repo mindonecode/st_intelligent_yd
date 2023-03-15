@@ -429,4 +429,17 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<HashMap<String, Object>> getPrmrClrfData(@PathVariable String nowDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getPrmrClrfData(nowDate));
 	}
+	@ApiOperation(
+			value = "메인페이지 - 3D보기 - 분배조 데이터 펌프 관련 실시간 데이터",
+			notes = "펌프 수심 및 차단율"
+	)
+	@GetMapping("/getPumpWtrDepth/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getPumpWtrDepth(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getPumpWtrDepth(nowDate));
+	}
+
+	@GetMapping("/getMainChartData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getMainChartData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getMainChartData(nowDate));
+	}
 }
