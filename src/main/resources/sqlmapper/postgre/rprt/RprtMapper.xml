@@ -1440,17 +1440,17 @@
 		),
 		rprt_6 as(
 			select
-				count(PFI1001_AI_FL) as PFI1001_AI_FL_count,
+				count(PFI1001_AI_FL) as PFI1001_AI_FL_cnt,
 				avg(PFI1001_AI_FL) as PFI1001_AI_FL_avg,
 				max(PFI1001_AI_FL) as PFI1001_AI_FL_max,
 				min(PFI1001_AI_FL) as PFI1001_AI_FL_min,
 				stddev(PFI1001_AI_FL) as PFI1001_AI_FL_stddev,
-				count(PLT101_AI_LEV) as PLT101_AI_LEV_count,
+				count(PLT101_AI_LEV) as PLT101_AI_LEV_cnt,
 				avg(PLT101_AI_LEV) as PLT101_AI_LEV_avg,
 				max(PLT101_AI_LEV) as PLT101_AI_LEV_max,
 				min(PLT101_AI_LEV) as PLT101_AI_LEV_min,
 				stddev(PLT101_AI_LEV) as PLT101_AI_LEV_stddev,
-				count(PFI1003_AI_FL) as PFI1003_AI_FL_count,
+				count(PFI1003_AI_FL) as PFI1003_AI_FL_cnt,
 				avg(PFI1003_AI_FL) as PFI1003_AI_FL_avg,
 				max(PFI1003_AI_FL) as PFI1003_AI_FL_max,
 				min(PFI1003_AI_FL) as PFI1003_AI_FL_min,
@@ -1783,15 +1783,15 @@
 	<select id="getRprtChartDataInfl" parameterType="String" resultType="hashMap">
 		select
 			<include refid="dateType"/>
-			avg(FI102_AI_FL) as FI102_AI_FL_avg,
-			avg(FI101_AI_FL) as FI101_AI_FL_avg,
-			avg(LT101_AI_LEV) as LT101_AI_LEV_avg,
-			avg(LT201_AI_LEV) as LT201_AI_LEV_avg,
-			avg(FTE101_AI_FL) as FTE101_AI_FL_avg,
-			avg(FI301_AI_FL) as FI301_AI_FL_avg,
-			avg(FTN101_AI_FL) as FTN101_AI_FL_avg,
-			avg(FTN102_AI_FL) as FTN102_AI_FL_avg,
-			avg(fi601_ai_fl) as fi601_ai_fl_avg
+			avg(FI102_AI_FL) as FI102_AI_FL,
+			avg(FI101_AI_FL) as FI101_AI_FL,
+			avg(LT101_AI_LEV) as LT101_AI_LEV,
+			avg(LT201_AI_LEV) as LT201_AI_LEV,
+			avg(FTE101_AI_FL) as FTE101_AI_FL,
+			avg(FI301_AI_FL) as FI301_AI_FL,
+			avg(FTN101_AI_FL) as FTN101_AI_FL,
+			avg(FTN102_AI_FL) as FTN102_AI_FL,
+			avg(fi601_ai_fl) as fi601_ai_fl
 		from
 			infl_vol_tag_clct
 		where
@@ -1803,16 +1803,16 @@
 	<select id="getRprtChartDataNewEqp" parameterType="String" resultType="hashMap">
 		select
 			<include refid="dateType"/>
-			avg(SS201_AI_SS) as SS201_AI_SS_avg,
-			avg(TOC301_AI_TOC) as TOC301_AI_TOC_avg,
-			avg(SS501_AI_SS) as SS501_AI_SS_avg,
-			avg(SLT502A_AI_SLT) as SLT502A_AI_SLT_avg,
-			avg(SLT502B_AI_SLT) as SLT502B_AI_SLT_avg,
-			avg(SLT502C_AI_SLT) as SLT502C_AI_SLT_avg,
-			avg(DO1002_AI_DO) as DO1002_AI_DO_avg,
-			avg(NH1002_AI_NH4) as NH1002_AI_NH4_avg,
-			avg(NO1002_AI_NO3) as NO1002_AI_NO3_avg,
-			avg(SS1002_AI_SS) as SS1002_AI_SS_avg
+			avg(SS201_AI_SS) as SS201_AI_SS,
+			avg(TOC301_AI_TOC) as TOC301_AI_TOC,
+			avg(SS501_AI_SS) as SS501_AI_SS,
+			avg(SLT502A_AI_SLT) as SLT502A_AI_SLT,
+			avg(SLT502B_AI_SLT) as SLT502B_AI_SLT,
+			avg(SLT502C_AI_SLT) as SLT502C_AI_SLT,
+			avg(DO1002_AI_DO) as DO1002_AI_DO,
+			avg(NH1002_AI_NH4) as NH1002_AI_NH4,
+			avg(NO1002_AI_NO3) as NO1002_AI_NO3,
+			avg(SS1002_AI_SS) as SS1002_AI_SS
 		from
 			new_eqp_tag_clct
 		where
@@ -1824,22 +1824,22 @@
 	<select id="getRprtChartDataWotVol" parameterType="String" resultType="hashMap">
 		select
 			<include refid="dateType"/>
-			avg(FI402_AI_FL) as FI402_AI_FL_avg,
-			avg(ORP402A_AI_ORP) as ORP402A_AI_ORP_avg,
-			avg(ORP402B_AI_ORP) as ORP402B_AI_ORP_avg,
-			avg(ORP402C_AI_ORP) as ORP402C_AI_ORP_avg,
-			avg(DO401A_AI_DO) as DO401A_AI_DO_avg,
-			avg(DO401B_AI_DO) as DO401B_AI_DO_avg,
-			avg(DO401C_AI_DO) as DO401C_AI_DO_avg,
-			avg(DO401D_AI_DO) as DO401D_AI_DO_avg,
-			avg(MLSS403A_AI_MLSS) as MLSS403A_AI_MLSS_avg,
-			avg(MLSS403B_AI_MLSS) as MLSS403B_AI_MLSS_avg,
-			avg(DT404_AI_PH) as DT404_AI_PH_avg,
-			avg(ORP1002_AI_ORP) as ORP1002_AI_ORP_avg,
-			avg(DO1001_AI_DO) as DO1001_AI_DO_avg,
-			avg(SLT1001_AI_PH) as SLT1001_AI_PH_avg,
-			avg(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS_avg,
-			avg(FI1001_AI_FL) as FI1001_AI_FL_avg
+			avg(FI402_AI_FL) as FI402_AI_FL,
+			avg(ORP402A_AI_ORP) as ORP402A_AI_ORP,
+			avg(ORP402B_AI_ORP) as ORP402B_AI_ORP,
+			avg(ORP402C_AI_ORP) as ORP402C_AI_ORP,
+			avg(DO401A_AI_DO) as DO401A_AI_DO,
+			avg(DO401B_AI_DO) as DO401B_AI_DO,
+			avg(DO401C_AI_DO) as DO401C_AI_DO,
+			avg(DO401D_AI_DO) as DO401D_AI_DO,
+			avg(MLSS403A_AI_MLSS) as MLSS403A_AI_MLSS,
+			avg(MLSS403B_AI_MLSS) as MLSS403B_AI_MLSS,
+			avg(DT404_AI_PH) as DT404_AI_PH,
+			avg(ORP1002_AI_ORP) as ORP1002_AI_ORP,
+			avg(DO1001_AI_DO) as DO1001_AI_DO,
+			avg(SLT1001_AI_PH) as SLT1001_AI_PH,
+			avg(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS,
+			avg(FI1001_AI_FL) as FI1001_AI_FL
 		from
 			wot_vol_tag_clct
 		where
@@ -1851,13 +1851,13 @@
 	<select id="getRprtChartDataFrstSdmt" parameterType="String" resultType="hashMap">
 		select
 			<include refid="dateType"/>
-			avg(fi501_ai_fl) as fi501_ai_fl_avg,
-			avg(FI502_AI_FL) as FI502_AI_FL_avg,
-			avg(DT501_AI_PH) as DT501_AI_PH_avg,
-			avg(LT501_AI_LEV) as LT501_AI_LEV_avg,
-			avg(FI1003_AI_FL) as FI1003_AI_FL_avg,
-			avg(FI1004_AI_FL) as FI1004_AI_FL_avg,
-			avg(FI1002_AI_FL) as FI1002_AI_FL_avg
+			avg(fi501_ai_fl) as fi501_ai_fl,
+			avg(FI502_AI_FL) as FI502_AI_FL,
+			avg(DT501_AI_PH) as DT501_AI_PH,
+			avg(LT501_AI_LEV) as LT501_AI_LEV,
+			avg(FI1003_AI_FL) as FI1003_AI_FL,
+			avg(FI1004_AI_FL) as FI1004_AI_FL,
+			avg(FI1002_AI_FL) as FI1002_AI_FL
 		from
 			frst_sdmt_tank_tag_clct
 		where
@@ -1869,8 +1869,8 @@
 	<select id="getRprtChartDataFluxEqlt" parameterType="String" resultType="hashMap">
 		select
 			<include refid="dateType"/>
-			avg(FI201_AI_FL) as FI201_AI_FL_avg,
-			avg(LT1001_AI_LEV) as LT1001_AI_LEV_avg
+			avg(FI201_AI_FL) as FI201_AI_FL,
+			avg(LT1001_AI_LEV) as LT1001_AI_LEV
 		from
 			flux_eqlt_eqp_tag_clct
 		where
@@ -1882,9 +1882,9 @@
 	<select id="getRprtChartDataPacInpt" resultType="hashMap" parameterType="String">
 		select
 			<include refid="dateType"/>
-			avg(PFI1001_AI_FL) as PFI1001_AI_FL_avg,
-			avg(PLT101_AI_LEV) as PLT101_AI_LEV_avg,
-			avg(PFI1003_AI_FL) as PFI1003_AI_FL_avg
+			avg(PFI1001_AI_FL) as PFI1001_AI_FL,
+			avg(PLT101_AI_LEV) as PLT101_AI_LEV,
+			avg(PFI1003_AI_FL) as PFI1003_AI_FL
 		from
 			pac_inpt_vol_predict_data
 		where
