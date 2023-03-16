@@ -29,4 +29,18 @@ public interface RprtMapper {
     List<HashMap<String, Object>> getRprtChartDataFluxEqlt(String startDate, String endDate, String type);
 
     List<HashMap<String, Object>> getRprtChartDataPacInpt(String startDate, String endDate, String type);
+
+    List<HashMap<String, Double>> getRprtCurInfl(String startDate, String endDate);
+
+    List<HashMap<String, Double>> getRprtCurNewEqp(String startDate, String endDate);
+
+    List<HashMap<String, Double>> getRprtCurWotVol(String startDate, String endDate);
+
+    List<HashMap<String, Double>> getRprtCurFrstSdmt(String startDate, String endDate);
+
+    List<HashMap<String, Double>> getRprtCurFluxEqlt(String startDate, String endDate);
+
+    List<HashMap<String, Double>> getRprtCurPacInpt(String startDate, String endDate);
+
+    List<HashMap<String, Double>> getRprtCurData(String startDate, String endDate);
 }
