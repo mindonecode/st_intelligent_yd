@@ -40,7 +40,6 @@ public class RprtService {
 
         rprtMap.put("rprtChartMap",rprtChartAllMap);
 
-        Instant startTime = Instant.now();
         HashMap<String, Object> rprtCurMap = new HashMap<>();
         rprtCurMap.put("rprtCurInfl", rprtMapper.getRprtCurInfl(startDate, endDate));
         rprtCurMap.put("rprtCurNewEqp", rprtMapper.getRprtCurNewEqp(startDate, endDate));
@@ -49,14 +48,7 @@ public class RprtService {
         rprtCurMap.put("rprtCurFluxEqlt", rprtMapper.getRprtCurFluxEqlt(startDate, endDate));
         rprtCurMap.put("rprtCurPacInpt", rprtMapper.getRprtCurPacInpt(startDate, endDate));
         rprtMap.put("rprtCurData", rprtCurMap);
-        Instant endTime = Instant.now();
 
-        Duration duration = Duration.between(startTime, endTime); // 시작 시간과 종료 시간의 차이 계산
-        long millis = duration.toMillis(); // 밀리초 단위로 변환
-
-        System.out.println("동작 시간: " + millis + "ms");
-
-//        rprtMap.put("rprtWithCurData", rprtMapper.getRprtCurData(startDate, endDate));
 
 
         return rprtMap;
