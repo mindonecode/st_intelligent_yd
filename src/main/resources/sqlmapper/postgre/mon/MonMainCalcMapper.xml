@@ -69,7 +69,7 @@
         where recd_dt &gt;= now() - interval '1 month'
         and flag='cur' limit 1) as ss201_ai_ss_month
     </select>
-    <select id="getGraph2Data" resultType="HashMap">
+    <select id="getGraph2Data" resultType="hashMap">
         select
         (SELECT fi301_ai_fl
         FROM infl_vol_tag_clct
@@ -115,7 +115,7 @@
         where flag='cur'
         order by recd_dt desc limit 1) ai
     </select>
-    <select id="nh4no3Info" resultType="HashMap">
+    <select id="nh4no3Info" resultType="hashMap">
         SELECT min(no1002_ai_no3) no1002_ai_no3_min,
         max(no1002_ai_no3) no1002_ai_no3_max,
         min(nh1002_ai_nh4) nh1002_ai_nh4_min,
@@ -154,7 +154,7 @@
             ( #{item.clct_dt}, #{item.rgn_area_cd}, #{item.rn1})
         </foreach>
     </insert>
-    <select id="getTmsInfo" resultType="TmsVo" parameterType="HashMap">
+    <select id="getTmsInfo" resultType="TmsVo" parameterType="hashMap">
         select
         eflec_pnlv_id as prcs_tms_id,
         recd_dt as update_time,
@@ -165,7 +165,7 @@
         from eflec_pnlv where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}
     </select>
-    <select id="getHoursAvg" resultType="RainFallVo" parameterType="HashMap">
+    <select id="getHoursAvg" resultType="RainFallVo" parameterType="hashMap">
         select
         date_trunc('hour', infl.recd_dt) hour_time,
         avg(infl.fi102_ai_fl) fi102_ai_fl,
@@ -189,7 +189,7 @@
         </if>
         group by hour_time order by hour_time asc
     </select>
-    <select id="getAvg" resultType="RainFallVo" parameterType="HashMap">
+    <select id="getAvg" resultType="RainFallVo" parameterType="hashMap">
         select
         date_part(#{dateType},recd_dt) hour_time,
         avg(fi102_ai_fl) fi102_ai_fl,

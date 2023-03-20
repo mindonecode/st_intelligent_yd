@@ -403,16 +403,7 @@
 		FROM
 		psbr_oper_data_irdnt_mtrx_cffcnt_cfcnt
 	</sql>
-	<resultMap id="RgstMainMtrx" type="HashMap">
-		<id column="update_time" property="update_time"/>
-		<id column="pc1" property="pc1"/>
-		<id column="pc2" property="pc2"/>
-		<id column="pc3" property="pc3"/>
-		<id column="pc4" property="pc4"/>
-		<id column="pc5" property="pc5"/>
-		<id column="grp" property="grp"/>
-	</resultMap>
-	<select id="getPsbrMtrx" parameterType="PrePsbrRgstVO" resultMap="RgstMainMtrx">
+	<select id="getPsbrMtrx" parameterType="PrePsbrRgstVO" resultType="hashMap">
 		select
 		#{update_time} as update_time,
 		(
@@ -527,7 +518,7 @@
 		FROM
 		denipho_oper_data_irdnt_mtrx_cffcnt
 	</sql>
-	<select id="getDeniphoMtrx" parameterType="PreDeniphoRgstVO" resultMap="RgstMainMtrx">
+	<select id="getDeniphoMtrx" parameterType="PreDeniphoRgstVO" resultType="hashMap">
 		select
 		#{update_time} as update_time,
 		(
@@ -657,7 +648,7 @@
 		FROM psbr_oper_data_clstr_clft_fnc_cfcnt
 		where
 	</sql>
-	<select id="getDeniphoCmnt" parameterType="hashmap" resultMap="RgstMainMtrx">
+	<select id="getDeniphoCmnt" parameterType="hashmap" resultType="hashMap">
 		select
 		#{update_time} as update_time,
 		case
@@ -793,7 +784,7 @@
 		) grp3cnst
 		) grp3
 	</select>
-	<select id="getPsbrCmnt" parameterType="hashmap" resultMap="RgstMainMtrx">
+	<select id="getPsbrCmnt" parameterType="hashmap" resultType="hashMap">
 		select
 		#{update_time} as update_time,
 		case
@@ -911,14 +902,7 @@
 		) grp3cnst
 		) grp3
 	</select>
-	<resultMap id="RgstFnlcCntr" type="HashMap">
-		<id column="dgns_type" property="dgns_type"/>
-		<id column="otlt_toc" property="otlt_toc"/>
-		<id column="otlt_ss" property="otlt_ss"/>
-		<id column="otlt_tn" property="otlt_tn"/>
-		<id column="otlt_tp" property="otlt_tp"/>
-	</resultMap>
-	<select id="getFnlcCntr" resultMap="RgstFnlcCntr" parameterType="string">
+	<select id="getFnlcCntr" resultType="hashMap" parameterType="string">
 		SELECT
 		procs_type as dgns_type,
 		out_toc	as otlt_toc,

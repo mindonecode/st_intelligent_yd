@@ -6,7 +6,7 @@
         from pac_flux_val_stng
         order by cntr_infl asc;
     </select>
-    <select id="getAiWh" parameterType="HashMap" resultType="HashMap">
+    <select id="getAiWh" parameterType="hashMap" resultType="hashMap">
         select (
             SELECT m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh as first_ai_wh
             FROM st_intelligent_schema.pwrer_tag_clct
@@ -24,7 +24,7 @@
             order by recd_dt desc limit 1
         )
     </select>
-    <select id="getMchnData" parameterType="HashMap" resultType="OptiMchnDataVo">
+    <select id="getMchnData" parameterType="hashMap" resultType="OptiMchnDataVo">
         select infl.*, blow.*,
         (
             SELECT count(m117a_ai_w>0)+ count(m117b_ai_w>0) + count(m117c_ai_w>0) + count(m118_ai_w>0)/60 as ai_w_cnt
@@ -74,7 +74,7 @@
         from mnby_optmz_oprat_cnd
         order by mm asc;
     </select>
-    <select id="getPacInpt" parameterType="HashMap" resultType="MonPacInptVo">
+    <select id="getPacInpt" parameterType="hashMap" resultType="MonPacInptVo">
         select
             pac_inpt_vol_predict_id prcs_anly_pac_inpt_id,
             recd_dt update_time,
@@ -184,7 +184,7 @@
         WHERE flag='psbr'
         order by recd_dt desc limit 1
     </select>
-    <select id="getPsbrStat" parameterType="HashMap" resultType="AnlyPsbrStatVo">
+    <select id="getPsbrStat" parameterType="hashMap" resultType="AnlyPsbrStatVo">
         with
         t1 as (
             SELECT
@@ -225,7 +225,7 @@
         on t1.update_time = t4.update_time
         order by t1.update_time asc;
     </select>
-    <select id="getOptiRtrns" parameterType="HashMap" resultType="OptiRtrnVo">
+    <select id="getOptiRtrns" parameterType="hashMap" resultType="OptiRtrnVo">
     with
     t1 as (
         select row_number() over (), *
@@ -266,7 +266,7 @@
     on t1.row_number = t3.row_number
     order by t1.row_number desc;
     </select>
-    <select id="getOptiWatt" parameterType="HashMap" resultType="OptiWattVo">
+    <select id="getOptiWatt" parameterType="hashMap" resultType="OptiWattVo">
         with
         t1 as (
             select row_number() over (), *
@@ -379,7 +379,7 @@
         </foreach>
         ;
     </insert>
-    <select id="getHmiSample" parameterType="HashMap" resultType="HmiMchnVo">
+    <select id="getHmiSample" parameterType="hashMap" resultType="HmiMchnVo">
         select
             recd_dt update_time,
             lt101_ai_lev,
@@ -399,7 +399,7 @@
         and data_cmpr_flag=#{flag}
         order by recd_dt asc;
     </select>
-    <select id="lastDeniphoVo" parameterType="HashMap" resultType="OptiCntrDeniphoVo">
+    <select id="lastDeniphoVo" parameterType="hashMap" resultType="OptiCntrDeniphoVo">
         with
         t1 as (
         SELECT fi402_ai_fl, do401a_ai_do, DATE_TRUNC('minute',recd_dt) update_time FROM st_intelligent_schema.wot_vol_tag_clct
@@ -420,7 +420,7 @@
         join t2 on t1.update_time = t2.update_time
         order by t1.update_time desc limit 1;
     </select>
-    <select id="getCntrDeniphoVo" parameterType="HashMap" resultType="OptiCntrDeniphoVo">
+    <select id="getCntrDeniphoVo" parameterType="hashMap" resultType="OptiCntrDeniphoVo">
         with
         t1 as (
             SELECT fi402_ai_fl, do401a_ai_do, DATE_TRUNC('minute',recd_dt) update_time FROM st_intelligent_schema.wot_vol_tag_clct
