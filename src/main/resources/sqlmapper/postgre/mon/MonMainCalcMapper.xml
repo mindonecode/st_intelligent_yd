@@ -218,7 +218,7 @@
     </select>
 
     <select id="getMonPwrTagForMain" resultMap="MainMapVo" parameterType="String">
-        select m405a_ai_wh + m405b_ai_wh - lag(m405a_ai_wh+m405b_ai_wh,1) over(order by recd_dt) as sum_405a
+        select m405a_ai_wh + m405b_ai_wh - lag(m405a_ai_wh+m405b_ai_wh,1) over(order by recd_dt) as sum_405a, recd_dt recd_day
         from st_intelligent_schema.pwrer_tag_clct
         where recd_dt &gt;= #{startDate}::timestamp
         and recd_dt &lt; #{endDate}::timestamp
@@ -238,7 +238,7 @@
     </select>
 
     <select id="getMonPwrTagForMainSecond" resultMap="MainMapVo" parameterType="String">
-        select m1002a_ai_wh + m1002b_ai_wh - lag(m1002a_ai_wh+m1002b_ai_wh,1) over(order by recd_dt) as sum_1002a
+        select m1002a_ai_wh + m1002b_ai_wh - lag(m1002a_ai_wh+m1002b_ai_wh,1) over(order by recd_dt) as sum_1002a, recd_dt recd_day
         from st_intelligent_schema.pwrer_tag_clct
         where recd_dt &gt;= #{startDate}::timestamp
         and recd_dt &lt; #{endDate}::timestamp
@@ -260,19 +260,19 @@
         limit 1
         ),
         t2 as (
-        select m505a_ai_wh + m505c_ai_wh as sum_m505, m805a_ai_wh + m805b_ai_wh as sum_m805, m820a_ai_wh + m820b_ai_wh as sum_m820
+        select m505a_ai_wh + m505c_ai_wh as sum_m505, m805a_ai_wh + m805b_ai_wh as sum_m805, m820a_ai_wh + m820b_ai_wh as sum_m820, recd_dt
         from st_intelligent_schema.pwrer_tag_clct
         where recd_dt = #{startDate}::timestamp
         and TO_CHAR(recd_dt, 'hh24:mi:ss') = '00:00:00'
         and flag ='cur'
         order by recd_dt
         )
-        select t1.sum_m505 - t2.sum_m505 as ind_m505 , t1.sum_m805 - t2.sum_m805 as ind_m805 , t1.sum_m820 - t2.sum_m820 as ind_m820
+        select t1.sum_m505 - t2.sum_m505 as ind_m505 , t1.sum_m805 - t2.sum_m805 as ind_m805 , t1.sum_m820 - t2.sum_m820 as ind_m820, t1.recd_dt recd_day
         from t1,t2
     </select>
 
     <select id="getMonSltTag" resultType="hashMap" parameterType="String">
-        select slt502a_ai_slt, slt502b_ai_slt, slt502c_ai_slt
+        select slt502a_ai_slt, slt502b_ai_slt, slt502c_ai_slt, recd_dt recd_day
         from new_eqp_tag_clct
         where flag = 'cur'
         and (slt502a_ai_slt !=0
@@ -285,7 +285,7 @@
     <select id="getMonSixPwrTag" resultType="hashMap" parameterType="String">
         select
         (m505a_ai_wh + m505c_ai_wh + m805a_ai_wh + m805b_ai_wh + m820a_ai_wh + m820b_ai_wh)
-        - lag(m505a_ai_wh + m505c_ai_wh + m805a_ai_wh + m805b_ai_wh + m820a_ai_wh + m820b_ai_wh,1) over(order by recd_dt) as six_ai_wh
+        - lag(m505a_ai_wh + m505c_ai_wh + m805a_ai_wh + m805b_ai_wh + m820a_ai_wh + m820b_ai_wh,1) over(order by recd_dt) as six_ai_wh, recd_dt recd_day
         from st_intelligent_schema.pwrer_tag_clct
         where recd_dt &gt;= #{startDate}::timestamp
         and recd_dt &lt; #{endDate}::timestamp
@@ -305,7 +305,7 @@
     </select>
 
     <select id="getMonPo4pInptForAvg" resultType="hashMap" parameterType="String">
-        select pfi1001_ai_po4p
+        select pfi1001_ai_po4p, recd_dt recd_day
         from st_intelligent_schema.pac_inpt_vol_predict_data
         where recd_dt &gt;= #{startDate}::timestamp
         and recd_dt &lt; #{endDate}::timestamp
