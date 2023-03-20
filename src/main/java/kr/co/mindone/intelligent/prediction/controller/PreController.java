@@ -19,8 +19,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -41,15 +41,54 @@ public class PreController extends BaseContoller {
     PreRgstDataService preRgstDataService;
     PreAnlyTagService preAnlyTagService;
 
-//    @ApiOperation(
-//            value = "preStBlowVolume 지정날짜 이하의 1,000개 데이터 출력",
-//            notes = "문자열 형식 데이터 입력"
-//    )
-//    @GetMapping("/getPreBlowData/{select_date}")
-//    public ResponseObject<List<PreBlowVol>> getPreBlowData(@PathVariable String select_date) {
-//        List<PreBlowVol> list = preBlowVolService.getPreBlowData(select_date);
-//        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
-//    }
+    @ApiOperation(
+            value = "유입관련 예측 및 실측 데이터 출력",
+            notes = "유입 예측 및 실측 데이터"
+    )
+    @GetMapping("/getInflPreWithCurData/{select_date}")
+    public ResponseObject<List<HashMap<String, Object>>> getInflPreWithCurData(@PathVariable String select_date) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getInflPreWithCurData(select_date));
+    }
+    @ApiOperation(
+            value = "분배조 예측 및 실측 데이터 출력",
+            notes = "분배조 예측 및 실측 데이터"
+    )
+    @GetMapping("/getDivPreWithCurData/{select_date}")
+    public ResponseObject<List<HashMap<String, Object>>> getDivPreWithCurData(@PathVariable String select_date) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getDivPreWithCurData(select_date));
+    }
+    @ApiOperation(
+            value = "송풍량 예측 및 실측 데이터 출력",
+            notes = "송풍량 예측 및 실측 데이터"
+    )
+    @GetMapping("/getVolPreWithCurData/{select_date}")
+    public ResponseObject<List<HashMap<String, Object>>> getVolPreWithCurData(@PathVariable String select_date) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getVolPreWithCurData(select_date));
+    }
+    @ApiOperation(
+            value = "반송슬러지 예측 및 실측 데이터 출력",
+            notes = "반송슬러지 예측 및 실측 데이터"
+    )
+    @GetMapping("/getSlgPreWithCurData/{select_date}")
+    public ResponseObject<List<HashMap<String, Object>>> getSlgPreWithCurData(@PathVariable String select_date) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getSlgPreWithCurData(select_date));
+    }
+    @ApiOperation(
+            value = "PAC 투입량 예측 및 실측 데이터 출력",
+            notes = "PAC 투입량 예측 및 실측 데이터"
+    )
+    @GetMapping("/getPacPreWithCurData/{select_date}")
+    public ResponseObject<List<HashMap<String, Object>>> getPacPreWithCurData(@PathVariable String select_date) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getPacPreWithCurData(select_date));
+    }
+    @ApiOperation(
+            value = "방류수 예측 및 실측 데이터 출력",
+            notes = "방류수 예측 및 실측 데이터"
+    )
+    @GetMapping("/getFlwPreWithCurData/{select_date}")
+    public ResponseObject<List<HashMap<String, Object>>> getFlwPreWithCurData(@PathVariable String select_date) throws ParseException {
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getFlwPreWithCurData(select_date));
+    }
 
 //    @ApiOperation(
 //            value = "insert",
