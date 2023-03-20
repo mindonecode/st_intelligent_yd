@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.monitoring.mapper.MainMonMapper">
+    <sql id="getWhIntgData">
+    		with pwr_wh as (
+    			select
+    			to_char(recd_dt,'yyyy-mm-dd hh24:mi:ss') as recd_dt,
+				case
+				when m117a_ai_wh != 0 and lag(m117a_ai_wh, 1) over(order by recd_dt) != 0 then m117a_ai_wh - lag(m117a_ai_wh, 1) over(order by recd_dt)
+				when m117a_ai_w != 0 then m117a_ai_w / 1000 / 60
+				else 0.0
+				end as m117a_ai_wh,
+				case
+				when m117b_ai_wh != 0 and lag(m117b_ai_wh, 1) over(order by recd_dt) != 0 then m117b_ai_wh - lag(m117b_ai_wh, 1) over(order by recd_dt)
+				when m117b_ai_w != 0 then m117b_ai_w / 1000 / 60
+				else 0.0
+				end as m117b_ai_wh,
+				case
+				when m117c_ai_wh != 0 and lag(m117c_ai_wh, 1) over(order by recd_dt) != 0 then m117c_ai_wh - lag(m117c_ai_wh, 1) over(order by recd_dt)
+				when m117c_ai_w != 0 then m117c_ai_w / 1000 / 60
+				else 0.0
+				end as m117c_ai_wh,
+				case
+				when m118_ai_wh != 0 and lag(m118_ai_wh, 1) over(order by recd_dt) != 0 then m118_ai_wh - lag(m118_ai_wh, 1) over(order by recd_dt)
+				when m118_ai_w != 0 then m118_ai_w / 1000 / 60
+				else 0.0
+				end as m118_ai_wh,
+				case
+				when m405a_ai_wh != 0 and lag(m405a_ai_wh, 1) over(order by recd_dt) != 0 then m405a_ai_wh - lag(m405a_ai_wh, 1) over(order by recd_dt)
+				when m405a_ai_w != 0 then m405a_ai_w / 1000 / 60
+				else 0.0
+				end as m405a_ai_wh,
+				case
+				when m405b_ai_wh != 0 and lag(m405b_ai_wh, 1) over(order by recd_dt) != 0 then m405b_ai_wh - lag(m405b_ai_wh, 1) over(order by recd_dt)
+				when m405b_ai_w != 0 then m405b_ai_w / 1000 / 60
+				else 0.0
+				end as m405b_ai_wh,
+				case
+				when m1002a_ai_wh != 0 and lag(m1002a_ai_wh, 1) over(order by recd_dt) != 0 then m1002a_ai_wh - lag(m1002a_ai_wh, 1) over(order by recd_dt)
+				when m1002a_ai_w != 0 then m1002a_ai_w / 1000 / 60
+				else 0.0
+				end as m1002a_ai_wh,
+				case
+				when m1002b_ai_wh != 0 and lag(m1002b_ai_wh, 1) over(order by recd_dt) != 0 then m1002b_ai_wh - lag(m1002b_ai_wh, 1) over(order by recd_dt)
+				when m1002b_ai_w != 0 then m1002b_ai_w / 1000 / 60
+				else 0.0
+				end as m1002b_ai_wh,
+				case
+				when m820a_ai_wh != 0 and lag(m820a_ai_wh, 1) over(order by recd_dt) != 0 then m820a_ai_wh - lag(m820a_ai_wh, 1) over(order by recd_dt)
+				when m820a_ai_w != 0 then m820a_ai_w / 1000 / 60
+				else 0.0
+				end as m820a_ai_wh,
+				case
+				when m820b_ai_wh != 0 and lag(m820b_ai_wh, 1) over(order by recd_dt) != 0 then m820b_ai_wh - lag(m820b_ai_wh, 1) over(order by recd_dt)
+				when m820b_ai_w != 0 then m820b_ai_w / 1000 / 60
+				else 0.0
+				end as m820b_ai_wh,
+				case
+				when m805a_ai_wh != 0 and lag(m805a_ai_wh, 1) over(order by recd_dt) != 0 then m805a_ai_wh - lag(m805a_ai_wh, 1) over(order by recd_dt)
+				when m805a_ai_w != 0 then m805a_ai_w / 1000 / 60
+				else 0.0
+				end as m805a_ai_wh,
+				case
+				when m805b_ai_wh != 0 and lag(m805b_ai_wh, 1) over(order by recd_dt) != 0 then m805b_ai_wh - lag(m805b_ai_wh, 1) over(order by recd_dt)
+				when m805b_ai_w != 0 then m805b_ai_w / 1000 / 60
+				else 0.0
+				end as m805b_ai_wh,
+				case
+				when m505a_ai_wh != 0 and lag(m505a_ai_wh, 1) over(order by recd_dt) != 0 then m505a_ai_wh - lag(m505a_ai_wh, 1) over(order by recd_dt)
+				when m505a_ai_w != 0 then m505a_ai_w / 1000 / 60
+				else 0.0
+				end as m505a_ai_wh,
+				case
+				when m505c_ai_wh != 0 and lag(m505c_ai_wh, 1) over(order by recd_dt) != 0 then m505c_ai_wh - lag(m505c_ai_wh, 1) over(order by recd_dt)
+				when m505c_ai_w != 0 then m505c_ai_w / 1000 / 60
+				else 0.0
+				end as m505c_ai_wh
+    			from
+    			pwrer_tag_clct
+    			where
+    			flag = 'cur'
+    			and
+	    recd_dt between (#{startDate}::timestamp - '1 minute'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+    		)
+    </sql>
+
+	<select id="wtgPmdayData" parameterType="String" resultType="hashMap">
+		<include refid="getWhIntgData"/>
+		select
+		sum(m117a_ai_wh) as infl_wh_a,
+		sum(m117b_ai_wh) as infl_wh_b,
+		sum(m117c_ai_wh) as infl_wh_c,
+		sum(m118_ai_wh) as infl_wh_d
+		from
+		pwr_wh
+		where
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+	</select>
+
+	<select id="ttpmpPowerData" parameterType="String" resultType="hashMap">
+		<include refid="getWhIntgData"/>
+		select
+		to_char(recd_dt::timestamp, 'mm월 dd일') as date,
+		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh
+		from
+		pwr_wh
+		where
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		group by date
+		order by date;
+	</select>
+
+	<select id="getFlowTankInflData" parameterType="String" resultType="hashMap">
+		select
+		to_char(recd_dt, 'mm월 dd일') as date,
+		avg(fi301_ai_fl) * 24 as clrf_infl,
+		(avg(fi102_ai_fl) * 24) - (avg(fi301_ai_fl) * 24) as flow_rate
+		from
+		infl_vol_tag_clct
+		where
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		flag = 'cur'
+		group by date
+		order by date;
+	</select>
+
+
+	<select id="getinflVlmData" parameterType="String" resultType="hashMap">
+		select
+		to_char(recd_dt, 'mm월 dd일') as date,
+		avg(fi201_ai_fl) * 24 as psbr_infl,
+		avg(fte101_ai_fl) * 24 as mbr_infl
+		from
+		infl_vol_tag_clct
+		where
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		flag = 'cur'
+		group by date
+		order by date;
+	</select>
+
+	<select id="getBypassData" parameterType="String" resultType="hashMap">
+		select
+		to_char(recd_dt, 'mm월 dd일') as date,
+		avg(ftn102_ai_fl) * 24 as bypass_dsch_flow,
+		avg(ftn101_ai_fl) * 24 as bypass_infl
+		from
+		infl_vol_tag_clct
+		where
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		flag = 'cur'
+		group by date
+		order by date;
+	</select>
+
+	<select id="getPumpWtrDpth" resultType="double">
+		select
+		lt101_ai_lev
+		from
+		infl_vol_tag_clct
+		where
+		flag = 'cur'
+		and
+		lt101_ai_lev != 0
+		order by recd_dt desc
+		limit 1;
+	</select>
+
+	<select id="getDailyInflow" parameterType="String" resultType="hashMap">
+		select
+		to_char(recd_dt, 'mm월 dd일') as date,
+		sum(fi102_ai_fl) / 60 as inflow_rate
+		from
+		infl_vol_tag_clct
+		where
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		flag = 'cur'
+		group by date
+		order by date;
+	</select>
+
+	<select id="getEnrgyCnsmp" parameterType="String" resultType="hashMap">
+		<include refid="getWhIntgData"/>
+		select
+		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+		SUM(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+		SUM(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+		SUM(m820a_ai_wh + m820b_ai_wh) as all_cncn_result_wh,
+		SUM(m805a_ai_wh + m805b_ai_wh) as all_dhyd_result_wh
+		from
+		pwr_wh
+		where
+		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms');
+	</select>
+
+	<select id="getPrcsEfc" resultType="hashMap">
+		select
+			*
+		from
+			procs_mntrg_prcs_efc
+		where
+		gtcb_purity_infwtr_toc != 0
+		and	last_eflec_ss	!= 0
+		and	last_eflec_tn	!= 0
+		and	last_eflec_tp	!= 0
+		and	inflow_swge_vol	!= 0
+		and	last_dcwtr_vol	!= 0
+		and	frst_inflow_swge_vol	!= 0
+		and	fermn_liqid_trsf_vol	!= 0
+		and	ec_slg_vol	!= 0
+		and	psbr_inflow_swge_vol	!= 0
+		and	psbr_trt_wt_dscamt	!= 0
+		and	gtcb_purity_infwtr_ss	!= 0
+		and	gtcb_purity_infwtr_tn	!= 0
+		and	gtcb_purity_infwtr_tp	!= 0
+		and	frst_inflow_dnsty_toc	!= 0
+		and	frst_inflow_dnsty_ss	!= 0
+		and	frst_inflow_dnsty_tn	!= 0
+		and	frst_inflow_dnsty_tp	!= 0
+		and	last_trt_wt_dnsty_toc	!= 0
+		and	last_trt_wt_dnsty_ss	!= 0
+		and	last_trt_wt_dnsty_tn	!= 0
+		and	last_trt_wt_dnsty_tp	!= 0
+		and	psbr_inflow_dnsty_toc	!= 0
+		and	psbr_inflow_dnsty_ss	!= 0
+		and	psbr_inflow_dnsty_tn	!= 0
+		and	psbr_inflow_dnsty_tp	!= 0
+		and	psbr_eflec_dnsty_toc	!= 0
+		and	psbr_eflec_dnsty_ss	!= 0
+		and	psbr_eflec_dnsty_tn	!= 0
+		and	psbr_eflec_dnsty_tp	!= 0
+		and	last_eflec_toc	!= 0
+
+		order by
+			recd_dt
+		limit 1;
+	</select>
+
+	<select id="getDepthWaterData" resultType="hashMap">
+		SELECT * FROM infl_pump_dpwt_opnng_rate
+		order by
+		inflow_pump_stt_dpwt;
+	</select>
+
+	<select id="getAvgThrghData" resultType="hashMap" parameterType="String">
+		select
+		to_char(recd_dt, 'mm월 dd일') as date,
+		sum(fi301_ai_fl / 60) as denipho_thrgh,
+		sum(fi201_ai_fl / 60) as psbr_thrgh,
+		sum(fte101_ai_fl / 60) as mbr_thrgh
+		from
+		infl_vol_tag_clct
+		where
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		flag = 'cur'
+		group by date
+		order by date;
+	</select>
+</mapper>

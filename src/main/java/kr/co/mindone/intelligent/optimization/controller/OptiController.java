@@ -2,7 +2,6 @@ package kr.co.mindone.intelligent.optimization.controller;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import io.swagger.v3.oas.annotations.Parameter;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
@@ -11,12 +10,8 @@ import kr.co.mindone.intelligent.optimization.service.OptiService;
 import kr.co.mindone.intelligent.optimization.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
-import java.lang.reflect.InvocationTargetException;
 import java.text.ParseException;
 import java.util.List;
 
@@ -59,8 +54,18 @@ public class OptiController extends BaseContoller {
 	}
 	@ApiOperation(value = "psbr에 최적화를 하기 위한 수질 정보", notes = "psbr에 들어온 do, no3, 수온 정보에 따라 최적화가 되도록 해주는 정보.")
 	@GetMapping("psbr/")
-	public ResponseObject<OptiPsbrVo> getOptiPsbr() {
+	public ResponseObject<OptiDeniVo> getOptiPsbr() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiPsbr());
+	}
+	@ApiOperation(value = "최적화를 하기 위한 수질 전체 정보", notes = "공정별 do, no3, 수온 정보에 따라 최적화가 되도록 해주는 정보.")
+	@GetMapping("all/")
+	public ResponseObject<List<OptiDeniVo>> getOptiCntrAll() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrAll());
+	}
+	@ApiOperation(value = "최적화를 하기 위한 수질 전체 정보", notes = "공정별 do, no3, 수온 정보에 따라 최적화가 되도록 해주는 정보.")
+	@PostMapping("insertOptiSetting/")
+	public ResponseObject<List<OptiDeniVo>> setOptiCntrAll(@RequestBody List<OptiDeniVo> vos) {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setOptiCntrAll(vos));
 	}
 
 	@ApiOperation(value = "반송량 정보", notes = "반송량 그래프를 위한 정보")
@@ -129,3 +134,4 @@ public class OptiController extends BaseContoller {
 //		else return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnOptiExcelData(xlsxFile));
 //	}
 }
+

@@ -22,7 +22,6 @@ public interface MonitoringMapper {
 	HashMap<String, Double> getTimeRating();
 	HashMap<String, Double> getGraph2Data();
 	HashMap<String, Double> nh4no3Info();
-	List<MonVbrtVo> monitoringVbrt(HashMap<String, Object> map);
 	int insertTms(List<TmsVo> insertObjs);
 	List<TmsVo> getTmsInfo(HashMap<String, Date> dateMap);
 	List<MonInflowVo> getMonthInflow(HashMap<String, Object> dateMap);
@@ -32,6 +31,14 @@ public interface MonitoringMapper {
 	List<RainFallVo> getAvg(HashMap<String, Object> dateMap);
 	List<MonVbrtVo> monitoringVbrtNew(HashMap<String, Object> map);
 	List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag);
-	List<HashMap<String, Object>> getMonHighLowVbrt(String selectTime, String flag);
 	List<MonInfoVolAvgVo> getMonInflVolForAvg();
+	List<HashMap<String, Object>> getMonWotVolForMain(String startDate, String endDate);
+	List<HashMap<String, Object>> getMonPwrTagForMain(String startDate, String endDate);
+	List<HashMap<String, Object>> getMonWotVolForMainSecond(String startDate, String endDate);
+	List<HashMap<String, Object>> getMonPwrTagForMainSecond(String startDate, String endDate);
+	List<HashMap<String, Object>> getMonIndPwrTag(String startDate);
+	List<HashMap<String, Object>> getMonSltTag();
+	List<HashMap<String, Object>> getMonSixPwrTag(String startDate, String endDate);
+	List<HashMap<String, Object>> getMonPacInptForAvg(String startDate, String endDate, String flag);
+	List<HashMap<String, Object>> getMonPo4pInptForAvg(String startDate, String endDate, String flag);
 }

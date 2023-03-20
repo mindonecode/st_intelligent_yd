@@ -76,7 +76,7 @@ public interface PwrMapper {
     List<HashMap<String, Object>> getEnergyHourAvg(String startDate, String endDate);
     List<HashMap<String, Object>> getEnergyUsageWeek(String startDate, String endDate);
 
-   	List<HashMap<String, Object>> getEnergyUsageSeason(String startDate, String endDate);
+    List<HashMap<String, Object>> getEnergyUsageSeason(String startDate, String endDate);
 
 
     List<HashMap<String, Object>> getEnergyUsageHour(String startDate, String endDate);

@@ -14,8 +14,9 @@ public interface OptiMapper {
 	List<OptiPumpVo> getOptiPump();
 	List<OptiWattVo> getOptiWatt(HashMap<String, Object> params);
 	OptiDeniVo getOptiDenipho();
+	List<OptiDeniVo> getOptiCntrAll();
 	List<AnlyPsbrStatVo> getPsbrStat(HashMap<String, Object> params);
-	OptiPsbrVo getOptiPsbr();
+	OptiDeniVo getOptiPsbr();
 	List<OptiRtrnVo> getOptiRtrns(HashMap<String, Object> params);
 	List<OptiCntrCndtVo> getOptiCntrCndts(HashMap<String, Object> params);
 	List<MonPacInptVo> getPacInpt(HashMap<String, Object> params);
@@ -31,4 +32,6 @@ public interface OptiMapper {
 	List<DeniphoVo> getDenipho(Date date);
 	int updateDenipho(DeniphoVo deniphoVo);
 
+	int setOptiCntrAll(List<OptiDeniVo> vos);
+	OptiCntrDeniphoVo lastDeniphoVo();
 }

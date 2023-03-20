@@ -98,16 +98,6 @@ public class MonitoringService {
         return monitoringMapper.nh4no3Info();
     }
 
-
-    public List<MonVbrtVo> monitoringVbrt(String time, String flag) throws ParseException {
-        HashMap<String, Object> hashMap = mapMaker(time, flag);
-        return monitoringMapper.monitoringVbrt(hashMap);
-    }
-
-    public List<HashMap<String, Object>> getMonHighLowVbrt(String selectTime, String flag) {
-        return monitoringMapper.getMonHighLowVbrt(selectTime, flag);
-    }
-
     public int setExcelTms(MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         HashMap<String, Integer> map = new HashMap<>();
         map.put("year", 0);
@@ -216,6 +206,7 @@ public class MonitoringService {
     }
 
     public List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag) {
+
         return monitoringMapper.getMonHighLowVbrtNew(selectTime, flag);
     }
 
@@ -223,4 +214,37 @@ public class MonitoringService {
         return monitoringMapper.getMonInflVolForAvg();
     }
 
+    public List<HashMap<String, Object>> getMonWotVolForMain(String startDate, String endDate) {
+        return monitoringMapper.getMonWotVolForMain(startDate, endDate);
+    }
+
+    public List<HashMap<String, Object>> getMonPwrTagForMain(String startDate, String endDate) {
+        return monitoringMapper.getMonPwrTagForMain(startDate, endDate);
+    }
+
+    public List<HashMap<String, Object>> getMonWotVolForMainSecond(String startDate, String endDate) {
+        return monitoringMapper.getMonWotVolForMainSecond(startDate, endDate);
+    }
+
+    public List<HashMap<String, Object>> getMonPwrTagForMainSecond(String startDate, String endDate) {
+        return monitoringMapper.getMonPwrTagForMainSecond(startDate, endDate);
+    }
+
+    public List<HashMap<String, Object>> getMonIndPwrTag(String startDate) {
+        return monitoringMapper.getMonIndPwrTag(startDate);
+    }
+
+    public List<HashMap<String, Object>> getMonSltTag() {
+        return monitoringMapper.getMonSltTag();
+    }
+
+    public List<HashMap<String, Object>> getMonSixPwrTag(String startDate, String endDate) {
+        return monitoringMapper.getMonSixPwrTag(startDate, endDate);
+    }
+    public List<HashMap<String, Object>> getMonPacInptForAvg(String startDate, String endDate, String flag) {
+        return monitoringMapper.getMonPacInptForAvg(startDate, endDate, flag);
+    }
+    public List<HashMap<String, Object>> getMonPo4pInptForAvg(String startDate, String endDate, String flag) {
+        return monitoringMapper.getMonPo4pInptForAvg(startDate, endDate, flag);
+    }
 }

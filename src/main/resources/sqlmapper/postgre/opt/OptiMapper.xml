@@ -140,8 +140,10 @@
                 SELECT
                     recd_dt update_time, optmz_do_val modal_do,
                     optmz_no3_val modal_no3, optmz_tp_val modal_temperature,
-                    optmz_strt_time start_time, optmz_end_time end_time
-                FROM st_intelligent_schema.optmz_strt_time order by recd_dt desc limit 1
+                    optmz_no3_val modal_nh3, optmz_time as time, optmz_do_low_val
+                FROM st_intelligent_schema.optmz_strt_time
+                WHERE flag='denipho'
+                order by recd_dt desc limit 1
             ) as temp
         ), t2 as(
             select row_number() over (), *
@@ -155,28 +157,32 @@
         right outer join t1
         on t1.row_number = t2.row_number
     </select>
-    <select id="getOptiPsbr" resultType="OptiPsbrVo">
-        with
-        t1 as (
-            select row_number() over (), *
-            from (
-                SELECT
-                    recd_dt update_time, optmz_do_val modal_do,
-                    optmz_no3_val modal_no3, optmz_tp_val modal_temperature,
-                    psbr_pump_actn_time hmi_time, psbr_optmz_pump_actn_time opti_time
-                FROM st_intelligent_schema.psbr_optmz_crtr_dnsty order by recd_dt desc limit 1
-            ) as temp
-        ), t2 as(
-            select row_number() over (), *
-            from (
-                SELECT do1002_ai_do
-                FROM st_intelligent_schema.new_eqp_tag_clct order by recd_dt desc limit 1
-            ) as temp
-        )
-        select *
-        from t2
-        right outer join t1
-        on t1.row_number = t2.row_number
+    <select id="getOptiCntrAll" resultType="OptiDeniVo">
+        SELECT
+            recd_dt update_time, optmz_do_val modal_do,
+            optmz_no3_val modal_no3, optmz_tp_val modal_temperature,
+            optmz_no3_val modal_nh3, optmz_time as time, flag, optmz_do_low_val
+        FROM st_intelligent_schema.optmz_strt_time
+        order by recd_dt desc
+    </select>
+    <update id="setOptiCntrAll" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            UPDATE optmz_strt_time
+            SET optmz_do_val = #{item.modal_do},
+                optmz_no3_val =#{item.modal_no3}, optmz_tp_val = #{item.modal_temperature},
+                optmz_nh3_val =#{item.modal_nh3}, optmz_time = #{item.time},
+                optmz_do_low_val = #{item.optmz_do_low_val}
+            WHERE flag=#{item.flag}
+        </foreach>
+    </update>
+    <select id="getOptiPsbr" resultType="OptiDeniVo">
+        SELECT
+        recd_dt update_time, optmz_do_val modal_do,
+        optmz_no3_val modal_no3, optmz_tp_val modal_temperature,
+        optmz_nh3_val modal_nh3, optmz_time as time, optmz_do_low_val
+        FROM st_intelligent_schema.optmz_strt_time
+        WHERE flag='psbr'
+        order by recd_dt desc limit 1
     </select>
     <select id="getPsbrStat" parameterType="HashMap" resultType="AnlyPsbrStatVo">
         with
@@ -392,6 +398,27 @@
         and recd_dt &lt;= #{endDate}
         and data_cmpr_flag=#{flag}
         order by recd_dt asc;
+    </select>
+    <select id="lastDeniphoVo" parameterType="HashMap" resultType="OptiCntrDeniphoVo">
+        with
+        t1 as (
+        SELECT fi402_ai_fl, do401a_ai_do, DATE_TRUNC('minute',recd_dt) update_time FROM st_intelligent_schema.wot_vol_tag_clct
+        where do401a_ai_do !='0'
+        and flag='cur'
+        order by recd_dt desc
+        ),
+        t2 as(
+        select nh4_dnsty nh4_n_cncn, no3_dnsty no3_n_cncn, nh4_tmp nh4_n_clss, no3_tmp no3_n_clss, DATE_TRUNC('minute',recd_dt) update_time
+        from st_intelligent_schema.denipho_sers_msur_dnsty
+        where
+        nh4_dnsty != '0' and no3_dnsty != '0' and
+        flag='cur'
+        order by recd_dt desc
+        )
+        select *
+        from t1
+        join t2 on t1.update_time = t2.update_time
+        order by t1.update_time desc limit 1;
     </select>
     <select id="getCntrDeniphoVo" parameterType="HashMap" resultType="OptiCntrDeniphoVo">
         with

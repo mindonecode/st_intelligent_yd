@@ -8,6 +8,7 @@ import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.service.GisService;
+import kr.co.mindone.intelligent.monitoring.service.MainMonService;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import kr.co.mindone.intelligent.monitoring.vo.*;
@@ -38,6 +39,8 @@ public class MonitoringController extends BaseContoller {
 	MonitoringService monitoringService;
 	WeatherService weatherService;
 	GisService gisService;
+
+	MainMonService mainMonService;
 	@ApiOperation(
 			value = "유입하수 모니터링 테이블만의 지정날짜 36개 데이터 출력",
 			notes = "문자열 형식 데이터 입력"
@@ -243,25 +246,6 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.GisAddrList(gisAddrListVo));
 	}
 
-
-
-	@ApiOperation(
-			value = "진동데이터에 대한 데이터 지정날짜 12~24개 출력",
-			notes = "문자열 형식 데이터 입력"
-	)
-	@GetMapping("/getMonStVbrt/{select_date}/{flag}")
-	public ResponseObject<List<MonVbrtVo>> getMonStVbrt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringVbrt(select_date, flag));
-	}
-	@ApiOperation(
-			value = "진동데이터에 대한 상한값, 하한값 출력",
-			notes = "문자열 형식 데이터 입력"
-	)
-	@GetMapping("/getMonHighLowVbrt//{selectTime}/{flag}")
-	public ResponseObject<List<HashMap<String, Object>>> getMonHighLowVbrt(@PathVariable String selectTime, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonHighLowVbrt(selectTime, flag));
-	}
-
 	@GetMapping("/getTmsInfo/{selectDate}")
 	public ResponseObject<List<TmsVo>> getTmsInfo(@PathVariable String selectDate) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getTmsInfo(selectDate));
@@ -322,7 +306,6 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonHighLowVbrtNew(selectTime, flag));
 	}
 
-
 	@ApiOperation(
 			value = "직전 15일 일평균 유입량 및 처리비율",
 			notes = "직전 15일 일평균 유입량 및 처리비율"
@@ -331,5 +314,132 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<MonInfoVolAvgVo>> getMonInflVolForAvg() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonInflVolForAvg());
 	}
+	@ApiOperation(
+			value = "메인페이지 - 3D보기 - 유입침사 데이터 API",
+			notes = "금일 펌프별 전력량, 직전 15일 전력량, 직전 30일 전력량"
+	)
+	@GetMapping("/getInltSdmnData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getInltSdmnData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getInltSdmnData(nowDate));
+	}
 
+	@ApiOperation(
+			value = "날짜별 송풍량",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonWotVolForMain/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonWotVolForMain(@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getMonWotVolForMain(startDate, endDate));
+	}
+	@ApiOperation(
+			value = "날짜별 전력량",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonPwrTagForMain/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonPwrTagForMain(@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonPwrTagForMain(startDate, endDate));
+
+	}
+
+	@ApiOperation(
+			value = "날짜별 송풍량",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonWotVolForMainSecond/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonWotVolForMainSecond(@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getMonWotVolForMainSecond(startDate, endDate));
+	}
+	@ApiOperation(
+			value = "날짜별 전력량",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonPwrTagForMainSecond/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonPwrTagForMainSecond(@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonPwrTagForMainSecond(startDate, endDate));
+
+	}
+
+	@ApiOperation(
+			value = "현재 계면고",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonSltTag")
+	public ResponseObject<List<HashMap<String, Object>>> getMonSltTag() throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonSltTag());
+
+	}
+
+	@ApiOperation(
+			value = "개별 누적 전력량",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonIndPwrTag/{startDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonIndPwrTag(@PathVariable String startDate) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getMonIndPwrTag(startDate));
+	}
+	@ApiOperation(
+			value = "6개 설비 날짜별 전력량",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonSixPwrTag/{startDate}/{endDate}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonSixPwrTag(@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonSixPwrTag(startDate, endDate));
+
+	}
+	@ApiOperation(
+			value = "일별 PAC 투입량 ",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonPacInptForAvg/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonPacInptForAvg(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonPacInptForAvg(startDate, endDate, flag));
+
+	}
+	@ApiOperation(
+			value = "일별 PO4P 투입량 ",
+			notes = "문자열 형식 데이터 입력"
+	)
+	@GetMapping("/getMonPo4pInptForAvg/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonPo4pInptForAvg(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonPo4pInptForAvg(startDate, endDate, flag));
+	}
+	@ApiOperation(
+				value = "메인페이지 - 3D보기 - 분배조 데이터 API",
+				notes = "분배조 현재 차단율, 직전 15일 1차 침전지 유입량, 직전 15일 유량조정조 유입량"
+	)
+	@GetMapping("/getDstrTankData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getDstrTankData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getDstrTankData(nowDate));
+	}
+
+	@ApiOperation(
+				value = "메인페이지 - 3D보기 - 유량조정조 데이터 API",
+				notes = "유량조정조 현재 차단율, 직전 15일 1차 침전지 유입량, 직전 15일 유량조정조 유입량"
+	)
+	@GetMapping("/getFlowCntrTankData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getFlowCntrTankData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getFlowCntrTankData(nowDate));
+	}
+
+	@ApiOperation(
+					value = "메인페이지 - 3D보기 - 1차 침전지 데이터 API",
+					notes = "1차침전지 유입량 , bypass 방류유량, bypass 유입유량"
+	)
+	@GetMapping("/getPrmrClrfData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getPrmrClrfData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getPrmrClrfData(nowDate));
+	}
+	@ApiOperation(
+			value = "메인페이지 - 3D보기 - 분배조 데이터 펌프 관련 실시간 데이터",
+			notes = "펌프 수심 및 차단율"
+	)
+	@GetMapping("/getPumpWtrDepth/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getPumpWtrDepth(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getPumpWtrDepth(nowDate));
+	}
+
+	@GetMapping("/getMainChartData/{nowDate}")
+	public ResponseObject<HashMap<String, Object>> getMainChartData(@PathVariable String nowDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getMainChartData(nowDate));
+	}
 }
