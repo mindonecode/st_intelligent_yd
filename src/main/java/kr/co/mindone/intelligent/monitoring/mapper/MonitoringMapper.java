@@ -43,4 +43,5 @@ public interface MonitoringMapper {
 	List<HashMap<String, Object>> getMonSixPwrTag(String startDate, String endDate);
 	List<HashMap<String, Object>> getMonPacInptForAvg(String startDate, String endDate, String flag);
 	List<HashMap<String, Object>> getMonPo4pInptForAvg(String startDate, String endDate, String flag);
+	List<HashMap<String, Object>> getMonTmsForFreq(String startDate, String endDate, String flag);
 }

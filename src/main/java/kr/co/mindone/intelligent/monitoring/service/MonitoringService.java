@@ -260,4 +260,7 @@ public class MonitoringService {
     public List<HashMap<String, Object>> getMonPo4pInptForAvg(String startDate, String endDate, String flag) {
         return monitoringMapper.getMonPo4pInptForAvg(startDate, endDate, flag);
     }
+    public List<HashMap<String, Object>> getMonTmsForFreq(String startDate, String endDate, String flag) {
+        return monitoringMapper.getMonTmsForFreq(startDate, endDate, flag);
+    }
 }

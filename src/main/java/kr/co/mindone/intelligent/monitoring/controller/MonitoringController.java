@@ -442,4 +442,8 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<HashMap<String, Object>> getMainChartData(@PathVariable String nowDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getMainChartData(nowDate));
 	}
+	@GetMapping("/getMonTmsForFreq/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonTmsForFreq(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonTmsForFreq(startDate, endDate, flag));
+	}
 }

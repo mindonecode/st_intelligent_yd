@@ -313,4 +313,13 @@
         order by recd_dt
     </select>
 
+    <select id="getMonTmsForFreq" resultType="hashMap" parameterType="String">
+        select eflec_pnlv_ss, eflec_pnlv_toc, eflec_pnlv_tn, eflec_pnlv_tp
+        from st_intelligent_schema.eflec_pnlv
+        where recd_dt &gt;= #{startDate}::timestamp
+        and recd_dt &lt; #{endDate}::timestamp
+<!--        and flag = #{flag}-->
+        order by recd_dt
+    </select>
+
 </mapper>
