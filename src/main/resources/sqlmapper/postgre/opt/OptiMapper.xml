@@ -161,7 +161,7 @@
         SELECT
             recd_dt update_time, optmz_do_val modal_do,
             optmz_no3_val modal_no3, optmz_tp_val modal_temperature,
-            optmz_no3_val modal_nh3, optmz_time as time, flag, optmz_do_low_val
+            optmz_nh3_val modal_nh3, optmz_time as time, flag, optmz_do_low_val
         FROM st_intelligent_schema.optmz_strt_time
         order by recd_dt desc
     </select>
