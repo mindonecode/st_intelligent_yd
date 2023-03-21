@@ -1,200 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.electric.mapper.PwrMapper">
-	<resultMap id="EnergyUsageMap" type="HashMap">
-		<id column="date" property="date"/>
-		<id column="hour" property="hour"/>
-		<id column="week" property="week"/>
-		<id column="season" property="season"/>
-		<id column="all_result_w" property="all_result_w"/>
-		<id column="all_result_wh" property="all_result_wh"/>
-		<id column="all_result_per" property="all_result_per"/>
-		<id column="all_infl_result_w" property="all_infl_result_w"/>
-		<id column="all_infl_result_wh" property="all_infl_result_wh"/>
-		<id column="all_infl_result_per" property="all_infl_result_per"/>
-		<id column="infl_a_result_w" property="infl_a_result_w"/>
-		<id column="infl_a_result_wh" property="infl_a_result_wh"/>
-		<id column="infl_a_result_per" property="infl_a_result_per"/>
-		<id column="infl_b_result_w" property="infl_b_result_w"/>
-		<id column="infl_b_result_wh" property="infl_b_result_wh"/>
-		<id column="infl_b_result_per" property="infl_b_result_per"/>
-		<id column="infl_c_result_w" property="infl_c_result_w"/>
-		<id column="infl_c_result_wh" property="infl_c_result_wh"/>
-		<id column="infl_c_result_per" property="infl_c_result_per"/>
-		<id column="infl_d_result_w" property="infl_d_result_w"/>
-		<id column="infl_d_result_wh" property="infl_d_result_wh"/>
-		<id column="infl_d_result_per" property="infl_d_result_per"/>
-		<id column="fnls_result_w" property="fnls_result_w"/>
-		<id column="fnls_result_wh" property="fnls_result_wh"/>
-		<id column="fnls_result_per" property="fnls_result_per"/>
-		<id column="fnls_a_result_w" property="fnls_a_result_w"/>
-		<id column="fnls_a_result_wh" property="fnls_a_result_wh"/>
-		<id column="fnls_a_result_per" property="fnls_a_result_per"/>
-		<id column="fnls_b_result_w" property="fnls_b_result_w"/>
-		<id column="fnls_b_result_wh" property="fnls_b_result_wh"/>
-		<id column="fnls_b_result_per" property="fnls_b_result_per"/>
-		<id column="rctr_result_w" property="rctr_result_w"/>
-		<id column="rctr_result_wh" property="rctr_result_wh"/>
-		<id column="rctr_result_per" property="rctr_result_per"/>
-		<id column="denipho_result_w" property="denipho_result_w"/>
-		<id column="denipho_result_wh" property="denipho_result_wh"/>
-		<id column="denipho_result_per" property="denipho_result_per"/>
-		<id column="psbr_result_w" property="psbr_result_w"/>
-		<id column="psbr_result_wh" property="psbr_result_wh"/>
-		<id column="psbr_result_per" property="psbr_result_per"/>
-		<id column="sldg_result_w" property="sldg_result_w"/>
-		<id column="sldg_result_wh" property="sldg_result_wh"/>
-		<id column="sldg_result_per" property="sldg_result_per"/>
-		<id column="all_cncn_result_w" property="all_cncn_result_w"/>
-		<id column="all_cncn_result_wh" property="all_cncn_result_wh"/>
-		<id column="all_cncn_result_per" property="all_cncn_result_per"/>
-		<id column="cncn_a_result_w" property="cncn_a_result_w"/>
-		<id column="cncn_a_result_wh" property="cncn_a_result_wh"/>
-		<id column="cncn_a_result_per" property="cncn_a_result_per"/>
-		<id column="cncn_b_result_w" property="cncn_b_result_w"/>
-		<id column="cncn_b_result_wh" property="cncn_b_result_wh"/>
-		<id column="cncn_b_result_per" property="cncn_b_result_per"/>
-		<id column="all_dhyd_result_w" property="all_dhyd_result_w"/>
-		<id column="all_dhyd_result_wh" property="all_dhyd_result_wh"/>
-		<id column="all_dhyd_result_per" property="all_dhyd_result_per"/>
-		<id column="dhyd_a_result_w" property="dhyd_a_result_w"/>
-		<id column="dhyd_a_result_wh" property="dhyd_a_result_wh"/>
-		<id column="dhyd_a_result_per" property="dhyd_a_result_per"/>
-		<id column="dhyd_b_result_w" property="dhyd_b_result_w"/>
-		<id column="dhyd_b_result_wh" property="dhyd_b_result_wh"/>
-		<id column="dhyd_b_result_per" property="dhyd_b_result_per"/>
-		<id column="all_result_unitLvl" property="all_result_unitLvl"/>
-		<id column="all_infl_result_unitLvl" property="all_infl_result_unitLvl"/>
-		<id column="infl_a_result_unitLvl" property="infl_a_result_unitLvl"/>
-		<id column="infl_b_result_unitLvl" property="infl_b_result_unitLvl"/>
-		<id column="infl_c_result_unitLvl" property="infl_c_result_unitLvl"/>
-		<id column="infl_d_result_unitLvl" property="infl_d_result_unitLvl"/>
-		<id column="rctr_result_unitLvl" property="rctr_result_unitLvl"/>
-		<id column="denipho_result_unitLvl" property="denipho_result_unitLvl"/>
-		<id column="psbr_result_unitLvl" property="psbr_result_unitLvl"/>
-		<id column="sldg_result_unitLvl" property="sldg_result_unitLvl"/>
-		<id column="all_cncn_result_unitLvl" property="all_cncn_result_unitLvl"/>
-		<id column="all_dhyd_result_unitLvl" property="all_dhyd_result_unitLvl"/>
-		<id column="cncn_a_result_unitLvl" property="cncn_a_result_unitLvl"/>
-		<id column="cncn_b_result_unitLvl" property="cncn_b_result_unitLvl"/>
-		<id column="dhyd_a_result_unitLvl" property="dhyd_a_result_unitLvl"/>
-		<id column="dhyd_b_result_unitLvl" property="dhyd_b_result_unitLvl"/>
-		<id column="fnls_result_unitLvl" property="fnls_result_unitLvl"/>
-		<id column="fnls_a_result_unitLvl" property="fnls_a_result_unitLvl"/>
-		<id column="fnls_b_result_unitLvl" property="fnls_b_result_unitLvl"/>
-		<id column="all_infl_result_w_max" property="all_infl_result_w_max"/>
-		<id column="all_infl_result_wh_max" property="all_infl_result_wh_max"/>
-		<id column="infl_a_result_w_max" property="infl_a_result_w_max"/>
-		<id column="infl_a_result_wh_max" property="infl_a_result_wh_max"/>
-		<id column="infl_b_result_w_max" property="infl_b_result_w_max"/>
-		<id column="infl_b_result_wh_max" property="infl_b_result_wh_max"/>
-		<id column="infl_c_result_w_max" property="infl_c_result_w_max"/>
-		<id column="infl_c_result_wh_max" property="infl_c_result_wh_max"/>
-		<id column="infl_d_result_w_max" property="infl_d_result_w_max"/>
-		<id column="infl_d_result_wh_max" property="infl_d_result_wh_max"/>
-		<id column="fnls_result_w_max" property="fnls_result_w_max"/>
-		<id column="fnls_result_wh_max" property="fnls_result_wh_max"/>
-		<id column="fnls_a_result_w_max" property="fnls_a_result_w_max"/>
-		<id column="fnls_a_result_wh_max" property="fnls_a_result_wh_max"/>
-		<id column="fnls_b_result_w_max" property="fnls_b_result_w_max"/>
-		<id column="fnls_b_result_wh_max" property="fnls_b_result_wh_max"/>
-		<id column="rctr_result_w_max" property="rctr_result_w_max"/>
-		<id column="rctr_result_wh_max" property="rctr_result_wh_max"/>
-		<id column="denipho_result_w_max" property="denipho_result_w_max"/>
-		<id column="denipho_result_wh_max" property="denipho_result_wh_max"/>
-		<id column="psbr_result_w_max" property="psbr_result_w_max"/>
-		<id column="psbr_result_wh_max" property="psbr_result_wh_max"/>
-		<id column="sldg_result_w_max" property="sldg_result_w_max"/>
-		<id column="sldg_result_wh_max" property="sldg_result_wh_max"/>
-		<id column="all_cncn_result_w_max" property="all_cncn_result_w_max"/>
-		<id column="all_cncn_result_wh_max" property="all_cncn_result_wh_max"/>
-		<id column="cncn_a_result_w_max" property="cncn_a_result_w_max"/>
-		<id column="cncn_a_result_wh_max" property="cncn_a_result_wh_max"/>
-		<id column="cncn_b_result_w_max" property="cncn_b_result_w_max"/>
-		<id column="cncn_b_result_wh_max" property="cncn_b_result_wh_max"/>
-		<id column="all_dhyd_result_w_max" property="all_dhyd_result_w_max"/>
-		<id column="all_dhyd_result_wh_max" property="all_dhyd_result_wh_max"/>
-		<id column="dhyd_a_result_w_max" property="dhyd_a_result_w_max"/>
-		<id column="dhyd_a_result_wh_max" property="dhyd_a_result_wh_max"/>
-		<id column="dhyd_b_result_w_max" property="dhyd_b_result_w_max"/>
-		<id column="dhyd_b_result_wh_max" property="dhyd_b_result_wh_max"/>
-		<id column="all_infl_result_w_min" property="all_infl_result_w_min"/>
-		<id column="all_infl_result_wh_min" property="all_infl_result_wh_min"/>
-		<id column="infl_a_result_w_min" property="infl_a_result_w_min"/>
-		<id column="infl_a_result_wh_min" property="infl_a_result_wh_min"/>
-		<id column="infl_b_result_w_min" property="infl_b_result_w_min"/>
-		<id column="infl_b_result_wh_min" property="infl_b_result_wh_min"/>
-		<id column="infl_c_result_w_min" property="infl_c_result_w_min"/>
-		<id column="infl_c_result_wh_min" property="infl_c_result_wh_min"/>
-		<id column="infl_d_result_w_min" property="infl_d_result_w_min"/>
-		<id column="infl_d_result_wh_min" property="infl_d_result_wh_min"/>
-		<id column="fnls_result_w_min" property="fnls_result_w_min"/>
-		<id column="fnls_result_wh_min" property="fnls_result_wh_min"/>
-		<id column="fnls_a_result_w_min" property="fnls_a_result_w_min"/>
-		<id column="fnls_a_result_wh_min" property="fnls_a_result_wh_min"/>
-		<id column="fnls_b_result_w_min" property="fnls_b_result_w_min"/>
-		<id column="fnls_b_result_wh_min" property="fnls_b_result_wh_min"/>
-		<id column="rctr_result_w_min" property="rctr_result_w_min"/>
-		<id column="rctr_result_wh_min" property="rctr_result_wh_min"/>
-		<id column="denipho_result_w_min" property="denipho_result_w_min"/>
-		<id column="denipho_result_wh_min" property="denipho_result_wh_min"/>
-		<id column="psbr_result_w_min" property="psbr_result_w_min"/>
-		<id column="psbr_result_wh_min" property="psbr_result_wh_min"/>
-		<id column="sldg_result_w_min" property="sldg_result_w_min"/>
-		<id column="sldg_result_wh_min" property="sldg_result_wh_min"/>
-		<id column="all_cncn_result_w_min" property="all_cncn_result_w_min"/>
-		<id column="all_cncn_result_wh_min" property="all_cncn_result_wh_min"/>
-		<id column="cncn_a_result_w_min" property="cncn_a_result_w_min"/>
-		<id column="cncn_a_result_wh_min" property="cncn_a_result_wh_min"/>
-		<id column="cncn_b_result_w_min" property="cncn_b_result_w_min"/>
-		<id column="cncn_b_result_wh_min" property="cncn_b_result_wh_min"/>
-		<id column="all_dhyd_result_w_min" property="all_dhyd_result_w_min"/>
-		<id column="all_dhyd_result_wh_min" property="all_dhyd_result_wh_min"/>
-		<id column="dhyd_a_result_w_min" property="dhyd_a_result_w_min"/>
-		<id column="dhyd_a_result_wh_min" property="dhyd_a_result_wh_min"/>
-		<id column="dhyd_b_result_w_min" property="dhyd_b_result_w_min"/>
-		<id column="dhyd_b_result_wh_min" property="dhyd_b_result_wh_min"/>
-		<id column="all_infl_result_w_avg" property="all_infl_result_w_avg"/>
-		<id column="all_infl_result_wh_avg" property="all_infl_result_wh_avg"/>
-		<id column="infl_a_result_w_avg" property="infl_a_result_w_avg"/>
-		<id column="infl_a_result_wh_avg" property="infl_a_result_wh_avg"/>
-		<id column="infl_b_result_w_avg" property="infl_b_result_w_avg"/>
-		<id column="infl_b_result_wh_avg" property="infl_b_result_wh_avg"/>
-		<id column="infl_c_result_w_avg" property="infl_c_result_w_avg"/>
-		<id column="infl_c_result_wh_avg" property="infl_c_result_wh_avg"/>
-		<id column="infl_d_result_w_avg" property="infl_d_result_w_avg"/>
-		<id column="infl_d_result_wh_avg" property="infl_d_result_wh_avg"/>
-		<id column="fnls_result_w_avg" property="fnls_result_w_avg"/>
-		<id column="fnls_result_wh_avg" property="fnls_result_wh_avg"/>
-		<id column="fnls_a_result_w_avg" property="fnls_a_result_w_avg"/>
-		<id column="fnls_a_result_wh_avg" property="fnls_a_result_wh_avg"/>
-		<id column="fnls_b_result_w_avg" property="fnls_b_result_w_avg"/>
-		<id column="fnls_b_result_wh_avg" property="fnls_b_result_wh_avg"/>
-		<id column="rctr_result_w_avg" property="rctr_result_w_avg"/>
-		<id column="rctr_result_wh_avg" property="rctr_result_wh_avg"/>
-		<id column="denipho_result_w_avg" property="denipho_result_w_avg"/>
-		<id column="denipho_result_wh_avg" property="denipho_result_wh_avg"/>
-		<id column="psbr_result_w_avg" property="psbr_result_w_avg"/>
-		<id column="psbr_result_wh_avg" property="psbr_result_wh_avg"/>
-		<id column="sldg_result_w_avg" property="sldg_result_w_avg"/>
-		<id column="sldg_result_wh_avg" property="sldg_result_wh_avg"/>
-		<id column="all_cncn_result_w_avg" property="all_cncn_result_w_avg"/>
-		<id column="all_cncn_result_wh_avg" property="all_cncn_result_wh_avg"/>
-		<id column="cncn_a_result_w_avg" property="cncn_a_result_w_avg"/>
-		<id column="cncn_a_result_wh_avg" property="cncn_a_result_wh_avg"/>
-		<id column="cncn_b_result_w_avg" property="cncn_b_result_w_avg"/>
-		<id column="cncn_b_result_wh_avg" property="cncn_b_result_wh_avg"/>
-		<id column="all_dhyd_result_w_avg" property="all_dhyd_result_w_avg"/>
-		<id column="all_dhyd_result_wh_avg" property="all_dhyd_result_wh_avg"/>
-		<id column="dhyd_a_result_w_avg" property="dhyd_a_result_w_avg"/>
-		<id column="dhyd_a_result_wh_avg" property="dhyd_a_result_wh_avg"/>
-		<id column="dhyd_b_result_w_avg" property="dhyd_b_result_w_avg"/>
-		<id column="dhyd_b_result_wh_avg" property="dhyd_b_result_wh_avg"/>
-		<id column="all_infl_result_sum" property="all_infl_result_sum"/>
-		<id column="all_infl_result_wh_sum" property="all_infl_result_wh_sum"/>
-		<id column="denipho_result_wh_sum" property="denipho_result_wh_sum"/>
-		<id column="psbr_result_wh_sum" property="psbr_result_wh_sum"/>
-	</resultMap>
 	<sql id="getEnergyData">
 		AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
 		+ m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
@@ -625,7 +431,7 @@
 
 	<sql id="setEnergyUsageMinuteW">
 		select
-		to_char(recd_dt, 'hh24:mi') as date,
+		to_char(recd_dt, 'hh24시 mi분') as date,
 		<include refid="getEnergyWData"/>
 		FROM pwrer_tag_clct
 		where
@@ -693,7 +499,7 @@
 
 	<sql id="setEnergyUsageDayW">
 		select
-		to_char(recd_dt, 'yy.mm.dd') as date,
+		to_char(recd_dt, 'mm월 dd일') as date,
 		<include refid="getEnergyWData"/>
 		FROM pwrer_tag_clct
 		where
@@ -739,59 +545,59 @@
 		date
 	</sql>
 
-	<select id="getEnergyUsageMinute" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageMinute" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageMinuteWh"/>
 	</select>
 
-	<select id="getEnergyUsageHour" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageHour" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageHourWh"/>
 	</select>
 
-	<select id="getEnergyUsageWeek" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageWeek" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageWeekWh"/>
 	</select>
 
-	<select id="getEnergyUsageSeason" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageSeason" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageSeasonWh"/>
 	</select>
 
-	<select id="getEnergyUsageDay" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageDay" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageDayWh"/>
 	</select>
 
-	<select id="getEnergyUsageMonth" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageMonth" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageMonthWh"/>
 	</select>
 
-	<select id="getEnergyUsageYear" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageYear" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageYearWh"/>
 	</select>
 
-	<select id="getEnergyUsageMinuteW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageMinuteW" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageMinuteW"/>
 	</select>
 
-	<select id="getEnergyUsageHourW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageHourW" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageHourW"/>
 	</select>
 
-	<select id="getEnergyUsageWeekW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageWeekW" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageWeekW"/>
 	</select>
 
-	<select id="getEnergyUsageSeasonW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageSeasonW" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageSeasonW"/>
 	</select>
 
-	<select id="getEnergyUsageDayW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageDayW" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageDayW"/>
 	</select>
 
-	<select id="getEnergyUsageMonthW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageMonthW" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageMonthW"/>
 	</select>
 
-	<select id="getEnergyUsageYearW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageYearW" parameterType="String" resultType="hashMap">
 		<include refid="setEnergyUsageYearW"/>
 	</select>
 
@@ -836,13 +642,13 @@
 	<sql id="getThroughput">
 		select
 		<if test='type == "minute"'>
-			to_char(recd_dt, 'hh24:mi') as date,
+			to_char(recd_dt, 'hh24시 mi분') as date,
 		</if>
 		<if test='type == "hour"'>
 			date_part('hour',recd_dt) as hour,
 		</if>
 		<if test='type == "day"'>
-			to_char(recd_dt,'yy.mm.dd') as date,
+			to_char(recd_dt,'mm월 dd일') as date,
 		</if>
 		<if test='type == "month"'>
 			date_part('MONTH',recd_dt) as date,
@@ -940,7 +746,7 @@
 		</if>
 	</sql>
 
-	<select id="getEnergyUnitLvl" parameterType="String" resultMap="EnergyUsageMap" fetchSize="1000">
+	<select id="getEnergyUnitLvl" parameterType="String" resultType="hashMap" fetchSize="1000">
 		select
 		<include refid="dateSelect"/>,
 		a.infl_a_result_wh / b.day_cnt as infl_a_result_unitLvl,
@@ -972,9 +778,9 @@
 		<include refid="dateSelect"/>
 	</select>
 
-	<select id="getEnergyDayActual" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyDayActual" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시') as date,
 		<include refid="setEnergyCnvMinute"/>
 		FROM pwrer_tag_clct
 		where
@@ -985,9 +791,9 @@
 		date desc
 		limit 24;
 	</select>
-	<select id="getEnergyPrdct" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyPrdct" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시') as date,
 		<include refid="setEnergyCnvMinute"/>
 		FROM pwrer_tag_clct
 		where
@@ -998,10 +804,10 @@
 		date
 		limit 12;
 	</select>
-	<select id="getEnergyHourActual" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyHourActual" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'mm/dd hh24:00') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일 hh24시') as date,
 		<include refid="getWhAvgEnergyData"/>
 		FROM pwr_wh
 		where
@@ -1010,10 +816,10 @@
 		order by
 		date asc;
 	</select>
-	<select id="getEnergyDateActual" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyDateActual" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'yy.mm.dd') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일') as date,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
@@ -1025,10 +831,10 @@
 		date asc;
 	</select>
 
-	<select id="getEnergyMinuteActual" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyMinuteActual" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일 hh24시 mi분') as date,
 		<include refid="getWhCurEnergyData"/>
 		FROM pwr_wh
 		where
@@ -1038,7 +844,7 @@
 		date asc;
 	</select>
 
-	<select id="getEnergyHourAvg" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyHourAvg" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
 		case
@@ -1055,298 +861,6 @@
 		date asc;
 	</select>
 
-	<resultMap id="electricCurrentMap" type="HashMap">
-		<id property="date" column="date"/>
-		<id column="all_infl_result_ar" property="all_infl_result_ar"/>
-		<id column="all_infl_result_as" property="all_infl_result_as"/>
-		<id column="all_infl_result_at" property="all_infl_result_at"/>
-		<id column="infl_a_result_ar" property="infl_a_result_ar"/>
-		<id column="infl_a_result_as" property="infl_a_result_as"/>
-		<id column="infl_a_result_at" property="infl_a_result_at"/>
-		<id column="infl_b_result_ar" property="infl_b_result_ar"/>
-		<id column="infl_b_result_as" property="infl_b_result_as"/>
-		<id column="infl_b_result_at" property="infl_b_result_at"/>
-		<id column="infl_c_result_ar" property="infl_c_result_ar"/>
-		<id column="infl_c_result_as" property="infl_c_result_as"/>
-		<id column="infl_c_result_at" property="infl_c_result_at"/>
-		<id column="infl_d_result_ar" property="infl_d_result_ar"/>
-		<id column="infl_d_result_as" property="infl_d_result_as"/>
-		<id column="infl_d_result_at" property="infl_d_result_at"/>
-		<id column="fnls_result_ar" property="fnls_result_ar"/>
-		<id column="fnls_result_as" property="fnls_result_as"/>
-		<id column="fnls_result_at" property="fnls_result_at"/>
-		<id column="rctr_result_ar" property="rctr_result_ar"/>
-		<id column="rctr_result_as" property="rctr_result_as"/>
-		<id column="rctr_result_at" property="rctr_result_at"/>
-		<id column="denipho_result_ar" property="denipho_result_ar"/>
-		<id column="denipho_result_as" property="denipho_result_as"/>
-		<id column="denipho_result_at" property="denipho_result_at"/>
-		<id column="psbr_result_ar" property="psbr_result_ar"/>
-		<id column="psbr_result_as" property="psbr_result_as"/>
-		<id column="psbr_result_at" property="psbr_result_at"/>
-		<id column="sldg_result_ar" property="sldg_result_ar"/>
-		<id column="sldg_result_as" property="sldg_result_as"/>
-		<id column="sldg_result_at" property="sldg_result_at"/>
-		<id column="fnls_a_result_ar" property="fnls_a_result_ar"/>
-		<id column="fnls_a_result_as" property="fnls_a_result_as"/>
-		<id column="fnls_a_result_at" property="fnls_a_result_at"/>
-		<id column="fnls_b_result_ar" property="fnls_b_result_ar"/>
-		<id column="fnls_b_result_as" property="fnls_b_result_as"/>
-		<id column="fnls_b_result_at" property="fnls_b_result_at"/>
-		<id column="cncn_a_result_ar" property="cncn_a_result_ar"/>
-		<id column="cncn_a_result_as" property="cncn_a_result_as"/>
-		<id column="cncn_a_result_at" property="cncn_a_result_at"/>
-		<id column="cncn_b_result_ar" property="cncn_b_result_ar"/>
-		<id column="cncn_b_result_as" property="cncn_b_result_as"/>
-		<id column="cncn_b_result_at" property="cncn_b_result_at"/>
-		<id column="dhyd_a_result_ar" property="dhyd_a_result_ar"/>
-		<id column="dhyd_a_result_as" property="dhyd_a_result_as"/>
-		<id column="dhyd_a_result_at" property="dhyd_a_result_at"/>
-		<id column="dhyd_b_result_ar" property="dhyd_b_result_ar"/>
-		<id column="dhyd_b_result_as" property="dhyd_b_result_as"/>
-		<id column="dhyd_b_result_at" property="dhyd_b_result_at"/>
-		<id column="all_infl_result_uprl_ar" property="all_infl_result_uprl_ar"/>
-		<id column="all_infl_result_uprl_as" property="all_infl_result_uprl_as"/>
-		<id column="all_infl_result_uprl_at" property="all_infl_result_uprl_at"/>
-		<id column="infl_a_result_uprl_ar" property="infl_a_result_uprl_ar"/>
-		<id column="infl_a_result_uprl_as" property="infl_a_result_uprl_as"/>
-		<id column="infl_a_result_uprl_at" property="infl_a_result_uprl_at"/>
-		<id column="infl_b_result_uprl_ar" property="infl_b_result_uprl_ar"/>
-		<id column="infl_b_result_uprl_as" property="infl_b_result_uprl_as"/>
-		<id column="infl_b_result_uprl_at" property="infl_b_result_uprl_at"/>
-		<id column="infl_c_result_uprl_ar" property="infl_c_result_uprl_ar"/>
-		<id column="infl_c_result_uprl_as" property="infl_c_result_uprl_as"/>
-		<id column="infl_c_result_uprl_at" property="infl_c_result_uprl_at"/>
-		<id column="infl_d_result_uprl_ar" property="infl_d_result_uprl_ar"/>
-		<id column="infl_d_result_uprl_as" property="infl_d_result_uprl_as"/>
-		<id column="infl_d_result_uprl_at" property="infl_d_result_uprl_at"/>
-		<id column="fnls_result_uprl_ar" property="fnls_result_uprl_ar"/>
-		<id column="fnls_result_uprl_as" property="fnls_result_uprl_as"/>
-		<id column="fnls_result_uprl_at" property="fnls_result_uprl_at"/>
-		<id column="rctr_result_uprl_ar" property="rctr_result_uprl_ar"/>
-		<id column="rctr_result_uprl_as" property="rctr_result_uprl_as"/>
-		<id column="rctr_result_uprl_at" property="rctr_result_uprl_at"/>
-		<id column="denipho_result_uprl_ar" property="denipho_result_uprl_ar"/>
-		<id column="denipho_result_uprl_as" property="denipho_result_uprl_as"/>
-		<id column="denipho_result_uprl_at" property="denipho_result_uprl_at"/>
-		<id column="psbr_result_uprl_ar" property="psbr_result_uprl_ar"/>
-		<id column="psbr_result_uprl_as" property="psbr_result_uprl_as"/>
-		<id column="psbr_result_uprl_at" property="psbr_result_uprl_at"/>
-		<id column="sldg_result_uprl_ar" property="sldg_result_uprl_ar"/>
-		<id column="sldg_result_uprl_as" property="sldg_result_uprl_as"/>
-		<id column="sldg_result_uprl_at" property="sldg_result_uprl_at"/>
-		<id column="fnls_a_result_uprl_ar" property="fnls_a_result_uprl_ar"/>
-		<id column="fnls_a_result_uprl_as" property="fnls_a_result_uprl_as"/>
-		<id column="fnls_a_result_uprl_at" property="fnls_a_result_uprl_at"/>
-		<id column="fnls_b_result_uprl_ar" property="fnls_b_result_uprl_ar"/>
-		<id column="fnls_b_result_uprl_as" property="fnls_b_result_uprl_as"/>
-		<id column="fnls_b_result_uprl_at" property="fnls_b_result_uprl_at"/>
-		<id column="cncn_a_result_uprl_ar" property="cncn_a_result_uprl_ar"/>
-		<id column="cncn_a_result_uprl_as" property="cncn_a_result_uprl_as"/>
-		<id column="cncn_a_result_uprl_at" property="cncn_a_result_uprl_at"/>
-		<id column="cncn_b_result_uprl_ar" property="cncn_b_result_uprl_ar"/>
-		<id column="cncn_b_result_uprl_as" property="cncn_b_result_uprl_as"/>
-		<id column="cncn_b_result_uprl_at" property="cncn_b_result_uprl_at"/>
-		<id column="dhyd_a_result_uprl_ar" property="dhyd_a_result_uprl_ar"/>
-		<id column="dhyd_a_result_uprl_as" property="dhyd_a_result_uprl_as"/>
-		<id column="dhyd_a_result_uprl_at" property="dhyd_a_result_uprl_at"/>
-		<id column="dhyd_b_result_uprl_ar" property="dhyd_b_result_uprl_ar"/>
-		<id column="dhyd_b_result_uprl_as" property="dhyd_b_result_uprl_as"/>
-		<id column="dhyd_b_result_uprl_at" property="dhyd_b_result_uprl_at"/>
-		<id column="all_infl_result_lwrl_ar" property="all_infl_result_lwrl_ar"/>
-		<id column="all_infl_result_lwrl_as" property="all_infl_result_lwrl_as"/>
-		<id column="all_infl_result_lwrl_at" property="all_infl_result_lwrl_at"/>
-		<id column="infl_a_result_lwrl_ar" property="infl_a_result_lwrl_ar"/>
-		<id column="infl_a_result_lwrl_as" property="infl_a_result_lwrl_as"/>
-		<id column="infl_a_result_lwrl_at" property="infl_a_result_lwrl_at"/>
-		<id column="infl_b_result_lwrl_ar" property="infl_b_result_lwrl_ar"/>
-		<id column="infl_b_result_lwrl_as" property="infl_b_result_lwrl_as"/>
-		<id column="infl_b_result_lwrl_at" property="infl_b_result_lwrl_at"/>
-		<id column="infl_c_result_lwrl_ar" property="infl_c_result_lwrl_ar"/>
-		<id column="infl_c_result_lwrl_as" property="infl_c_result_lwrl_as"/>
-		<id column="infl_c_result_lwrl_at" property="infl_c_result_lwrl_at"/>
-		<id column="infl_d_result_lwrl_ar" property="infl_d_result_lwrl_ar"/>
-		<id column="infl_d_result_lwrl_as" property="infl_d_result_lwrl_as"/>
-		<id column="infl_d_result_lwrl_at" property="infl_d_result_lwrl_at"/>
-		<id column="fnls_result_lwrl_ar" property="fnls_result_lwrl_ar"/>
-		<id column="fnls_result_lwrl_as" property="fnls_result_lwrl_as"/>
-		<id column="fnls_result_lwrl_at" property="fnls_result_lwrl_at"/>
-		<id column="rctr_result_lwrl_ar" property="rctr_result_lwrl_ar"/>
-		<id column="rctr_result_lwrl_as" property="rctr_result_lwrl_as"/>
-		<id column="rctr_result_lwrl_at" property="rctr_result_lwrl_at"/>
-		<id column="denipho_result_lwrl_ar" property="denipho_result_lwrl_ar"/>
-		<id column="denipho_result_lwrl_as" property="denipho_result_lwrl_as"/>
-		<id column="denipho_result_lwrl_at" property="denipho_result_lwrl_at"/>
-		<id column="psbr_result_lwrl_ar" property="psbr_result_lwrl_ar"/>
-		<id column="psbr_result_lwrl_as" property="psbr_result_lwrl_as"/>
-		<id column="psbr_result_lwrl_at" property="psbr_result_lwrl_at"/>
-		<id column="sldg_result_lwrl_ar" property="sldg_result_lwrl_ar"/>
-		<id column="sldg_result_lwrl_as" property="sldg_result_lwrl_as"/>
-		<id column="sldg_result_lwrl_at" property="sldg_result_lwrl_at"/>
-		<id column="fnls_a_result_lwrl_ar" property="fnls_a_result_lwrl_ar"/>
-		<id column="fnls_a_result_lwrl_as" property="fnls_a_result_lwrl_as"/>
-		<id column="fnls_a_result_lwrl_at" property="fnls_a_result_lwrl_at"/>
-		<id column="fnls_b_result_lwrl_ar" property="fnls_b_result_lwrl_ar"/>
-		<id column="fnls_b_result_lwrl_as" property="fnls_b_result_lwrl_as"/>
-		<id column="fnls_b_result_lwrl_at" property="fnls_b_result_lwrl_at"/>
-		<id column="cncn_a_result_lwrl_ar" property="cncn_a_result_lwrl_ar"/>
-		<id column="cncn_a_result_lwrl_as" property="cncn_a_result_lwrl_as"/>
-		<id column="cncn_a_result_lwrl_at" property="cncn_a_result_lwrl_at"/>
-		<id column="cncn_b_result_lwrl_ar" property="cncn_b_result_lwrl_ar"/>
-		<id column="cncn_b_result_lwrl_as" property="cncn_b_result_lwrl_as"/>
-		<id column="cncn_b_result_lwrl_at" property="cncn_b_result_lwrl_at"/>
-		<id column="dhyd_a_result_lwrl_ar" property="dhyd_a_result_lwrl_ar"/>
-		<id column="dhyd_a_result_lwrl_as" property="dhyd_a_result_lwrl_as"/>
-		<id column="dhyd_a_result_lwrl_at" property="dhyd_a_result_lwrl_at"/>
-		<id column="dhyd_b_result_lwrl_ar" property="dhyd_b_result_lwrl_ar"/>
-		<id column="dhyd_b_result_lwrl_as" property="dhyd_b_result_lwrl_as"/>
-		<id column="dhyd_b_result_lwrl_at" property="dhyd_b_result_lwrl_at"/>
-		<id column="all_infl_result_vr" property="all_infl_result_vr"/>
-		<id column="all_infl_result_vs" property="all_infl_result_vs"/>
-		<id column="all_infl_result_vt" property="all_infl_result_vt"/>
-		<id column="infl_a_result_vr" property="infl_a_result_vr"/>
-		<id column="infl_a_result_vs" property="infl_a_result_vs"/>
-		<id column="infl_a_result_vt" property="infl_a_result_vt"/>
-		<id column="infl_b_result_vr" property="infl_b_result_vr"/>
-		<id column="infl_b_result_vs" property="infl_b_result_vs"/>
-		<id column="infl_b_result_vt" property="infl_b_result_vt"/>
-		<id column="infl_c_result_vr" property="infl_c_result_vr"/>
-		<id column="infl_c_result_vs" property="infl_c_result_vs"/>
-		<id column="infl_c_result_vt" property="infl_c_result_vt"/>
-		<id column="infl_d_result_vr" property="infl_d_result_vr"/>
-		<id column="infl_d_result_vs" property="infl_d_result_vs"/>
-		<id column="infl_d_result_vt" property="infl_d_result_vt"/>
-		<id column="fnls_result_vr" property="fnls_result_vr"/>
-		<id column="fnls_result_vs" property="fnls_result_vs"/>
-		<id column="fnls_result_vt" property="fnls_result_vt"/>
-		<id column="rctr_result_vr" property="rctr_result_vr"/>
-		<id column="rctr_result_vs" property="rctr_result_vs"/>
-		<id column="rctr_result_vt" property="rctr_result_vt"/>
-		<id column="denipho_result_vr" property="denipho_result_vr"/>
-		<id column="denipho_result_vs" property="denipho_result_vs"/>
-		<id column="denipho_result_vt" property="denipho_result_vt"/>
-		<id column="psbr_result_vr" property="psbr_result_vr"/>
-		<id column="psbr_result_vs" property="psbr_result_vs"/>
-		<id column="psbr_result_vt" property="psbr_result_vt"/>
-		<id column="sldg_result_vr" property="sldg_result_vr"/>
-		<id column="sldg_result_vs" property="sldg_result_vs"/>
-		<id column="sldg_result_vt" property="sldg_result_vt"/>
-		<id column="fnls_a_result_vr" property="fnls_a_result_vr"/>
-		<id column="fnls_a_result_vs" property="fnls_a_result_vs"/>
-		<id column="fnls_a_result_vt" property="fnls_a_result_vt"/>
-		<id column="fnls_b_result_vr" property="fnls_b_result_vr"/>
-		<id column="fnls_b_result_vs" property="fnls_b_result_vs"/>
-		<id column="fnls_b_result_vt" property="fnls_b_result_vt"/>
-		<id column="cncn_a_result_vr" property="cncn_a_result_vr"/>
-		<id column="cncn_a_result_vs" property="cncn_a_result_vs"/>
-		<id column="cncn_a_result_vt" property="cncn_a_result_vt"/>
-		<id column="cncn_b_result_vr" property="cncn_b_result_vr"/>
-		<id column="cncn_b_result_vs" property="cncn_b_result_vs"/>
-		<id column="cncn_b_result_vt" property="cncn_b_result_vt"/>
-		<id column="dhyd_a_result_vr" property="dhyd_a_result_vr"/>
-		<id column="dhyd_a_result_vs" property="dhyd_a_result_vs"/>
-		<id column="dhyd_a_result_vt" property="dhyd_a_result_vt"/>
-		<id column="dhyd_b_result_vr" property="dhyd_b_result_vr"/>
-		<id column="dhyd_b_result_vs" property="dhyd_b_result_vs"/>
-		<id column="dhyd_b_result_vt" property="dhyd_b_result_vt"/>
-		<id column="all_infl_result_uprl_vr" property="all_infl_result_uprl_vr"/>
-		<id column="all_infl_result_uprl_vs" property="all_infl_result_uprl_vs"/>
-		<id column="all_infl_result_uprl_vt" property="all_infl_result_uprl_vt"/>
-		<id column="infl_a_result_uprl_vr" property="infl_a_result_uprl_vr"/>
-		<id column="infl_a_result_uprl_vs" property="infl_a_result_uprl_vs"/>
-		<id column="infl_a_result_uprl_vt" property="infl_a_result_uprl_vt"/>
-		<id column="infl_b_result_uprl_vr" property="infl_b_result_uprl_vr"/>
-		<id column="infl_b_result_uprl_vs" property="infl_b_result_uprl_vs"/>
-		<id column="infl_b_result_uprl_vt" property="infl_b_result_uprl_vt"/>
-		<id column="infl_c_result_uprl_vr" property="infl_c_result_uprl_vr"/>
-		<id column="infl_c_result_uprl_vs" property="infl_c_result_uprl_vs"/>
-		<id column="infl_c_result_uprl_vt" property="infl_c_result_uprl_vt"/>
-		<id column="infl_d_result_uprl_vr" property="infl_d_result_uprl_vr"/>
-		<id column="infl_d_result_uprl_vs" property="infl_d_result_uprl_vs"/>
-		<id column="infl_d_result_uprl_vt" property="infl_d_result_uprl_vt"/>
-		<id column="fnls_result_uprl_vr" property="fnls_result_uprl_vr"/>
-		<id column="fnls_result_uprl_vs" property="fnls_result_uprl_vs"/>
-		<id column="fnls_result_uprl_vt" property="fnls_result_uprl_vt"/>
-		<id column="rctr_result_uprl_vr" property="rctr_result_uprl_vr"/>
-		<id column="rctr_result_uprl_vs" property="rctr_result_uprl_vs"/>
-		<id column="rctr_result_uprl_vt" property="rctr_result_uprl_vt"/>
-		<id column="denipho_result_uprl_vr" property="denipho_result_uprl_vr"/>
-		<id column="denipho_result_uprl_vs" property="denipho_result_uprl_vs"/>
-		<id column="denipho_result_uprl_vt" property="denipho_result_uprl_vt"/>
-		<id column="psbr_result_uprl_vr" property="psbr_result_uprl_vr"/>
-		<id column="psbr_result_uprl_vs" property="psbr_result_uprl_vs"/>
-		<id column="psbr_result_uprl_vt" property="psbr_result_uprl_vt"/>
-		<id column="sldg_result_uprl_vr" property="sldg_result_uprl_vr"/>
-		<id column="sldg_result_uprl_vs" property="sldg_result_uprl_vs"/>
-		<id column="sldg_result_uprl_vt" property="sldg_result_uprl_vt"/>
-		<id column="fnls_a_result_uprl_vr" property="fnls_a_result_uprl_vr"/>
-		<id column="fnls_a_result_uprl_vs" property="fnls_a_result_uprl_vs"/>
-		<id column="fnls_a_result_uprl_vt" property="fnls_a_result_uprl_vt"/>
-		<id column="fnls_b_result_uprl_vr" property="fnls_b_result_uprl_vr"/>
-		<id column="fnls_b_result_uprl_vs" property="fnls_b_result_uprl_vs"/>
-		<id column="fnls_b_result_uprl_vt" property="fnls_b_result_uprl_vt"/>
-		<id column="cncn_a_result_uprl_vr" property="cncn_a_result_uprl_vr"/>
-		<id column="cncn_a_result_uprl_vs" property="cncn_a_result_uprl_vs"/>
-		<id column="cncn_a_result_uprl_vt" property="cncn_a_result_uprl_vt"/>
-		<id column="cncn_b_result_uprl_vr" property="cncn_b_result_uprl_vr"/>
-		<id column="cncn_b_result_uprl_vs" property="cncn_b_result_uprl_vs"/>
-		<id column="cncn_b_result_uprl_vt" property="cncn_b_result_uprl_vt"/>
-		<id column="dhyd_a_result_uprl_vr" property="dhyd_a_result_uprl_vr"/>
-		<id column="dhyd_a_result_uprl_vs" property="dhyd_a_result_uprl_vs"/>
-		<id column="dhyd_a_result_uprl_vt" property="dhyd_a_result_uprl_vt"/>
-		<id column="dhyd_b_result_uprl_vr" property="dhyd_b_result_uprl_vr"/>
-		<id column="dhyd_b_result_uprl_vs" property="dhyd_b_result_uprl_vs"/>
-		<id column="dhyd_b_result_uprl_vt" property="dhyd_b_result_uprl_vt"/>
-		<id column="all_infl_result_lwrl_vr" property="all_infl_result_lwrl_vr"/>
-		<id column="all_infl_result_lwrl_vs" property="all_infl_result_lwrl_vs"/>
-		<id column="all_infl_result_lwrl_vt" property="all_infl_result_lwrl_vt"/>
-		<id column="infl_a_result_lwrl_vr" property="infl_a_result_lwrl_vr"/>
-		<id column="infl_a_result_lwrl_vs" property="infl_a_result_lwrl_vs"/>
-		<id column="infl_a_result_lwrl_vt" property="infl_a_result_lwrl_vt"/>
-		<id column="infl_b_result_lwrl_vr" property="infl_b_result_lwrl_vr"/>
-		<id column="infl_b_result_lwrl_vs" property="infl_b_result_lwrl_vs"/>
-		<id column="infl_b_result_lwrl_vt" property="infl_b_result_lwrl_vt"/>
-		<id column="infl_c_result_lwrl_vr" property="infl_c_result_lwrl_vr"/>
-		<id column="infl_c_result_lwrl_vs" property="infl_c_result_lwrl_vs"/>
-		<id column="infl_c_result_lwrl_vt" property="infl_c_result_lwrl_vt"/>
-		<id column="infl_d_result_lwrl_vr" property="infl_d_result_lwrl_vr"/>
-		<id column="infl_d_result_lwrl_vs" property="infl_d_result_lwrl_vs"/>
-		<id column="infl_d_result_lwrl_vt" property="infl_d_result_lwrl_vt"/>
-		<id column="fnls_result_lwrl_vr" property="fnls_result_lwrl_vr"/>
-		<id column="fnls_result_lwrl_vs" property="fnls_result_lwrl_vs"/>
-		<id column="fnls_result_lwrl_vt" property="fnls_result_lwrl_vt"/>
-		<id column="rctr_result_lwrl_vr" property="rctr_result_lwrl_vr"/>
-		<id column="rctr_result_lwrl_vs" property="rctr_result_lwrl_vs"/>
-		<id column="rctr_result_lwrl_vt" property="rctr_result_lwrl_vt"/>
-		<id column="denipho_result_lwrl_vr" property="denipho_result_lwrl_vr"/>
-		<id column="denipho_result_lwrl_vs" property="denipho_result_lwrl_vs"/>
-		<id column="denipho_result_lwrl_vt" property="denipho_result_lwrl_vt"/>
-		<id column="psbr_result_lwrl_vr" property="psbr_result_lwrl_vr"/>
-		<id column="psbr_result_lwrl_vs" property="psbr_result_lwrl_vs"/>
-		<id column="psbr_result_lwrl_vt" property="psbr_result_lwrl_vt"/>
-		<id column="sldg_result_lwrl_vr" property="sldg_result_lwrl_vr"/>
-		<id column="sldg_result_lwrl_vs" property="sldg_result_lwrl_vs"/>
-		<id column="sldg_result_lwrl_vt" property="sldg_result_lwrl_vt"/>
-		<id column="fnls_a_result_lwrl_vr" property="fnls_a_result_lwrl_vr"/>
-		<id column="fnls_a_result_lwrl_vs" property="fnls_a_result_lwrl_vs"/>
-		<id column="fnls_a_result_lwrl_vt" property="fnls_a_result_lwrl_vt"/>
-		<id column="fnls_b_result_lwrl_vr" property="fnls_b_result_lwrl_vr"/>
-		<id column="fnls_b_result_lwrl_vs" property="fnls_b_result_lwrl_vs"/>
-		<id column="fnls_b_result_lwrl_vt" property="fnls_b_result_lwrl_vt"/>
-		<id column="cncn_a_result_lwrl_vr" property="cncn_a_result_lwrl_vr"/>
-		<id column="cncn_a_result_lwrl_vs" property="cncn_a_result_lwrl_vs"/>
-		<id column="cncn_a_result_lwrl_vt" property="cncn_a_result_lwrl_vt"/>
-		<id column="cncn_b_result_lwrl_vr" property="cncn_b_result_lwrl_vr"/>
-		<id column="cncn_b_result_lwrl_vs" property="cncn_b_result_lwrl_vs"/>
-		<id column="cncn_b_result_lwrl_vt" property="cncn_b_result_lwrl_vt"/>
-		<id column="dhyd_a_result_lwrl_vr" property="dhyd_a_result_lwrl_vr"/>
-		<id column="dhyd_a_result_lwrl_vs" property="dhyd_a_result_lwrl_vs"/>
-		<id column="dhyd_a_result_lwrl_vt" property="dhyd_a_result_lwrl_vt"/>
-		<id column="dhyd_b_result_lwrl_vr" property="dhyd_b_result_lwrl_vr"/>
-		<id column="dhyd_b_result_lwrl_vs" property="dhyd_b_result_lwrl_vs"/>
-		<id column="dhyd_b_result_lwrl_vt" property="dhyd_b_result_lwrl_vt"/>
-
-	</resultMap>
 	<sql id="electricCurrentSelect">
 		m117a_ai_ar + m117b_ai_ar + m117c_ai_ar + m118_ai_ar as all_infl_result_ar,
 		m117a_ai_ar as infl_a_result_ar,
@@ -1445,9 +959,9 @@
 		m505a_ai_vt as fnls_a_result_vt,
 		m505c_ai_vt as fnls_b_result_vt
 	</sql>
-	<select id="getElectricCurrentData" parameterType="String" resultMap="electricCurrentMap">
+	<select id="getElectricCurrentData" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시') as date,
 		<include refid="electricCurrentSelect"/>
 		FROM pwrer_tag_clct
 		where
@@ -1457,9 +971,9 @@
 		order by
 		date desc;
 	</select>
-	<select id="getElectricCurrentPrdct" parameterType="String" resultMap="electricCurrentMap">
+	<select id="getElectricCurrentPrdct" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:00') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시') as date,
 		<include refid="electricCurrentSelect"/>
 		FROM pwrer_tag_clct
 		where
@@ -1702,7 +1216,7 @@
 		AVG(m505a_ai_vt + m505c_ai_vt) - (3 * stddev_pop(m505a_ai_vt + m505c_ai_vt)) as fnls_result_lwrl_vt
 	</sql>
 
-	<select id="getElectricPattern" parameterType="String" resultMap="electricCurrentMap">
+	<select id="getElectricPattern" parameterType="String" resultType="hashMap">
 		select
 		date_part('hour',recd_dt) as date,
 		<include refid="electricPatternSelect"/>
@@ -1719,7 +1233,7 @@
 		order by
 		date;
 	</select>
-	<select id="getElectricMinuteCurrentData" parameterType="String" resultMap="electricCurrentMap">
+	<select id="getElectricMinuteCurrentData" parameterType="String" resultType="hashMap">
 		select
 		to_char(recd_dt, 'mm/dd hh24:mi') as date,
 		<include refid="electricCurrentSelect"/>
@@ -1731,7 +1245,7 @@
 		order by
 		date
 	</select>
-	<select id="getElectricMinutePattern" parameterType="String" resultMap="electricCurrentMap">
+	<select id="getElectricMinutePattern" parameterType="String" resultType="hashMap">
 		select
 		to_char(recd_dt,'hh24:mi') as date,
 		<include refid="electricPatternSelect"/>
@@ -1750,9 +1264,9 @@
 		date;
 	</select>
 
-	<select id="getEnergyMinuteWh" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyMinuteWh" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시 mi분') as date,
 		m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
 		+ m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
 		+ m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
@@ -1777,9 +1291,9 @@
 		order by
 		date;
 	</select>
-	<select id="getMinuteCnt" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getMinuteCnt" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시 mi분') as date,
 		pfi1001_ai_fl as day_cnt
 		FROM pac_inpt_vol_predict_data
 		where
@@ -1792,9 +1306,9 @@
 		order by
 		date;
 	</select>
-	<select id="getEnergyDateActualW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyDateActualW" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'yy.mm.dd') as date,
+		to_char(recd_dt, 'mm월 dd일') as date,
 		<include refid="getEnergyWData"/>
 		FROM pwrer_tag_clct
 		where
@@ -1809,9 +1323,9 @@
 	</select>
 
 
-	<select id="getEnergyMinuteActualW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyMinuteActualW" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt, 'mm월 dd일 hh24시 mi분') as date,
 		<include refid="getEnergyWData"/>
 		FROM pwrer_tag_clct
 		where
@@ -1824,7 +1338,7 @@
 		order by
 		date asc;
 	</select>
-	<select id="getEnergyHourAvgW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyHourAvgW" parameterType="String" resultType="hashMap">
 		select
 		case
 		when date_part('hour',recd_dt) &lt; 10 then concat('0',date_part('hour',recd_dt),':00')
@@ -1842,7 +1356,7 @@
 		date asc;
 	</select>
 
-	<select id="getEnergyPrcnDataW" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyPrcnDataW" parameterType="String" resultType="hashMap">
 		select
 		(avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 as all_infl_result_w,
 		(avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w,
@@ -1861,7 +1375,7 @@
 		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
 	</select>
 
-	<select id="getEnergyPrcnDataWh" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyPrcnDataWh" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
 		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
@@ -2045,7 +1559,7 @@
 		<!--		min(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_min,-->
 		<!--		avg(m505c_ai_w) / 1000 / 60 as fnls_b_result_wh_avg-->
 	</sql>
-	<select id="getEnergymxmnAvrg" parameterType="string" resultMap="EnergyUsageMap">
+	<select id="getEnergymxmnAvrg" parameterType="string" resultType="hashMap">
 		select
 		max(all_result_w) as all_result_w_max,
 		min(all_result_w) as all_result_w_min,
@@ -2065,21 +1579,21 @@
 		sum(psbr_result_wh) as psbr_result_wh_sum
 		from
 		(
-		<include refid="getWhIntgData"/>
-		select
-		to_char(recd_dt::timestamp, 'yyyy-mm-dd') as date,
-		avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
-		m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 as all_result_w,
-		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh +
-		m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as all_result_wh,
-		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
-		sum(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
-		sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
-		from pwr_wh
-		where
-		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		group by date
+			<include refid="getWhIntgData"/>
+			select
+			to_char(recd_dt::timestamp, 'mm월 dd일') as date,
+			avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
+			m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 as all_result_w,
+			sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh +
+			m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as all_result_wh,
+			sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+			sum(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+			sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
+			from pwr_wh
+			where
+			recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+			','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+			group by date
 		) as a;
 		<!--		select-->
 		<!--		<include refid="setEnergymxmnAvrg"/>-->
@@ -2092,10 +1606,10 @@
 		<!--		','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms');-->
 	</select>
 
-	<select id="getEnergyUsageMinute2" parameterType="string" resultMap="EnergyUsageMap">
+	<select id="getEnergyUsageMinute2" parameterType="string" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'mm/dd hh24:mi') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일 hh24시 mi분') as date,
 		AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
 		AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
 		AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
@@ -2109,7 +1623,7 @@
 		order by
 		date
 	</select>
-	<select id="getEnergyPrcnDataW2" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyPrcnDataW2" parameterType="String" resultType="hashMap">
 		select
 		avg(m117a_ai_w) / 1000 as infl_a_result_w,
 		avg(m117b_ai_w) / 1000 as infl_b_result_w,
@@ -2124,7 +1638,7 @@
 		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
 		to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
 	</select>
-	<select id="getEnergyPrcnDataWh2" parameterType="String" resultMap="EnergyUsageMap">
+	<select id="getEnergyPrcnDataWh2" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
 		AVG(m117a_ai_wh) as infl_a_result_wh,

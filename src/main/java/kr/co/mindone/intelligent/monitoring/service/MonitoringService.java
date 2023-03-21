@@ -145,7 +145,7 @@ public class MonitoringService {
     }
 
     public List<TmsVo> getTmsInfo(String selectDate) throws ParseException {
-        HashMap<String, Date> dateMap = makeMonthDate(selectDate);
+        HashMap<String, Object> dateMap = makeMonthDate(selectDate);
         return monitoringMapper.getTmsInfo(dateMap);
     }
 
@@ -182,7 +182,7 @@ public class MonitoringService {
         return monitoringMapper.getHoursAvg(dateMap);
     }
 
-    public <T> HashMap<String, T> makeMonthDate(String selectDate) throws ParseException {
+    public HashMap<String, Object> makeMonthDate(String selectDate) throws ParseException {
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
         Date startDate = format.parse(selectDate);
         Calendar calendar = GregorianCalendar.getInstance();
@@ -193,21 +193,34 @@ public class MonitoringService {
         gregorianCalendar.setTime(startDate);
         gregorianCalendar.set(Calendar.MONTH, gregorianCalendar.get(Calendar.MONTH) + 1);
         Date endDate = gregorianCalendar.getTime();
-        HashMap<String, T> dateMap = new HashMap<>();
-        dateMap.put("startDate", (T) startDate);
-        dateMap.put("endDate", (T) endDate);
+        HashMap<String, Object> dateMap = new HashMap<>();
+        dateMap.put("startDate", startDate);
+        dateMap.put("endDate", endDate);
         return dateMap;
     }
 
 
-    public List<MonVbrtVo> monitoringVbrtNew(String time, String flag) throws ParseException {
-        HashMap<String, Object> hashMap = mapMaker(time, flag);
+    public List<HashMap<String, Object>> monitoringVbrtNew(String time, String flag) throws ParseException {
+        HashMap<String, Object> hashMap = new HashMap<>();
+        Date startTime = ISO8601Utils.parse(time, new ParsePosition(0));
+        startTime.setHours(startTime.getHours()-24);
+        hashMap.put("startTime", startTime);
+        Date endTime = ISO8601Utils.parse(time, new ParsePosition(0));
+        if(flag.equals("pre")){
+            endTime.setHours(endTime.getHours()+12);
+        }
+        hashMap.put("endTime", endTime);
+        hashMap.put("flag", flag);
         return monitoringMapper.monitoringVbrtNew(hashMap);
     }
 
-    public List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag) {
-
-        return monitoringMapper.getMonHighLowVbrtNew(selectTime, flag);
+    public List<HashMap<String, Object>> getMonGrpVbrt(String selectTime, String flag) {
+        List<String> columns = monitoringMapper.getTableColumn("vibrat_tag_clct");
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("selectTime", selectTime);
+        map.put("flag", flag);
+        map.put("columns", columns);
+        return monitoringMapper.getMonGrpVbrt(map);
     }
 
     public List<MonInfoVolAvgVo> getMonInflVolForAvg() {
@@ -246,5 +259,8 @@ public class MonitoringService {
     }
     public List<HashMap<String, Object>> getMonPo4pInptForAvg(String startDate, String endDate, String flag) {
         return monitoringMapper.getMonPo4pInptForAvg(startDate, endDate, flag);
+    }
+    public List<HashMap<String, Object>> getMonTmsForFreq(String startDate, String endDate, String flag) {
+        return monitoringMapper.getMonTmsForFreq(startDate, endDate, flag);
     }
 }

@@ -100,7 +100,7 @@
 	<select id="ttpmpPowerData" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'yy년 mm월 dd일') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일') as date,
 		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh
 		from
 		pwr_wh
@@ -112,7 +112,7 @@
 
 	<select id="getFlowTankInflData" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'yy년 mm월 dd일') as date,
+		to_char(recd_dt, 'mm월 dd일') as date,
 		avg(fi301_ai_fl) * 24 as clrf_infl,
 		(avg(fi102_ai_fl) * 24) - (avg(fi301_ai_fl) * 24) as flow_rate
 		from
@@ -128,7 +128,7 @@
 
 	<select id="getinflVlmData" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'yy년 mm월 dd일') as date,
+		to_char(recd_dt, 'mm월 dd일') as date,
 		avg(fi201_ai_fl) * 24 as psbr_infl,
 		avg(fte101_ai_fl) * 24 as mbr_infl
 		from
@@ -143,7 +143,7 @@
 
 	<select id="getBypassData" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'yy년 mm월 dd일') as date,
+		to_char(recd_dt, 'mm월 dd일') as date,
 		avg(ftn102_ai_fl) * 24 as bypass_dsch_flow,
 		avg(ftn101_ai_fl) * 24 as bypass_infl
 		from
@@ -171,7 +171,7 @@
 
 	<select id="getDailyInflow" parameterType="String" resultType="hashMap">
 		select
-		to_char(recd_dt, 'yy년 mm월 dd일') as date,
+		to_char(recd_dt, 'mm월 dd일') as date,
 		sum(fi102_ai_fl) / 60 as inflow_rate
 		from
 		infl_vol_tag_clct
@@ -244,5 +244,37 @@
 		SELECT * FROM infl_pump_dpwt_opnng_rate
 		order by
 		inflow_pump_stt_dpwt;
+	</select>
+
+	<select id="getAvgThrghData" resultType="hashMap" parameterType="String">
+		select
+		to_char(recd_dt, 'mm월 dd일') as date,
+		sum(fi301_ai_fl / 60) as denipho_thrgh,
+		sum(fi201_ai_fl / 60) as psbr_thrgh,
+		sum(fte101_ai_fl / 60) as mbr_thrgh
+		from
+		infl_vol_tag_clct
+		where
+		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		flag = 'cur'
+		group by date
+		order by date;
+	</select>
+
+	<select id="getTmsData" resultType="hashMap">
+		select * from (
+		SELECT
+			to_char(recd_dt, 'yy년 mm월 dd일 hh24시') as date,
+			eflec_pnlv_ss,
+			eflec_pnlv_toc,
+			eflec_pnlv_tn,
+			eflec_pnlv_tp
+		FROM
+			eflec_pnlv
+		order by date desc
+			limit 24
+		) tms_data
+		order by date;
 	</select>
 </mapper>

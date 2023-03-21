@@ -103,20 +103,7 @@
         SET use_yn = #{use_yn}, updt_id = #{updt_id}, updt_dt = now()
         WHERE auth_cd = #{auth_cd};
     </update>
-    <resultMap id="fullAuthMenuMap" type="HashMap">
-        <id column="auth_cd" property="auth_cd"/>
-        <id column="menu_cd" property="menu_cd"/>
-        <id column="menu_nm" property="menu_nm"/>
-        <id column="select_yn" property="select_yn"/>
-        <id column="insert_yn" property="insert_yn"/>
-        <id column="update_yn" property="update_yn"/>
-        <id column="delete_yn" property="delete_yn"/>
-        <id column="regt_id" property="regt_id"/>
-        <id column="regt_dt" property="regt_dt"/>
-        <id column="updt_id" property="updt_id"/>
-        <id column="updt_dt" property="updt_dt"/>
-    </resultMap>
-    <select id="getFullAuthMenuList" parameterType="string" resultMap="fullAuthMenuMap">
+    <select id="getFullAuthMenuList" parameterType="string" resultType="hashMap">
         select
         a.auth_cd as auth_cd,
         a.menu_cd as menu_cd,

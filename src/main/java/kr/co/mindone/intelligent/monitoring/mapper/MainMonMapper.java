@@ -28,4 +28,8 @@ public interface MainMonMapper {
     HashMap<String, Object> getPrcsEfc();
 
     List<HashMap<String, Double>> getDepthWaterData();
+
+    List<HashMap<String, Double>> getAvgThrghData(String startDate, String endDate);
+
+    List<HashMap<String, Double>> getTmsData();
 }

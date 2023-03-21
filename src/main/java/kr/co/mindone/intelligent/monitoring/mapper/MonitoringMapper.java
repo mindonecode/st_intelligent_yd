@@ -3,7 +3,6 @@ import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
 import kr.co.mindone.intelligent.monitoring.vo.*;
 import org.apache.ibatis.annotations.Mapper;
 
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
@@ -23,15 +22,18 @@ public interface MonitoringMapper {
 	HashMap<String, Double> getGraph2Data();
 	HashMap<String, Double> nh4no3Info();
 	int insertTms(List<TmsVo> insertObjs);
-	List<TmsVo> getTmsInfo(HashMap<String, Date> dateMap);
+	List<TmsVo> getTmsInfo(HashMap<String, Object> dateMap);
 	List<MonInflowVo> getMonthInflow(HashMap<String, Object> dateMap);
 	int insertInflow(List<MonInflowVo> insertObjs);
 	int insertRainFall(List<RainFallVo> insertObjs);
 	List<RainFallVo> getHoursAvg(HashMap<String, Object> dateMap);
 	List<RainFallVo> getAvg(HashMap<String, Object> dateMap);
-	List<MonVbrtVo> monitoringVbrtNew(HashMap<String, Object> map);
 	List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag);
+	List<HashMap<String, Object>> monitoringVbrtNew(HashMap<String, Object> map);
+	List<HashMap<String, Object>> getMonHighLowVbrt(String selectTime, String flag);
 	List<MonInfoVolAvgVo> getMonInflVolForAvg();
+	List<String> getTableColumn(String tableName);
+	List<HashMap<String, Object>> getMonGrpVbrt(HashMap<String, Object> map);
 	List<HashMap<String, Object>> getMonWotVolForMain(String startDate, String endDate);
 	List<HashMap<String, Object>> getMonPwrTagForMain(String startDate, String endDate);
 	List<HashMap<String, Object>> getMonWotVolForMainSecond(String startDate, String endDate);
@@ -41,4 +43,5 @@ public interface MonitoringMapper {
 	List<HashMap<String, Object>> getMonSixPwrTag(String startDate, String endDate);
 	List<HashMap<String, Object>> getMonPacInptForAvg(String startDate, String endDate, String flag);
 	List<HashMap<String, Object>> getMonPo4pInptForAvg(String startDate, String endDate, String flag);
+	List<HashMap<String, Object>> getMonTmsForFreq(String startDate, String endDate, String flag);
 }

@@ -69,10 +69,11 @@ public class MainMonService {
 
     public HashMap<String, Object> getMainChartData(String nowDate) {
         HashMap<String, Object> hashMap = new HashMap<>();
-
+        hashMap.put("tmsData", mainMonMapper.getTmsData());
         hashMap.put("dailyInflowData", mainMonMapper.getDailyInflow(dateFommeterTool(nowDate, 16), dateFommeterTool(nowDate, 2)));
         hashMap.put("enrgyCnsmpData", mainMonMapper.getEnrgyCnsmp(dateFommeterTool(nowDate, 2), dateFommeterTool(nowDate, 2)));
         hashMap.put("prcsEfcData", mainMonMapper.getPrcsEfc());
+        hashMap.put("avgThrghData", mainMonMapper.getAvgThrghData(dateFommeterTool(nowDate, 8), dateFommeterTool(nowDate, 2)));
 
         return hashMap;
     }

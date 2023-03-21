@@ -1,6 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreAnlyTagMapper">
+    <select id="getFlwPreWithCurData" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 AS (
+            SELECT fi401a_ai_fl, fi1001_ai_fl, flag, recd_dt
+            FROM wot_vol_tag_clct
+            where recd_dt &lt;= #{endTime}
+            and recd_dt &gt;= #{startTime}
+            and flag in (#{flag1},#{flag2})
+            order by recd_dt asc
+        ),
+        t2 as (
+            SELECT fi102_ai_fl, flag, recd_dt
+            FROM infl_vol_tag_clct
+            where recd_dt &lt;= #{endTime}
+            and recd_dt &gt;= #{startTime}
+            and flag in (#{flag1},#{flag2})
+            order by recd_dt asc
+        ),
+        t3 as(
+            SELECT dt501_ai_ph, flag, recd_dt
+            FROM frst_sdmt_tank_tag_clct
+            where recd_dt &lt;= #{endTime}
+            and recd_dt &gt;= #{startTime}
+            and flag in (#{flag1},#{flag2})
+            order by recd_dt asc
+        )
+        select *
+        from t1
+        full outer join t2
+        on t1.recd_dt = t2.recd_dt
+        full outer join t3
+        on t1.recd_dt = t3.recd_dt
+        order by t1.recd_dt;
+    </select>
+    <select id="getPacPreWithCurData" parameterType="hashMap" resultType="hashMap">
+        SELECT pfi1003_ai_fl, flag, recd_dt
+        FROM st_intelligent_schema.pac_inpt_vol_predict_data
+        where recd_dt &lt;= #{endTime}
+        and recd_dt &gt;= #{startTime}
+        and flag in (#{flag1},#{flag2})
+        order by recd_dt asc
+    </select>
+    <select id="getSlgPreWithCurData" parameterType="hashMap" resultType="hashMap">
+        SELECT fi501_al_fl, flag, recd_dt
+        FROM st_intelligent_schema.frst_sdmt_tank_tag_clct
+        where recd_dt &lt;= #{endTime}
+        and recd_dt &gt;= #{startTime}
+        and flag in (#{flag1},#{flag2})
+        order by recd_dt asc
+    </select>
+    <select id="getVolPreWithCurData" parameterType="hashMap" resultType="hashMap">
+        SELECT fi1001_ai_fl, fi402_ai_fl, flag, recd_dt
+        FROM st_intelligent_schema.wot_vol_tag_clct
+        where recd_dt &lt;= #{endTime}
+        and recd_dt &gt;= #{startTime}
+        and flag in (#{flag1},#{flag2})
+        order by recd_dt asc
+    </select>
+    <select id="getDivPreWithCurData" parameterType="hashMap" resultType="hashMap">
+        SELECT (fi102_ai_fl-fi301_ai_fl) div_ai_fl, fi301_ai_fl, flag, recd_dt
+        FROM infl_vol_tag_clct
+        where recd_dt &lt;= #{endTime}
+        and recd_dt &gt;= #{startTime}
+        and flag in (#{flag1},#{flag2})
+        order by recd_dt asc
+    </select>
+    <select id="getInflPreWithCurData" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 AS (
+            select fi102_ai_fl, recd_dt, flag
+            from infl_vol_tag_clct
+            where recd_dt &lt;= #{endTime}
+            and recd_dt &gt;= #{startTime}
+            and flag in (#{flag1},#{flag2})
+            order by recd_dt asc
+        ),
+        t2 as (
+            select ss201_ai_ss, recd_dt, flag
+            from new_eqp_tag_clct
+            where recd_dt &lt;= #{endTime}
+            and recd_dt &gt;= #{startTime}
+            and flag in (#{flag1},#{flag2})
+            order by recd_dt asc
+        )
+        select *
+        from t1
+        full outer join t2
+        on t1.recd_dt = t2.recd_dt
+    </select>
     <select id="getPreAnlyTag" parameterType="hashMap" resultType="PreAnlyTagVo">
         with
         t1 AS (

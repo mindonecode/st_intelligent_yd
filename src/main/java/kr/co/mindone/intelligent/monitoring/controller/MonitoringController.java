@@ -294,16 +294,16 @@ public class MonitoringController extends BaseContoller {
 			notes = "문자열 형식 데이터 입력"
 	)
 	@GetMapping("/getMonStVbrtNew/{select_date}/{flag}")
-	public ResponseObject<List<MonVbrtVo>> getMonStVbrtNew(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+	public ResponseObject<List<HashMap<String, Object>>> getMonStVbrtNew(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringVbrtNew(select_date, flag));
 	}
 	@ApiOperation(
-			value = "진동데이터에 대한 6개 태그의 데이터 상한값, 하한값 출력",
+			value = "진동데이터에 분단위에 해당하는 그룹 데이터",
 			notes = "문자열 형식 데이터 입력"
 	)
-	@GetMapping("/getMonHighLowVbrtNew/{selectTime}/{flag}")
-	public ResponseObject<List<HashMap<String, Object>>> getMonHighLowVbrtNew(@PathVariable String selectTime, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonHighLowVbrtNew(selectTime, flag));
+	@GetMapping("/getMonGrpVbrt/{selectTime}/{flag}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonGrpVbrt(@PathVariable String selectTime, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonGrpVbrt(selectTime, flag));
 	}
 
 	@ApiOperation(
@@ -441,5 +441,9 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/getMainChartData/{nowDate}")
 	public ResponseObject<HashMap<String, Object>> getMainChartData(@PathVariable String nowDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, mainMonService.getMainChartData(nowDate));
+	}
+	@GetMapping("/getMonTmsForFreq/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<HashMap<String, Object>>> getMonTmsForFreq(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonTmsForFreq(startDate, endDate, flag));
 	}
 }

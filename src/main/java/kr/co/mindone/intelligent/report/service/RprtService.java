@@ -6,7 +6,9 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.*;
 
 @Slf4j
 @Service
@@ -20,5 +22,35 @@ public class RprtService {
 
     public List<RprtVo> getReportChartData(String startDate, String endDate, String type) {
         return rprtMapper.getReportChartData(startDate,endDate,type);
+    }
+
+    public HashMap<String, Object> getRprtData(String startDate, String endDate, String type) {
+        HashMap<String, Object> rprtMap = new HashMap<>();
+
+        rprtMap.put("rprtTagData", rprtMapper.getRprtData(startDate, endDate));
+        rprtMap.put("rprtSigmaData", rprtMapper.getRprtSigmaData(endDate));
+
+        HashMap<String, Object> rprtChartAllMap = new HashMap<>();
+        rprtChartAllMap.put("chartDataInfl",rprtMapper.getRprtChartDataInfl(startDate, endDate, type));
+        rprtChartAllMap.put("chartDataNewEqp",rprtMapper.getRprtChartDataNewEqp(startDate, endDate, type));
+        rprtChartAllMap.put("chartDataWotVol",rprtMapper.getRprtChartDataWotVol(startDate, endDate, type));
+        rprtChartAllMap.put("chartDataFrstSdmt",rprtMapper.getRprtChartDataFrstSdmt(startDate, endDate, type));
+        rprtChartAllMap.put("chartDataFluxEqlt",rprtMapper.getRprtChartDataFluxEqlt(startDate, endDate, type));
+        rprtChartAllMap.put("chartDataPacInpt",rprtMapper.getRprtChartDataPacInpt(startDate, endDate, type));
+
+        rprtMap.put("rprtChartMap",rprtChartAllMap);
+
+        HashMap<String, Object> rprtCurMap = new HashMap<>();
+        rprtCurMap.put("rprtCurInfl", rprtMapper.getRprtCurInfl(startDate, endDate));
+        rprtCurMap.put("rprtCurNewEqp", rprtMapper.getRprtCurNewEqp(startDate, endDate));
+        rprtCurMap.put("rprtCurWotVol", rprtMapper.getRprtCurWotVol(startDate, endDate));
+        rprtCurMap.put("rprtCurFrstSdmt", rprtMapper.getRprtCurFrstSdmt(startDate, endDate));
+        rprtCurMap.put("rprtCurFluxEqlt", rprtMapper.getRprtCurFluxEqlt(startDate, endDate));
+        rprtCurMap.put("rprtCurPacInpt", rprtMapper.getRprtCurPacInpt(startDate, endDate));
+        rprtMap.put("rprtCurData", rprtCurMap);
+
+
+
+        return rprtMap;
     }
 }
