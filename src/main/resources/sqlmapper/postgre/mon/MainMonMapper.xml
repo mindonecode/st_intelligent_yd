@@ -261,4 +261,20 @@
 		group by date
 		order by date;
 	</select>
+
+	<select id="getTmsData" resultType="hashMap">
+		select * from (
+		SELECT
+			to_char(recd_dt, 'yy년 mm월 dd일 hh24시') as date,
+			eflec_pnlv_ss,
+			eflec_pnlv_toc,
+			eflec_pnlv_tn,
+			eflec_pnlv_tp
+		FROM
+			eflec_pnlv
+		order by date desc
+			limit 24
+		) tms_data
+		order by date;
+	</select>
 </mapper>
