@@ -322,7 +322,7 @@
 	<sql id="setEnergyUsageMinuteWh">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'hh24:mi') as date,
+		to_char(recd_dt::timestamp, 'hh24시 mi분') as date,
 		<include refid="getWhAvgEnergyData"/>
 		FROM pwr_wh
 		where
@@ -339,7 +339,7 @@
 		<include refid="getWhIntgData"/>
 		select
 		date_part('hour',recd_dt::timestamp) as hour,
-		<include refid="getWhAvgEnergyData"/>
+		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
 		recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
@@ -387,7 +387,7 @@
 	<sql id="setEnergyUsageDayWh">
 		<include refid="getWhIntgData"/>
 		select
-		to_char(recd_dt::timestamp, 'yy.mm.dd') as date,
+		to_char(recd_dt::timestamp, 'mm월 dd일') as date,
 		<include refid="getWhSumEnergyData"/>
 		FROM pwr_wh
 		where
@@ -625,20 +625,6 @@
 		</if>
 	</sql>
 
-	<sql id="getAvgThroughput">
-		select
-		avg(pfi1001_ai_fl) / 60
-		from
-		pac_inpt_vol_predict_data
-		where
-		flag='cur'
-		and
-		pfi1001_ai_fl != 0
-		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
-		hh24:mi:ss')
-	</sql>
-
 	<sql id="getThroughput">
 		select
 		<if test='type == "minute"'>
@@ -667,17 +653,14 @@
 			when date_part('MONTH',recd_dt) &gt;= 12 or date_part('MONTH',recd_dt) &lt;= 2 then '4' end as
 			season,
 		</if>
-		<if test='type == "hour" or type == "week" or type == "minute"'>
-			case
-			when avg(pfi1001_ai_fl) = 0.0 then (<include refid="getAvgThroughput"/>)
-			when avg(pfi1001_ai_fl) != 0.0 then avg(pfi1001_ai_fl) end as day_cnt
+		<if test='type == "minute"'>
+			avg(pfi1001_ai_fl) / 60 as day_cnt
 		</if>
-		<if test='type != "minute" and type != "hour" and type != "week"'>
-			case
-			when sum(pfi1001_ai_fl) = 0.0 then (<include refid="getAvgThroughput"/>)
-			when sum(pfi1001_ai_fl) != 0.0 then sum(pfi1001_ai_fl) end as day_cnt
+		<if test='type != "minute"'>
+			sum(pfi1001_ai_fl) as day_cnt
 		</if>
-		FROM pac_inpt_vol_predict_data
+		FROM
+			pac_inpt_vol_predict_data
 		where
 		<if test='type == "minute"'>
 			flag = 'cur'
@@ -749,14 +732,14 @@
 	<select id="getEnergyUnitLvl" parameterType="String" resultType="hashMap" fetchSize="1000">
 		select
 		<include refid="dateSelect"/>,
-		a.infl_a_result_wh / b.day_cnt as infl_a_result_unitLvl,
-		a.infl_b_result_wh / b.day_cnt as infl_b_result_unitLvl,
-		a.infl_c_result_wh / b.day_cnt as infl_c_result_unitLvl,
-		a.infl_d_result_wh / b.day_cnt as infl_d_result_unitLvl,
-		a.denipho_result_wh / b.day_cnt as denipho_result_unitLvl,
-		a.psbr_result_wh / b.day_cnt as psbr_result_unitLvl,
-		a.sldg_result_wh / b.day_cnt as sldg_result_unitLvl,
-		a.fnls_result_wh / b.day_cnt as fnls_result_unitLvl
+		a.infl_a_result_wh / b.day_cnt as infl_a_result_unitlvl,
+		a.infl_b_result_wh / b.day_cnt as infl_b_result_unitlvl,
+		a.infl_c_result_wh / b.day_cnt as infl_c_result_unitlvl,
+		a.infl_d_result_wh / b.day_cnt as infl_d_result_unitlvl,
+		a.denipho_result_wh / b.day_cnt as denipho_result_unitlvl,
+		a.psbr_result_wh / b.day_cnt as psbr_result_unitlvl,
+		a.sldg_result_wh / b.day_cnt as sldg_result_unitlvl,
+		a.fnls_result_wh / b.day_cnt as fnls_result_unitlvl
 		from
 		(
 		<include refid="getTypeData"/>
@@ -766,14 +749,14 @@
 		<include refid="dateWhere"/>
 		group by
 		<include refid="dateSelect"/>,
-		infl_a_result_unitLvl,
-		infl_b_result_unitLvl,
-		infl_c_result_unitLvl,
-		infl_d_result_unitLvl,
-		denipho_result_unitLvl,
-		psbr_result_unitLvl,
-		sldg_result_unitLvl,
-		fnls_result_unitLvl
+		infl_a_result_unitlvl,
+		infl_b_result_unitlvl,
+		infl_c_result_unitlvl,
+		infl_d_result_unitlvl,
+		denipho_result_unitlvl,
+		psbr_result_unitlvl,
+		sldg_result_unitlvl,
+		fnls_result_unitlvl
 		order by
 		<include refid="dateSelect"/>
 	</select>
