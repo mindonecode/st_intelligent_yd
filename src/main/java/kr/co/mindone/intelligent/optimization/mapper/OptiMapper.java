@@ -28,6 +28,10 @@ public interface OptiMapper {
 	int insertOptiHmi(List<HmiMchnVo> hmiMchnVos);
 	List<HmiMchnVo> getHmiSample(HashMap<String, Object> mapMaker);
 	List<OptiCntrDeniphoVo> getCntrDeniphoVo(HashMap<String, Object> mapMaker);
+	List<OptiCntrDeniphoVo> getCntrDeniphoVo_1(HashMap<String, Object> mapMaker);
+	List<OptiCntrDeniphoVo> getCntrDeniphoVo_2(HashMap<String, Object> mapMaker);
+	List<OptiCntrDeniphoVo> getCntrDeniphoVo_3(HashMap<String, Object> mapMaker);
+	List<OptiCntrDeniphoVo> getCntrDeniphoVo_4(HashMap<String, Object> mapMaker);
 	List<DpthOpenVo> getDpthOpenVo();
 	List<DeniphoVo> getDenipho(Date date);
 	int updateDenipho(DeniphoVo deniphoVo);

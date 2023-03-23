@@ -34,7 +34,38 @@ public class OptiService extends BaseService {
 	}
 
 	public List<OptiCntrDeniphoVo> getCntrDeniphoVo(String startDate, String endDate, String flag) throws ParseException {
-		return optiMapper.getCntrDeniphoVo(mapMaker(startDate, endDate, flag));
+		List<OptiCntrDeniphoVo> optiCntrDeniphoVos_1 = optiMapper.getCntrDeniphoVo_1(mapMaker(startDate, endDate, flag));
+		List<OptiCntrDeniphoVo> optiCntrDeniphoVos_2 = optiMapper.getCntrDeniphoVo_2(mapMaker(startDate, endDate, flag));
+		List<OptiCntrDeniphoVo> optiCntrDeniphoVos_3 = optiMapper.getCntrDeniphoVo_3(mapMaker(startDate, endDate, flag));
+		List<OptiCntrDeniphoVo> optiCntrDeniphoVos_4 = optiMapper.getCntrDeniphoVo_4(mapMaker(startDate, endDate, flag));
+		for (int i = 0; i < optiCntrDeniphoVos_1.size(); i++) {
+			OptiCntrDeniphoVo vo = optiCntrDeniphoVos_1.get(i);
+			if(optiCntrDeniphoVos_2.size()>i) {
+				OptiCntrDeniphoVo tempVo = optiCntrDeniphoVos_2.get(i);
+				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
+					vo.nh4_n_cncn = tempVo.nh4_n_cncn;
+					vo.nh4_n_clss = tempVo.nh4_n_clss;
+					vo.no3_n_cncn = tempVo.no3_n_cncn;
+					vo.no3_n_clss = tempVo.no3_n_clss;
+				}
+			}
+			if(optiCntrDeniphoVos_3.size()>i) {
+				OptiCntrDeniphoVo tempVo = optiCntrDeniphoVos_3.get(i);
+				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
+					vo.fi301_ai_fl = tempVo.fi301_ai_fl;
+					vo.fi701_ai_fl = tempVo.fi701_ai_fl;
+					vo.lt101_ai_lev = tempVo.lt101_ai_lev;
+				}
+			}
+			if(optiCntrDeniphoVos_4.size()>i) {
+				OptiCntrDeniphoVo tempVo = optiCntrDeniphoVos_4.get(i);
+				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
+					vo.m405a_ai_w = tempVo.m405a_ai_w;
+					vo.m405b_ai_w = tempVo.m405b_ai_w;
+				}
+			}
+		}
+		return optiCntrDeniphoVos_1;
 	}
 
 	public List<OptiWattVo> getOptiWatt(String startDate, String endDate, String flag) throws ParseException {

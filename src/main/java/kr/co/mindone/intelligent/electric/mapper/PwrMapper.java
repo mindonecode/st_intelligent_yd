@@ -68,7 +68,7 @@ public interface PwrMapper {
     List<HashMap<String, Object>> getElectricCurrentPrdct(String startDate, String endDate);
 
     List<HashMap<String, Object>> getElectricPattern(String selectTime);
-
+    List<HashMap<String, Object>> getElectricGroup(HashMap selectTime);
     List<HashMap<String, Object>> getEnergyHourActual(String startDate, String endDate);
 
     List<HashMap<String, Object>> getEnergyDateActual(String startDate, String endDate);

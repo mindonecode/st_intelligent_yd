@@ -1233,6 +1233,27 @@
 		order by
 		date;
 	</select>
+	<select id="getElectricGroup" parameterType="hashMap" resultType="hashMap">
+		select
+		<foreach collection="columns" item="item">
+			<if test='item!="flag" and item !="recd_dt" and item != "pwrer_tag_clct_id"' >
+				string_agg(${item}::TEXT, ',') ${item},
+			</if>
+		</foreach>
+		date_part('hour',recd_dt) as date
+		from pwrer_tag_clct
+		where
+		flag = #{flag}
+		and
+		recd_dt between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as
+		date), ' ', '00:00:00.000'),'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(concat((date_trunc('MONTH',
+		to_timestamp(#{selectTime}, 'yyyy-mm-dd')) + INTERVAL '1 MONTH - 1 day')::date, ' ','23:59:59.999'), 'yyyy-mm-dd
+		hh24:mi:ss.ms')
+		group by
+		date
+		order by
+		date;
+	</select>
 	<select id="getElectricMinuteCurrentData" parameterType="String" resultType="hashMap">
 		select
 		to_char(recd_dt, 'mm/dd hh24:mi') as date,
