@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.electric.service;
 
 import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.electric.mapper.PwrMapper;
+import kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -14,7 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 public class PwrService extends BaseService {
     PwrMapper pwrMapper;
-
+    MonitoringMapper monitoringMapper;
     public List<HashMap<String, Object>> getEnergyUsageHour(String startDate, String endDate) {
         String dateKey = "hour";
         List<HashMap<String, Object>> hourList =
@@ -190,6 +191,14 @@ public class PwrService extends BaseService {
 
     public List<HashMap<String, Object>> getElectricPattern(String selectTime) {
         return pwrMapper.getElectricPattern(selectTime);
+    }
+    public List<HashMap<String, Object>> getElectricGroup(String selectTime) {
+        List<String> columns = monitoringMapper.getTableColumn("pwrer_tag_clct");
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("selectTime", selectTime);
+        map.put("flag", "cur");
+        map.put("columns", columns);
+        return pwrMapper.getElectricGroup(map);
     }
 
     public List<HashMap<String, Object>> getEnergyHourActual(String startDate, String endDate) {

@@ -223,5 +223,9 @@ public class PwrController extends BaseContoller {
 	public ResponseObject<HashMap<String, Object>> getEnergyPrcnDataWh2(@PathVariable String startDate, @PathVariable String endDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyPrcnDataWh2(startDate, endDate));
 	}
+	@GetMapping("/getElectricGroup/{selectTime}/")
+	public ResponseObject<List<HashMap<String, Object>>> getElectricGroup(@PathVariable String selectTime){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getElectricGroup(selectTime));
+	}
 
 }
