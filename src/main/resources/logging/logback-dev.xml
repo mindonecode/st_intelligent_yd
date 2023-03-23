@@ -22,7 +22,7 @@
         <!-- SQL문만 로깅할지 여부 -->
         <logger name="jdbc.sqlonly" level="OFF" />
         <!-- 쿼리문 수행에 걸린 시간 로깅 -->
-        <logger name="jdbc.sqltiming" level="OFF" />
+        <logger name="jdbc.sqltiming" level="INFO" />
         <!-- ResultSet외 모든 JDBC 호출 정보를 로깅할지 여부 -->
         <logger name="jdbc.audit" level="OFF" />
         <!-- ResultSet 포함 모든 JDBC 호출 정보를 로깅 -->

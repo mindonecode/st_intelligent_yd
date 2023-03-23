@@ -61,8 +61,8 @@
     </select>
     <select id="monitoringBlowVol" parameterType="hashMap" resultType="PreBlowVol">
         select
-        prcs_anly_blow_vol_id as wot_vol_tag_clct_id,
-        update_time	as	recd_dt,
+        wot_vol_tag_clct_id as prcs_anly_blow_vol_id,
+        recd_dt update_time,
         flag,
         fi1001_ai_fl,
         fi402_ai_fl,
