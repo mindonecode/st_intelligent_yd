@@ -144,7 +144,12 @@ public class OptiService extends BaseService {
 		hashMap.put("endDate", end);
 		OptiMchnDataVo vo = optiMapper.getMchnData(hashMap);
 		HashMap<String, BigDecimal> hm = optiMapper.getAiWh(hashMap);
-		vo.ai_wh_avg = hm.get("last_ai_wh").subtract(hm.get("first_ai_wh")).doubleValue();
+		vo.ai_wh_avg = 0;
+		if(vo !=null){
+			if(hm!=null&&hm.containsKey("last_ai_wh")&&hm.containsKey("first_ai_wh")){
+				vo.ai_wh_avg = hm.get("last_ai_wh").subtract(hm.get("first_ai_wh")).doubleValue();
+			}
+		}
 		return vo;
 	}
 
