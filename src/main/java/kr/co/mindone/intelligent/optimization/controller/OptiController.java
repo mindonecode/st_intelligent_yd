@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import java.text.ParseException;
+import java.util.HashMap;
 import java.util.List;
 
 
@@ -92,6 +93,11 @@ public class OptiController extends BaseContoller {
 	@GetMapping("cntrCndts/{endDate}/")
 	public ResponseObject<List<OptiCntrCndtVo>> getOptiCntrCndts(@PathVariable String endDate) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrCndts(endDate));
+	}
+	@ApiOperation(value = "월별 데이터 가져오도록 수정.", notes = "월별 데이터의 일별 평균 값.")
+	@GetMapping("monthCndts/{date}/")
+	public ResponseObject<List<HashMap<String, Object>>> getOptiMonthCndts(@PathVariable String date) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiMonthCndts(date));
 	}
 	@ApiOperation(value = "운전조건 정보", notes = "실제 운전조건에 해당하는 정보")
 	@GetMapping("cntrCndts/{startDate}/{endDate}/")

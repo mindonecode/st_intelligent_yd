@@ -477,6 +477,27 @@
         on t1.update_time = t4.update_time
         order by t1.update_time asc;
     </select>
+    <select id="getOptiMonthCndts" parameterType="hashMap" resultType="hashMap">
+        with t1 as(
+            select sum(fi501_ai_fl) fi501_ai_fl, sum(fi502_ai_fl) fi502_ai_fl, DATE_TRUNC('day',recd_dt) recd_day from st_intelligent_schema.frst_sdmt_tank_tag_clct
+            where recd_dt &gt;= #{startDate}
+            and recd_dt &lt;= #{endDate}
+            and flag=#{flag}
+            group by recd_day
+            order by recd_day
+        ), t2 as(
+            select avg(ss501_ai_ss) ss501_ai_ss, DATE_TRUNC('day',recd_dt) recd_day from st_intelligent_schema.new_eqp_tag_clct
+            where recd_dt &gt;= #{startDate}
+            and recd_dt &lt;= #{endDate}
+            and flag=#{flag}
+            group by recd_day
+            order by recd_day
+        )
+        select *
+        from t1
+        left outer join t2
+        on t1.recd_day = t2.recd_day
+    </select>
     <select id="getDpthOpenVo" resultType="DpthOpenVo">
         SELECT inflow_pump_stt_dpwt wter_dpth, m207a, m207b FROM st_intelligent_schema.infl_pump_dpwt_opnng_rate
     </select>
