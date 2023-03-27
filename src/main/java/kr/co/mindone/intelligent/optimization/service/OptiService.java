@@ -204,4 +204,19 @@ public class OptiService extends BaseService {
 		int row = optiMapper.setOptiCntrAll(vos);
 		return row>0?vos:null;
 	}
+
+	public List<HashMap<String, Object>> getOptiMonthCndts(String dateStr) throws ParseException {
+		Calendar startDate = GregorianCalendar.getInstance();
+		startDate.setTime(ISO8601Utils.parse(dateStr, new ParsePosition(0)));
+		Calendar endDate = GregorianCalendar.getInstance();
+		endDate.setTime(ISO8601Utils.parse(dateStr, new ParsePosition(0)));
+		startDate.set(Calendar.MONTH, startDate.get(Calendar.MONTH)-1);
+		startDate.set(Calendar.DATE, 1);
+		endDate.set(Calendar.DATE,1);
+		HashMap<String, Object> hashMap = new HashMap<>();
+		hashMap.put("startDate", startDate.getTime());
+		hashMap.put("endDate", endDate.getTime());
+		hashMap.put("flag", "avg");
+		return optiMapper.getOptiMonthCndts(hashMap);
+	}
 }

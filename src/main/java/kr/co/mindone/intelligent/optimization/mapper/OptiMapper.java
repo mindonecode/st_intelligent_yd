@@ -38,4 +38,6 @@ public interface OptiMapper {
 
 	int setOptiCntrAll(List<OptiDeniVo> vos);
 	OptiCntrDeniphoVo lastDeniphoVo();
+
+	List<HashMap<String, Object>> getOptiMonthCndts(HashMap<String, Object> hashMap);
 }
