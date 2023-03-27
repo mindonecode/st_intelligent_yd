@@ -144,7 +144,12 @@ public class OptiService extends BaseService {
 		hashMap.put("endDate", end);
 		OptiMchnDataVo vo = optiMapper.getMchnData(hashMap);
 		HashMap<String, BigDecimal> hm = optiMapper.getAiWh(hashMap);
-		vo.ai_wh_avg = hm.get("last_ai_wh").subtract(hm.get("first_ai_wh")).doubleValue();
+		vo.ai_wh_avg = 0;
+		if(vo !=null){
+			if(hm!=null&&hm.containsKey("last_ai_wh")&&hm.containsKey("first_ai_wh")){
+				vo.ai_wh_avg = hm.get("last_ai_wh").subtract(hm.get("first_ai_wh")).doubleValue();
+			}
+		}
 		return vo;
 	}
 
@@ -198,5 +203,20 @@ public class OptiService extends BaseService {
 	public List<OptiDeniVo> setOptiCntrAll(List<OptiDeniVo> vos) {
 		int row = optiMapper.setOptiCntrAll(vos);
 		return row>0?vos:null;
+	}
+
+	public List<HashMap<String, Object>> getOptiMonthCndts(String dateStr) throws ParseException {
+		Calendar startDate = GregorianCalendar.getInstance();
+		startDate.setTime(ISO8601Utils.parse(dateStr, new ParsePosition(0)));
+		Calendar endDate = GregorianCalendar.getInstance();
+		endDate.setTime(ISO8601Utils.parse(dateStr, new ParsePosition(0)));
+		startDate.set(Calendar.MONTH, startDate.get(Calendar.MONTH)-1);
+		startDate.set(Calendar.DATE, 1);
+		endDate.set(Calendar.DATE,1);
+		HashMap<String, Object> hashMap = new HashMap<>();
+		hashMap.put("startDate", startDate.getTime());
+		hashMap.put("endDate", endDate.getTime());
+		hashMap.put("flag", "avg");
+		return optiMapper.getOptiMonthCndts(hashMap);
 	}
 }
