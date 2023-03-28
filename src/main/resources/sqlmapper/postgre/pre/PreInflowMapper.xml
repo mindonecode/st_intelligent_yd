@@ -56,6 +56,8 @@
         on t1.update_time = t2.update_time
         left outer join t3
         on t1.update_time = t3.update_time
+        left outer join t4
+        on t1.update_time = t4.update_time
         order by t1.update_time asc;
     </select>
     <select id="getLastInflow" parameterType="string" resultType="PreInflowVO">

@@ -74,18 +74,49 @@
         from mnby_optmz_oprat_cnd
         order by mm asc;
     </select>
-    <select id="getPacInpt" parameterType="hashMap" resultType="MonPacInptVo">
-        select
-            pac_inpt_vol_predict_id prcs_anly_pac_inpt_id,
-            recd_dt update_time,
-            above_prcp_ptm a_ptime,
-            pfi1001_ai_fl, pfi1001_ai_po4p, pfi1001_ai_ph,
-            pfi1003_ai_fl, fi1002_ai_fl, plt101_ai_lev
-        from pac_inpt_vol_predict_data
-        where recd_dt &lt;= #{endDate}
-        and recd_dt &gt;= #{startDate}
-        and flag = #{flag}
-        order by recd_dt asc;
+    <select id="getPacInpt" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 as (
+            select
+                pac_inpt_vol_predict_id prcs_anly_pac_inpt_id,
+                recd_dt update_time,
+                above_prcp_ptm a_ptime,
+                pfi1001_ai_fl, pfi1001_ai_po4p, pfi1001_ai_ph,
+                pfi1003_ai_fl
+            from pac_inpt_vol_predict_data
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
+            and flag = #{flag}
+            order by recd_dt asc
+        ), t2 as (
+            select
+                fi1002_ai_fl, recd_dt
+            from frst_sdmt_tank_tag_clct
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
+            and flag = #{flag}
+            order by recd_dt asc
+        ), t3 as(
+            select
+                plt101_ai_lev, recd_dt
+            from wot_vol_tag_clct
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
+            and flag = #{flag}
+            order by recd_dt asc
+        ), t4 as(
+            SELECT
+                recd_dt, eflec_pnlv_tp
+            FROM eflec_pnlv
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
+            and flag = #{flag}
+            order by recd_dt asc
+        )
+        select * from t1
+        left outer join t2 on t1.update_time = t2.recd_dt
+        left outer join t3 on t1.update_time = t3.recd_dt
+        left outer join t4 on t1.update_time = t4.recd_dt
     </select>
     <select id="getOptiCntrCndts" resultType="OptiCntrCndtVo">
         with
@@ -184,7 +215,7 @@
         WHERE flag='psbr'
         order by recd_dt desc limit 1
     </select>
-    <select id="getPsbrStat" parameterType="hashMap" resultType="AnlyPsbrStatVo">
+    <select id="getPsbrStat" parameterType="hashMap" resultType="hashMap">
         with
         t1 as (
             SELECT
@@ -211,12 +242,18 @@
             where recd_dt &gt;= #{startDate}
             and recd_dt &lt;= #{endDate}
             and flag=#{flag}
+        ), t5 as(
+            select eflec_pnlv_toc, eflec_pnlv_tn, DATE_TRUNC('minute',recd_dt) update_time from st_intelligent_schema.eflec_pnlv
+            where recd_dt &gt;= #{startDate}
+            and recd_dt &lt;= #{endDate}
+            and flag=#{flag}
         )
         select *
         from t1
         left outer join t2 on t1.update_time = t2.update_time
         left outer join t3 on t1.update_time = t3.update_time
         left outer join t4 on t1.update_time = t4.update_time
+        left outer join t5 on t1.update_time = t5.update_time
         order by t1.update_time asc;
     </select>
     <select id="getOptiRtrns" parameterType="hashMap" resultType="OptiRtrnVo">
