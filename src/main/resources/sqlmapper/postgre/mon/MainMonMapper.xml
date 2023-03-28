@@ -87,10 +87,10 @@
 	<select id="wtgPmdayData" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
-		sum(m117a_ai_wh) as infl_wh_a,
-		sum(m117b_ai_wh) as infl_wh_b,
-		sum(m117c_ai_wh) as infl_wh_c,
-		sum(m118_ai_wh) as infl_wh_d
+		coalesce(sum(m117a_ai_wh), 0) as infl_wh_a,
+		coalesce(sum(m117b_ai_wh), 0) as infl_wh_b,
+		coalesce(sum(m117c_ai_wh), 0) as infl_wh_c,
+		coalesce(sum(m118_ai_wh), 0) as infl_wh_d
 		from
 		pwr_wh
 		where
@@ -158,7 +158,7 @@
 
 	<select id="getPumpWtrDpth" resultType="double">
 		select
-		lt101_ai_lev
+		coalesce(lt101_ai_lev, 0) as lt101_ai_lev
 		from
 		infl_vol_tag_clct
 		where
@@ -186,11 +186,11 @@
 	<select id="getEnrgyCnsmp" parameterType="String" resultType="hashMap">
 		<include refid="getWhIntgData"/>
 		select
-		sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
-		SUM(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
-		SUM(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
-		SUM(m820a_ai_wh + m820b_ai_wh) as all_cncn_result_wh,
-		SUM(m805a_ai_wh + m805b_ai_wh) as all_dhyd_result_wh
+		coalesce(sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh), 0) as all_infl_result_wh,
+		coalesce(SUM(m405a_ai_wh + m405b_ai_wh), 0) as denipho_result_wh,
+		coalesce(SUM(m1002a_ai_wh + m1002b_ai_wh), 0) as psbr_result_wh,
+		coalesce(SUM(m820a_ai_wh + m820b_ai_wh), 0) as all_cncn_result_wh,
+		coalesce(SUM(m805a_ai_wh + m805b_ai_wh), 0) as all_dhyd_result_wh
 		from
 		pwr_wh
 		where

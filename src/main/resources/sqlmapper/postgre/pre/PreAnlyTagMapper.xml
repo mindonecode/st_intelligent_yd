@@ -2,38 +2,12 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.prediction.mapper.PreAnlyTagMapper">
     <select id="getFlwPreWithCurData" parameterType="hashMap" resultType="hashMap">
-        with
-        t1 AS (
-            SELECT fi401a_ai_fl, fi1001_ai_fl, flag, recd_dt
-            FROM wot_vol_tag_clct
-            where recd_dt &lt;= #{endTime}
-            and recd_dt &gt;= #{startTime}
-            and flag in (#{flag1},#{flag2})
-            order by recd_dt asc
-        ),
-        t2 as (
-            SELECT fi102_ai_fl, flag, recd_dt
-            FROM infl_vol_tag_clct
-            where recd_dt &lt;= #{endTime}
-            and recd_dt &gt;= #{startTime}
-            and flag in (#{flag1},#{flag2})
-            order by recd_dt asc
-        ),
-        t3 as(
-            SELECT dt501_ai_ph, flag, recd_dt
-            FROM frst_sdmt_tank_tag_clct
-            where recd_dt &lt;= #{endTime}
-            and recd_dt &gt;= #{startTime}
-            and flag in (#{flag1},#{flag2})
-            order by recd_dt asc
-        )
-        select *
-        from t1
-        full outer join t2
-        on t1.recd_dt = t2.recd_dt
-        full outer join t3
-        on t1.recd_dt = t3.recd_dt
-        order by t1.recd_dt;
+        select eflec_pnlv_ss, eflec_pnlv_toc, eflec_pnlv_tn, eflec_pnlv_tp, eflec_pnlv_ph, recd_dt, flag
+        from st_intelligent_schema.eflec_pnlv
+        where recd_dt &lt;= #{endTime}
+        and recd_dt &gt;= #{startTime}
+        and flag in (#{flag1},#{flag2})
+        order by recd_dt asc
     </select>
     <select id="getPacPreWithCurData" parameterType="hashMap" resultType="hashMap">
         SELECT pfi1003_ai_fl, flag, recd_dt
