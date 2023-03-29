@@ -315,12 +315,12 @@
 
 <!--    TO DO : 최근 30일 데이터로 고정 (데이터 에이전트로 들어오기 전까지)-->
     <select id="getMonTmsForFreq" resultType="hashMap" parameterType="String">
-        select eflec_pnlv_ss, eflec_pnlv_toc, eflec_pnlv_tn, eflec_pnlv_tp, eflec_pnlv_ph, eflec_pnlv_flux_add, recd_dt
+        select eflec_pnlv_ss, eflec_pnlv_toc, eflec_pnlv_tn, eflec_pnlv_tp, eflec_pnlv_ph, eflec_pnlv_flux_add, flag, recd_dt
         from st_intelligent_schema.eflec_pnlv
 <!--        where recd_dt &gt;= #{startDate}::timestamp-->
 <!--        and recd_dt &lt; #{endDate}::timestamp-->
         where flag = #{flag}
-        order by recd_dt
+        order by recd_dt desc
         limit 30;
     </select>
 

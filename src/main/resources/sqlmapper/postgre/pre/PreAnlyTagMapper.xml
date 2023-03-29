@@ -18,7 +18,7 @@
         order by recd_dt asc
     </select>
     <select id="getSlgPreWithCurData" parameterType="hashMap" resultType="hashMap">
-        SELECT fi501_al_fl, flag, recd_dt
+        SELECT fi502_ai_fl, flag, recd_dt
         FROM st_intelligent_schema.frst_sdmt_tank_tag_clct
         where recd_dt &lt;= #{endTime}
         and recd_dt &gt;= #{startTime}
