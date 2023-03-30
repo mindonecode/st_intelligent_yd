@@ -7,7 +7,7 @@
             select row_number() over (), *
             from (
                 select
-                infl_vol_tag_clct_id as infl_vol_tag_clct_id,
+                infl_vol_tag_clct_id,
                 recd_dt as update_time,
                 flag,
                 fi102_ai_fl,
@@ -257,9 +257,7 @@
                 pfi1001_ai_po4p,
                 pfi1001_ai_ph,
                 above_prcp_ptm,
-                pfi1003_ai_fl,
-                fi1002_ai_fl,
-                plt101_ai_lev
+                pfi1003_ai_fl
                 from pac_inpt_vol_predict_data
                 where recd_dt &lt;= #{time}
                 and flag=#{flag}
@@ -295,6 +293,28 @@
                 order by recd_dt desc
                 limit 36*60
             )as temp
+        ), t4 as(
+            select row_number() over (), *
+            from (
+                SELECT
+                fi1002_ai_fl, recd_dt update_time
+                from frst_sdmt_tank_tag_clct
+                where recd_dt &lt;= #{time}
+                and flag=#{flag}
+                order by recd_dt desc
+                limit 36*60
+            )as temp
+        ), t5 as(
+            select row_number() over (), *
+            from (
+                SELECT
+                plt101_ai_lev, recd_dt update_time
+                from wot_vol_tag_clct
+                where recd_dt &lt;= #{time}
+                and flag=#{flag}
+                order by recd_dt desc
+                limit 36*60
+            )as temp
         )
         select *
         from t1
@@ -302,17 +322,21 @@
         on t1.row_number = t2.row_number
         inner join t3
         on t1.row_number = t3.row_number
+        inner join t4
+        on t1.row_number = t4.row_number
+        inner join t5
+        on t1.row_number = t5.row_number
         order by t1.row_number desc;
     </select>
     <select id="psbrStat" parameterType="hashMap" resultType="AnlyPsbrStatVo">
         select A.*
         from (SELECT
-        psbr_pnlv_stus_id as prcs_anly_psbr_stat_id,
-        flag,
-        no1002_ai_no3,
-        do1002_ai_do,
-        nh1002_ai_nh4,
-        recd_dt	as update_time
+            psbr_pnlv_stus_id as prcs_anly_psbr_stat_id,
+            flag,
+            no1002_ai_no3,
+            do1002_ai_do,
+            nh1002_ai_nh4,
+            recd_dt	as update_time
         FROM psbr_pnlv_stus
         where
         flag=#{flag}
@@ -349,24 +373,24 @@
 
     <select id="getMonthInflow" resultType="MonInflowVo" parameterType="hashMap">
         select
-        infl_vol_tag_clct_id as infl_vol_tag_clct_id,
-        recd_dt as update_time,
-        flag,
-        fi102_ai_fl,
-        fi804_ai_fl,
-        p_fi102_ai_fl,
-        p_fi101_ai_fl,
-        fi201_ai_fl,
-        lt201_ai_lev,
-        fte101_ai_fl,
-        fi101_ai_fl,
-        fi301_ai_fl,
-        lt101_ai_lev,
-        ftn101_ai_fl,
-        ftn102_ai_fl,
-        fi601_ai_fl,
-        fi701_ai_fl,
-        (fi102_ai_fl - fi301_ai_fl) as psbr_ai_fl
+            infl_vol_tag_clct_id as infl_vol_tag_clct_id,
+            recd_dt as update_time,
+            flag,
+            fi102_ai_fl,
+            fi804_ai_fl,
+            p_fi102_ai_fl,
+            p_fi101_ai_fl,
+            fi201_ai_fl,
+            lt201_ai_lev,
+            fte101_ai_fl,
+            fi101_ai_fl,
+            fi301_ai_fl,
+            lt101_ai_lev,
+            ftn101_ai_fl,
+            ftn102_ai_fl,
+            fi601_ai_fl,
+            fi701_ai_fl,
+            (fi102_ai_fl - fi301_ai_fl) as psbr_ai_fl
         from infl_vol_tag_clct
         where recd_dt &lt;= #{endDate}
         and recd_dt &gt;= #{startDate}
@@ -375,11 +399,11 @@
 
     <select id="monitoringVbrtNew" parameterType="hashMap" resultType="hashMap">
         select *
-            from vibrat_tag_clct
-            where recd_dt &gt;= #{startTime}
-            and flag=#{flag}
-            and recd_dt &lt;= #{endTime}
-            order by recd_dt desc
+        from vibrat_tag_clct
+        where recd_dt &gt;= #{startTime}
+        and flag=#{flag}
+        and recd_dt &lt;= #{endTime}
+        order by recd_dt desc
     </select>
     <select id="getTableColumn" parameterType="string" resultType="string">
         SELECT column_name

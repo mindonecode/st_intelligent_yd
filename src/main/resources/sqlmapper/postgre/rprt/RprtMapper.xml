@@ -196,7 +196,12 @@
 				avg(FI1001_AI_FL) as FI1001_AI_FL_avg,
 				max(FI1001_AI_FL) as FI1001_AI_FL_max,
 				min(FI1001_AI_FL) as FI1001_AI_FL_min,
-				stddev(FI1001_AI_FL) as FI1001_AI_FL_stddev
+				stddev(FI1001_AI_FL) as FI1001_AI_FL_stddev,
+				count(PLT101_AI_LEV) as PLT101_AI_LEV_cnt,
+				avg(PLT101_AI_LEV) as PLT101_AI_LEV_avg,
+				max(PLT101_AI_LEV) as PLT101_AI_LEV_max,
+				min(PLT101_AI_LEV) as PLT101_AI_LEV_min,
+				stddev(PLT101_AI_LEV) as PLT101_AI_LEV_stddev
 			from
 				wot_vol_tag_clct
 			where
@@ -274,11 +279,6 @@
 				max(PFI1001_AI_FL) as PFI1001_AI_FL_max,
 				min(PFI1001_AI_FL) as PFI1001_AI_FL_min,
 				stddev(PFI1001_AI_FL) as PFI1001_AI_FL_stddev,
-				count(PLT101_AI_LEV) as PLT101_AI_LEV_cnt,
-				avg(PLT101_AI_LEV) as PLT101_AI_LEV_avg,
-				max(PLT101_AI_LEV) as PLT101_AI_LEV_max,
-				min(PLT101_AI_LEV) as PLT101_AI_LEV_min,
-				stddev(PLT101_AI_LEV) as PLT101_AI_LEV_stddev,
 				count(PFI1003_AI_FL) as PFI1003_AI_FL_cnt,
 				avg(PFI1003_AI_FL) as PFI1003_AI_FL_avg,
 				max(PFI1003_AI_FL) as PFI1003_AI_FL_max,
@@ -392,7 +392,9 @@
 				avg(DO1001_AI_DO) as DO1001_AI_DO_avg,
 				avg(SLT1001_AI_PH) as SLT1001_AI_PH_avg,
 				avg(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS_avg,
-				avg(FI1001_AI_FL) as FI1001_AI_FL_avg
+				avg(FI1001_AI_FL) as FI1001_AI_FL_avg,
+				stddev(PLT101_AI_LEV) * 3 as PLT101_AI_LEV_stddev,
+				avg(PLT101_AI_LEV) as PLT101_AI_LEV_avg
 			from
 				wot_vol_tag_clct
 			where
@@ -439,10 +441,8 @@
 		rprt_6 as(
 			select
 				stddev(PFI1001_AI_FL) * 3 as PFI1001_AI_FL_stddev,
-				stddev(PLT101_AI_LEV) * 3 as PLT101_AI_LEV_stddev,
 				stddev(PFI1003_AI_FL) * 3 as PFI1003_AI_FL_stddev,
 				avg(PFI1001_AI_FL) as PFI1001_AI_FL_avg,
-				avg(PLT101_AI_LEV) as PLT101_AI_LEV_avg,
 				avg(PFI1003_AI_FL) as PFI1003_AI_FL_avg
 			from
 				pac_inpt_vol_predict_data
@@ -552,6 +552,7 @@
 			avg(DO1001_AI_DO) as DO1001_AI_DO,
 			avg(SLT1001_AI_PH) as SLT1001_AI_PH,
 			avg(MLSS1003_AI_MLSS) as MLSS1003_AI_MLSS,
+			avg(PLT101_AI_LEV) as PLT101_AI_LEV,
 			avg(FI1001_AI_FL) as FI1001_AI_FL
 		from
 			wot_vol_tag_clct
@@ -596,7 +597,6 @@
 		select
 			<include refid="dateType"/>
 			avg(PFI1001_AI_FL) as PFI1001_AI_FL,
-			avg(PLT101_AI_LEV) as PLT101_AI_LEV,
 			avg(PFI1003_AI_FL) as PFI1003_AI_FL
 		from
 			pac_inpt_vol_predict_data
@@ -680,6 +680,7 @@
 		DO1001_AI_DO,
 		SLT1001_AI_PH,
 		MLSS1003_AI_MLSS,
+		PLT101_AI_LEV,
 		FI1001_AI_FL
 		from
 		wot_vol_tag_clct
@@ -703,6 +704,7 @@
 		and SLT1001_AI_PH is not null
 		and MLSS1003_AI_MLSS is not null
 		and FI1001_AI_FL is not null
+		and PLT101_AI_LEV is not null
 	</select>
 	<select id="getRprtCurFrstSdmt" parameterType="String" resultType="hashMap">
 		select
@@ -743,7 +745,6 @@
 	<select id="getRprtCurPacInpt" resultType="hashMap" parameterType="String">
 		select
 		PFI1001_AI_FL,
-		PLT101_AI_LEV,
 		PFI1003_AI_FL
 		from
 		pac_inpt_vol_predict_data
@@ -752,139 +753,7 @@
 		and
 		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and PFI1001_AI_FL is not null
-		and PLT101_AI_LEV is not null
 		and PFI1003_AI_FL is not null
 	</select>
 
-	<select id="getRprtCurData" parameterType="String" resultType="hashMap">
-		WITH infl_vol_tag_clct_cur AS (
-		select
-		FI102_AI_FL,
-		FI101_AI_FL,
-		LT101_AI_LEV,
-		LT201_AI_LEV,
-		FTE101_AI_FL,
-		FI301_AI_FL,
-		FTN101_AI_FL,
-		FTN102_AI_FL,
-		fi601_ai_fl
-		from
-		infl_vol_tag_clct
-		where
-		flag = 'cur'
-		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		AND FI102_AI_FL IS NOT NULL
-		AND FI101_AI_FL IS NOT NULL
-		AND LT101_AI_LEV IS NOT NULL
-		AND LT201_AI_LEV IS NOT NULL
-		AND FTE101_AI_FL IS NOT NULL
-		AND FI301_AI_FL IS NOT NULL
-		AND FTN101_AI_FL IS NOT NULL
-		AND FTN102_AI_FL IS NOT NULL
-		AND fi601_ai_fl IS NOT NULL
-		),
-		new_eqp_tag_clct_cur AS (
-		select
-		SS201_AI_SS,
-		TOC301_AI_TOC,
-		SS501_AI_SS,
-		SLT502A_AI_SLT,
-		SLT502B_AI_SLT,
-		SLT502C_AI_SLT,
-		DO1002_AI_DO,
-		NH1002_AI_NH4,
-		NO1002_AI_NO3,
-		SS1002_AI_SS
-		from
-		new_eqp_tag_clct
-		where
-		flag = 'cur'
-		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		and SS201_AI_SS is not null
-		and TOC301_AI_TOC is not null
-		and SS501_AI_SS is not null
-		and SLT502A_AI_SLT is not null
-		and SLT502B_AI_SLT is not null
-		and SLT502C_AI_SLT is not null
-		and DO1002_AI_DO is not null
-		and NH1002_AI_NH4 is not null
-		and NO1002_AI_NO3 is not null
-		and SS1002_AI_SS is not null
-		),
-		wot_vol_tag_clct_cur AS (
-		select
-		FI402_AI_FL,
-		ORP402A_AI_ORP,
-		ORP402B_AI_ORP,
-		ORP402C_AI_ORP,
-		DO401A_AI_DO,
-		DO401B_AI_DO,
-		DO401C_AI_DO,
-		DO401D_AI_DO,
-		MLSS403A_AI_MLSS,
-		MLSS403B_AI_MLSS,
-		DT404_AI_PH,
-		ORP1002_AI_ORP,
-		DO1001_AI_DO,
-		SLT1001_AI_PH,
-		MLSS1003_AI_MLSS,
-		FI1001_AI_FL
-		from
-		wot_vol_tag_clct
-		where
-		flag = 'cur'
-		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		),
-		frst_sdmt_tank_tag_clct_cur AS (
-		select
-		fi501_ai_fl,
-		FI502_AI_FL,
-		DT501_AI_PH,
-		LT501_AI_LEV,
-		FI1003_AI_FL,
-		FI1004_AI_FL,
-		FI1002_AI_FL
-		from
-		frst_sdmt_tank_tag_clct
-		where
-		flag = 'cur'
-		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		),
-		flux_eqlt_eqp_tag_clct_cur AS (
-		select
-		FI201_AI_FL,
-		LT1001_AI_LEV
-		from
-		flux_eqlt_eqp_tag_clct
-		where
-		flag = 'cur'
-		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		),
-		pac_inpt_vol_predict_data_cur AS (
-		select
-		PFI1001_AI_FL,
-		PLT101_AI_LEV,
-		PFI1003_AI_FL
-		from
-		pac_inpt_vol_predict_data
-		where
-		flag = 'cur'
-		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-		)
-		select
-		*
-		from
-		infl_vol_tag_clct_cur,
-		new_eqp_tag_clct_cur,
-		wot_vol_tag_clct_cur,
-		frst_sdmt_tank_tag_clct_cur,
-		flux_eqlt_eqp_tag_clct_cur,
-		pac_inpt_vol_predict_data_cur;
-	</select>
 </mapper>

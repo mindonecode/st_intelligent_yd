@@ -45,7 +45,7 @@ public class OptiController extends BaseContoller {
 	}
 	@ApiOperation(value = "PSBR 수질 현황", notes = "PSBR 수질 현황 추이")
 	@GetMapping("psbrStat/{startDate}/{endDate}/{flag}")
-	public ResponseObject<List<AnlyPsbrStatVo>> getPsbrStat(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+	public ResponseObject<List<HashMap<String, Object>>> getPsbrStat(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getPsbrStat(startDate, endDate, flag));
 	}
 	@ApiOperation(value = "denipho에 최적화를 하기 위한 수질 정보", notes = "denipho에 들어온 do, no3, 수온 정보에 따라 최적화가 되도록 해주는 정보.")
@@ -76,7 +76,7 @@ public class OptiController extends BaseContoller {
 	}
 	@ApiOperation(value = "PAC 투입량", notes = "PAC 투입량 정보")
 	@GetMapping("pacInpt/{startDate}/{endDate}/{flag}")
-	public ResponseObject<List<MonPacInptVo>> getPacInpt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+	public ResponseObject<List<HashMap<String, Object>>> getPacInpt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getPacInpt(startDate, endDate, flag));
 	}
 	@ApiOperation(value = "모의 현황 샘플데이터", notes = "모의 현황 샘플 데이터")

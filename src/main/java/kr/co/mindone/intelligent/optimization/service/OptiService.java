@@ -72,7 +72,7 @@ public class OptiService extends BaseService {
 		return optiMapper.getOptiWatt(mapMaker(startDate, endDate, flag));
 	}
 
-	public List<AnlyPsbrStatVo> getPsbrStat(String startDate, String endDate, String flag) throws ParseException {
+	public List<HashMap<String, Object>> getPsbrStat(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getPsbrStat(mapMaker(startDate, endDate, flag));
 	}
 
@@ -128,7 +128,7 @@ public class OptiService extends BaseService {
 		return optiMapper.getHmiSample(mapMaker(startDate, endDate, flag));
 	}
 
-	public List<MonPacInptVo> getPacInpt(String startDate, String endDate, String flag) throws ParseException {
+	public List<HashMap<String, Object>> getPacInpt(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getPacInpt(mapMaker(startDate, endDate, flag));
 	}
 

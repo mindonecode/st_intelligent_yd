@@ -15,11 +15,11 @@ public interface OptiMapper {
 	List<OptiWattVo> getOptiWatt(HashMap<String, Object> params);
 	OptiDeniVo getOptiDenipho();
 	List<OptiDeniVo> getOptiCntrAll();
-	List<AnlyPsbrStatVo> getPsbrStat(HashMap<String, Object> params);
+	List<HashMap<String, Object>> getPsbrStat(HashMap<String, Object> params);
 	OptiDeniVo getOptiPsbr();
 	List<OptiRtrnVo> getOptiRtrns(HashMap<String, Object> params);
 	List<OptiCntrCndtVo> getOptiCntrCndts(HashMap<String, Object> params);
-	List<MonPacInptVo> getPacInpt(HashMap<String, Object> params);
+	List<HashMap<String, Object>> getPacInpt(HashMap<String, Object> params);
 	List<OptiUseMlssVo> getOptiUseMlss();
 	List<OptiCntrPacPumpVo> getOptiCntrPacPump();
 	OptiMchnDataVo getMchnData(HashMap<String, Object> hashMap);
