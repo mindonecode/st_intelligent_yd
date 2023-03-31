@@ -7,6 +7,9 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
@@ -144,14 +147,6 @@ public class PwrService extends BaseService {
 
     }
 
-    public List<HashMap<String, Object>> getElectricMinuteCurrentData(String startDate, String endDate) {
-        return pwrMapper.getElectricMinuteCurrentData(startDate, endDate);
-    }
-
-    public List<HashMap<String, Object>> getElectricMinutePattern(String selectTime) {
-        return pwrMapper.getElectricMinutePattern(selectTime);
-    }
-
     public HashMap<String, Object> getEnergyPrcnDataW(String startDate, String endDate) {
         return pwrMapper.getEnergyPrcnDataW(startDate, endDate);
     }
@@ -181,13 +176,6 @@ public class PwrService extends BaseService {
         return pwrMapper.getEnergyPrdct(selectTime);
     }
 
-    public List<HashMap<String, Object>> getElectricCurrentData(String startDate, String endDate) {
-        return pwrMapper.getElectricCurrentData(startDate, endDate);
-    }
-
-    public List<HashMap<String, Object>> getElectricCurrentPrdct(String startDate, String endDate) {
-        return pwrMapper.getElectricCurrentPrdct(startDate, endDate);
-    }
 
     public List<HashMap<String, Object>> getElectricPattern(String selectTime) {
         return pwrMapper.getElectricPattern(selectTime);
@@ -203,5 +191,29 @@ public class PwrService extends BaseService {
 
     public List<HashMap<String, Object>> getEnergyHourActual(String startDate, String endDate) {
         return pwrMapper.getEnergyHourActual(startDate, endDate);
+    }
+
+    public static String adjustDate(String dateString, int days, int hours) throws Exception {
+        // 입력된 문자열을 'yyyy-mm-dd hh24:mi' 형식으로 파싱합니다.
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+        Date date = formatter.parse(dateString);
+
+        // 'Calendar' 객체를 생성하고, 날짜 및 시간 값을 증감시킵니다.
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        calendar.add(Calendar.DAY_OF_MONTH, days);
+        calendar.add(Calendar.HOUR_OF_DAY, hours);
+
+        // 결과를 'yyyy-mm-dd hh24:mi' 형식으로 반환합니다.
+        String adjustedDateString = formatter.format(calendar.getTime());
+        return adjustedDateString;
+    }
+    public HashMap<String, Object> getCrntAbnrData(String selectTime) throws Exception {
+        HashMap<String, Object> crntAbnrMap = new HashMap<>();
+        crntAbnrMap.put("electricCurrentData", pwrMapper.getElectricCurrentData(adjustDate(selectTime, -1, -1)));
+        crntAbnrMap.put("electricPrdctData", pwrMapper.getElectricCurrentPrdct(adjustDate(selectTime, -1, -12),adjustDate(selectTime, 0, 12)));
+        crntAbnrMap.put("electricMinuteCurrentData", pwrMapper.getElectricMinuteCurrentData(adjustDate(selectTime, -1, 0)));
+        crntAbnrMap.put("electricMinutePatternData", pwrMapper.getElectricMinutePattern(selectTime));
+        return crntAbnrMap;
     }
 }
