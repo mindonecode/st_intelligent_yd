@@ -968,10 +968,10 @@
         where
         flag = 'avg'
         and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        recd_dt &gt; #{selectTime}::timestamp
         order by
-        date;
+        date
+        limit 24;
     </select>
     <select id="getElectricCurrentPrdct" parameterType="String" resultType="hashMap">
         select
@@ -1265,10 +1265,10 @@
         where
         flag = 'cur'
         and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        recd_dt &gt; #{selectTime}::timestamp
         order by
         date
+        limit 1440;
     </select>
     <select id="getElectricMinutePattern" parameterType="String" resultType="hashMap">
         select
