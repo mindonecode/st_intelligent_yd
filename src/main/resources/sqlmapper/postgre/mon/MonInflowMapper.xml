@@ -403,7 +403,7 @@
         where recd_dt &gt;= #{startTime}
         and flag=#{flag}
         and recd_dt &lt;= #{endTime}
-        order by recd_dt desc
+        order by recd_dt asc
     </select>
     <select id="getTableColumn" parameterType="string" resultType="string">
         SELECT column_name
