@@ -30,6 +30,7 @@ public interface MonitoringMapper {
 	List<RainFallVo> getAvg(HashMap<String, Object> dateMap);
 	List<HashMap<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag);
 	List<HashMap<String, Object>> monitoringVbrtNew(HashMap<String, Object> map);
+	List<HashMap<String, Object>> monitoringVbrtPre(HashMap<String, Object> hashMap);
 	List<HashMap<String, Object>> getMonHighLowVbrt(String selectTime, String flag);
 	List<MonInfoVolAvgVo> getMonInflVolForAvg();
 	List<String> getTableColumn(String tableName);
@@ -43,5 +44,6 @@ public interface MonitoringMapper {
 	List<HashMap<String, Object>> getMonSixPwrTag(String startDate, String endDate);
 	List<HashMap<String, Object>> getMonPacInptForAvg(String startDate, String endDate, String flag);
 	List<HashMap<String, Object>> getMonPo4pInptForAvg(String startDate, String endDate, String flag);
+
 	List<HashMap<String, Object>> getMonTmsForFreq(String startDate, String endDate, String flag);
 }
