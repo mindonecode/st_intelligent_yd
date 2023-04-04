@@ -11,7 +11,10 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 @Component
 @Slf4j
@@ -43,7 +46,7 @@ public class PoiExcelParser<T> {
 	 * @throws InstantiationException 리플랙션에 따른 instance exception
 	 * @throws IllegalAccessException 리플랙션에 따른 문법 exception
 	 */
-	public List<T> getRowValues(Class<T> oClass, Sheet sheet, HashMap<String, Integer> cellInfo, int startNum, int endNum, Boolean notString) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+	public List<T> getRowValues(Class<T> oClass, Sheet sheet, Map<String, Integer> cellInfo, int startNum, int endNum, Boolean notString) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
 		if(sheet.getLastRowNum() < endNum){
 			return null;
 		}
@@ -59,7 +62,6 @@ public class PoiExcelParser<T> {
 				field.setAccessible(true);
 				if (cellInfo.get(field.getName()) == null) {
 					continue;
-				} else {
 				}
 				int cellNum = cellInfo.get(field.getName());
 				Cell cell = row.getCell(cellNum);
@@ -93,7 +95,7 @@ public class PoiExcelParser<T> {
 		return list;
 	}
 
-    public int insertData(Class<T> oClass, Workbook workbook, HashMap<String, Integer> map, int startNum, OptiServiceInterface<T> optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+    public int insertData(Class<T> oClass, Workbook workbook, Map<String, Integer> map, int startNum, OptiServiceInterface<T> optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         int insertCnt = 0;
         for (Sheet sheet : workbook) {
 	        insertCnt += insertSheetData(oClass, sheet, map, startNum, optiServiceInterface);
@@ -102,7 +104,7 @@ public class PoiExcelParser<T> {
     }
 
 
-    public int insertSheetData(Class<T> oClass, Sheet sheet, HashMap<String, Integer> map, int startNum, OptiServiceInterface<T> optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+    public int insertSheetData(Class<T> oClass, Sheet sheet, Map<String, Integer> map, int startNum, OptiServiceInterface<T> optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         int insertCnt = 0;
         String sheetName = sheet.getSheetName();
         log.debug("sheet name : " + sheet.getSheetName());

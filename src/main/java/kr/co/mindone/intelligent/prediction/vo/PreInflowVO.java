@@ -15,7 +15,7 @@ public class PreInflowVO {
     @ApiModelProperty(value = "유입량 순시")
     public float fi102_ai_fl;
     @ApiModelProperty(value = "유입량 적산")
-    public float FI804_AI_FL;
+    public float fi804_ai_fl;
     @ApiModelProperty(value = "유량 순시")
     public String p_fi102_ai_fl;
     @ApiModelProperty(value = "비상방류 순시")

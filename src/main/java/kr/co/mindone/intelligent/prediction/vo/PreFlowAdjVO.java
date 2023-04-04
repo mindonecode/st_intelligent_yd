@@ -13,17 +13,17 @@ public class PreFlowAdjVO {
     @ApiModelProperty(value = "예측여부")
     public String flag;
     @ApiModelProperty(value = "유량조정조수위 A")
-    public double LTE101A_AI_LEV;
+    public double lte101a_ai_lev;
     @ApiModelProperty(value = "유량조정조수위 B")
-    public double LTE101B_AI_LEV;
+    public double lte101b_ai_lev;
     @ApiModelProperty(value = "회분식 반응조 공급량 순시")
-    public float FI201_AI_FL;
+    public float fi201_ai_fl;
     @ApiModelProperty(value = "회분식 반응조 공급량 적산")
-    public float FQ201_AI_FLSM;
+    public float fq201_ai_flsm;
     @ApiModelProperty(value = "회분식 반응조 수위")
-    public float LT1001_AI_LEV;
+    public float lt1001_ai_lev;
     @ApiModelProperty(value = "회분식 반응조 공급량 관련")
-    public String PRE_BAT_FE;
+    public String pre_bat_fe;
     @ApiModelProperty(value = "최초 침전지 공급량 관련")
-    public String PRE_SED_FE;
+    public String pre_sed_fe;
 }

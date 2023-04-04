@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.monitoring.service;
 
+import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.mapper.GisMapper;
 import kr.co.mindone.intelligent.monitoring.vo.*;
@@ -16,12 +17,13 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.*;
 import java.text.DecimalFormat;
 import java.util.*;
+
 import static java.lang.Float.parseFloat;
 
 @Service
 @Slf4j
 @AllArgsConstructor
-public class GisService {
+public class GisService extends BaseService {
 
     GisMapper gisMapper;
 
@@ -37,7 +39,7 @@ public class GisService {
         return gisMapper.getGisPipe();
     }
 
-    public HashMap<String, Object> gisUploadState() {
+    public Map<String, Object> gisUploadState() {
         HashMap<String, Object> uploadSateMap = new HashMap<String, Object>();
         uploadSateMap.put("flag", gisUploadingFlag);
         uploadSateMap.put("percent", gisUploadingPercent);
@@ -52,7 +54,7 @@ public class GisService {
     }
 
     public String inputGisInfo(MultipartFile xlsxFile) throws IOException, ExcelParsingException {
-        List<HashMap<String, Object>> list = xlsxFileToObject(xlsxFile);
+        xlsxFileToObject(xlsxFile);
         return "";
     }
 
@@ -73,32 +75,30 @@ public class GisService {
                 gisUploadingFlag = false;
             }
         } catch (IllegalStateException le) {
-            le.printStackTrace();
+//            le.printStackTrace();
             gisUploadingFlag = false;
             gisUploadingPercent = -20;
         } catch (Exception e) {
-            e.printStackTrace();
+//            e.printStackTrace();
             gisUploadingFlag = false;
             gisUploadingPercent = -90;
         }
         return "";
     }
 
-    private void runWindowCmdProcess() throws IOException {
+    private void runWindowCmdProcess() throws IOException, InterruptedException {
         ProcessBuilder builder = new ProcessBuilder("cmd.exe", "/c", "cd \"C:\\giscmd\" && runswmm.exe yd.inp yd.rpt");
         builder.redirectErrorStream(true);
         Process p = builder.start();
-        BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
-        String line;
+//        BufferedReader r =
+        new BufferedReader(new InputStreamReader(p.getInputStream()));
+//        String line;
 
         gisUploadingPercent = 40;
 
-        int rc = 0;
-        try {
-            rc = p.waitFor();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+//        int rc = 0;
+//        rc =
+        p.waitFor();
 
         gisUploadingPercent = 60;
     }
@@ -107,11 +107,11 @@ public class GisService {
 
         gisUploadingPercent = 85;
 
-        BufferedReader bufferedReader = new BufferedReader(new FileReader("C:\\giscmd\\yd.rpt"));
+        BufferedReader bufferedReader = new BufferedReader(new FileReader(PATH+"yd.rpt"));
         String fileLineText;
 
-        List<HashMap<String, Object>> resultDataList = new ArrayList<>();
-        HashMap<String, Object> datasMap;
+        List<Map<String, Object>> resultDataList = new ArrayList<>();
+        Map<String, Object> datasMap;
 
         boolean firstLinkCase = true;
 
@@ -144,7 +144,7 @@ public class GisService {
 
     }
 
-    private static void getFileDataList(BufferedReader bufferedReader, String fileLineText, List<HashMap<String, Object>> resultDataList, HashMap<String, Object> datasMap, int selectDataIndex) throws IOException {
+    private static void getFileDataList(BufferedReader bufferedReader, String fileLineText, List<Map<String, Object>> resultDataList, Map<String, Object> datasMap, int selectDataIndex) throws IOException {
         //Id 추출
         String[] IdParts = fileLineText.split(" ");
         datasMap.put("id", IdParts[4]);
@@ -188,7 +188,6 @@ public class GisService {
         } else if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith("xlsx")) {
             workbook = new XSSFWorkbook(xlsxFile.getInputStream());
         } else {
-            System.out.println("workbook = " + workbook);
             return rowDataList;
         }
         //첫번째 sheet를 선택
@@ -200,7 +199,6 @@ public class GisService {
         for (Sheet sheet : workbook) {
 
             sheetName = sheet.getSheetName();
-            System.out.println("sheetName = " + sheetName);
             titleArrList = new ArrayList<>();
 
             for (Row row : sheet) {
@@ -231,7 +229,6 @@ public class GisService {
                                     cellDatasMap.put(titleArrList.get(i), "");
                                     break;
                                 default:
-                                    System.out.println("cell.getCellType() = " + cell.getCellType());
                                     break;
                             }
                         }
@@ -355,7 +352,6 @@ public class GisService {
                                     cellDatasMap.put(titleArrList.get(i), "");
                                     break;
                                 default:
-                                    System.out.println("cell.getCellType() = " + cell.getCellType());
                                     break;
                             }
 
@@ -392,8 +388,8 @@ public class GisService {
     }
 
     private void modifyTextFIleForGis(List<Map<String, Object>> returnResult, double dirtyWaterTurnRate, int dayOfMonth, String usedMonth, String usedYear) throws IOException {
-        BufferedReader br = new BufferedReader(new FileReader("C:\\giscmd\\yd_temp.inp"));
-        BufferedWriter bw = new BufferedWriter(new FileWriter("C:\\giscmd\\yd.inp", false));
+        BufferedReader br = new BufferedReader(new FileReader(PATH+"yd_temp.inp"));
+        BufferedWriter bw = new BufferedWriter(new FileWriter(PATH+"yd.inp", false));
 
         String fileLineText;
         boolean skipFlag = false;
@@ -419,7 +415,7 @@ public class GisService {
                 for (Map<String, Object> stringObjectMap : returnResult) {
                     DecimalFormat df = new DecimalFormat("#.#########");
                     double calculateResult = (Double.valueOf(String.valueOf(stringObjectMap.get("sum"))) * dirtyWaterTurnRate) / (dayOfMonth * 86.4);
-                    tempString = String.valueOf(stringObjectMap.get("manh_id")) + "\tFLOW\t\t\t\t" + df.format(calculateResult) + "\tYD_hrly\n";
+                    tempString = (stringObjectMap.get("manh_id")) + "\tFLOW\t\t\t\t" + df.format(calculateResult) + "\tYD_hrly\n";
                     makedText.append(tempString);
                 }
                 bw.write(makedText.toString());
@@ -439,7 +435,8 @@ public class GisService {
                 }
             }
         }
-
+        br.close();
+        bw.close();
     }
 
 

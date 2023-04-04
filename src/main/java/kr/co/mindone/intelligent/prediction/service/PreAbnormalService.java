@@ -15,8 +15,7 @@ public class PreAbnormalService {
     PreAbnormalMapper preAbnormalMapper;
 
     public List<PreAbnormal> lastAbnormalDetect(String select_date) {
-        List<PreAbnormal> list = preAbnormalMapper.lastAbnormalDetect(select_date);
-        return list;
+        return preAbnormalMapper.lastAbnormalDetect(select_date);
     }
 
     public void setAbnormalData(PreAbnormal preAbnormal) {

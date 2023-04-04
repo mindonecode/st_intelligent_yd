@@ -15,7 +15,6 @@ public class LoginHistService {
     LoginHistMapper loginHistMapper;
 
     public List<LoginHist> getLoginHistList() {
-        List<LoginHist> list = loginHistMapper.getLoginHistList();
-        return list;
+        return loginHistMapper.getLoginHistList();
     }
 }

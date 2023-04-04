@@ -22,7 +22,7 @@ public interface GisMapper {
     List<Map<String, Object>> GisAddrList(GisAddrListVo gisAddrListVo);
 
     List<Map<String, Object>> inputGisCmdResultCustomerInfo(List<HashMap<String,Object>> list, String column_name);
-    void inputGisCmdResultManholeInfo(List<HashMap<String,Object>> list);
-    void inputGisCmdResultPipeInfo(List<HashMap<String,Object>> list);
+    void inputGisCmdResultManholeInfo(List<Map<String,Object>> list);
+    void inputGisCmdResultPipeInfo(List<Map<String,Object>> list);
 
 }

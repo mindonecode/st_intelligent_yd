@@ -93,7 +93,7 @@ public class LoginService {
             throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
         }
     }
-	public String login(HttpServletRequest req, UserInfo userInfo) throws Exception{
+	public String login(HttpServletRequest req, UserInfo userInfo) throws PasswordIncorrectException, UserPrincipalNotFoundException {
         UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
         if(loginUser !=null){
             loginMapper.tryLogin(loginUser);
@@ -126,7 +126,6 @@ public class LoginService {
     }
 
     public UserInfo getTokenUser(String token) {
-        UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
-        return userInfo;
+        return jwtSecret.getUserInfoFromToken(token);
     }
 }

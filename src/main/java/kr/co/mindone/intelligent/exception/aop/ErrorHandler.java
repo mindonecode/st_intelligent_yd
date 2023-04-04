@@ -30,7 +30,7 @@ public class ErrorHandler {
     public String exception(final Exception e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
         log.error(e.getMessage());
-        e.printStackTrace();
+//        e.printStackTrace();
         return e.getMessage();
     }
     @ExceptionHandler(JwtException.class)
@@ -38,7 +38,7 @@ public class ErrorHandler {
     public String jwtException(final JwtException e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
         log.error(e.getMessage());
-        e.printStackTrace();
+//        e.printStackTrace();
         return e.getMessage();
     }
     @ExceptionHandler(SQLException.class)
@@ -46,7 +46,7 @@ public class ErrorHandler {
     public String sqlException(final SQLException e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
         log.error(e.getMessage());
-        e.printStackTrace();
+//        e.printStackTrace();
         return e.getMessage();
     }
     @ExceptionHandler(JWTExpireException.class)
@@ -54,7 +54,7 @@ public class ErrorHandler {
     public String expiredJwtException(final JWTExpireException e, HttpServletRequest request) {
         setErrHist(e, request);
         log.error(e.getMessage());
-        e.printStackTrace();
+//        e.printStackTrace();
         return e.getMessage();
     }
     @ExceptionHandler(PermissionDeniedDataAccessException.class)
@@ -62,7 +62,7 @@ public class ErrorHandler {
     public String permissionDeniedException(final PermissionDeniedDataAccessException e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
         log.error(e.getMessage());
-        e.printStackTrace();
+//        e.printStackTrace();
         return e.getMessage();
     }
 
@@ -93,7 +93,7 @@ public class ErrorHandler {
     public String userDoesNotFoundException(final UserPrincipalNotFoundException e, HttpServletRequest request) {
         setErrHist(e, request);
         log.error(e.getMessage());
-        e.printStackTrace();
+//        e.printStackTrace();
         return ResponseMessage.USER_NOT_EXIST+" "+e.getName();
     }
     @ExceptionHandler(PasswordIncorrectException.class)
@@ -101,7 +101,7 @@ public class ErrorHandler {
     public String passwordException(final PasswordIncorrectException e, HttpServletRequest request) {
         setErrHist(e, request);
         log.error(e.getMessage());
-        e.printStackTrace();
+//        e.printStackTrace();
         return e.getMessage();
     }
 }
