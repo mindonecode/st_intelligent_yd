@@ -405,6 +405,21 @@
         and recd_dt &lt;= #{endTime}
         order by recd_dt asc
     </select>
+    <select id="monitoringVbrtPre" parameterType="hashMap" resultType="hashMap">
+        select
+        <foreach collection="columns" item="item">
+            <if test='item!="flag" and item !="recd_dt" and item != "vibrat_tag_clct_id"' >
+                avg(${item}) ${item},
+            </if>
+        </foreach>
+        DATE_TRUNC('hour',recd_dt) recd_hour
+        from vibrat_tag_clct
+        where recd_dt &gt;= #{startTime}
+        and flag=#{flag}
+        and recd_dt &lt;= #{endTime}
+        group by recd_hour
+        order by recd_hour asc
+    </select>
     <select id="getTableColumn" parameterType="string" resultType="string">
         SELECT column_name
         FROM information_schema.columns

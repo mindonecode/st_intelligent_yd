@@ -172,9 +172,6 @@ public class PwrService extends BaseService {
         return pwrMapper.getEnergyDayActual(selectTime);
     }
 
-    public List<HashMap<String, Object>> getEnergyPrdct(String selectTime) {
-        return pwrMapper.getEnergyPrdct(selectTime);
-    }
 
 
     public List<HashMap<String, Object>> getElectricPattern(String selectTime) {
@@ -210,8 +207,9 @@ public class PwrService extends BaseService {
     }
     public HashMap<String, Object> getCrntAbnrData(String selectTime) throws Exception {
         HashMap<String, Object> crntAbnrMap = new HashMap<>();
-        crntAbnrMap.put("electricCurrentData", pwrMapper.getElectricCurrentData(adjustDate(selectTime, -1, -1)));
-        crntAbnrMap.put("electricPrdctData", pwrMapper.getElectricCurrentPrdct(adjustDate(selectTime, -1, -12),adjustDate(selectTime, 0, 12)));
+        crntAbnrMap.put("electricCurrentData", pwrMapper.getElectricHourCurrentData(adjustDate(selectTime, 0, -23), adjustDate(selectTime, 0, 1)));
+        crntAbnrMap.put("electricCurrentPrdctData", pwrMapper.getElectricCurrentPrdct(selectTime,adjustDate(selectTime, 0, 12)));
+        crntAbnrMap.put("electricHourPrdctData", pwrMapper.getEnergyPrdct(adjustDate(selectTime, -1, 0),adjustDate(selectTime, 0, 13)));
         crntAbnrMap.put("electricMinuteCurrentData", pwrMapper.getElectricMinuteCurrentData(adjustDate(selectTime, -1, 0)));
         crntAbnrMap.put("electricMinutePatternData", pwrMapper.getElectricMinutePattern(selectTime));
         return crntAbnrMap;

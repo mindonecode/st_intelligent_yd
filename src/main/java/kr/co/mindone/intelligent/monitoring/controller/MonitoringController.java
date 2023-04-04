@@ -250,6 +250,12 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<TmsVo>> getTmsInfo(@PathVariable String selectDate) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getTmsInfo(selectDate));
 	}
+	@GetMapping("/getTmsInfoDay/{startDate}/{endDate}/{flag}/")
+	public ResponseObject<List<TmsVo>> getTmsInfo(@PathVariable String startDate,@PathVariable String endDate,@PathVariable String flag) throws ParseException {
+		log.debug(startDate);
+		log.debug(endDate);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getTmsInfo(startDate, endDate, flag));
+	}
 	@GetMapping("/getMonthInflow/{selectDate}/{flag}")
 	public ResponseObject<List<MonInflowVo>> getMonthInflow(@PathVariable String selectDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonthInflow(selectDate, flag));

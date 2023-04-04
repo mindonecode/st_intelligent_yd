@@ -162,8 +162,9 @@
         eflec_pnlv_toc as tms_toc,
         eflec_pnlv_tn as tms_tn,
         eflec_pnlv_tp as tms_tp
-        from eflec_pnlv where recd_dt &gt;= #{startDate}
+        from st_intelligent_schema.eflec_pnlv where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}
+        and flag = #{flag}
     </select>
     <select id="getHoursAvg" resultType="RainFallVo" parameterType="hashMap">
         select

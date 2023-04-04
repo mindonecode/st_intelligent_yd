@@ -146,7 +146,17 @@ public class MonitoringService {
 
     public List<TmsVo> getTmsInfo(String selectDate) throws ParseException {
         HashMap<String, Object> dateMap = makeMonthDate(selectDate);
+        dateMap.put("flag", "cur");
         return monitoringMapper.getTmsInfo(dateMap);
+    }
+    public List<TmsVo> getTmsInfo(String startDate, String endDate, String flag) throws ParseException {
+        Date startTime = ISO8601Utils.parse(startDate, new ParsePosition(0));
+        Date endTime = ISO8601Utils.parse(endDate, new ParsePosition(0));
+        HashMap<String, Object> hashMap = new HashMap<>();
+        hashMap.put("startDate", startTime);
+        hashMap.put("endDate", endTime);
+        hashMap.put("flag", flag);
+        return monitoringMapper.getTmsInfo(hashMap);
     }
 
     public List<MonInflowVo> getMonthInflow(String selectDate, String flag) throws ParseException {
@@ -211,6 +221,11 @@ public class MonitoringService {
         }
         hashMap.put("endTime", endTime);
         hashMap.put("flag", flag);
+        if(flag.equals("pre")){
+            List<String> columns = monitoringMapper.getTableColumn("vibrat_tag_clct");
+            hashMap.put("columns", columns);
+            return monitoringMapper.monitoringVbrtPre(hashMap);
+        }else
         return monitoringMapper.monitoringVbrtNew(hashMap);
     }
 
