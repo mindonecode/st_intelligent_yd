@@ -1,6 +1,5 @@
 package kr.co.mindone.intelligent.user.mapper;
 
-import kr.co.mindone.intelligent.user.vo.AuthMenuInfo;
 import kr.co.mindone.intelligent.user.vo.LoginHist;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import org.apache.ibatis.annotations.Mapper;

@@ -1,7 +1,10 @@
 package kr.co.mindone.intelligent.prediction.mapper;
 
 
-import kr.co.mindone.intelligent.prediction.vo.*;
+import kr.co.mindone.intelligent.prediction.vo.PreDeniphoRgstVO;
+import kr.co.mindone.intelligent.prediction.vo.PreEffiRgstVO;
+import kr.co.mindone.intelligent.prediction.vo.PrePsbrRgstVO;
+import kr.co.mindone.intelligent.prediction.vo.PreUtilizationVO;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.prediction.vo;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+
 import java.util.Date;
 @ApiModel(value = "진동기반 이상감지", description = "prcs_anly_abnr_det Domain Class")
 public class PreAbnormal {
