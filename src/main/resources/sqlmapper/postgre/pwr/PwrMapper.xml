@@ -794,16 +794,63 @@
     <select id="getEnergyPrdct" parameterType="String" resultType="hashMap">
         select
         to_char(recd_dt, 'mm/dd hh24:00') as date,
-        <include refid="setEnergyCnvMinute"/>
+        coalesce(sum(m117a_ai_ar + m117b_ai_ar + m117c_ai_ar + m118_ai_ar), 0) as all_infl_result_prdc,
+        coalesce(sum(m117a_ai_ar), 0) as infl_a_result_prdc,
+        coalesce(sum(m117b_ai_ar), 0) as infl_b_result_prdc,
+        coalesce(sum(m117c_ai_ar), 0) as infl_c_result_prdc,
+        coalesce(sum(m118_ai_ar), 0) as infl_d_result_prdc,
+        coalesce(sum(m405a_ai_ar + m405b_ai_ar + m1002a_ai_ar + m1002b_ai_ar), 0) as rctr_result_prdc,
+        coalesce(sum(m405a_ai_ar + m405b_ai_ar), 0) as denipho_result_prdc,
+        coalesce(sum(m1002a_ai_ar + m1002b_ai_ar), 0) as psbr_result_prdc,
+        coalesce(sum(m820a_ai_ar + m820b_ai_ar + m805a_ai_ar + m805b_ai_ar), 0) as sldg_result_prdc,
+        coalesce(sum(m505a_ai_ar + m505c_ai_ar), 0) as fnls_result_prdc,
+        coalesce(sum(m820a_ai_ar), 0) as cncn_a_result_prdc,
+        coalesce(sum(m820b_ai_ar), 0) as cncn_b_result_prdc,
+        coalesce(sum(m805a_ai_ar), 0) as dhyd_a_result_prdc,
+        coalesce(sum(m805b_ai_ar), 0) as dhyd_b_result_prdc,
+        coalesce(sum(m505a_ai_ar), 0) as fnls_a_result_prdc,
+        coalesce(sum(m505c_ai_ar), 0) as fnls_b_result_prdc
         FROM pwrer_tag_clct
         where
-        flag = 'pre' <!--이후 태그값 변경-->
+        flag = 'pre'
         and
-        recd_dt &gt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:00') and to_timestamp(#{endDate},'yyyy-mm-dd
+        hh24:mi:00')
+        group by date
         order by
-        date
-        limit 12;
+        date;
     </select>
+
+    <select id="getElectricCurrentPrdct" parameterType="String" resultType="hashMap">
+        select
+        to_char(recd_dt, 'mm/dd hh24:mi') as date,
+        coalesce(m117a_ai_ar + m117b_ai_ar + m117c_ai_ar + m118_ai_ar, 0) as all_infl_result_prdc,
+        coalesce(m117a_ai_ar, 0) as infl_a_result_prdc,
+        coalesce(m117b_ai_ar, 0) as infl_b_result_prdc,
+        coalesce(m117c_ai_ar, 0) as infl_c_result_prdc,
+        coalesce(m118_ai_ar, 0) as infl_d_result_prdc,
+        coalesce(m405a_ai_ar + m405b_ai_ar + m1002a_ai_ar + m1002b_ai_ar, 0) as rctr_result_prdc,
+        coalesce(m405a_ai_ar + m405b_ai_ar, 0) as denipho_result_prdc,
+        coalesce(m1002a_ai_ar + m1002b_ai_ar, 0) as psbr_result_prdc,
+        coalesce(m820a_ai_ar + m820b_ai_ar + m805a_ai_ar + m805b_ai_ar, 0) as sldg_result_prdc,
+        coalesce(m505a_ai_ar + m505c_ai_ar, 0) as fnls_result_prdc,
+        coalesce(m820a_ai_ar, 0) as cncn_a_result_prdc,
+        coalesce(m820b_ai_ar, 0) as cncn_b_result_prdc,
+        coalesce(m805a_ai_ar, 0) as dhyd_a_result_prdc,
+        coalesce(m805b_ai_ar, 0) as dhyd_b_result_prdc,
+        coalesce(m505a_ai_ar, 0) as fnls_a_result_prdc,
+        coalesce(m505c_ai_ar, 0) as fnls_b_result_prdc
+        FROM pwrer_tag_clct
+        where
+        flag = 'pre'
+        and
+        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(#{endDate},'yyyy-mm-dd
+        hh24:mi:ss.ms')
+        order by
+        date;
+    </select>
+
+
     <select id="getEnergyHourActual" parameterType="String" resultType="hashMap">
         <include refid="getWhIntgData"/>
         select
@@ -960,7 +1007,7 @@
         m505a_ai_vt as fnls_a_result_vt,
         m505c_ai_vt as fnls_b_result_vt
     </sql>
-    <select id="getElectricCurrentData" parameterType="String" resultType="hashMap">
+    <select id="getElectricHourCurrentData" parameterType="String" resultType="hashMap">
         select
         to_char(recd_dt, 'mm/dd hh24:00') as date,
         <include refid="electricCurrentSelect"/>
@@ -968,21 +1015,7 @@
         where
         flag = 'avg'
         and
-        recd_dt &gt; #{selectTime}::timestamp
-        order by
-        date
-        limit 24;
-    </select>
-    <select id="getElectricCurrentPrdct" parameterType="String" resultType="hashMap">
-        select
-        to_char(recd_dt, 'mm/dd hh24:00') as date,
-        <include refid="electricCurrentSelect"/>
-        FROM pwrer_tag_clct
-        where
-        flag = 'pre' <!--이후 태그값 변경-->
-        and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:00') and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:00')
         order by
         date;
     </select>

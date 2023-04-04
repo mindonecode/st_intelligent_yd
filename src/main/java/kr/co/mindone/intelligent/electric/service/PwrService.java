@@ -170,11 +170,6 @@ public class PwrService extends BaseService {
         return pwrMapper.getEnergyDayActual(selectTime);
     }
 
-    public List<Map<String, Object>> getEnergyPrdct(String selectTime) {
-        return pwrMapper.getEnergyPrdct(selectTime);
-    }
-
-
     public List<Map<String, Object>> getElectricPattern(String selectTime) {
         return pwrMapper.getElectricPattern(selectTime);
     }
@@ -205,10 +200,11 @@ public class PwrService extends BaseService {
         // 결과를 'yyyy-mm-dd hh24:mi' 형식으로 반환합니다.
         return formatter.format(calendar.getTime());
     }
-    public Map<String, Object> getCrntAbnrData(String selectTime) throws ParseException {
+    public Map<String, Object> getCrntAbnrData(String selectTime) throws Exception {
         Map<String, Object> crntAbnrMap = new HashMap<>();
-        crntAbnrMap.put("electricCurrentData", pwrMapper.getElectricCurrentData(adjustDate(selectTime, -1, -1)));
-        crntAbnrMap.put("electricPrdctData", pwrMapper.getElectricCurrentPrdct(adjustDate(selectTime, -1, -12),adjustDate(selectTime, 0, 12)));
+        crntAbnrMap.put("electricCurrentData", pwrMapper.getElectricHourCurrentData(adjustDate(selectTime, 0, -23), adjustDate(selectTime, 0, 1)));
+        crntAbnrMap.put("electricCurrentPrdctData", pwrMapper.getElectricCurrentPrdct(selectTime,adjustDate(selectTime, 0, 12)));
+        crntAbnrMap.put("electricHourPrdctData", pwrMapper.getEnergyPrdct(adjustDate(selectTime, -1, 0),adjustDate(selectTime, 0, 13)));
         crntAbnrMap.put("electricMinuteCurrentData", pwrMapper.getElectricMinuteCurrentData(adjustDate(selectTime, -1, 0)));
         crntAbnrMap.put("electricMinutePatternData", pwrMapper.getElectricMinutePattern(selectTime));
         return crntAbnrMap;
