@@ -323,9 +323,9 @@ public class GisService extends BaseService {
                     usedMonth = String.valueOf(calendar.get(Calendar.MONTH) + 1);
                     dayOfMonth = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
 
-                    if (usedMonth.length() == 1) {
-                        usedMonth = "0" + usedMonth;
-                    }
+//                    if (usedMonth.length() == 1) {
+//                        usedMonth = "0" + usedMonth;
+//                    }
 
                     columnName = "wtr_usg_mm_" + usedMonth;
                 }
