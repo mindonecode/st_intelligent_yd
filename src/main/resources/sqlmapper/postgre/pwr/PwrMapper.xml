@@ -778,19 +778,6 @@
         <include refid="dateSelect"/>
     </select>
 
-    <select id="getEnergyDayActual" parameterType="String" resultType="hashMap">
-        select
-        to_char(recd_dt, 'mm/dd hh24:00') as date,
-        <include refid="setEnergyCnvMinute"/>
-        FROM pwrer_tag_clct
-        where
-        flag = 'avg'
-        and
-        recd_dt &lt; to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
-        order by
-        date
-        limit 24;
-    </select>
     <select id="getEnergyPrdct" parameterType="String" resultType="hashMap">
         select
         to_char(recd_dt, 'mm/dd hh24:00') as date,
@@ -850,19 +837,6 @@
         date;
     </select>
 
-
-    <select id="getEnergyHourActual" parameterType="String" resultType="hashMap">
-        <include refid="getWhIntgData"/>
-        select
-        to_char(recd_dt::timestamp, 'mm/dd hh24:00') as date,
-        <include refid="getWhAvgEnergyData"/>
-        FROM pwr_wh
-        where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        order by
-        date asc;
-    </select>
     <select id="getEnergyDateActual" parameterType="String" resultType="hashMap">
         <include refid="getWhIntgData"/>
         select
@@ -1252,23 +1226,6 @@
         AVG(m505a_ai_vt + m505c_ai_vt) - (3 * stddev_pop(m505a_ai_vt + m505c_ai_vt)) as fnls_result_lwrl_vt
     </sql>
 
-    <select id="getElectricPattern" parameterType="String" resultType="hashMap">
-        select
-        date_part('hour',recd_dt) as date,
-        <include refid="electricPatternSelect"/>
-        from pwrer_tag_clct
-        where
-        flag = 'avg'
-        and
-        recd_dt between to_timestamp(concat(cast(date_trunc('month', to_timestamp(#{selectTime}, 'yyyy-mm-dd')) as
-        date), ' ', '00:00:00.000'),'yyyy-mm-dd hh24:mi:ss.ms') and to_timestamp(concat((date_trunc('MONTH',
-        to_timestamp(#{selectTime}, 'yyyy-mm-dd')) + INTERVAL '1 MONTH - 1 day')::date, ' ','23:59:59.999'), 'yyyy-mm-dd
-        hh24:mi:ss.ms')
-        group by
-        date
-        order by
-        date;
-    </select>
     <select id="getElectricGroup" parameterType="hashMap" resultType="hashMap">
         select
         <foreach collection="columns" item="item">
