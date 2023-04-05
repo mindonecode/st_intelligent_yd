@@ -55,31 +55,6 @@ public class PwrController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, list);
 	}
 	@ApiOperation(
-			value = "에너지 모니터링 실측값 시간 이전 24시간 데이터 출력",
-			notes = "유효전력, 유효전력량, 부하율 전체 출력"
-	)
-	@GetMapping("/getEnergyDayActual/{selectTime}")
-	public ResponseObject<List<Map<String, Object>>> getEnergyDayActual(@PathVariable String selectTime){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyDayActual(selectTime));
-	}
-
-	@ApiOperation(
-			value = "전류데이터 상한값 및 하한값 시간 단위 출력",
-			notes = "R상, S상, T상 전류데이터 패턴 출력"
-	)
-	@GetMapping("/getElectricPattern/{selectTime}")
-	public ResponseObject<List<Map<String, Object>>> getElectricPattern(@PathVariable String selectTime){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getElectricPattern(selectTime));
-	}
-	@ApiOperation(
-			value = "에너지 모니터링 기간내 시간별 데이터 출력",
-			notes = "mm/dd hh24:00 형식으로 출력"
-	)
-	@GetMapping("/getEnergyHourActual/{startDate}/{endDate}")
-	public ResponseObject<List<Map<String, Object>>> getEnergyHourActual(@PathVariable String startDate, @PathVariable String endDate){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyHourActual(startDate, endDate));
-	}
-	@ApiOperation(
 			value = "에너지 모니터링 기간내 일별 데이터 출력",
 			notes = "mm/dd 형식으로 출력"
 	)
@@ -126,14 +101,6 @@ public class PwrController extends BaseContoller {
 	@GetMapping("/getEnergyUsageMinute/{startDate}/{endDate}")
 	public ResponseObject<List<Map<String, Object>>> getEnergyUsageMinute(@PathVariable String startDate, @PathVariable String endDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyUsageMinute(startDate, endDate));
-	}
-	@ApiOperation(
-			value = "에너지 사용량 - 전력령 원단위 - 기간내 분 데이터 출력",
-			notes = "mm/dd hh24:mm 형식 출력"
-	)
-	@GetMapping("/getEnergyUnitLvlMinute/{startDate}/{endDate}")
-	public ResponseObject<List<Map<String, Object>>> getEnergyUnitLvlMinute(@PathVariable String startDate, @PathVariable String endDate){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyUnitLvlMinute(startDate, endDate));
 	}
 
 	@ApiOperation(
