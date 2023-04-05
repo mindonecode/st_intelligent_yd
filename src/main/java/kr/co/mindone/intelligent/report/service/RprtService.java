@@ -6,9 +6,9 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.time.Duration;
-import java.time.Instant;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -24,13 +24,13 @@ public class RprtService {
         return rprtMapper.getReportChartData(startDate,endDate,type);
     }
 
-    public HashMap<String, Object> getRprtData(String startDate, String endDate, String type) {
-        HashMap<String, Object> rprtMap = new HashMap<>();
+    public Map<String, Object> getRprtData(String startDate, String endDate, String type) {
+        Map<String, Object> rprtMap = new HashMap<>();
 
         rprtMap.put("rprtTagData", rprtMapper.getRprtData(startDate, endDate));
         rprtMap.put("rprtSigmaData", rprtMapper.getRprtSigmaData(endDate));
 
-        HashMap<String, Object> rprtChartAllMap = new HashMap<>();
+        Map<String, Object> rprtChartAllMap = new HashMap<>();
         rprtChartAllMap.put("chartDataInfl",rprtMapper.getRprtChartDataInfl(startDate, endDate, type));
         rprtChartAllMap.put("chartDataNewEqp",rprtMapper.getRprtChartDataNewEqp(startDate, endDate, type));
         rprtChartAllMap.put("chartDataWotVol",rprtMapper.getRprtChartDataWotVol(startDate, endDate, type));
@@ -40,7 +40,7 @@ public class RprtService {
 
         rprtMap.put("rprtChartMap",rprtChartAllMap);
 
-        HashMap<String, Object> rprtCurMap = new HashMap<>();
+        Map<String, Object> rprtCurMap = new HashMap<>();
         rprtCurMap.put("rprtCurInfl", rprtMapper.getRprtCurInfl(startDate, endDate));
         rprtCurMap.put("rprtCurNewEqp", rprtMapper.getRprtCurNewEqp(startDate, endDate));
         rprtCurMap.put("rprtCurWotVol", rprtMapper.getRprtCurWotVol(startDate, endDate));
@@ -48,8 +48,6 @@ public class RprtService {
         rprtCurMap.put("rprtCurFluxEqlt", rprtMapper.getRprtCurFluxEqlt(startDate, endDate));
         rprtCurMap.put("rprtCurPacInpt", rprtMapper.getRprtCurPacInpt(startDate, endDate));
         rprtMap.put("rprtCurData", rprtCurMap);
-
-
 
         return rprtMap;
     }

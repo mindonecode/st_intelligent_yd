@@ -3,7 +3,6 @@ package kr.co.mindone.intelligent.optimization.service;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
-import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.optimization.mapper.OptiMapper;
 import kr.co.mindone.intelligent.optimization.vo.*;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
@@ -72,7 +71,7 @@ public class OptiService extends BaseService {
 		return optiMapper.getOptiWatt(mapMaker(startDate, endDate, flag));
 	}
 
-	public List<HashMap<String, Object>> getPsbrStat(String startDate, String endDate, String flag) throws ParseException {
+	public List<Map<String, Object>> getPsbrStat(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getPsbrStat(mapMaker(startDate, endDate, flag));
 	}
 
@@ -111,16 +110,16 @@ public class OptiService extends BaseService {
 		calendar.setTime(end);
 		calendar.set(GregorianCalendar.DAY_OF_MONTH, 1);
 		Date start = calendar.getTime();
-		params.put("startDate", start);
-		params.put("endDate", end);
+		params.put(START_DATE, start);
+		params.put(END_DATE, end);
 		return optiMapper.getOptiCntrCndts(params);
 	}
 	public List<OptiCntrCndtVo> getOptiCntrCndts(String startDate, String endDate) throws ParseException {
 		HashMap<String, Object> params = new HashMap<>();
 		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
 		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
-		params.put("startDate", start);
-		params.put("endDate", end);
+		params.put(START_DATE, start);
+		params.put(END_DATE, end);
 		return optiMapper.getOptiCntrCndts(params);
 	}
 
@@ -128,7 +127,7 @@ public class OptiService extends BaseService {
 		return optiMapper.getHmiSample(mapMaker(startDate, endDate, flag));
 	}
 
-	public List<HashMap<String, Object>> getPacInpt(String startDate, String endDate, String flag) throws ParseException {
+	public List<Map<String, Object>> getPacInpt(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getPacInpt(mapMaker(startDate, endDate, flag));
 	}
 
@@ -139,14 +138,14 @@ public class OptiService extends BaseService {
 	public OptiMchnDataVo getMchnData(String startDate, String endDate) throws ParseException {
 		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
 		Date end = ISO8601Utils.parse(endDate, new ParsePosition(0));
-		HashMap<String, Object> hashMap = new HashMap<>();
-		hashMap.put("startDate", start);
-		hashMap.put("endDate", end);
+		Map<String, Object> hashMap = new HashMap<>();
+		hashMap.put(START_DATE, start);
+		hashMap.put(END_DATE, end);
 		OptiMchnDataVo vo = optiMapper.getMchnData(hashMap);
-		HashMap<String, BigDecimal> hm = optiMapper.getAiWh(hashMap);
-		vo.ai_wh_avg = 0;
-		if(vo !=null){
-			if(hm!=null&&hm.containsKey("last_ai_wh")&&hm.containsKey("first_ai_wh")){
+		Map<String, BigDecimal> hm = optiMapper.getAiWh(hashMap);
+		if(vo !=null) {
+			vo.ai_wh_avg = 0;
+			if (hm != null && hm.containsKey("last_ai_wh") && hm.containsKey("first_ai_wh")) {
 				vo.ai_wh_avg = hm.get("last_ai_wh").subtract(hm.get("first_ai_wh")).doubleValue();
 			}
 		}
@@ -154,7 +153,7 @@ public class OptiService extends BaseService {
 	}
 
 	public int setMchnHmiExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-		HashMap<String, Integer> map = new HashMap<>();
+		Map<String, Integer> map = new HashMap<>();
 		map.put("update_time", 0);
 		map.put("lt101_ai_lev", 1);
 		map.put("fi102_ai_fl", 2);
@@ -205,7 +204,7 @@ public class OptiService extends BaseService {
 		return row>0?vos:null;
 	}
 
-	public List<HashMap<String, Object>> getOptiMonthCndts(String dateStr) throws ParseException {
+	public List<Map<String, Object>> getOptiMonthCndts(String dateStr) throws ParseException {
 		Calendar startDate = GregorianCalendar.getInstance();
 		startDate.setTime(ISO8601Utils.parse(dateStr, new ParsePosition(0)));
 		Calendar endDate = GregorianCalendar.getInstance();
@@ -214,9 +213,9 @@ public class OptiService extends BaseService {
 		startDate.set(Calendar.DATE, 1);
 		endDate.set(Calendar.DATE,1);
 		HashMap<String, Object> hashMap = new HashMap<>();
-		hashMap.put("startDate", startDate.getTime());
-		hashMap.put("endDate", endDate.getTime());
-		hashMap.put("flag", "avg");
+		hashMap.put(START_DATE, startDate.getTime());
+		hashMap.put(END_DATE, endDate.getTime());
+		hashMap.put(FLAG, "avg");
 		return optiMapper.getOptiMonthCndts(hashMap);
 	}
 }

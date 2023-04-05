@@ -1,6 +1,5 @@
 package kr.co.mindone.intelligent.prediction.controller;
 
-import com.google.gson.Gson;
 import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -20,7 +19,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.text.ParseException;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -46,7 +44,7 @@ public class PreController extends BaseContoller {
             notes = "유입 예측 및 실측 데이터"
     )
     @GetMapping("/getInflPreWithCurData/{select_date}")
-    public ResponseObject<List<HashMap<String, Object>>> getInflPreWithCurData(@PathVariable String select_date) throws ParseException {
+    public ResponseObject<List<Map<String, Object>>> getInflPreWithCurData(@PathVariable String select_date) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getInflPreWithCurData(select_date));
     }
     @ApiOperation(
@@ -54,7 +52,7 @@ public class PreController extends BaseContoller {
             notes = "분배조 예측 및 실측 데이터"
     )
     @GetMapping("/getDivPreWithCurData/{select_date}")
-    public ResponseObject<List<HashMap<String, Object>>> getDivPreWithCurData(@PathVariable String select_date) throws ParseException {
+    public ResponseObject<List<Map<String, Object>>> getDivPreWithCurData(@PathVariable String select_date) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getDivPreWithCurData(select_date));
     }
     @ApiOperation(
@@ -62,7 +60,7 @@ public class PreController extends BaseContoller {
             notes = "송풍량 예측 및 실측 데이터"
     )
     @GetMapping("/getVolPreWithCurData/{select_date}")
-    public ResponseObject<List<HashMap<String, Object>>> getVolPreWithCurData(@PathVariable String select_date) throws ParseException {
+    public ResponseObject<List<Map<String, Object>>> getVolPreWithCurData(@PathVariable String select_date) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getVolPreWithCurData(select_date));
     }
     @ApiOperation(
@@ -70,7 +68,7 @@ public class PreController extends BaseContoller {
             notes = "반송슬러지 예측 및 실측 데이터"
     )
     @GetMapping("/getSlgPreWithCurData/{select_date}")
-    public ResponseObject<List<HashMap<String, Object>>> getSlgPreWithCurData(@PathVariable String select_date) throws ParseException {
+    public ResponseObject<List<Map<String, Object>>> getSlgPreWithCurData(@PathVariable String select_date) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getSlgPreWithCurData(select_date));
     }
     @ApiOperation(
@@ -78,7 +76,7 @@ public class PreController extends BaseContoller {
             notes = "PAC 투입량 예측 및 실측 데이터"
     )
     @GetMapping("/getPacPreWithCurData/{select_date}")
-    public ResponseObject<List<HashMap<String, Object>>> getPacPreWithCurData(@PathVariable String select_date) throws ParseException {
+    public ResponseObject<List<Map<String, Object>>> getPacPreWithCurData(@PathVariable String select_date) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getPacPreWithCurData(select_date));
     }
     @ApiOperation(
@@ -86,7 +84,7 @@ public class PreController extends BaseContoller {
             notes = "방류수 예측 및 실측 데이터"
     )
     @GetMapping("/getFlwPreWithCurData/{select_date}")
-    public ResponseObject<List<HashMap<String, Object>>> getFlwPreWithCurData(@PathVariable String select_date) throws ParseException {
+    public ResponseObject<List<Map<String, Object>>> getFlwPreWithCurData(@PathVariable String select_date) throws ParseException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preAnlyTagService.getFlwPreWithCurData(select_date));
     }
 
@@ -132,7 +130,7 @@ public class PreController extends BaseContoller {
 
     @ApiOperation(
             value = "공정진단 PSBR 운영데이터 기간내 출력",
-            notes = "진단에 필요 데이터 0이 아닌 경우의 데이터만 출력"
+            notes = "공정진단 PSBR 운영데이터 0이 아닌 경우의 데이터만 출력"
     )
     @GetMapping("/getPsbrSelectData/{startDate}/{endDate}")
     public ResponseObject<List<PrePsbrRgstVO>> getPsbrSelectData(@PathVariable String startDate, @PathVariable String endDate) {
@@ -141,7 +139,7 @@ public class PreController extends BaseContoller {
 
     @ApiOperation(
             value = "공정진단 Denipho 운영데이터 기간내 출력",
-            notes = "진단에 필요 데이터 0이 아닌 경우의 데이터만 출력"
+            notes = "공정진단 Denipho 운영데이터 0이 아닌 경우의 데이터만 출력"
     )
     @GetMapping("/getDeniphoSelectDate/{startDate}/{endDate}")
     public ResponseObject<List<PreDeniphoRgstVO>> getDeniphoSelectDate(@PathVariable String startDate, @PathVariable String endDate) {
@@ -168,7 +166,7 @@ public class PreController extends BaseContoller {
 
     @ApiOperation(
             value = "공정진단 Denipho 운영데이터 군집 분류 함수 계수 계산 뒤 출력",
-            notes = "군집 계산 뒤 일자 별 출력"
+            notes = "공정진단 Denipho 운영데이터 군집 계산 뒤 일자 별 출력"
     )
     @GetMapping("/getDeniphoCmnt/{startDate}/{endDate}")
     public ResponseObject<List<Map<String, Object>>> getDeniphoCmnt(@PathVariable String startDate, @PathVariable String endDate) {
@@ -177,7 +175,7 @@ public class PreController extends BaseContoller {
 
     @ApiOperation(
             value = "공정진단 PSBR 운영데이터 군집 분류 함수 계수 계산 뒤 출력",
-            notes = "군집 계산 뒤 일자 별 출력"
+            notes = "공정진단 PSBR 운영데이터 군집 계산 뒤 일자 별 출력"
     )
     @GetMapping("/getPsbrCmnt/{startDate}/{endDate}")
     public ResponseObject<List<Map<String, Object>>> getPsbrCmnt(@PathVariable String startDate, @PathVariable String endDate) {
@@ -195,7 +193,7 @@ public class PreController extends BaseContoller {
 
     @ApiOperation(
             value = "공정진단 PSBR 예측데이터 기간내 출력",
-            notes = "진단에 필요 데이터 0이 아닌 경우의 데이터만 출력"
+            notes = "공정진단 PSBR 예측데이터 0이 아닌 경우의 데이터만 출력"
     )
     @GetMapping("/getPrdcPsbrSelectData/{startDate}/{endDate}/{startPrdcDate}/{endPrdcDate}")
     public ResponseObject<List<PrePsbrRgstVO>> getPrdcPsbrSelectData(@PathVariable String startDate, @PathVariable String endDate,@PathVariable String startPrdcDate, @PathVariable String endPrdcDate) {
@@ -204,7 +202,7 @@ public class PreController extends BaseContoller {
 
     @ApiOperation(
             value = "공정진단 Denipho 예측데이터 기간내 출력",
-            notes = "진단에 필요 데이터 0이 아닌 경우의 데이터만 출력"
+            notes = "공정진단 Denipho 예측데이터 0이 아닌 경우의 데이터만 출력"
     )
     @GetMapping("/getPrdcDeniphoSelectData/{startDate}/{endDate}/{startPrdcDate}/{endPrdcDate}")
     public ResponseObject<List<PreDeniphoRgstVO>> getPrdcDeniphoSelectData(@PathVariable String startDate, @PathVariable String endDate,@PathVariable String startPrdcDate, @PathVariable String endPrdcDate) {
@@ -264,7 +262,7 @@ public class PreController extends BaseContoller {
             notes = "주단위 기반 처리효율"
     )
     @GetMapping("/getAvgWeekUtilization/{todayDate}")
-    public ResponseObject<List<PreUtilizationVO>> getAvgWeekUtilization(@PathVariable String todayDate) {
+    public ResponseObject<List<PreUtilizationVO>> getAvgWeekUtilization(@PathVariable String todayDate) throws IllegalAccessException {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getAvgWeekUtilization(todayDate));
     }
 

@@ -1,18 +1,15 @@
 package kr.co.mindone.intelligent.manage.controller;
+
 import com.google.gson.Gson;
-import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
-import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.manage.service.*;
 import kr.co.mindone.intelligent.manage.vo.*;
-import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -37,7 +34,6 @@ public class ManageController extends BaseContoller {
     @GetMapping("/getCommonCode")
     public ResponseObject<List<CodeInfo>> getCommonCode(){
         List<CodeInfo> list = codeService.getCommonCode();
-        System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
     @ApiOperation(
@@ -47,7 +43,6 @@ public class ManageController extends BaseContoller {
     @GetMapping("/getDetailCommonCode/{grp_cd}")
     public ResponseObject<List<CodeInfo>> getDetailCommonCode(@PathVariable String grp_cd){
         List<CodeInfo> list = codeService.getDetailCommonCode(grp_cd);
-        System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
 
@@ -112,8 +107,8 @@ public class ManageController extends BaseContoller {
     )
     @DeleteMapping("/deleteCommonCode")
     public @ResponseBody ResponseObject<String> deleteCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
-        codeService.deleteCommonCode(codeInfo);
-        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
+        int delCnt = codeService.deleteCommonCode(codeInfo);
+        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete : "+ delCnt);
     }
     @ApiOperation(
             value = "그룹코드 삭제",
@@ -121,8 +116,8 @@ public class ManageController extends BaseContoller {
     )
     @DeleteMapping("/deleteDetailCommonCode")
     public @ResponseBody ResponseObject<String> deleteDetailCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
-        codeService.deleteDetailCommonCode(codeInfo);
-        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
+        int delCnt = codeService.deleteDetailCommonCode(codeInfo);
+        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete : "+ delCnt);
     }
     //코드관리 끝
 
@@ -134,7 +129,6 @@ public class ManageController extends BaseContoller {
     @GetMapping("/getMenuList")
     public ResponseObject<List<MenuVo>> getMenuList(){
         List<MenuVo> list = menuService.getMenuList();
-        System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
     @ApiOperation(
@@ -144,7 +138,6 @@ public class ManageController extends BaseContoller {
     @GetMapping("/getProgmList/{menu_cd}")
     public ResponseObject<List<MenuVo>> getProgmList(@PathVariable String menu_cd){
         List<MenuVo> list = menuService.getProgmList(menu_cd);
-        System.out.println(list);
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
 
@@ -235,7 +228,7 @@ public class ManageController extends BaseContoller {
 
     @ApiOperation(
             value = "알람 update",
-            notes = "알람 update"
+            notes = "알람 최신화"
     )
     @PostMapping("/updateAlrm")
     public ResponseObject<String> updateAlrm(@RequestBody AlarmVo alarmVo){
@@ -245,8 +238,8 @@ public class ManageController extends BaseContoller {
     }
 
     @ApiOperation(
-            value = "알람 update",
-            notes = "알람 update"
+            value = "알람 history",
+            notes = "알람 history 팝업을 보여주는 데이터"
     )
     @GetMapping("/getAlrmHistoryForPopup")
     public ResponseObject<List<AlarmVo>> getAlrmHistoryForPopup(){

@@ -21,14 +21,10 @@ public class JWTSecret {
     Key publicKey;
     Key privateKey;
 
-    public JWTSecret(){
-        try {
-            keyPair = KeyPairGenerator.getInstance(SignatureAlgorithm.RS256.getFamilyName()).genKeyPair();
-            publicKey = keyPair.getPublic();
-            privateKey = keyPair.getPrivate();
-        } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException(e);
-        }
+    public JWTSecret() throws NoSuchAlgorithmException {
+        keyPair = KeyPairGenerator.getInstance(SignatureAlgorithm.RS256.getFamilyName()).genKeyPair();
+        publicKey = keyPair.getPublic();
+        privateKey = keyPair.getPrivate();
     }
 
     /**

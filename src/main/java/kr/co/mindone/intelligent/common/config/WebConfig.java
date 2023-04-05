@@ -1,19 +1,16 @@
 package kr.co.mindone.intelligent.common.config;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
-import org.springframework.web.servlet.config.annotation.*;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 
 @Slf4j
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
-
-    @Value("${log.config.path}")
-    String log_config_path;
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {

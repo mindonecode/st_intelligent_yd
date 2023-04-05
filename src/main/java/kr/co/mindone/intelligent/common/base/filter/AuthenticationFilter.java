@@ -64,7 +64,7 @@ public class AuthenticationFilter extends OncePerRequestFilter{
 			resolver.resolveException(req, res, null, new JwtException(ResponseMessage.UNAUTHORIZED));
 		} catch (ExpiredJwtException ej){
 			log.error("ExpiredJwtException : " +ej.getMessage());
-			ej.printStackTrace();
+//			ej.printStackTrace();
 			resolver.resolveException(req, res, null, new JWTExpireException(ej.getMessage() + "\n"+ResponseMessage.EXPIRED_TOKEN));
 		} catch (JwtException je){
 			log.error("JwtException : " +je.getMessage());

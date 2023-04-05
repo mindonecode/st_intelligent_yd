@@ -50,7 +50,7 @@ public class UserController extends BaseContoller {
     )
     @ApiResponse(responseCode = "200", description = "로그인 완료시 jwt 토큰 발행.")
     @PostMapping("login")
-    public ResponseObject<HashMap<String, String>> login(@RequestBody UserInfo userInfo) throws Exception {
+    public ResponseObject<HashMap<String, String>> login(@RequestBody UserInfo userInfo) throws UserPrincipalNotFoundException, PasswordIncorrectException {
         String token = loginService.login(req, userInfo);
         HashMap<String, String> map = new HashMap<>();
         map.put("token", token);

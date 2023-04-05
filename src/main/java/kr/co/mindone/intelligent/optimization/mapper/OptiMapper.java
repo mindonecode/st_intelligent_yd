@@ -1,37 +1,36 @@
 package kr.co.mindone.intelligent.optimization.mapper;
 
-import kr.co.mindone.intelligent.monitoring.vo.MonPacInptVo;
 import kr.co.mindone.intelligent.optimization.vo.*;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.math.BigDecimal;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface OptiMapper {
 	List<OptiPumpVo> getOptiPump();
-	List<OptiWattVo> getOptiWatt(HashMap<String, Object> params);
+	List<OptiWattVo> getOptiWatt(Map<String, Object> params);
 	OptiDeniVo getOptiDenipho();
 	List<OptiDeniVo> getOptiCntrAll();
-	List<HashMap<String, Object>> getPsbrStat(HashMap<String, Object> params);
+	List<Map<String, Object>> getPsbrStat(Map<String, Object> params);
 	OptiDeniVo getOptiPsbr();
-	List<OptiRtrnVo> getOptiRtrns(HashMap<String, Object> params);
-	List<OptiCntrCndtVo> getOptiCntrCndts(HashMap<String, Object> params);
-	List<HashMap<String, Object>> getPacInpt(HashMap<String, Object> params);
+	List<OptiRtrnVo> getOptiRtrns(Map<String, Object> params);
+	List<OptiCntrCndtVo> getOptiCntrCndts(Map<String, Object> params);
+	List<Map<String, Object>> getPacInpt(Map<String, Object> params);
 	List<OptiUseMlssVo> getOptiUseMlss();
 	List<OptiCntrPacPumpVo> getOptiCntrPacPump();
-	OptiMchnDataVo getMchnData(HashMap<String, Object> hashMap);
-	HashMap<String, BigDecimal> getAiWh(HashMap<String, Object> hashMap);
+	OptiMchnDataVo getMchnData(Map<String, Object> hashMap);
+	Map<String, BigDecimal> getAiWh(Map<String, Object> hashMap);
 	int insertHmi(List<HmiMchnVo> hmiMchnVos);
 	int insertOptiHmi(List<HmiMchnVo> hmiMchnVos);
-	List<HmiMchnVo> getHmiSample(HashMap<String, Object> mapMaker);
-	List<OptiCntrDeniphoVo> getCntrDeniphoVo(HashMap<String, Object> mapMaker);
-	List<OptiCntrDeniphoVo> getCntrDeniphoVo_1(HashMap<String, Object> mapMaker);
-	List<OptiCntrDeniphoVo> getCntrDeniphoVo_2(HashMap<String, Object> mapMaker);
-	List<OptiCntrDeniphoVo> getCntrDeniphoVo_3(HashMap<String, Object> mapMaker);
-	List<OptiCntrDeniphoVo> getCntrDeniphoVo_4(HashMap<String, Object> mapMaker);
+	List<HmiMchnVo> getHmiSample(Map<String, Object> mapMaker);
+//	List<OptiCntrDeniphoVo> getCntrDeniphoVo(Map<String, Object> mapMaker);
+	List<OptiCntrDeniphoVo> getCntrDeniphoVo_1(Map<String, Object> mapMaker);
+	List<OptiCntrDeniphoVo> getCntrDeniphoVo_2(Map<String, Object> mapMaker);
+	List<OptiCntrDeniphoVo> getCntrDeniphoVo_3(Map<String, Object> mapMaker);
+	List<OptiCntrDeniphoVo> getCntrDeniphoVo_4(Map<String, Object> mapMaker);
 	List<DpthOpenVo> getDpthOpenVo();
 	List<DeniphoVo> getDenipho(Date date);
 	int updateDenipho(DeniphoVo deniphoVo);
@@ -39,5 +38,5 @@ public interface OptiMapper {
 	int setOptiCntrAll(List<OptiDeniVo> vos);
 	OptiCntrDeniphoVo lastDeniphoVo();
 
-	List<HashMap<String, Object>> getOptiMonthCndts(HashMap<String, Object> hashMap);
+	List<Map<String, Object>> getOptiMonthCndts(Map<String, Object> hashMap);
 }

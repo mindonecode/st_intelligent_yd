@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.prediction.service;
 
+import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.prediction.mapper.PreRgstDataMapper;
@@ -7,7 +8,6 @@ import kr.co.mindone.intelligent.prediction.vo.*;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.math3.stat.inference.OneWayAnova;
 import org.apache.poi.openxml4j.util.ZipSecureFile;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.jetbrains.annotations.NotNull;
@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 @AllArgsConstructor
-public class PreRgstDataService extends OneWayAnova {
+public class PreRgstDataService extends BaseService {
     PreRgstDataMapper preRgstDataMapper;
 
     PoiExcelParser<PreRgstDataVO> poiExcelParser;
@@ -43,7 +43,7 @@ public class PreRgstDataService extends OneWayAnova {
         Workbook workbook = poiExcelParserDenipho.getWorkBook(xlsxFile);
         HashMap<String, Integer> map1 = new HashMap<>();
         HashMap<String, Integer> map2 = new HashMap<>();
-        map1.put("update_time", 0);
+        map1.put(UPDATE_TIME, 0);
         map1.put("inlt_rain_fall", 3);
         map1.put("rctn_drvn_fctr_wtr_tmpr", 15);
         map1.put("inlt_toc", 18);
@@ -59,14 +59,13 @@ public class PreRgstDataService extends OneWayAnova {
         map1.put("rctn_drvn_fctr_do", 116);
         map1.put("rctn_drvn_fctr_svi", 118);
         map1.put("rctn_drvn_fctr_mlss", 119);
-        map2.put("update_time", 0);
+        map2.put(UPDATE_TIME, 0);
         map2.put("inlt_infl_flow", 7);
         map2.put("sldg_drwn_rtrn_cncn", 16);
         map2.put("sldg_drwn_rtrn_vlm", 17);
         map2.put("sldg_drwn_srpl_sldg_pull_out", 18);
 
         int result1 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
-            log.debug("insertObjs : " + insertObjs.size());
             for(PreDeniphoRgstVO insertObj : insertObjs){
                 insertObj.regt_id = userInfo.user_id;
                 insertObj.updt_id = userInfo.user_id;
@@ -74,7 +73,6 @@ public class PreRgstDataService extends OneWayAnova {
             return preRgstDataMapper.insertDeniphoExcelSheet1(insertObjs);
         });
         int result2 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(1), map2, 3, (insertObjs, sheetName) -> {
-            log.debug("insertObjs : " + insertObjs.size());
             for(PreDeniphoRgstVO insertObj : insertObjs){
                 insertObj.regt_id = userInfo.user_id;
                 insertObj.updt_id = userInfo.user_id;
@@ -91,7 +89,7 @@ public class PreRgstDataService extends OneWayAnova {
         Workbook workbook = poiExcelParserPsbr.getWorkBook(xlsxFile);
         HashMap<String, Integer> map1 = new HashMap<>();
         HashMap<String, Integer> map2 = new HashMap<>();
-        map1.put("update_time", 0);
+        map1.put(UPDATE_TIME, 0);
         map1.put("inlt_rain_fall", 3);
         map1.put("rctn_drvn_fctr_wtr_tmpr", 51);
         map1.put("inlt_toc", 54);
@@ -106,14 +104,13 @@ public class PreRgstDataService extends OneWayAnova {
         map1.put("rctn_drvn_fctr_do", 147);
         map1.put("rctn_drvn_fctr_svi", 149);
         map1.put("rctn_drvn_fctr_mlss", 150);
-        map2.put("update_time", 0);
+        map2.put(UPDATE_TIME, 0);
         map2.put("inlt_infl_flow", 8);
         map2.put("trtd_dsch", 9);
         map2.put("ttlp_fclt", 10);
         map2.put("fnl_dsch", 11);
 
         int result1 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
-            log.debug("insertObjs : " + insertObjs.size());
             for(PrePsbrRgstVO insertObj : insertObjs){
                 insertObj.regt_id = userInfo.user_id;
                 insertObj.updt_id = userInfo.user_id;
@@ -121,7 +118,6 @@ public class PreRgstDataService extends OneWayAnova {
             return preRgstDataMapper.insertPsbrExcelSheet1(insertObjs);
         });
         int result2 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(1), map2, 3, (insertObjs, sheetName) -> {
-            log.debug("insertObjs : " + insertObjs.size());
             for(PrePsbrRgstVO insertObj : insertObjs){
                 insertObj.regt_id = userInfo.user_id;
                 insertObj.updt_id = userInfo.user_id;
@@ -139,7 +135,7 @@ public class PreRgstDataService extends OneWayAnova {
         Workbook workbook = poiExcelParserEffi.getWorkBook(xlsxFile);
         HashMap<String, Integer> map1 = new HashMap<>();
         HashMap<String, Integer> map2 = new HashMap<>();
-        map1.put("update_time", 0);
+        map1.put(UPDATE_TIME, 0);
         map1.put("pr_inf_concn_toc", 7);
         map1.put("pr_inf_concn_ss", 8);
         map1.put("pr_inf_concn_tn", 9);
@@ -165,7 +161,7 @@ public class PreRgstDataService extends OneWayAnova {
         map1.put("fnl_efl_concn_tn", 100);
         map1.put("fnl_efl_concn_tp", 101);
 
-        map2.put("update_time", 0);
+        map2.put(UPDATE_TIME, 0);
         map2.put("incom_amount", 6);
         map2.put("fnl_outcom_amount", 11);
         map2.put("fir_incom_amount", 7);
@@ -174,14 +170,10 @@ public class PreRgstDataService extends OneWayAnova {
         map2.put("psbr_incom_amount", 8);
         map2.put("psbr_treat_amount", 9);
 
-        int result1 = poiExcelParserEffi.insertSheetData(PreEffiRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
-            log.debug("insertObjs : " + insertObjs.size());
-            return preRgstDataMapper.insertEffiExcelSheet1(insertObjs);
-        });
-        int result2 = poiExcelParserEffi.insertSheetData(PreEffiRgstVO.class, workbook.getSheetAt(1), map2, 3, (insertObjs, sheetName) -> {
-            log.debug("insertObjs : " + insertObjs.size());
-            return preRgstDataMapper.insertEffiExcelSheet2(insertObjs);
-        });
+        int result1 = poiExcelParserEffi.insertSheetData(PreEffiRgstVO.class, workbook.getSheetAt(0), map1, 3,
+                (insertObjs, sheetName) -> preRgstDataMapper.insertEffiExcelSheet1(insertObjs));
+        int result2 = poiExcelParserEffi.insertSheetData(PreEffiRgstVO.class, workbook.getSheetAt(1), map2, 3,
+                (insertObjs, sheetName) -> preRgstDataMapper.insertEffiExcelSheet2(insertObjs));
 
         return result1 + result2;
     }
@@ -210,7 +202,7 @@ public class PreRgstDataService extends OneWayAnova {
             psbrMtrxMap = preRgstDataMapper.getPsbrMtrx(psbrNormalizaion);
             psbrMtrxList.add(psbrMtrxMap);
         }
-        psbrMtrxList = psbrMtrxList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        psbrMtrxList = psbrMtrxList.stream().sorted(Comparator.comparing(o -> o.get(UPDATE_TIME).toString())).collect(Collectors.toList());
         return psbrMtrxList;
     }
 
@@ -222,7 +214,7 @@ public class PreRgstDataService extends OneWayAnova {
             deniphoMtrxMap = preRgstDataMapper.getDeniphoMtrx(deniphoNormalizaion);
             deniphoMtrxList.add(deniphoMtrxMap);
         }
-        deniphoMtrxList = deniphoMtrxList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        deniphoMtrxList = deniphoMtrxList.stream().sorted(Comparator.comparing(o -> o.get(UPDATE_TIME).toString())).collect(Collectors.toList());
         return deniphoMtrxList;
     }
 
@@ -236,7 +228,7 @@ public class PreRgstDataService extends OneWayAnova {
             deniphoCmntMap = preRgstDataMapper.getDeniphoCmnt(deniphoMtrxMap);
             deniphoCmntList.add(deniphoCmntMap);
         }
-        deniphoCmntList = deniphoCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        deniphoCmntList = deniphoCmntList.stream().sorted(Comparator.comparing(o -> o.get(UPDATE_TIME).toString())).collect(Collectors.toList());
         return deniphoCmntList;
     }
 
@@ -250,7 +242,7 @@ public class PreRgstDataService extends OneWayAnova {
             psbrCmntMap = preRgstDataMapper.getPsbrCmnt(psbrMtrxMap);
             psbrCmntList.add(psbrCmntMap);
         }
-        psbrCmntList = psbrCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        psbrCmntList = psbrCmntList.stream().sorted(Comparator.comparing(o -> o.get(UPDATE_TIME).toString())).collect(Collectors.toList());
         return psbrCmntList;
     }
     public List<Map<String, Object>> getPrdcPsbrMtrx(String startDate, String endDate, String startPrdcDate, String endPrdcDate) {
@@ -261,7 +253,7 @@ public class PreRgstDataService extends OneWayAnova {
             psbrMtrxMap = preRgstDataMapper.getPsbrMtrx(psbrNormalizaion);
             psbrMtrxList.add(psbrMtrxMap);
         }
-        psbrMtrxList = psbrMtrxList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        psbrMtrxList = psbrMtrxList.stream().sorted(Comparator.comparing(o -> o.get(UPDATE_TIME).toString())).collect(Collectors.toList());
         return psbrMtrxList;
     }
 
@@ -273,7 +265,7 @@ public class PreRgstDataService extends OneWayAnova {
             deniphoMtrxMap = preRgstDataMapper.getDeniphoMtrx(deniphoNormalizaion);
             deniphoMtrxList.add(deniphoMtrxMap);
         }
-        deniphoMtrxList = deniphoMtrxList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        deniphoMtrxList = deniphoMtrxList.stream().sorted(Comparator.comparing(o -> o.get(UPDATE_TIME).toString())).collect(Collectors.toList());
         return deniphoMtrxList;
     }
 
@@ -287,7 +279,7 @@ public class PreRgstDataService extends OneWayAnova {
             deniphoCmntMap = preRgstDataMapper.getDeniphoCmnt(deniphoMtrxMap);
             deniphoCmntList.add(deniphoCmntMap);
         }
-        deniphoCmntList = deniphoCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        deniphoCmntList = deniphoCmntList.stream().sorted(Comparator.comparing(o -> o.get(UPDATE_TIME).toString())).collect(Collectors.toList());
         return deniphoCmntList;
     }
 
@@ -301,7 +293,7 @@ public class PreRgstDataService extends OneWayAnova {
             psbrCmntMap = preRgstDataMapper.getPsbrCmnt(psbrMtrxMap);
             psbrCmntList.add(psbrCmntMap);
         }
-        psbrCmntList = psbrCmntList.stream().sorted(Comparator.comparing(o -> o.get("update_time").toString())).collect(Collectors.toList());
+        psbrCmntList = psbrCmntList.stream().sorted(Comparator.comparing(o -> o.get(UPDATE_TIME).toString())).collect(Collectors.toList());
         return psbrCmntList;
     }
     public Map<String, Object> getFnlcCntr(String dgnsType) {
@@ -317,7 +309,7 @@ public class PreRgstDataService extends OneWayAnova {
 
 
 
-    public List<PreUtilizationVO>  getAvgWeekUtilization(String todayDate) {
+    public List<PreUtilizationVO>  getAvgWeekUtilization(String todayDate) throws IllegalAccessException {
 
         HashMap<String, ArrayList<Double>> oneWeekMap = new HashMap<>();
         HashMap<String, ArrayList<Double>> twoWeekMap = new HashMap<>();
@@ -331,37 +323,25 @@ public class PreRgstDataService extends OneWayAnova {
         objectToMapForAvgWeekUtilization(twoWeekAgoVo, twoWeekMap);
 
         PreUtilizationVO resultPreUtilizationVO = new PreUtilizationVO();
-        Collection<double[]> tempCollection = new ArrayList<double[]>();
-
-        double[] temp;
+        Collection<double[]> tempCollection;
 
         for (Field field : PreUtilizationVO.class.getFields()) {
-
             if(field.getType().toString().contains("Date")) continue;
-
-            tempCollection = new ArrayList<double[]>();
+            tempCollection = new ArrayList<>();
             tempCollection.add(oneWeekMap.get(field.getName()).stream().mapToDouble(Double::doubleValue).toArray());
             tempCollection.add(twoWeekMap.get(field.getName()).stream().mapToDouble(Double::doubleValue).toArray());
-
             boolean anovaResult = anovaTest(tempCollection, 0.05);
-            try {
-                if(anovaResult){
-                    field.set(resultPreUtilizationVO, 0); //노란색
-                }else{
+            if(anovaResult){
+                field.set(resultPreUtilizationVO, 0); //노란색
+            }else{
 
-                    //합산한 값에 대해서
-                    if(oneWeekMap.get(field.getName()).stream().mapToDouble(a -> a).sum() >=
-                       twoWeekMap.get(field.getName()).stream().mapToDouble(a -> a).sum())
-                    {
-                        field.set(resultPreUtilizationVO, 1);  //초록색
-                    }
-                    else
-                    {
-                        field.set(resultPreUtilizationVO, -1); //빨간색
-                    }
+                //합산한 값에 대해서
+                if(oneWeekMap.get(field.getName()).stream().mapToDouble(a -> a).sum() >=
+                   twoWeekMap.get(field.getName()).stream().mapToDouble(a -> a).sum()){
+                    field.set(resultPreUtilizationVO, 1);  //초록색
+                }else{
+                    field.set(resultPreUtilizationVO, -1); //빨간색
                 }
-            } catch (IllegalAccessException e) {
-                throw new RuntimeException(e);
             }
         }
 
@@ -371,22 +351,19 @@ public class PreRgstDataService extends OneWayAnova {
         return returnValue;
     }
 
-    private void objectToMapForAvgWeekUtilization(List<PreUtilizationVO> WeekAgoVo, HashMap<String, ArrayList<Double>> WeekMap) {
-        Double tempValue = Double.valueOf(0);
+    private void objectToMapForAvgWeekUtilization(List<PreUtilizationVO> WeekAgoVo, Map<String, ArrayList<Double>> WeekMap) {
+        Double tempValue = 0d;
         for (PreUtilizationVO preUtilizationVO : WeekAgoVo) {
             for (Field field  : preUtilizationVO.getClass().getFields()) {
-                if(field.getType().toString() == "Date") continue;
+                if(field.getType().toString().equals("Date")) continue;
                 try {
                     tempValue = (Double) field.get(preUtilizationVO);
                 } catch (IllegalAccessException e) {
                     throw new RuntimeException(e);
                 }
                 if(WeekMap.containsKey(field.getName())) WeekMap.get(field.getName()).add(tempValue);
-                else                                     WeekMap.put(field.getName(), new ArrayList<Double>(Collections.singleton(tempValue)));
+                else                                     WeekMap.put(field.getName(), new ArrayList<>(Collections.singleton(tempValue)));
             }
         }
     }
-
-
-
 }

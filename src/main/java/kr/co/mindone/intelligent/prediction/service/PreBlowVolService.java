@@ -6,7 +6,6 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -16,8 +15,7 @@ public class PreBlowVolService {
     PreBlowMapper preBlowMapper;
 
     public List<PreBlowVol> getPreBlowData(String select_date) {
-        List<PreBlowVol> list = preBlowMapper.getPreBlowData(select_date);
-        return list;
+        return preBlowMapper.getPreBlowData(select_date);
     }
 
     public PreBlowVol lastData() {

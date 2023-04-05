@@ -2,11 +2,11 @@ package kr.co.mindone.intelligent.report.controller;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import kr.co.mindone.intelligent.report.service.RprtService;
-import kr.co.mindone.intelligent.report.vo.RprtVo;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
+import kr.co.mindone.intelligent.report.service.RprtService;
+import kr.co.mindone.intelligent.report.vo.RprtVo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Api(tags = "Report")
 @Slf4j
@@ -48,7 +48,7 @@ public class RprtController extends BaseContoller {
             notes = "기간 별 태그데이터 출력"
     )
     @GetMapping("/getRprtData/{startDate}/{endDate}/{type}")
-    public ResponseObject<HashMap<String, Object>> getRprtData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String type){
+    public ResponseObject<Map<String, Object>> getRprtData(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String type){
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, rprtService.getRprtData(startDate, endDate, type));
     }
 }

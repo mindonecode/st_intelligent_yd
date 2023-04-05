@@ -3,7 +3,6 @@ package kr.co.mindone.intelligent.user.vo;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
-import java.sql.Timestamp;
 import java.util.Date;
 
 @ApiModel(value = "권한 정보", description = "syst_mngm_auth_info Domain Class")
