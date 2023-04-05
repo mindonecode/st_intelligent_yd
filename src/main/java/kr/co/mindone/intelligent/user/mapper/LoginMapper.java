@@ -18,4 +18,5 @@ public interface LoginMapper {
     int logoutHist(LoginHist loginHist);
 
     int tryLogin(UserInfo loginUser);
+
 }
