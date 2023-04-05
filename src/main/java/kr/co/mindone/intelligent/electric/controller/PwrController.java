@@ -62,14 +62,6 @@ public class PwrController extends BaseContoller {
 	public ResponseObject<List<Map<String, Object>>> getEnergyDayActual(@PathVariable String selectTime){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyDayActual(selectTime));
 	}
-	@ApiOperation(
-			value = "에너지 모니터링 예측값 시간 이후 12시간 데이터 출력",
-			notes = "유효전력, 유효전력량, 부하율 전체 출력"
-	)
-	@GetMapping("/getEnergyPrdct/{selectTime}")
-	public ResponseObject<List<Map<String, Object>>> getEnergyPrdct(@PathVariable String selectTime){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyPrdct(selectTime));
-	}
 
 	@ApiOperation(
 			value = "전류데이터 상한값 및 하한값 시간 단위 출력",
@@ -196,7 +188,7 @@ public class PwrController extends BaseContoller {
 	}
 
 	@GetMapping("/getCrntAbnrData/{selectTime}")
-	public ResponseObject<Map<String, Object>> getCrntAbnrData(@PathVariable String selectTime) throws ParseException {
+	public ResponseObject<Map<String, Object>> getCrntAbnrData(@PathVariable String selectTime) throws Exception {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getCrntAbnrData(selectTime));
 	}
 
