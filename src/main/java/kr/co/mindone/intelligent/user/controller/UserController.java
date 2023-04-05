@@ -12,6 +12,7 @@ import kr.co.mindone.intelligent.exception.exception.AlreadyUserException;
 import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
 import kr.co.mindone.intelligent.user.service.LoginService;
 import kr.co.mindone.intelligent.user.vo.AuthInfo;
+import kr.co.mindone.intelligent.user.vo.AuthMenuInfo;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -161,13 +162,13 @@ public class UserController extends BaseContoller {
             value = "로그인한 유저의 토큰에서 ID 받아온 API",
             notes = "데이터 수정시 로그인한 ID정보가 필요할 때 사용하는 API"
     )
-    @GetMapping("tokenUser")
-    public @ResponseBody ResponseObject<UserInfo> getTokenUser(@RequestHeader HttpHeaders req){
+    @GetMapping("tokenUserCheck")
+    public @ResponseBody ResponseObject<HashMap<String,Object>> tokenUserCheck(@RequestHeader HttpHeaders req){
         List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
         if(headers!=null&&headers.size()>0){
             String token = headers.get(0);
-            UserInfo userInfo = loginService.getTokenUser(token);
-            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, userInfo);
+
+            return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, loginService.tokenUserCheck(token));
         }else{
             throw new JwtException(ResponseMessage.UNAUTHORIZED);
         }
