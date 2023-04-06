@@ -132,10 +132,6 @@ public class PwrService extends BaseService {
         return listSumTool(minuteList, minuteUnitLvl, dateKey);
     }
 
-    public List<Map<String, Object>> getEnergyUnitLvlMinute(String startDate, String endDate) {
-        return pwrMapper.getEnergyUnitLvl(startDate, endDate, "minute");
-    }
-
     public List<Map<String, Object>> getEnergyMinuteActual(String startDate, String endDate) {
         return listSumTool(
                 pwrMapper.getEnergyMinuteActual(startDate, endDate),
@@ -166,13 +162,6 @@ public class PwrService extends BaseService {
         return pwrMapper.getEnergyPrcnDataWh2(startDate, endDate);
     }
 
-    public List<Map<String, Object>> getEnergyDayActual(String selectTime) {
-        return pwrMapper.getEnergyDayActual(selectTime);
-    }
-
-    public List<Map<String, Object>> getElectricPattern(String selectTime) {
-        return pwrMapper.getElectricPattern(selectTime);
-    }
     public List<Map<String, Object>> getElectricGroup(String selectTime) {
         List<String> columns = monitoringMapper.getTableColumn("pwrer_tag_clct");
         Map<String, Object> map = new HashMap<>();
@@ -181,11 +170,6 @@ public class PwrService extends BaseService {
         map.put("columns", columns);
         return pwrMapper.getElectricGroup(map);
     }
-
-    public List<Map<String, Object>> getEnergyHourActual(String startDate, String endDate) {
-        return pwrMapper.getEnergyHourActual(startDate, endDate);
-    }
-
     public static String adjustDate(String dateString, int days, int hours) throws ParseException {
         // 입력된 문자열을 'yyyy-mm-dd hh24:mi' 형식으로 파싱합니다.
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm");

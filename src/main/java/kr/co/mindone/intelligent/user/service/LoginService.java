@@ -19,6 +19,8 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
 import java.nio.file.attribute.UserPrincipalNotFoundException;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
@@ -34,12 +36,15 @@ public class LoginService {
     public List<UserInfo> getUsers(String token){
         UserInfo loginUser = jwtSecret.getUserInfoFromToken(token);
         AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(loginUser.auth_cd, MENU_CODE);
+        List<UserInfo> returnUsers = new ArrayList<>();
         if(loginUser !=null && authMenuInfo.select_yn.equals("y")){
-            return loginMapper.getUsers();
+            returnUsers = loginMapper.getUsers();
         }else {
+            returnUsers.add(loginMapper.getUser(loginUser.user_id));
             //throw new UserPrincipalNotFoundException(userInfo.user_id);
-            throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
+//            throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
         }
+        return returnUsers;
     }
 
     public List<AuthInfo> getAuth(){
@@ -125,7 +130,15 @@ public class LoginService {
         return jwtSecret.refreshToken(token);
     }
 
-    public UserInfo getTokenUser(String token) {
-        return jwtSecret.getUserInfoFromToken(token);
+    public HashMap<String, Object> tokenUserCheck(String token) {
+        UserInfo loginUser = jwtSecret.getUserInfoFromToken(token);
+        AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(loginUser.auth_cd, MENU_CODE);
+        HashMap<String, Object> userAuth = new HashMap<>();
+        userAuth.put("select", authMenuInfo.select_yn);
+        userAuth.put("insert", authMenuInfo.insert_yn);
+        userAuth.put("update", authMenuInfo.update_yn);
+        userAuth.put("delete", authMenuInfo.delete_yn);
+        userAuth.put("userInfo", loginUser);
+        return userAuth;
     }
 }

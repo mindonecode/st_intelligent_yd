@@ -55,17 +55,13 @@ public interface PwrMapper {
 
     Map<String, Object> getEnergyPrcnDataWh2(String startDate, String endDate);
 
-    List<Map<String, Object>> getEnergyDayActual(String selectTime);
-
     List<Map<String, Object>> getEnergyPrdct(String startDate, String endDate);
 
     List<Map<String, Object>> getElectricHourCurrentData(String startDate, String endDate);
 
     List<Map<String, Object>> getElectricCurrentPrdct(String startDate, String endDate);
 
-    List<Map<String, Object>> getElectricPattern(String selectTime);
     List<Map<String, Object>> getElectricGroup(Map selectTime);
-    List<Map<String, Object>> getEnergyHourActual(String startDate, String endDate);
 
     List<Map<String, Object>> getEnergyDateActual(String startDate, String endDate);
 
