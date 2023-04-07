@@ -536,7 +536,7 @@
         on t1.recd_day = t2.recd_day
     </select>
     <select id="getDpthOpenVo" resultType="DpthOpenVo">
-        SELECT inflow_pump_stt_dpwt wter_dpth, m207a, m207b FROM st_intelligent_schema.infl_pump_dpwt_opnng_rate
+        SELECT inflow_pump_stt_dpwt wter_dpth, m207a, m207b FROM st_intelligent_schema.infl_pump_dpwt_opnng_rate order by inflow_pump_stt_dpwt
     </select>
     <select id="getDenipho" resultType="DeniphoVo" parameterType="Date">
         select denipho_sers_msur_dnsty_id prcs_anly_denipho_id, nh4_dnsty nh4_n_cncn, no3_dnsty no3_n_cncn, nh4_tmp nh4_n_clss, no3_tmp no3_n_clss, flag, recd_dt + interval '1 months' as update_time
