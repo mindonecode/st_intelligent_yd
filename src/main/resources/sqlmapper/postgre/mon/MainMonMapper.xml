@@ -278,6 +278,8 @@
 		eflec_pnlv_tp
 		FROM
 		eflec_pnlv
+		where
+		flag='cur'
 		order by recd_dt desc
 		limit 24
 		) tms_data
