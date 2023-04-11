@@ -232,7 +232,7 @@
             and recd_dt &lt;= #{endDate}
             and flag=#{flag}
         ), t3 as(
-            SELECT m1002a_ai_w, m1002b_ai_w, DATE_TRUNC('minute',recd_dt) update_time
+            SELECT m1002a_ai_wh, m1002b_ai_wh, DATE_TRUNC('minute',recd_dt) update_time
             FROM st_intelligent_schema.pwrer_tag_clct
             where recd_dt &gt;= #{startDate}
             and recd_dt &lt;= #{endDate}
