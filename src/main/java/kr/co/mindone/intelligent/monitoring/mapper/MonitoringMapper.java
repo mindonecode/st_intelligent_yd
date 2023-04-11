@@ -4,6 +4,7 @@ import kr.co.mindone.intelligent.monitoring.vo.*;
 import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -47,4 +48,8 @@ public interface MonitoringMapper {
 	List<Map<String, Object>> getMonPo4pInptForAvg(String startDate, String endDate, String flag);
 
 	List<Map<String, Object>> getMonTmsForFreq(String startDate, String endDate, String flag);
+
+	Double getThrhid(String fcltFlag);
+
+	void setThrhid(HashMap<String, Object> thrhidInfo);
 }

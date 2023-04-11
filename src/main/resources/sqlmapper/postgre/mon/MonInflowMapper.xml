@@ -452,5 +452,27 @@
         ORDER BY date_trunc('day', recd_dt)
         limit 15;
     </select>
-
+    <select id="getThrhid" parameterType="String" resultType="Double">
+        SELECT
+            crtr_val
+        from
+        thrhld_info
+            where fclt_flag = #{fcltFlag}
+        order by
+            recd_dt desc
+        limit 1;
+    </select>
+    <insert id="setThrhid" parameterType="hashMap">
+        INSERT INTO
+        thrhld_info
+        (fclt_flag, fclt_tag, crtr_val, recd_dt, reg_id)
+        VALUES
+        (
+            #{fclt_flag},
+            #{fclt_tag},
+            #{crtr_val},
+            now(),
+            #{reg_id}
+        );
+    </insert>
 </mapper>

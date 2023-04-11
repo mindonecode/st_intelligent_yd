@@ -3,11 +3,13 @@ package kr.co.mindone.intelligent.monitoring.service;
 import com.google.gson.Gson;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.common.base.BaseService;
+import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper;
 import kr.co.mindone.intelligent.monitoring.vo.*;
 import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
 import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
+import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -26,8 +28,8 @@ import java.util.*;
 public class MonitoringService extends BaseService {
     MonitoringMapper monitoringMapper;
     PreInflowMapper preInflowMapper;
-
-    public List<MonInflowVo> monitoringInflow(String time, String flag) throws ParseException {
+    JWTSecret jwtSecret;
+	public List<MonInflowVo> monitoringInflow(String time, String flag) throws ParseException {
         Map<String, Object> hashMap = mapMaker(time, flag);
         return monitoringMapper.monitoringSum(hashMap);
     }
@@ -259,5 +261,13 @@ public class MonitoringService extends BaseService {
     }
     public List<Map<String, Object>> getMonTmsForFreq(String startDate, String endDate, String flag) {
         return monitoringMapper.getMonTmsForFreq(startDate, endDate, flag);
+    }
+    public Double getThrhid(String fcltFlag) {
+        return monitoringMapper.getThrhid(fcltFlag);
+    }
+    public void setThrhid(HashMap<String, Object> thrhidInfo, String token) {
+        UserInfo loginUserInfo = jwtSecret.getUserInfoFromToken(token);
+        thrhidInfo.put("reg_id", loginUserInfo.user_id);
+        monitoringMapper.setThrhid(thrhidInfo);
     }
 }
