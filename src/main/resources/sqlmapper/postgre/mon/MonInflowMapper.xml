@@ -452,5 +452,12 @@
         ORDER BY date_trunc('day', recd_dt)
         limit 15;
     </select>
-
+    <select id="getMonVbrtAlarm" resultType="hashMap">
+        select *
+        from alarm_prcp_hst
+        where split_part(alarm_prcp_hst.fclt_flag,'.',4) = '진동센서'
+        and flag = false
+        order by recd_dt desc
+        limit 1
+    </select>
 </mapper>

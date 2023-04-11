@@ -342,6 +342,15 @@ public class MonitoringController extends BaseContoller {
 	}
 
 	@ApiOperation(
+			value = "진동센서 임계값 및 이상시점 데이터",
+			notes = "최근 진동센서 임계값 및 이상시점 출력"
+	)
+	@GetMapping("/getMonVbrtAlarm")
+	public ResponseObject<List<Map<String, Object>>> getMonVbrtAlarm() throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonVbrtAlarm());
+	}
+
+	@ApiOperation(
 			value = "직전 15일 일평균 유입량 및 처리비율",
 			notes = "일평균 유입량 및 처리비율"
 	)
