@@ -205,7 +205,7 @@ public class MonitoringService extends BaseService {
         }
         hashMap.put("endTime", endTime);
         hashMap.put(FLAG, flag);
-        if(flag.equals("pre")){
+        if(flag.equals("preForAvg")){
             List<String> columns = monitoringMapper.getTableColumn("vibrat_tag_clct");
             hashMap.put("columns", columns);
             return monitoringMapper.monitoringVbrtPre(hashMap);

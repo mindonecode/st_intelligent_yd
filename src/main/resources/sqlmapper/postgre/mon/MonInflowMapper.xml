@@ -415,7 +415,7 @@
         DATE_TRUNC('hour',recd_dt) recd_hour
         from vibrat_tag_clct
         where recd_dt &gt;= #{startTime}
-        and flag=#{flag}
+        and flag='pre'
         and recd_dt &lt;= #{endTime}
         group by recd_hour
         order by recd_hour asc
