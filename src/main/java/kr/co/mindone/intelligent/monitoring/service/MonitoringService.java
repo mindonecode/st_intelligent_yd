@@ -260,8 +260,4 @@ public class MonitoringService extends BaseService {
     public List<Map<String, Object>> getMonTmsForFreq(String startDate, String endDate, String flag) {
         return monitoringMapper.getMonTmsForFreq(startDate, endDate, flag);
     }
-
-    public List<Map<String, Object>> getMonVbrtAlarm() {
-        return monitoringMapper.getMonVbrtAlarm();
-    }
 }

@@ -47,6 +47,4 @@ public interface MonitoringMapper {
 	List<Map<String, Object>> getMonPo4pInptForAvg(String startDate, String endDate, String flag);
 
 	List<Map<String, Object>> getMonTmsForFreq(String startDate, String endDate, String flag);
-
-	List<Map<String, Object>> getMonVbrtAlarm();
 }
