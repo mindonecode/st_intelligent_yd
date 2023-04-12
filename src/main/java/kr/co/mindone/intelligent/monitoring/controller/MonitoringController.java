@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.monitoring.controller;
 
+import com.google.gson.Gson;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -13,18 +14,22 @@ import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import kr.co.mindone.intelligent.monitoring.vo.*;
 import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
+import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -487,5 +492,34 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/getMonTmsForFreq/{startDate}/{endDate}/{flag}")
 	public ResponseObject<List<Map<String, Object>>> getMonTmsForFreq(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonTmsForFreq(startDate, endDate, flag));
+	}
+
+	@ApiOperation(
+			value = "전류 및 진동 임계값을 들고오는 API",
+			notes = "날짜 기준으로 파라미터로 지정된 시설 종류의 가장 마지막 임계값을 가져옴"
+	)
+	@GetMapping("/getThrhid/{fclt_flag}")
+	public ResponseObject<Double> getThrhid(@PathVariable String fclt_flag){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getThrhid(fclt_flag));
+	}
+
+	@ApiOperation(
+			value = "전류 및 진동 임계값을 설정하는 API",
+			notes = "현재 날짜 기준으로 파라미터가 지정된 종류의 마지막 임계값을 저장"
+	)
+	@PostMapping("/setThrhid")
+	public ResponseObject<String> getThrhid(@RequestHeader HttpHeaders req, @RequestBody HashMap<String, Object> thrhidInfo) throws SQLException {
+		List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
+
+		if(headers!=null && headers.size()>0){
+			String token = headers.get(0);
+
+			String thrhidJson = new Gson().toJson(thrhidInfo);
+			log.info(ResponseMessage.INSERT_SUCCESS + " "+thrhidJson);
+			monitoringService.setThrhid(thrhidInfo, token);
+			return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, thrhidJson);
+		}else{
+			throw new SQLException(ResponseMessage.INSERT_FAILURE);
+		}
 	}
 }

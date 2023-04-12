@@ -179,7 +179,6 @@
         where
         infl.recd_dt &gt;= #{startDate}
         and infl.recd_dt &lt;= #{endDate}
-        and infl.flag = #{flag}
         <if test="isRain  != null ">
             <if test="isRain == true">
                 and wthr.per_hr_prcpt_vol != '0'

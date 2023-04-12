@@ -342,8 +342,7 @@
         FROM pwr_wh
         where
         recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
-        to_timestamp(#{endDate},'yyyy-mm-dd
-        hh24:mi:ss')
+        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
         group by
         date
         order by
@@ -749,19 +748,53 @@
     <select id="getEnergyUnitLvl" parameterType="String" resultType="hashMap" fetchSize="1000">
         select
         <include refid="dateSelect"/>,
-        a.infl_a_result_wh / b.day_cnt as infl_a_result_unitlvl,
-        a.infl_b_result_wh / b.day_cnt as infl_b_result_unitlvl,
-        a.infl_c_result_wh / b.day_cnt as infl_c_result_unitlvl,
-        a.infl_d_result_wh / b.day_cnt as infl_d_result_unitlvl,
-        a.denipho_result_wh / b.day_cnt as denipho_result_unitlvl,
-        a.psbr_result_wh / b.day_cnt as psbr_result_unitlvl,
-        a.sldg_result_wh / b.day_cnt as sldg_result_unitlvl,
-        a.fnls_result_wh / b.day_cnt as fnls_result_unitlvl
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.infl_a_result_wh = 0 THEN 0
+        ELSE a.infl_a_result_wh / b.day_cnt
+        END AS infl_a_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.infl_b_result_wh = 0 THEN 0
+        ELSE a.infl_b_result_wh / b.day_cnt
+        END AS infl_b_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.infl_c_result_wh = 0 THEN 0
+        ELSE a.infl_c_result_wh / b.day_cnt
+        END AS infl_c_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.infl_d_result_wh = 0 THEN 0
+        ELSE a.infl_d_result_wh / b.day_cnt
+        END AS infl_d_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.denipho_result_wh = 0 THEN 0
+        ELSE a.denipho_result_wh / b.day_cnt
+        END AS denipho_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.psbr_result_wh = 0 THEN 0
+        ELSE a.psbr_result_wh / b.day_cnt
+        END AS psbr_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.sldg_result_wh = 0 THEN 0
+        ELSE a.sldg_result_wh / b.day_cnt
+        END AS sldg_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.fnls_result_wh = 0 THEN 0
+        ELSE a.fnls_result_wh / b.day_cnt
+        END AS fnls_result_unitlvl
         from
         (
         <include refid="getTypeData"/>
         ) a,
-        (<include refid="getThroughput"/>) b
+        (
+        <include refid="getThroughput"/>
+        ) b
         where
         <include refid="dateWhere"/>
         group by

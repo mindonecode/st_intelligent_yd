@@ -263,17 +263,25 @@
 	</select>
 
 	<select id="getTmsData" resultType="hashMap">
-		select * from (
+		select
+		to_char(recd_dt, 'mm/dd hh24:00') as date,
+		eflec_pnlv_ss,
+		eflec_pnlv_toc,
+		eflec_pnlv_tn,
+		eflec_pnlv_tp
+		from (
 		SELECT
-			to_char(recd_dt, 'mm/dd hh24:00') as date,
-			eflec_pnlv_ss,
-			eflec_pnlv_toc,
-			eflec_pnlv_tn,
-			eflec_pnlv_tp
+		recd_dt,
+		eflec_pnlv_ss,
+		eflec_pnlv_toc,
+		eflec_pnlv_tn,
+		eflec_pnlv_tp
 		FROM
-			eflec_pnlv
-		order by date desc
-			limit 24
+		eflec_pnlv
+		where
+		flag='cur'
+		order by recd_dt desc
+		limit 24
 		) tms_data
 		order by date;
 	</select>
