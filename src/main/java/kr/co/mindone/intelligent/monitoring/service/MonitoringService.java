@@ -200,12 +200,12 @@ public class MonitoringService extends BaseService {
         startTime.setHours(startTime.getHours()-24);
         hashMap.put("startTime", startTime);
         Date endTime = ISO8601Utils.parse(time, new ParsePosition(0));
-        if(flag.equals("pre")){
-            endTime.setHours(endTime.getHours()+12);
+        if(flag.equals("preForAvg")) {
+            endTime.setHours(endTime.getHours() - 1);
         }
         hashMap.put("endTime", endTime);
         hashMap.put(FLAG, flag);
-        if(flag.equals("pre")){
+        if(flag.equals("preForAvg")){
             List<String> columns = monitoringMapper.getTableColumn("vibrat_tag_clct");
             hashMap.put("columns", columns);
             return monitoringMapper.monitoringVbrtPre(hashMap);
@@ -270,4 +270,26 @@ public class MonitoringService extends BaseService {
         thrhidInfo.put("reg_id", loginUserInfo.user_id);
         monitoringMapper.setThrhid(thrhidInfo);
     }
+
+    public List<Map<String, Object>> getVbrtAlarmVal(String time,String fcltFlag) throws ParseException {
+        Map<String, Object> hashMap = new HashMap<>();
+        Date startTime = ISO8601Utils.parse(time, new ParsePosition(0));
+        startTime.setHours(startTime.getHours()-11);
+        hashMap.put("startTime", startTime);
+        Date endTime = ISO8601Utils.parse(time, new ParsePosition(0));
+        hashMap.put("endTime", endTime);
+        hashMap.put("fcltFlag", fcltFlag);
+        String fcltTag = fcltFlag;
+        hashMap.put("fcltTag", fcltTag);
+        return monitoringMapper.getVbrtAlarmVal(hashMap);
+    }
+    public List<Map<String, Object>> getVbrtAlarmCnt(String time, String fcltFlag) throws ParseException {
+        Map<String, Object> hashMap = new HashMap<>();
+        Date startTime = ISO8601Utils.parse(time, new ParsePosition(0));
+        startTime.setHours(startTime.getHours()-9);
+        hashMap.put("startTime", startTime);
+        hashMap.put("fcltFlag", fcltFlag);
+        return monitoringMapper.getVbrtAlarmCnt(hashMap);
+    }
+
 }

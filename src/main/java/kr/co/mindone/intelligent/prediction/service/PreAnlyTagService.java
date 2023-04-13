@@ -29,11 +29,12 @@ public class PreAnlyTagService {
         Map<String, Object> hashMap = new HashMap<>();
         Calendar calendar = GregorianCalendar.getInstance();
         calendar.setTime(date);
-        calendar.set(Calendar.HOUR, calendar.get(Calendar.HOUR)-36);
+        calendar.set(Calendar.HOUR, calendar.get(Calendar.HOUR)-37);
         hashMap.put("startTime", calendar.getTime());
         hashMap.put("endTime", date);
         hashMap.put("flag1", "cur");
         hashMap.put("flag2", "pre");
+        hashMap.put("flag3", "avg");
         return hashMap;
     }
 
