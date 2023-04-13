@@ -52,4 +52,8 @@ public interface MonitoringMapper {
 	Double getThrhid(String fcltFlag);
 
 	void setThrhid(HashMap<String, Object> thrhidInfo);
+
+	List<Map<String, Object>>  getVbrtAlarmVal(Map<String, Object> hashMap);
+
+	List<Map<String, Object>> getVbrtAlarmCnt(Map<String, Object> hashMap);
 }

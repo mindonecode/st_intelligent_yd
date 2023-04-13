@@ -522,4 +522,20 @@ public class MonitoringController extends BaseContoller {
 			throw new SQLException(ResponseMessage.INSERT_FAILURE);
 		}
 	}
+	@ApiOperation(
+			value = "진동 이상시점을 들고오는 API",
+			notes = "날짜 기준으로 파라미터로 지정된 시설 종류의 이상시점"
+	)
+	@GetMapping("/getVbrtAlarmVal/{time}/{fcltFlag}")
+	public ResponseObject<List<Map<String, Object>>> getVbrtAlarmVal(@PathVariable String time, @PathVariable String fcltFlag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getVbrtAlarmVal(time,fcltFlag));
+	}
+	@ApiOperation(
+			value = "진동 이상시점을 들고오는 API",
+			notes = "날짜 기준으로 파라미터로 지정된 시설 종류의 이상시점"
+	)
+	@GetMapping("/getVbrtAlarmCnt/{time}/{fcltFlag}")
+	public ResponseObject<List<Map<String, Object>>> getVbrtAlarmCnt(@PathVariable String time, @PathVariable String fcltFlag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getVbrtAlarmCnt(time,fcltFlag));
+	}
 }
