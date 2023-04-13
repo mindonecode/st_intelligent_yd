@@ -52,6 +52,11 @@ public class OptiController extends BaseContoller {
 	public ResponseObject<OptiDeniVo> getOptiDenipho() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiDenipho());
 	}
+	@ApiOperation(value = "denipho에 마지막 정보", notes = "denipho에 들어온 마지막 정보")
+	@GetMapping("lastDeniphoVo/")
+	public ResponseObject<OptiCntrDeniphoVo> getLastOptiDenipho() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.lastDeniphoVo());
+	}
 	@ApiOperation(value = "psbr에 최적화를 하기 위한 수질 정보", notes = "psbr에 들어온 do, no3, 수온 정보에 따라 최적화가 되도록 해주는 정보.")
 	@GetMapping("psbr/")
 	public ResponseObject<OptiDeniVo> getOptiPsbr() {

@@ -458,7 +458,7 @@
         and flag=#{flag}
     </select>
     <select id="getCntrDeniphoVo_4" parameterType="hashMap" resultType="OptiCntrDeniphoVo">
-        SELECT m405a_ai_w, m405b_ai_w, DATE_TRUNC('minute',recd_dt) update_time
+        SELECT m405a_ai_wh, m405b_ai_wh, DATE_TRUNC('minute',recd_dt) update_time
         FROM st_intelligent_schema.pwrer_tag_clct
         where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}
