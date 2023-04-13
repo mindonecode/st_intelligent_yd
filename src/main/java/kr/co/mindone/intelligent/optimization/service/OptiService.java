@@ -41,27 +41,27 @@ public class OptiService extends BaseService {
 			OptiCntrDeniphoVo vo = optiCntrDeniphoVos_1.get(i);
 			if(optiCntrDeniphoVos_2.size()>i) {
 				OptiCntrDeniphoVo tempVo = optiCntrDeniphoVos_2.get(i);
-				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
+//				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
 					vo.nh4_n_cncn = tempVo.nh4_n_cncn;
 					vo.nh4_n_clss = tempVo.nh4_n_clss;
 					vo.no3_n_cncn = tempVo.no3_n_cncn;
 					vo.no3_n_clss = tempVo.no3_n_clss;
-				}
+//				}
 			}
 			if(optiCntrDeniphoVos_3.size()>i) {
 				OptiCntrDeniphoVo tempVo = optiCntrDeniphoVos_3.get(i);
-				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
+//				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
 					vo.fi301_ai_fl = tempVo.fi301_ai_fl;
 					vo.fi701_ai_fl = tempVo.fi701_ai_fl;
 					vo.lt101_ai_lev = tempVo.lt101_ai_lev;
-				}
+//				}
 			}
 			if(optiCntrDeniphoVos_4.size()>i) {
 				OptiCntrDeniphoVo tempVo = optiCntrDeniphoVos_4.get(i);
-				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
-					vo.m405a_ai_w = tempVo.m405a_ai_w;
-					vo.m405b_ai_w = tempVo.m405b_ai_w;
-				}
+//				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
+					vo.m405a_ai_wh = tempVo.m405a_ai_wh;
+					vo.m405b_ai_wh = tempVo.m405b_ai_wh;
+//				}
 			}
 		}
 		return optiCntrDeniphoVos_1;

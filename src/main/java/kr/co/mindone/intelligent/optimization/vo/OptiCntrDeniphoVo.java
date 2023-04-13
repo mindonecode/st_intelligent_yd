@@ -31,4 +31,8 @@ public class OptiCntrDeniphoVo {
 	public Date update_time;
 	@ApiModelProperty(value = "유량조정조 수위")
 	public float lt101_ai_lev;
+	@ApiModelProperty(value = "405 전력누계 A")
+	public float m405a_ai_wh;
+	@ApiModelProperty(value = "405 전력누계 B")
+	public float m405b_ai_wh;
 }
