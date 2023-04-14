@@ -18,7 +18,7 @@
         FROM st_intelligent_schema.eflec_pnlv
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
-        AND flag IN (#{flag1}, #{flag2})
+        AND flag IN (#{flag1}, #{flag2}, #{flag3})
         ORDER BY recd_dt ASC
     </select>
     <select id="getPacPreWithCurData" parameterType="hashMap" resultType="hashMap">
@@ -32,7 +32,7 @@
         FROM st_intelligent_schema.pac_inpt_vol_predict_data
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
-        AND flag IN (#{flag1}, #{flag2})
+        AND flag IN (#{flag1}, #{flag2}, #{flag3})
         ORDER BY recd_dt ASC
     </select>
     <select id="getSlgPreWithCurData" parameterType="hashMap" resultType="hashMap">
@@ -46,7 +46,7 @@
         FROM st_intelligent_schema.frst_sdmt_tank_tag_clct
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
-        AND flag IN (#{flag1}, #{flag2})
+        AND flag IN (#{flag1}, #{flag2}, #{flag3})
         ORDER BY recd_dt ASC
 
     </select>
@@ -64,7 +64,7 @@
         FROM st_intelligent_schema.wot_vol_tag_clct
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
-        AND flag IN (#{flag1}, #{flag2})
+        AND flag IN (#{flag1}, #{flag2}, #{flag3})
         ORDER BY recd_dt ASC
     </select>
     <select id="getDivPreWithCurData" parameterType="hashMap" resultType="hashMap">
@@ -81,7 +81,7 @@
         FROM infl_vol_tag_clct
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
-        AND flag IN (#{flag1}, #{flag2})
+        AND flag IN (#{flag1}, #{flag2}, #{flag3})
         ORDER BY recd_dt ASC
     </select>
     <select id="getInflPreWithCurData" parameterType="hashMap" resultType="hashMap">
@@ -112,7 +112,7 @@
         FROM infl_vol_tag_clct
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
-        AND flag IN (#{flag1}, #{flag2})
+        AND flag IN (#{flag1}, #{flag2}, #{flag3})
         ORDER BY recd_dt ASC
         ),
         t2 AS (
@@ -120,7 +120,7 @@
         FROM new_eqp_tag_clct
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
-        AND flag IN (#{flag1}, #{flag2})
+        AND flag IN (#{flag1}, #{flag2}, #{flag3})
         ORDER BY recd_dt ASC
         )
         SELECT COALESCE(t1.fi102_ai_fl, 0) AS fi102_ai_fl,
