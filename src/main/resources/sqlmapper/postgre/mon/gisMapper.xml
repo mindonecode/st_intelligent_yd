@@ -164,7 +164,7 @@
 	    mnhl_id	as manh_id,
 	    prcs_dvsn_nm as	treatment_area
         from rcptr_info
-        where dmnd_addr like '%${inputAddr}%'
+        where rcptr_addr like '%${inputAddr}%'
         limit 100;
     </select>
 

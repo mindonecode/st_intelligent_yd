@@ -153,11 +153,22 @@ public class PwrController extends BaseContoller {
 	public ResponseObject<List<Map<String, Object>>> getElectricGroup(@PathVariable String selectTime){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getElectricGroup(selectTime));
 	}
-
+	@ApiOperation(
+			value = "전류 이상감지 페이지에 출력할 데이터를 가져오는 API",
+			notes = "전류 및 전압의 cur 데이터와 pattern, 시간별 평균 데이터, pre 이상감지 데이터"
+	)
 	@GetMapping("/getCrntAbnrData/{selectTime}")
 	public ResponseObject<Map<String, Object>> getCrntAbnrData(@PathVariable String selectTime) throws Exception {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getCrntAbnrData(selectTime));
 	}
 
+	@ApiOperation(
+			value = "전류 이상 데이터 및 갯수를 가져오는 API",
+			notes = "주어진 기간과 설비 태그에 대응 되는 데이터를 가져옴"
+	)
+	@GetMapping("/getPwrThrhid/{selectTime}/{fclt_tag}")
+	public ResponseObject<Map<String, Object>> getPwrThrhid(@PathVariable String selectTime, @PathVariable String fclt_tag){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getPwrThrhid(selectTime, fclt_tag));
+	}
 
 }

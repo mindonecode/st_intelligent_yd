@@ -72,4 +72,8 @@ public interface PwrMapper {
 
 
     List<Map<String, Object>> getEnergyUsageHour(String startDate, String endDate);
+
+    Integer getPwrThrhidCnt(String selectTime, String fclt_tag);
+
+    List<Map<String, Object>> getPwrThrhidVal(String selectTime, String fclt_tag);
 }
