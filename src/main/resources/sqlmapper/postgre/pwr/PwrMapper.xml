@@ -1700,4 +1700,38 @@
         recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
         to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
     </select>
+
+    <select id="getPwrThrhidCnt" parameterType="String" resultType="int">
+        SELECT
+        count(*) as cnt
+        FROM
+        alarm_prcp_hst
+        where
+        recd_dt between
+        to_timestamp(split_part(#{selectTime},' ',1)||' 00:00:00','yyyy-mm-dd hh24:mi:ss')
+        AND
+        to_timestamp(split_part(#{selectTime},' ',1)||' 23:59:59','yyyy-mm-dd hh24:mi:ss')
+        and
+        fclt_flag LIKE '%전력량계%'
+        and
+        fclt_flag LIKE '%'||#{fclt_tag};
+    </select>
+
+    <select id="getPwrThrhidVal" parameterType="String" resultType="hashMap">
+        SELECT
+        to_char(recd_dt, 'mm/dd hh24:00') as hour,
+        avg(alarm_val) as avg
+        FROM
+        alarm_prcp_hst
+        where
+        recd_dt between
+        to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss') - INTERVAL '12 hours'
+        AND
+        to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
+        and
+        fclt_flag LIKE '%전력량계%'
+        and
+        fclt_flag LIKE '%'||#{fclt_tag}
+        group by hour;
+    </select>
 </mapper>

@@ -187,10 +187,19 @@ public class PwrService extends BaseService {
     public Map<String, Object> getCrntAbnrData(String selectTime) throws Exception {
         Map<String, Object> crntAbnrMap = new HashMap<>();
         crntAbnrMap.put("electricCurrentData", pwrMapper.getElectricHourCurrentData(adjustDate(selectTime, 0, -23), adjustDate(selectTime, 0, 1)));
-        crntAbnrMap.put("electricCurrentPrdctData", pwrMapper.getElectricCurrentPrdct(selectTime,adjustDate(selectTime, 0, 12)));
-        crntAbnrMap.put("electricHourPrdctData", pwrMapper.getEnergyPrdct(adjustDate(selectTime, -1, 0),adjustDate(selectTime, 0, 13)));
+        crntAbnrMap.put("electricHourPrdctData", pwrMapper.getEnergyPrdct(adjustDate(selectTime, 0, -23), adjustDate(selectTime, 0, 1)));
         crntAbnrMap.put("electricMinuteCurrentData", pwrMapper.getElectricMinuteCurrentData(adjustDate(selectTime, -1, 0)));
         crntAbnrMap.put("electricMinutePatternData", pwrMapper.getElectricMinutePattern(selectTime));
+
         return crntAbnrMap;
     }
+
+    public Map<String, Object> getPwrThrhid(String selectTime, String fclt_tag){
+        Map<String, Object> thrhidMap = new HashMap<>();
+        thrhidMap.put("pwrThrhidCnt",pwrMapper.getPwrThrhidCnt(selectTime, fclt_tag));
+        thrhidMap.put("pwrThrhidVal",pwrMapper.getPwrThrhidVal(selectTime, fclt_tag));
+        return thrhidMap;
+
+    }
 }
+
