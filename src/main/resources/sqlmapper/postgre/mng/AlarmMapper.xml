@@ -12,8 +12,9 @@
         (SELECT count(*) FROM alarm_hst WHERE actn_yn=false) AS alarm_count
         FROM alarm_hst
         WHERE actn_yn = false
+        and alarm_hst_dt >= current_date - interval '2day'
         ORDER BY actn_yn ASC, alarm_hst_dt DESC
---      LIMIT 5;
+
     </select>
 
     <select id="getSearchAlrmHistory" parameterType="AlarmVo" resultType="AlarmVo">

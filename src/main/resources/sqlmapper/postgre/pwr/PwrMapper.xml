@@ -1725,7 +1725,7 @@
         alarm_prcp_hst
         where
         recd_dt between
-        to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss') - INTERVAL '12 hours'
+        to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss') - INTERVAL '11 hours'
         AND
         to_timestamp(#{selectTime},'yyyy-mm-dd hh24:mi:ss')
         and
