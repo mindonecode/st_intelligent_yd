@@ -5,6 +5,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -39,4 +40,6 @@ public interface OptiMapper {
 	OptiCntrDeniphoVo lastDeniphoVo();
 
 	List<Map<String, Object>> getOptiMonthCndts(Map<String, Object> hashMap);
+
+	OptiCntrCndtVo getOptiCntrCndt(HashMap<String, Object> params);
 }

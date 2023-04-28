@@ -218,4 +218,14 @@ public class OptiService extends BaseService {
 		hashMap.put(FLAG, "avg");
 		return optiMapper.getOptiMonthCndts(hashMap);
 	}
+
+	public OptiCntrCndtVo getOptiCntrCndt(String startDate) throws ParseException {
+		HashMap<String, Object> params = new HashMap<>();
+		Date start = ISO8601Utils.parse(startDate, new ParsePosition(0));
+		start.setDate(start.getDate()-1);
+		Date end = ISO8601Utils.parse(startDate, new ParsePosition(0));
+		params.put(START_DATE, start);
+		params.put(END_DATE, end);
+		return optiMapper.getOptiCntrCndt(params);
+	}
 }
