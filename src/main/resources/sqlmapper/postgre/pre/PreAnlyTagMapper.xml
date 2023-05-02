@@ -19,7 +19,7 @@
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
         AND flag IN (#{flag1}, #{flag2}, #{flag3})
-        ORDER BY recd_dt ASC
+        ORDER BY recd_dt desc
     </select>
     <select id="getPacPreWithCurData" parameterType="hashMap" resultType="hashMap">
 <!--        SELECT pfi1003_ai_fl, flag, recd_dt-->
@@ -33,7 +33,7 @@
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
         AND flag IN (#{flag1}, #{flag2}, #{flag3})
-        ORDER BY recd_dt ASC
+        ORDER BY recd_dt desc
     </select>
     <select id="getSlgPreWithCurData" parameterType="hashMap" resultType="hashMap">
 <!--        SELECT fi502_ai_fl, flag, recd_dt-->
@@ -47,7 +47,7 @@
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
         AND flag IN (#{flag1}, #{flag2}, #{flag3})
-        ORDER BY recd_dt ASC
+        ORDER BY recd_dt desc
 
     </select>
     <select id="getVolPreWithCurData" parameterType="hashMap" resultType="hashMap">
@@ -65,7 +65,7 @@
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
         AND flag IN (#{flag1}, #{flag2}, #{flag3})
-        ORDER BY recd_dt ASC
+        ORDER BY recd_dt desc
     </select>
     <select id="getDivPreWithCurData" parameterType="hashMap" resultType="hashMap">
 <!--        SELECT (fi102_ai_fl-fi301_ai_fl) div_ai_fl, fi301_ai_fl, flag, recd_dt-->
@@ -82,7 +82,7 @@
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
         AND flag IN (#{flag1}, #{flag2}, #{flag3})
-        ORDER BY recd_dt ASC
+        ORDER BY recd_dt desc
     </select>
     <select id="getInflPreWithCurData" parameterType="hashMap" resultType="hashMap">
 <!--        with-->
@@ -113,7 +113,7 @@
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
         AND flag IN (#{flag1}, #{flag2}, #{flag3})
-        ORDER BY recd_dt ASC
+        ORDER BY recd_dt desc
         ),
         t2 AS (
         SELECT ss201_ai_ss, recd_dt, flag
@@ -121,14 +121,15 @@
         WHERE recd_dt &lt;= #{endTime}
         AND recd_dt &gt;= #{startTime}
         AND flag IN (#{flag1}, #{flag2}, #{flag3})
-        ORDER BY recd_dt ASC
+        ORDER BY recd_dt desc
         )
         SELECT COALESCE(t1.fi102_ai_fl, 0) AS fi102_ai_fl,
         t1.recd_dt,
         t1.flag,
         COALESCE(t2.ss201_ai_ss, 0) AS ss201_ai_ss
         FROM t1
-        FULL OUTER JOIN t2 ON t1.recd_dt = t2.recd_dt and t1.flag=t2.flag;
+        FULL OUTER JOIN t2 ON t1.recd_dt = t2.recd_dt and t1.flag=t2.flag
+        order by t1.recd_dt desc;
     </select>
     <select id="getPreAnlyTag" parameterType="hashMap" resultType="PreAnlyTagVo">
         with
