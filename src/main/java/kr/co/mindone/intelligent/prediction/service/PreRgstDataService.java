@@ -35,7 +35,14 @@ public class PreRgstDataService extends BaseService {
     JWTSecret jwtSecret;
     public int setPreRgstExcelData(MultipartFile xlsxFile, String token) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
-        return setDeNiPhoExcelData(xlsxFile, userInfo) + setPsbrExcelData(xlsxFile, userInfo) + setEffiExcelData(xlsxFile);
+        int deniphoCnt = setDeNiPhoExcelData(xlsxFile, userInfo);
+        int psbrCnt = setPsbrExcelData(xlsxFile, userInfo);
+        int effiCnt = setEffiExcelData(xlsxFile);
+        if(deniphoCnt != psbrCnt && deniphoCnt != effiCnt){
+            return Math.max(Math.max(deniphoCnt, psbrCnt), effiCnt);
+        }else {
+            return deniphoCnt;
+        }
 
     }
     public int setDeNiPhoExcelData(@NotNull MultipartFile xlsxFile, UserInfo userInfo) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
