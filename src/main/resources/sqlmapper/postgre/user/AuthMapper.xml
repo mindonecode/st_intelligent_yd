@@ -126,4 +126,9 @@
         a.auth_cd = '${auth_cd}'
         order by a.menu_cd;
     </select>
+    <select id="authNameCheck" parameterType="string" resultType="hashMap">
+        select auth_nm
+        from auth_info
+        where auth_cd=#{auth_cd}
+    </select>
 </mapper>
