@@ -1689,10 +1689,7 @@
     <select id="getEnergyPrcnDataWh2" parameterType="String" resultType="hashMap">
         <include refid="getWhIntgData"/>
         select
-        AVG(m117a_ai_wh) as infl_a_result_wh,
-        AVG(m117b_ai_wh) as infl_b_result_wh,
-        AVG(m117c_ai_wh) as infl_c_result_wh,
-        AVG(m118_ai_wh) as infl_d_result_wh,
+        AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
         AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
         AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
         FROM pwr_wh
