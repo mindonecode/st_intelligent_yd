@@ -50,6 +50,8 @@ dependencies {
 
 	implementation 'org.apache.poi:poi:5.2.2'        // xls  엑셀 파일 읽기 쓰기
 	implementation 'org.apache.poi:poi-ooxml:5.2.2' // xlsx 엑셀 파일 읽기 쓰기
+
+	implementation 'com.sun.mail:javax.mail:1.6.2'
 }
 //tasks.named('test') {
 //	useJUnitPlatform()

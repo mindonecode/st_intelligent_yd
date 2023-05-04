@@ -141,4 +141,19 @@ public class LoginService {
         userAuth.put("userInfo", loginUser);
         return userAuth;
     }
+    public String systemLogin(HttpServletRequest req, UserInfo userInfo) throws PasswordIncorrectException, UserPrincipalNotFoundException {
+        UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
+        if(loginUser !=null){
+            loginMapper.tryLogin(loginUser);
+            String wrotePwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, loginUser.salt_key);
+            if(loginUser.user_pwd.equals(wrotePwd)){
+                loginMapper.login(loginUser);
+                return userInfo.user_id;
+            }else{
+                throw new PasswordIncorrectException(userInfo.user_id);
+            }
+        }else {
+            throw new UserPrincipalNotFoundException(userInfo.user_id);
+        }
+    }
 }

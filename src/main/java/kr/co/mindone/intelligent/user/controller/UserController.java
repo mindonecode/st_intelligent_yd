@@ -173,4 +173,16 @@ public class UserController extends BaseContoller {
             throw new JwtException(ResponseMessage.UNAUTHORIZED);
         }
     }
+    @ApiOperation(
+            value = "시스템 관리 로그인 API",
+            notes = "시스템 관리 로그인 완료 후 user_id 반환"
+    )
+    @ApiResponse(responseCode = "200", description = "로그인 완료시 user_id 반환.")
+    @PostMapping("systemLogin")
+    public ResponseObject<HashMap<String, String>> systemLogin(@RequestBody UserInfo userInfo) throws UserPrincipalNotFoundException, PasswordIncorrectException {
+        String system_user = loginService.systemLogin(req, userInfo);
+        HashMap<String, String> map = new HashMap<>();
+        map.put("system_user", system_user);
+        return makeSuccessObj(ResponseMessage.LOGIN_SUCCESS, map);
+    }
 }

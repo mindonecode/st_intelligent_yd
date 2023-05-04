@@ -118,6 +118,38 @@
         left outer join t3 on t1.update_time = t3.recd_dt
         left outer join t4 on t1.update_time = t4.recd_dt
     </select>
+    <select id="getOptiCntrCndt" resultType="OptiCntrCndtVo">
+        with
+        t1 as (
+            SELECT sum(fi501_ai_fl) fi501_ai_fl, sum(fi502_ai_fl) fi502_ai_fl, sum(fi1002_ai_fl) fi1002_ai_fl, flag FROM st_intelligent_schema.frst_sdmt_tank_tag_clct
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
+            and flag = 'avg'
+            group by flag
+        ), t3 as(
+            SELECT avg(mlss403a_ai_mlss) mlss403a_ai_mlss, flag FROM st_intelligent_schema.wot_vol_tag_clct
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
+            and flag = 'avg'
+            group by flag
+        ), t4 as(
+            SELECT avg(ss501_ai_ss) ss501_ai_ss, flag FROM st_intelligent_schema.new_eqp_tag_clct
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
+            and flag = 'avg'
+            group by flag
+        ), t5 as(
+            SELECT sum(pfi1001_ai_fl) pfi1001_ai_fl, flag FROM st_intelligent_schema.pac_inpt_vol_predict_data
+            where recd_dt &lt;= #{endDate}
+            and recd_dt &gt;= #{startDate}
+            and flag = 'avg'
+            group by flag
+        )
+        select * from t1
+        left outer join t3 on t1.flag = t3.flag
+        left outer join t4 on t1.flag = t4.flag
+        left outer join t5 on t1.flag = t5.flag
+    </select>
     <select id="getOptiCntrCndts" resultType="OptiCntrCndtVo">
         with
         t1 as (

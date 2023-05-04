@@ -6,10 +6,12 @@ import kr.co.mindone.intelligent.exception.exception.JWTExpireException;
 import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
 import kr.co.mindone.intelligent.exception.service.ErrHistService;
 import kr.co.mindone.intelligent.exception.vo.ErrorHIst;
+import kr.co.mindone.intelligent.manage.service.EmailService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.PermissionDeniedDataAccessException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -25,11 +27,14 @@ import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 public class ErrorHandler {
     @Autowired
     ErrHistService errHistService;
+    @Autowired
+    EmailService emailService;
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String exception(final Exception e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
         log.error(e.getMessage());
+        sendEmail("INTERNAL_SERVER_ERROR", e.getMessage());
 //        e.printStackTrace();
         return e.getMessage();
     }
@@ -46,6 +51,7 @@ public class ErrorHandler {
     public String sqlException(final SQLException e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
         log.error(e.getMessage());
+        sendEmail("SERVICE_UNAVAILABLE", e.getMessage());
 //        e.printStackTrace();
         return e.getMessage();
     }
@@ -62,6 +68,7 @@ public class ErrorHandler {
     public String permissionDeniedException(final PermissionDeniedDataAccessException e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
         log.error(e.getMessage());
+        sendEmail("FORBIDDEN", e.getMessage());
 //        e.printStackTrace();
         return e.getMessage();
     }
@@ -103,5 +110,13 @@ public class ErrorHandler {
         log.error(e.getMessage());
 //        e.printStackTrace();
         return e.getMessage();
+    }
+    public void sendEmail(String subject, String messageText) {
+        String recipient = "mindone2001@gmail.com";
+        try {
+            emailService.sendEmail(recipient, subject, messageText);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }
 }
