@@ -60,7 +60,7 @@
         menu_cd,
         pgm_cd,
         pgm_nm,
-        pgm_url,
+        pgm_addr,
         use_yn,
         reg_dt,
         reg_id
@@ -81,7 +81,7 @@
         menu_cd=#{menu_cd},
         pgm_cd=#{progm_cd},
         pgm_nm=#{progm_nm},
-        pgm_url=#{progm_url},
+        pgm_addr=#{progm_url},
         use_yn=#{use_yn},
         updt_dt=now(),
         updt_id=#{updt_id}

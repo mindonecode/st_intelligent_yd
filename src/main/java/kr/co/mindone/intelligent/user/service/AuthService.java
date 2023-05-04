@@ -112,4 +112,7 @@ public class AuthService {
 		}
 	}
 
+	public List<AuthInfo> authNameCheck(String auth_cd) {
+		return authMapper.authNameCheck(auth_cd);
+	}
 }
