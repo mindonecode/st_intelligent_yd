@@ -31,7 +31,6 @@ public class PreRgstDataService extends BaseService {
     PoiExcelParser<PreDeniphoRgstVO> poiExcelParserDenipho;
     PoiExcelParser<PrePsbrRgstVO> poiExcelParserPsbr;
     PoiExcelParser<PreEffiRgstVO> poiExcelParserEffi;
-
     JWTSecret jwtSecret;
     public int setPreRgstExcelData(MultipartFile xlsxFile, String token) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
@@ -39,9 +38,9 @@ public class PreRgstDataService extends BaseService {
         int psbrCnt = setPsbrExcelData(xlsxFile, userInfo);
         int effiCnt = setEffiExcelData(xlsxFile);
         if(deniphoCnt != psbrCnt && deniphoCnt != effiCnt){
-            return Math.max(Math.max(deniphoCnt, psbrCnt), effiCnt);
+            return Math.max(Math.max(deniphoCnt, psbrCnt), effiCnt)/2;
         }else {
-            return deniphoCnt;
+            return deniphoCnt/2;
         }
 
     }
@@ -71,7 +70,7 @@ public class PreRgstDataService extends BaseService {
         map2.put("sldg_drwn_rtrn_cncn", 16);
         map2.put("sldg_drwn_rtrn_vlm", 17);
         map2.put("sldg_drwn_srpl_sldg_pull_out", 18);
-
+        
         int result1 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
             for(PreDeniphoRgstVO insertObj : insertObjs){
                 insertObj.regt_id = userInfo.user_id;
@@ -86,7 +85,6 @@ public class PreRgstDataService extends BaseService {
             }
             return preRgstDataMapper.insertDeniphoExcelSheet2(insertObjs);
         });
-
 
         return result1 + result2;
     }
