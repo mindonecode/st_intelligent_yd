@@ -118,7 +118,8 @@ public class PoiExcelParser<T> {
 			optiServiceInterface.callBackInsert(hmiMchnVos, sheetName);
             log.debug("insertCnt : " + insertCnt);
         }
-        return insertCnt;
+
+        return insertCnt - 1;
     }
 
 
