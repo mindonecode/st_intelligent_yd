@@ -16,10 +16,19 @@ repositories {
 //		url = uri('https://repo.maven.apache.org/maven2/')
 //		url = uri("https://plugins.gradle.org/m2/")
 //	}
+	maven {
+		url = uri('https://maven.egovframe.go.kr/maven/')
+	}
 }
 dependencies {
 	implementation 'org.projectlombok:lombok:1.18.24'
 	annotationProcessor 'org.projectlombok:lombok:1.18.24'
+
+	implementation 'egovframework.rte:egovframework.rte.ptl.mvc:4.1.0'
+	implementation 'egovframework.rte:egovframework.rte.fdl.cmmn:4.1.0'
+	implementation 'egovframework.rte:egovframework.rte.psl.dataaccess:4.1.0'
+	implementation 'egovframework.rte:egovframework.rte.fdl.idgnr:4.1.0'
+	implementation 'egovframework.rte:egovframework.rte.fdl.property:4.1.0'
 
 	implementation 'org.jetbrains:annotations:23.0.0'
 
