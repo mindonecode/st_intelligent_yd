@@ -10,6 +10,7 @@
         lgn_ip as login_ip
         FROM
         lgn_hst
+        where lgn_dt &gt;= now() - interval '5 day'
         order by lgn_dt desc;
     </select>
 </mapper >
