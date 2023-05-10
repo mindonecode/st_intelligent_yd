@@ -8,7 +8,9 @@ import kr.co.mindone.intelligent.prediction.vo.*;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.javassist.expr.NewArray;
 import org.apache.poi.openxml4j.util.ZipSecureFile;
+import org.apache.poi.ss.formula.functions.T;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
@@ -34,17 +36,31 @@ public class PreRgstDataService extends BaseService {
     JWTSecret jwtSecret;
     public int setPreRgstExcelData(MultipartFile xlsxFile, String token) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
-        int deniphoCnt = setDeNiPhoExcelData(xlsxFile, userInfo);
-        int psbrCnt = setPsbrExcelData(xlsxFile, userInfo);
-        int effiCnt = setEffiExcelData(xlsxFile);
-        if(deniphoCnt != psbrCnt && deniphoCnt != effiCnt){
-            return Math.max(Math.max(deniphoCnt, psbrCnt), effiCnt)/2;
-        }else {
-            return deniphoCnt/2;
-        }
+        List<Date> deniphoCnt = setDeNiPhoExcelData(xlsxFile, userInfo);
+        List<Date> psbrCnt = setPsbrExcelData(xlsxFile, userInfo);
+        List<Date> effiCnt = setEffiExcelData(xlsxFile);
+        List<Date> lengthList = new ArrayList<>();
+        deniphoCnt.forEach(data->{
+            if (!lengthList.contains(data)) {
+                lengthList.add(data);
+            }
+        });
+        psbrCnt.forEach(data->{
+            if (!lengthList.contains(data)) {
+                lengthList.add(data);
+            }
+        });
+        effiCnt.forEach(data->{
+            if (!lengthList.contains(data)) {
+                lengthList.add(data);
+            }
+        });
 
+        return lengthList.size();
     }
-    public int setDeNiPhoExcelData(@NotNull MultipartFile xlsxFile, UserInfo userInfo) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+
+
+    public List<Date> setDeNiPhoExcelData(@NotNull MultipartFile xlsxFile, UserInfo userInfo) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         ZipSecureFile.setMinInflateRatio(0);
         Workbook workbook = poiExcelParserDenipho.getWorkBook(xlsxFile);
         HashMap<String, Integer> map1 = new HashMap<>();
@@ -70,26 +86,43 @@ public class PreRgstDataService extends BaseService {
         map2.put("sldg_drwn_rtrn_cncn", 16);
         map2.put("sldg_drwn_rtrn_vlm", 17);
         map2.put("sldg_drwn_srpl_sldg_pull_out", 18);
-        
-        int result1 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
-            for(PreDeniphoRgstVO insertObj : insertObjs){
-                insertObj.regt_id = userInfo.user_id;
-                insertObj.updt_id = userInfo.user_id;
-            }
-            return preRgstDataMapper.insertDeniphoExcelSheet1(insertObjs);
+        List<Date> expList1 = new ArrayList<>();
+        List<Date> expList2 = new ArrayList<>();
+        List<PreDeniphoRgstVO> list1 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(0), map1, 3, expList1);
+        List<PreDeniphoRgstVO> list2 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(1), map2, 3, expList2);
+        System.out.println(list1);
+        list1.removeAll(expList2);
+        System.out.println(list1);
+        list2.removeAll(expList1);
+        List<Date> returnDate1 = new ArrayList<>();
+        List<Date> returnDate2 = new ArrayList<>();
+        list1.forEach(data->{
+            data.regt_id = userInfo.user_id;
+            data.updt_id = userInfo.user_id;
+            returnDate1.add(data.update_time);
         });
-        int result2 = poiExcelParserDenipho.insertSheetData(PreDeniphoRgstVO.class, workbook.getSheetAt(1), map2, 3, (insertObjs, sheetName) -> {
-            for(PreDeniphoRgstVO insertObj : insertObjs){
-                insertObj.regt_id = userInfo.user_id;
-                insertObj.updt_id = userInfo.user_id;
-            }
-            return preRgstDataMapper.insertDeniphoExcelSheet2(insertObjs);
+        list2.forEach(data->{
+            data.regt_id = userInfo.user_id;
+            data.updt_id = userInfo.user_id;
+            returnDate2.add(data.update_time);
         });
-
-        return result1 + result2;
+        preRgstDataMapper.insertDeniphoExcelSheet1(list1);
+        preRgstDataMapper.insertDeniphoExcelSheet2(list2);
+        List<Date> returnList = new ArrayList<>();
+        returnDate1.forEach(data->{
+            if(!returnList.contains(data)){
+                returnList.add(data);
+            }
+        });
+        returnDate2.forEach(data->{
+            if(!returnList.contains(data)){
+                returnList.add(data);
+            }
+        });
+        return returnList;
     }
 
-    public int setPsbrExcelData(@NotNull MultipartFile xlsxFile, UserInfo userInfo) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+    public List<Date> setPsbrExcelData(@NotNull MultipartFile xlsxFile, UserInfo userInfo) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         ZipSecureFile.setMinInflateRatio(0);
         Workbook workbook = poiExcelParserPsbr.getWorkBook(xlsxFile);
         HashMap<String, Integer> map1 = new HashMap<>();
@@ -114,27 +147,41 @@ public class PreRgstDataService extends BaseService {
         map2.put("trtd_dsch", 9);
         map2.put("ttlp_fclt", 10);
         map2.put("fnl_dsch", 11);
-
-        int result1 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(0), map1, 3, (insertObjs, sheetName) -> {
-            for(PrePsbrRgstVO insertObj : insertObjs){
-                insertObj.regt_id = userInfo.user_id;
-                insertObj.updt_id = userInfo.user_id;
-            }
-            return preRgstDataMapper.insertPsbrExcelSheet1(insertObjs);
+        List<Date> expList1 = new ArrayList<>();
+        List<Date> expList2 = new ArrayList<>();
+        List<PrePsbrRgstVO> list1 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(0), map1, 3, expList1);
+        List<PrePsbrRgstVO> list2 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(1), map2, 3, expList2);
+        list1.removeAll(expList2);
+        list2.removeAll(expList1);
+        List<Date> returnDate1 = new ArrayList<>();
+        List<Date> returnDate2 = new ArrayList<>();
+        list1.forEach(data->{
+            data.regt_id = userInfo.user_id;
+            data.updt_id = userInfo.user_id;
+            returnDate1.add(data.update_time);
         });
-        int result2 = poiExcelParserPsbr.insertSheetData(PrePsbrRgstVO.class, workbook.getSheetAt(1), map2, 3, (insertObjs, sheetName) -> {
-            for(PrePsbrRgstVO insertObj : insertObjs){
-                insertObj.regt_id = userInfo.user_id;
-                insertObj.updt_id = userInfo.user_id;
-            }
-            return preRgstDataMapper.insertPsbrExcelSheet2(insertObjs);
+        list2.forEach(data->{
+            data.regt_id = userInfo.user_id;
+            data.updt_id = userInfo.user_id;
+            returnDate2.add(data.update_time);
         });
-
-
-        return result1 + result2;
+        preRgstDataMapper.insertPsbrExcelSheet1(list1);
+        preRgstDataMapper.insertPsbrExcelSheet1(list2);
+        List<Date> returnList = new ArrayList<>();
+        returnDate1.forEach(data->{
+            if(!returnList.contains(data)){
+                returnList.add(data);
+            }
+        });
+        returnDate2.forEach(data->{
+            if(!returnList.contains(data)){
+                returnList.add(data);
+            }
+        });
+        return returnList;
     }
 
-    public int setEffiExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+    public List<Date> setEffiExcelData(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
 
         ZipSecureFile.setMinInflateRatio(0);
         Workbook workbook = poiExcelParserEffi.getWorkBook(xlsxFile);
@@ -174,13 +221,34 @@ public class PreRgstDataService extends BaseService {
         map2.put("exce_slud_amount", 18);
         map2.put("psbr_incom_amount", 8);
         map2.put("psbr_treat_amount", 9);
-
-        int result1 = poiExcelParserEffi.insertSheetData(PreEffiRgstVO.class, workbook.getSheetAt(0), map1, 3,
-                (insertObjs, sheetName) -> preRgstDataMapper.insertEffiExcelSheet1(insertObjs));
-        int result2 = poiExcelParserEffi.insertSheetData(PreEffiRgstVO.class, workbook.getSheetAt(1), map2, 3,
-                (insertObjs, sheetName) -> preRgstDataMapper.insertEffiExcelSheet2(insertObjs));
-
-        return result1 + result2;
+        List<Date> expList1 = new ArrayList<>();
+        List<Date> expList2 = new ArrayList<>();
+        List<PreEffiRgstVO> list1 = poiExcelParserEffi.insertSheetData(PreEffiRgstVO.class, workbook.getSheetAt(0), map1, 3, expList1);
+        List<PreEffiRgstVO> list2 = poiExcelParserEffi.insertSheetData(PreEffiRgstVO.class, workbook.getSheetAt(1), map2, 3, expList2);
+        list1.removeAll(expList2);
+        list2.removeAll(expList1);
+        preRgstDataMapper.insertEffiExcelSheet1(list1);
+        preRgstDataMapper.insertEffiExcelSheet2(list2);
+        List<Date> returnDate1 = new ArrayList<>();
+        List<Date> returnDate2 = new ArrayList<>();
+        list1.forEach(data->{
+            returnDate1.add(data.update_time);
+        });
+        list2.forEach(data->{
+            returnDate2.add(data.update_time);
+        });
+        List<Date> returnList = new ArrayList<>();
+        returnDate1.forEach(data->{
+            if(!returnList.contains(data)){
+                returnList.add(data);
+            }
+        });
+        returnDate2.forEach(data->{
+            if(!returnList.contains(data)){
+                returnList.add(data);
+            }
+        });
+        return returnList;
     }
 
 
