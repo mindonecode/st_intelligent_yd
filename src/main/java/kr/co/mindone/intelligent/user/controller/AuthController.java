@@ -35,7 +35,7 @@ public class AuthController extends BaseContoller {
 	)
 	@PostMapping("save_auth_menu")
 	public ResponseObject<HashMap<String, Integer>> saveAuthMenu(@RequestBody AuthMenuInfo authMenuInfo){
-		log.debug("saveAuthMenu");
+//		log.debug("saveAuthMenu");
 		int saveCount = authService.saveAuthInfoMenu(authMenuInfo);
 		HashMap<String, Integer> map = new HashMap<>();
 		map.put("saveCount", saveCount);

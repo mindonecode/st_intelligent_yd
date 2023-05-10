@@ -65,7 +65,7 @@ public class LoginService {
         }else{
             throw new PasswordIncorrectException(userInfo.user_id);
         }
-        log.debug("saveUserInfo");
+//        log.debug("saveUserInfo");
         if(loginUserInfo !=null && authMenuInfo.insert_yn.equals("y")){
             return loginMapper.saveUserInfo(userInfo);
         }else {
@@ -108,7 +108,7 @@ public class LoginService {
                 LoginHist loginHist = new LoginHist();
                 loginHist.user_id=loginUser.user_id;
                 loginHist.login_ip = NetworkUtil.getIp(req);
-                log.debug("login_ip : "+loginHist.login_ip);
+//                log.debug("login_ip : "+loginHist.login_ip);
                 loginMapper.loginHist(loginHist);
                 return jwtSecret.makeJwtToken(loginUser);
             }else{

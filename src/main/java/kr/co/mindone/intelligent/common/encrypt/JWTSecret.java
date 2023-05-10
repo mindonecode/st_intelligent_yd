@@ -43,8 +43,8 @@ public class JWTSecret {
         //비공개 클레임을 설정할 수 있습니다. (key-value)
         //해싱 알고리즘과 시크릿 키를 설정할 수 있습니다.
         Date expireDate = new Date(now.getTime() + MINUTES);
-        log.debug("now "+now.toString());
-        log.debug("expire "+expireDate.toString());
+//        log.debug("now "+now.toString());
+//        log.debug("expire "+expireDate.toString());
         return Jwts.builder()
                 .setHeaderParam(Header.TYPE, Header.JWT_TYPE) // (1)
                 .setIssuer("") // (2)
@@ -65,7 +65,7 @@ public class JWTSecret {
      * 파싱 중 오류가 발생시 error handle 로 전달.
      */
     public void parseJwtToken(String authorizationHeader){
-        log.debug("authorizationHeader : "+authorizationHeader);
+//        log.debug("authorizationHeader : "+authorizationHeader);
         validationAuthorizationHeader(authorizationHeader); // (1)
         String token = extractToken(authorizationHeader); // (2)
 
@@ -73,7 +73,7 @@ public class JWTSecret {
                 .setSigningKey(publicKey) // (3)
                 .build()
                 .parse(token);
-        log.debug("isSign : "+new Gson().toJson(jwt.getBody()));
+//        log.debug("isSign : "+new Gson().toJson(jwt.getBody()));
     }
 
 

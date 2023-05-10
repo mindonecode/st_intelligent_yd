@@ -515,7 +515,7 @@ public class MonitoringController extends BaseContoller {
 			String token = headers.get(0);
 
 			String thrhidJson = new Gson().toJson(thrhidInfo);
-			log.info(ResponseMessage.INSERT_SUCCESS + " "+thrhidJson);
+//			log.info(ResponseMessage.INSERT_SUCCESS + " "+thrhidJson);
 			monitoringService.setThrhid(thrhidInfo, token);
 			return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, thrhidJson);
 		}else{
