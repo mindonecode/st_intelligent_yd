@@ -166,7 +166,7 @@ public class PreRgstDataService extends BaseService {
             returnDate2.add(data.update_time);
         });
         preRgstDataMapper.insertPsbrExcelSheet1(list1);
-        preRgstDataMapper.insertPsbrExcelSheet1(list2);
+        preRgstDataMapper.insertPsbrExcelSheet2(list2);
         List<Date> returnList = new ArrayList<>();
         returnDate1.forEach(data->{
             if(!returnList.contains(data)){
