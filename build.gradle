@@ -19,7 +19,8 @@ repositories {
 }
 dependencies {
 	implementation 'org.projectlombok:lombok:1.18.24'
-	annotationProcessor 'org.projectlombok:lombok:1.18.24'
+    implementation 'com.github.spotbugs:spotbugs-annotations:4.0.1'
+    annotationProcessor 'org.projectlombok:lombok:1.18.24'
 
 	implementation 'org.jetbrains:annotations:23.0.0'
 
