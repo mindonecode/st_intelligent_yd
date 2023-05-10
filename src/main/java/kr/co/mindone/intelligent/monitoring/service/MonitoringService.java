@@ -172,7 +172,7 @@ public class MonitoringService extends BaseService {
     public List<RainFallVo> getHoursAvgWithRain(String startDate, String endDate, String flag, boolean isRain) throws ParseException {
         Map<String, Object> dateMap = mapMaker(startDate, endDate, flag);
         dateMap.put("isRain", isRain);
-        log.debug(new Gson().toJson(dateMap));
+//        log.debug(new Gson().toJson(dateMap));
         return monitoringMapper.getHoursAvg(dateMap);
     }
 

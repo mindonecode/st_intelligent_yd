@@ -41,7 +41,6 @@
         FROM rcptr_info;
     </select>
     <insert id="inputGisManholeInfo" parameterType="java.util.List">
-
         INSERT INTO mnhl_info (xcnts, ydnts, mnhl_id, mnhl_nm, addr, prcs_dvsn_nm)
         VALUES
         <foreach collection="list" item="item" separator=",">
@@ -137,18 +136,18 @@
                 SELECT
 	            recd_dt	as update_time,
 	            rcptr_id as	id,
-	            wtr_usg_mm_1 as	month01,
-	            wtr_usg_mm_2 as	month02,
-	            wtr_usg_mm_3 as	month03,
-	            wtr_usg_mm_4 as	month04,
-	            wtr_usg_mm_5 as	month05,
-	            wtr_usg_mm_6 as	month06,
-	            wtr_usg_mm_7 as	month07,
-	            wtr_usg_mm_8 as	month08,
-	            wtr_usg_mm_9 as	month09,
-	            wtr_usg_mm_10 as month10,
-	            wtr_usg_mm_11 as month11,
-	            wtr_usg_mm_12 as month12
+                coalesce(wtr_usg_mm_1,0) as	month01,
+                coalesce(wtr_usg_mm_2,0) as	month02,
+                coalesce(wtr_usg_mm_3,0) as	month03,
+                coalesce(wtr_usg_mm_4,0) as	month04,
+                coalesce(wtr_usg_mm_5,0) as	month05,
+                coalesce(wtr_usg_mm_6,0) as	month06,
+                coalesce(wtr_usg_mm_7,0) as	month07,
+                coalesce(wtr_usg_mm_8,0) as	month08,
+                coalesce(wtr_usg_mm_9,0) as	month09,
+                coalesce(wtr_usg_mm_10,0) as month10,
+                coalesce(wtr_usg_mm_11,0) as month11,
+                coalesce(wtr_usg_mm_12,0) as month12
                 FROM rcptr_wtr_usg
                 WHERE recd_dt = #{date}
                 AND rcptr_id = #{id}

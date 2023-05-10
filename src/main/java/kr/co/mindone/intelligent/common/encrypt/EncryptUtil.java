@@ -33,7 +33,7 @@ public class EncryptUtil {
             }
             result = sb.toString();
         } catch (NoSuchAlgorithmException e) {
-            log.error("No Such Algorithm!");
+//            log.error("No Such Algorithm!");
         }
         return result;
     }
@@ -50,7 +50,7 @@ public class EncryptUtil {
             sr.nextBytes(salt);
             result = Base64.getUrlEncoder().encodeToString(salt);
         } catch (NoSuchAlgorithmException e) {
-            log.error("No Such Algorithm!");
+//            log.error("No Such Algorithm!");
         }
         return result;
     }

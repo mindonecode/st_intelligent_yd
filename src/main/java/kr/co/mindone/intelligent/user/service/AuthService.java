@@ -44,7 +44,7 @@ public class AuthService {
 	public List<AuthMenuInfo> getAuthMenuList(String token, String auth_cd){
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
-		log.debug("getAuthMenuList : "+new Gson().toJson(authMenuInfo));
+//		log.debug("getAuthMenuList : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.select_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
 			return authMapper.getAuthMenuList(auth_cd);
 		} else{
@@ -55,7 +55,7 @@ public class AuthService {
 	public void saveAuthInfo(AuthInfo authInfo, String token) {
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
-		log.debug("saveAuthInfo : "+new Gson().toJson(authMenuInfo));
+//		log.debug("saveAuthInfo : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.insert_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
 			if(authInfo.auth_nm.trim().isEmpty() || authInfo.auth_nm == null){
 				throw new NullPointerException(ResponseMessage.NO_CONTENT);
@@ -75,7 +75,7 @@ public class AuthService {
 	public void updateAuthInfo(AuthInfo authInfo, String token) {
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
-		log.debug("updateAuthInfo : "+new Gson().toJson(authMenuInfo));
+//		log.debug("updateAuthInfo : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.update_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
 			if(authInfo.auth_nm.trim().isEmpty() || authInfo.auth_nm == null){
 				throw new NullPointerException(ResponseMessage.NO_CONTENT);
@@ -91,7 +91,7 @@ public class AuthService {
 	public void updateAuthMenu(AuthMenuInfo authMenuInfo, String token) {
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		AuthMenuInfo authMenuInfo2 = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
-		log.debug("updateAuthMenu : "+new Gson().toJson(authMenuInfo2));
+//		log.debug("updateAuthMenu : "+new Gson().toJson(authMenuInfo2));
 		if(authMenuInfo2.update_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
 			authMenuInfo.updt_id = userInfo.user_id;
 			authMapper.updateAuthMenu(authMenuInfo);
@@ -104,7 +104,7 @@ public class AuthService {
 	public List<Map<String, String>> getFullAuthMenuList(String token, String auth_cd) {
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
-		log.debug("getFullAuthMenuList : "+new Gson().toJson(authMenuInfo));
+//		log.debug("getFullAuthMenuList : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.select_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
 			return authMapper.getFullAuthMenuList(auth_cd);
 		} else{
