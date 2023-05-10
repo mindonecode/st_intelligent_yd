@@ -19,7 +19,7 @@ public class PreBlowVolService {
     }
 
     public PreBlowVol lastData() {
-        log.debug("lastData service");
+//        log.debug("lastData service");
         return preBlowMapper.lastData();
     }
 

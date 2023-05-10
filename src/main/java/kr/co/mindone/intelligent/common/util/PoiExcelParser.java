@@ -54,7 +54,7 @@ public class PoiExcelParser<T> {
 			return null;
 		}
 		List<T> list = new ArrayList<>();
-		log.debug("endNumber : "+endNum);
+//		log.debug("endNumber : "+endNum);
 		rowLoop:for (int i = startNum; i < endNum; i++) {
 			insertCnt++;
 			T o = oClass.getDeclaredConstructor().newInstance();
@@ -71,7 +71,7 @@ public class PoiExcelParser<T> {
 				}
 				CellType cellType = cell.getCellType();
 				if (cellType.equals(CellType._NONE) || cellType.equals(CellType.BLANK) || cellType.equals(CellType.ERROR)) {
-					log.debug("cellType : " + cellType);
+//					log.debug("cellType : " + cellType);
 					break rowLoop;
 				}
 				if (cellType.equals(CellType.NUMERIC)) {
@@ -109,14 +109,14 @@ public class PoiExcelParser<T> {
     public int insertSheetData(Class<T> oClass, Sheet sheet, Map<String, Integer> map, int startNum, OptiServiceInterface<T> optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         insertCnt = 0;
         String sheetName = sheet.getSheetName();
-        log.debug("sheet name : " + sheet.getSheetName());
+//        log.debug("sheet name : " + sheet.getSheetName());
         int lastNum = sheet.getLastRowNum() - 1;
         for (int i = startNum; i < lastNum; i += 1000) {
             int endNum = i + 1000;
             if (lastNum < endNum) endNum = lastNum;
             List<T> hmiMchnVos = getRowValues(oClass, sheet, map, i, endNum, true);
 			optiServiceInterface.callBackInsert(hmiMchnVos, sheetName);
-            log.debug("insertCnt : " + insertCnt);
+//            log.debug("insertCnt : " + insertCnt);
         }
 
         return insertCnt - 1;

@@ -73,7 +73,7 @@ public class UserController extends BaseContoller {
     @GetMapping("users")
     public ResponseObject<List<UserInfo>> getUsers(@RequestHeader HttpHeaders req) {
         List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
-        log.debug("users");
+//        log.debug("users");
         if(headers!=null && headers.size()>0){
             String token = headers.get(0);
             return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, loginService.getUsers(token));
@@ -95,7 +95,7 @@ public class UserController extends BaseContoller {
             userInfo.user_pwd = null;
             userInfo.salt_key = null;
             String userJson = new Gson().toJson(userInfo);
-            log.info(ResponseMessage.INSERT_SUCCESS + " "+userJson);
+//            log.info(ResponseMessage.INSERT_SUCCESS + " "+userJson);
             return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, userJson);
         }else{
             throw new SQLException(ResponseMessage.INSERT_FAILURE);
@@ -136,7 +136,7 @@ public class UserController extends BaseContoller {
         List<String> headers = req.get(HttpHeaders.AUTHORIZATION);
         if(headers!=null&&headers.size()>0){
             String token = headers.get(0);
-            log.debug("refreshToken : " +token);
+//            log.debug("refreshToken : " +token);
             token = loginService.refreshToken(token);
             HashMap<String, String> map = new HashMap<>();
             map.put("token", token);

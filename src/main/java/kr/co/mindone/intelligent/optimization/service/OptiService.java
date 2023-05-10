@@ -167,7 +167,7 @@ public class OptiService extends BaseService {
 		map.put("fi402_ai_fl", 14);
 
 		return poiExcelParser.insertData(HmiMchnVo.class, poiExcelParser.getWorkBook(xlsxFile), map, 2, (insertObjs, sheetName) -> {
-			log.debug("insertObjs : " + insertObjs.size());
+//			log.debug("insertObjs : " + insertObjs.size());
 			return optiMapper.insertHmi(insertObjs);
 		});
 	}
@@ -187,7 +187,7 @@ public class OptiService extends BaseService {
 		map.put("fi1001_ai_fl", 42);
 		map.put("fi402_ai_fl", 43);
 		return poiExcelParser.insertData(HmiMchnVo.class, workbook, map, 2, (insertObjs, sheetName) -> {
-			log.debug("insertObjs : " + insertObjs.size());
+//			log.debug("insertObjs : " + insertObjs.size());
 			return optiMapper.insertOptiHmi(insertObjs);
 		});
 	}

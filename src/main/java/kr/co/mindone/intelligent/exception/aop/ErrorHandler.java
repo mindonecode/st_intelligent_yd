@@ -32,34 +32,34 @@ public class ErrorHandler {
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String exception(final Exception e, HttpServletRequest request) {
-        setErrHist(e.getMessage(), request);
-        log.error(e.getMessage());
+        setErrHist("Exception", request);
+//        log.error(e.getMessage());
         sendEmail("INTERNAL_SERVER_ERROR", e.getMessage());
 //        e.printStackTrace();
-        return e.getMessage();
+        return "";
     }
     @ExceptionHandler(JwtException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public String jwtException(final JwtException e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
-        log.error(e.getMessage());
+//        log.error(e.getMessage());
 //        e.printStackTrace();
         return e.getMessage();
     }
     @ExceptionHandler(SQLException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     public String sqlException(final SQLException e, HttpServletRequest request) {
-        setErrHist(e.getMessage(), request);
-        log.error(e.getMessage());
+        setErrHist("SQLException", request);
+//        log.error(e.getMessage());
         sendEmail("SERVICE_UNAVAILABLE", e.getMessage());
 //        e.printStackTrace();
-        return e.getMessage();
+        return "";
     }
     @ExceptionHandler(JWTExpireException.class)
     @ResponseStatus(HttpStatus.GONE)
     public String expiredJwtException(final JWTExpireException e, HttpServletRequest request) {
         setErrHist(e, request);
-        log.error(e.getMessage());
+//        log.error(e.getMessage());
 //        e.printStackTrace();
         return e.getMessage();
     }
@@ -67,7 +67,7 @@ public class ErrorHandler {
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public String permissionDeniedException(final PermissionDeniedDataAccessException e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
-        log.error(e.getMessage());
+//        log.error(e.getMessage());
         sendEmail("FORBIDDEN", e.getMessage());
 //        e.printStackTrace();
         return e.getMessage();
@@ -98,16 +98,16 @@ public class ErrorHandler {
     @ExceptionHandler(UserPrincipalNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String userDoesNotFoundException(final UserPrincipalNotFoundException e, HttpServletRequest request) {
-        setErrHist(e, request);
-        log.error(e.getMessage());
+        setErrHist("UserPrincipalNotFoundException", request);
+//        log.error(e.getMessage());
 //        e.printStackTrace();
-        return ResponseMessage.USER_NOT_EXIST+" "+e.getName();
+        return ResponseMessage.USER_NOT_EXIST;
     }
     @ExceptionHandler(PasswordIncorrectException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public String passwordException(final PasswordIncorrectException e, HttpServletRequest request) {
         setErrHist(e, request);
-        log.error(e.getMessage());
+//        log.error(e.getMessage());
 //        e.printStackTrace();
         return e.getMessage();
     }
