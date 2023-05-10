@@ -208,13 +208,24 @@
         <id column="sum_m1002a" property="sum_m1002a"/>
     </resultMap>
     <select id="getMonWotVolForMain" resultMap="MainMapVo" parameterType="String">
-        select sum(fi402_ai_fl)/60 as day_fi402, DATE_TRUNC('day',recd_dt) recd_day
-        from st_intelligent_schema.wot_vol_tag_clct
-        where recd_dt &gt;= #{startDate}::timestamp
-        and recd_dt &lt; #{endDate}::timestamp
-        and flag = 'sum'
-         group by recd_day
-        order by recd_day
+<!--        select sum(fi402_ai_fl)/60 as day_fi402, DATE_TRUNC('day',recd_dt) recd_day-->
+<!--        from st_intelligent_schema.wot_vol_tag_clct-->
+<!--        where recd_dt &gt;= #{startDate}::timestamp-->
+<!--        and recd_dt &lt; #{endDate}::timestamp-->
+<!--        and flag = 'sum'-->
+<!--        group by recd_day-->
+<!--        order by recd_day-->
+        WITH date_series AS (
+        SELECT (current_date - generate_series(1, 30))::date AS recd_day
+        )
+        SELECT COALESCE(sum(fi402_ai_fl)/60, 0) as day_fi402, date_series.recd_day
+        FROM date_series
+        LEFT OUTER JOIN st_intelligent_schema.wot_vol_tag_clct
+        ON date_series.recd_day = DATE_TRUNC('day', recd_dt)
+        AND flag = 'sum'
+        AND recd_dt BETWEEN #{startDate}::timestamp AND #{endDate}::timestamp
+        GROUP BY date_series.recd_day
+        ORDER BY date_series.recd_day
     </select>
 
     <select id="getMonPwrTagForMain" resultMap="MainMapVo" parameterType="String">
