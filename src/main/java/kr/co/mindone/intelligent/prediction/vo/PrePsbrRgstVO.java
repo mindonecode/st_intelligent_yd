@@ -53,4 +53,12 @@ public class PrePsbrRgstVO {
     public String updt_id;
     @ApiModelProperty(value = "수정일시")
     public Date updt_dt;
+
+    @Override
+    public boolean equals(Object obj) {
+        if(obj != null && obj instanceof PrePsbrRgstVO){
+            return  ((PrePsbrRgstVO) obj).update_time.equals(this.update_time);
+        }
+        return super.equals(obj);
+    }
 }

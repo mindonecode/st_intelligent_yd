@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.common.util;
 
+import kr.co.mindone.intelligent.exception.exception.ExcelException;
 import kr.co.mindone.intelligent.optimization.service.OptiServiceInterface;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
@@ -30,7 +31,20 @@ public class PoiExcelParser<T> {
 		}
 		return workbook;
 	}
+	public static String convertToExcelRow(int number) {
+		if (number < 0) {
+			throw new IllegalArgumentException("숫자는 0 이상이어야 합니다.");
+		}
 
+		StringBuilder row = new StringBuilder();
+		while (number >= 0) {
+			int remainder = number % 26;
+			char digit = (char) ('A' + remainder);
+			row.insert(0, digit);
+			number = (number / 26) - 1;
+		}
+		return row.toString();
+	}
 	/**
 	 * <PRE>
 	 * work book을 입력해서 List&lt;T&gt;에 입혀주는 함수
@@ -46,8 +60,9 @@ public class PoiExcelParser<T> {
 	 * @throws InstantiationException 리플랙션에 따른 instance exception
 	 * @throws IllegalAccessException 리플랙션에 따른 문법 exception
 	 */
-	public List<T> getRowValues(Class<T> oClass, Sheet sheet, Map<String, Integer> cellInfo, int startNum, int endNum, Boolean notString) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+	public List<T> getRowValues(Class<T> oClass, Sheet sheet, Map<String, Integer> cellInfo, int startNum, int endNum, Boolean notString, List<Date> expList) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
 		if(sheet.getLastRowNum() < endNum){
+			
 			return null;
 		}
 		if(endNum-startNum>1000){
@@ -56,7 +71,7 @@ public class PoiExcelParser<T> {
 		List<T> list = new ArrayList<>();
 		log.debug("endNumber : "+endNum);
 		rowLoop:for (int i = startNum; i < endNum; i++) {
-			insertCnt++;
+
 			T o = oClass.getDeclaredConstructor().newInstance();
 			Row row = sheet.getRow(i);
 			for (Field field : oClass.getDeclaredFields()) {
@@ -74,52 +89,51 @@ public class PoiExcelParser<T> {
 					log.debug("cellType : " + cellType);
 					break rowLoop;
 				}
+				if(!notString){
+					if(cellType.equals(CellType.STRING)){
+						if(cell.getStringCellValue().equals("-")){
+							field.set(o, 0);
+						}else{
+							throw new ExcelException(sheet.getSheetName() +" 시트 "+ convertToExcelRow(cellNum)+(i+1)+"에 문자 '"+cell.getStringCellValue()+"'가 삽입돼 업로드가 중단됐습니다.");
+						}
+
+					}
+				}else{
+					break;
+				}
 				if (cellType.equals(CellType.NUMERIC)) {
 					if (field.getType().getSimpleName().equals("Date")) {
 						Date date = DateUtil.getJavaCalendar(cell.getNumericCellValue()).getTime();
 						field.set(o, date);
 					} else {
+//						if(cell.getNumericCellValue() == 0 || cell.getNumericCellValue() == 0.0){
+//							Date date = DateUtil.getJavaCalendar(row.getCell(0).getNumericCellValue()).getTime();
+//							expList.add(date);
+//							continue rowLoop;
+//						}else{
+//						}
 						field.set(o, cell.getNumericCellValue());
 					}
-				}else if(notString != true || notString == null){
-					if(cellType.equals(CellType.STRING)){
-						field.set(o, cell.getStringCellValue());
-						break rowLoop;
-					}else {
-						break;
-					}
-				}else {
-					break;
 				}
 			}
 			list.add(o);
 		}
 		return list;
 	}
+	public int insertData(Class<T> oClass, Workbook workbook, Map<String, Integer> map, int startNum, OptiServiceInterface<T> optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+		int insertCnt = 0;
+		for (Sheet sheet : workbook) {
+//			insertCnt += insertSheetData(oClass, sheet, map, startNum, optiServiceInterface);
+		}
+		return insertCnt;
+	}
 
-    public int insertData(Class<T> oClass, Workbook workbook, Map<String, Integer> map, int startNum, OptiServiceInterface<T> optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-        int insertCnt = 0;
-        for (Sheet sheet : workbook) {
-	        insertCnt += insertSheetData(oClass, sheet, map, startNum, optiServiceInterface);
-        }
-        return insertCnt;
-    }
-
-	static int insertCnt;
-    public int insertSheetData(Class<T> oClass, Sheet sheet, Map<String, Integer> map, int startNum, OptiServiceInterface<T> optiServiceInterface) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-        insertCnt = 0;
+    public List<T> insertSheetData(Class<T> oClass, Sheet sheet, Map<String, Integer> map, int startNum, List<Date> expList) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         String sheetName = sheet.getSheetName();
-        log.debug("sheet name : " + sheet.getSheetName());
+        log.debug("sheet name : " + sheetName);
         int lastNum = sheet.getLastRowNum() - 1;
-        for (int i = startNum; i < lastNum; i += 1000) {
-            int endNum = i + 1000;
-            if (lastNum < endNum) endNum = lastNum;
-            List<T> hmiMchnVos = getRowValues(oClass, sheet, map, i, endNum, true);
-			optiServiceInterface.callBackInsert(hmiMchnVos, sheetName);
-            log.debug("insertCnt : " + insertCnt);
-        }
-
-        return insertCnt - 1;
+	    List<T> hmiMchnVos = getRowValues(oClass, sheet, map, startNum, lastNum, false, expList);
+        return hmiMchnVos;
     }
 
 

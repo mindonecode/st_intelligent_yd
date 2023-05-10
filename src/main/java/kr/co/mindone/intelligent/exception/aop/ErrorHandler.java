@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.exception.aop;
 
 import io.jsonwebtoken.JwtException;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
+import kr.co.mindone.intelligent.exception.exception.ExcelException;
 import kr.co.mindone.intelligent.exception.exception.JWTExpireException;
 import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
 import kr.co.mindone.intelligent.exception.service.ErrHistService;
@@ -106,6 +107,14 @@ public class ErrorHandler {
     @ExceptionHandler(PasswordIncorrectException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public String passwordException(final PasswordIncorrectException e, HttpServletRequest request) {
+        setErrHist(e, request);
+        log.error(e.getMessage());
+//        e.printStackTrace();
+        return e.getMessage();
+    }
+    @ExceptionHandler(ExcelException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public String excelException(final ExcelException e, HttpServletRequest request) {
         setErrHist(e, request);
         log.error(e.getMessage());
 //        e.printStackTrace();
