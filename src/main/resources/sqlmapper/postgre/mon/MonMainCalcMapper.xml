@@ -154,14 +154,15 @@
             ( #{item.clct_dt}, #{item.rgn_area_cd}, #{item.rn1})
         </foreach>
     </insert>
-    <select id="getTmsInfo" resultType="TmsVo" parameterType="hashMap">
+    <select id="getTmsInfo" resultType="hashMap" parameterType="hashMap">
         select
         eflec_pnlv_id as prcs_tms_id,
-        recd_dt as update_time,
+        recd_dt,
         eflec_pnlv_ss as tms_ss,
         eflec_pnlv_toc as tms_toc,
         eflec_pnlv_tn as tms_tn,
-        eflec_pnlv_tp as tms_tp
+        eflec_pnlv_tp as tms_tp,
+        eflec_pnlv_ph as tms_ph
         from st_intelligent_schema.eflec_pnlv where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}
         and flag = #{flag}
