@@ -62,6 +62,30 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringSTInflow(select_date, flag));
 	}
 	@ApiOperation(
+			value = "데니포 상태를 가져오는 함수",
+			notes = "데니포 상태를 가져오는 함수"
+	)
+	@GetMapping("/deniphoStatus/{select_date}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> deniphoStatus(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.deniphoStatus(select_date, flag));
+	}
+	@ApiOperation(
+			value = "유입하수 상태를 가져오는 함수",
+			notes = "유입하수 상태를 가져오는 함수"
+	)
+	@GetMapping("/inflowInfo/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> getInflowInfo(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getInflowInfo(startDate, endDate, flag));
+	}
+	@ApiOperation(
+			value = "PSBR 상태를 가져오는 함수",
+			notes = "PSBR 상태를 가져오는 함수"
+	)
+	@GetMapping("/psbrStatus/{select_date}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> psbrStatus(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.psbrStatus(select_date, flag));
+	}
+	@ApiOperation(
 			value = "반응조 감시에 대한 데이터 지정날짜 36시간 출력",
 			notes = "반응조 관련된 데이터 출력"
 	)
@@ -251,7 +275,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "TMS 정보 데이터 해당 시간으로 부터 하위 24시간 기준으로 가져옴"
 	)
 	@GetMapping("/getTmsInfo/{selectDate}")
-	public ResponseObject<List<TmsVo>> getTmsInfo(@PathVariable String selectDate) throws ParseException {
+	public ResponseObject<List<Map<String, Object>>> getTmsInfo(@PathVariable String selectDate) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getTmsInfo(selectDate));
 	}
 	@ApiOperation(
@@ -259,7 +283,7 @@ public class MonitoringController extends BaseContoller {
 			notes = "TMS 정보 데이터 필요한 시간대만 날짜별 분데이터로 호출하여 flag에 맞는 값만 표출"
 	)
 	@GetMapping("/getTmsInfoDay/{startDate}/{endDate}/{flag}/")
-	public ResponseObject<List<TmsVo>> getTmsInfo(@PathVariable String startDate,@PathVariable String endDate,@PathVariable String flag) throws ParseException {
+	public ResponseObject<List<Map<String, Object>>> getTmsInfo(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getTmsInfo(startDate, endDate, flag));
 	}
 	@ApiOperation(

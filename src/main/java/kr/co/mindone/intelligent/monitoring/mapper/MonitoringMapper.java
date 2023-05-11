@@ -24,7 +24,7 @@ public interface MonitoringMapper {
 	Map<String, Double> getGraph2Data();
 	Map<String, Double> nh4no3Info();
 	int insertTms(List<TmsVo> insertObjs);
-	List<TmsVo> getTmsInfo(Map<String, Object> dateMap);
+	List<Map<String, Object>> getTmsInfo(Map<String, Object> dateMap);
 	List<MonInflowVo> getMonthInflow(Map<String, Object> dateMap);
 	int insertInflow(List<MonInflowVo> insertObjs);
 	int insertRainFall(List<RainFallVo> insertObjs);
@@ -56,4 +56,7 @@ public interface MonitoringMapper {
 	List<Map<String, Object>>  getVbrtAlarmVal(Map<String, Object> hashMap);
 
 	List<Map<String, Object>> getVbrtAlarmCnt(Map<String, Object> hashMap);
+	List<Map<String, Object>> deniphoStatus(Map<String, Object> hashMap);
+	List<Map<String, Object>> psbrStatus(Map<String, Object> hashMap);
+	List<Map<String, Object>> getInflowInfo(Map<String, Object> hashMap);
 }
