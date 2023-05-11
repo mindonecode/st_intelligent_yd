@@ -11,25 +11,45 @@ sourceCompatibility = '11'
 repositories {
 	mavenCentral()
 	mavenLocal()
-//	maven {
+	maven {
 //		url = uri('https://repo.osgeo.org/repository/release/')
-//		url = uri('https://repo.maven.apache.org/maven2/')
+		url = uri('https://maven.egovframe.go.kr/maven/')
 //		url = uri("https://plugins.gradle.org/m2/")
-//	}
-//	maven {
-//		url = uri('https://maven.egovframe.go.kr/maven/')
-//	}
+	}
 }
+configurations {
+	all {
+//		exclude group: 'ch.qos.logback', module: 'logback-classic'
+		exclude group: 'org.apache.logging.log4j', module: 'log4j-to-slf4j'
+	}
+}
+//MIT 라이선스(MIT License) https://www.olis.or.kr/license/Detailselect.do?lType=spdx&lId=1058
+//버전 : Massachusetts Institute of Technology
+//관리기관 : Massachusetts Institute of Technology
+//라이선스 계열 : BSD
+//웹사이트 바로가기 : Massachusetts Institute of Technology
+//Apache License Version 2.0 https://www.olis.or.kr/license/Detailselect.do?lType=spdx&lId=1058
+//버전 : ASF
+//관리기관 : ASF
+//웹사이트 바로가기 : ASF
+//2-clause BSD license (BSD-2-Clause) https://www.olis.or.kr/license/Detailselect.do?lType=spdx&lId=1093
+//버전 : Public Domain
+//관리기관 : Public Domain
+//관련라이선스 : BSD 라이선스
+//라이선스 계열 : BSD
+//웹사이트 바로가기 : Public Domain
+//The PostgreSQL Licence https://www.olis.or.kr/license/Detailselect.do?lType=spdx&lId=1090
+//버전 : The PostgreSQL Global Development Group
+//관리기관 : The PostgreSQL Global Development Group
+//라이선스 계열 : BSD
 dependencies {
-	implementation 'org.projectlombok:lombok:1.18.24'
-    implementation 'com.github.spotbugs:spotbugs-annotations:4.0.1'
-    annotationProcessor 'org.projectlombok:lombok:1.18.24'
+	implementation 'org.egovframe.rte:org.egovframe.rte.fdl.idgnr:4.1.0'
+	implementation 'org.egovframe.rte:org.egovframe.rte.fdl.property:4.1.0'
+	implementation 'org.egovframe.rte:org.egovframe.rte.fdl.string:4.1.0'
+	implementation 'org.egovframe.rte:org.egovframe.rte.fdl.crypto:4.1.0'
 
-//	implementation 'egovframework.rte:egovframework.rte.ptl.mvc:4.1.0'
-//	implementation 'egovframework.rte:egovframework.rte.fdl.cmmn:4.1.0'
-//	implementation 'egovframework.rte:egovframework.rte.psl.dataaccess:4.1.0'
-//	implementation 'egovframework.rte:egovframework.rte.fdl.idgnr:4.1.0'
-//	implementation 'egovframework.rte:egovframework.rte.fdl.property:4.1.0'
+	implementation 'org.projectlombok:lombok:1.18.24'
+	annotationProcessor 'org.projectlombok:lombok:1.18.24'
 
 	implementation 'org.jetbrains:annotations:23.0.0'
 
@@ -66,3 +86,4 @@ dependencies {
 //tasks.named('test') {
 //	useJUnitPlatform()
 //}
+
