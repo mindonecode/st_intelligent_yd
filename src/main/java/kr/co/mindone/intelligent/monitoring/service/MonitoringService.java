@@ -48,6 +48,22 @@ public class MonitoringService extends BaseService {
         Map<String, Object> hashMap = mapMaker(date, flag);
         return monitoringMapper.monitoringInflow(hashMap);
     }
+    public List<Map<String, Object>> deniphoStatus(String date, String flag) throws ParseException {
+        Map<String, Object> hashMap = mapMaker(date, flag);
+        return monitoringMapper.deniphoStatus(hashMap);
+    }
+    public List<Map<String, Object>> getInflowInfo(String startDate, String endDate, String flag) throws ParseException {
+        Map<String, Object> hashMap = new HashMap<>();
+        hashMap.put("startDate",ISO8601Utils.parse(startDate, new ParsePosition(0)));
+        hashMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+        hashMap.put("flag", flag);
+        return monitoringMapper.getInflowInfo(hashMap);
+    }
+    public List<Map<String, Object>> psbrStatus(String date, String flag) throws ParseException {
+        Map<String, Object> hashMap = mapMaker(date, flag);
+        return monitoringMapper.psbrStatus(hashMap);
+    }
+
 
     public List<MonMainVo> mainWhKx(String date, String flag) throws ParseException {
         Map<String, Object> hashMap = mapMaker(date, flag);
@@ -141,12 +157,12 @@ public class MonitoringService extends BaseService {
                 (insertObjs, sheetName) -> monitoringMapper.insertRainFall(insertObjs));
     }
 
-    public List<TmsVo> getTmsInfo(String selectDate) throws ParseException {
+    public List<Map<String, Object>> getTmsInfo(String selectDate) throws ParseException {
         Map<String, Object> dateMap = makeMonthDate(selectDate);
         dateMap.put(FLAG, "cur");
         return monitoringMapper.getTmsInfo(dateMap);
     }
-    public List<TmsVo> getTmsInfo(String startDate, String endDate, String flag) throws ParseException {
+    public List<Map<String, Object>> getTmsInfo(String startDate, String endDate, String flag) throws ParseException {
         return monitoringMapper.getTmsInfo(mapMaker(startDate, endDate, flag));
     }
 

@@ -52,6 +52,31 @@
         on t1.update_time = t2.clctdt
         order by t1.row_number desc;
     </select>
+    <select id="getInflowInfo" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 as (
+            select fi102_ai_fl, fi101_ai_fl, recd_dt, flag,
+                fi301_ai_fl, lt201_ai_lev, fi201_ai_fl, fte101_ai_fl
+            from infl_vol_tag_clct
+            where flag=#{flag}
+            and recd_dt &lt;=#{endDate}
+            and recd_dt &gt;=#{startDate}
+        ),
+        t2 as(
+            select
+                ss201_ai_ss, recd_dt, flag
+            from new_eqp_tag_clct
+            where flag=#{flag}
+            and recd_dt &lt;=#{endDate}
+            and recd_dt &gt;=#{startDate}
+        )
+        select *
+        from t1
+        left join t2
+        on t1.recd_dt = t2.recd_dt
+        order by t1.recd_dt asc;
+    </select>
+
     <select id="monitoringSum" parameterType="hashMap" resultType="MonInflowVo">
         SELECT sum(fi301_ai_fl) fi301_ai_fl, sum(fi201_ai_fl) fi201_ai_fl, sum(fte101_ai_fl) fte101_ai_fl, flag FROM infl_vol_tag_clct
         where flag=#{flag}
@@ -166,6 +191,59 @@
         inner join t2
         on t1.row_number = t2.row_number
         order by t1.row_number desc;
+    </select>
+    <select id="deniphoStatus" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 as (
+            select
+                do401a_ai_do,
+                orp402c_ai_orp,
+                dt404_ai_ph,
+                mlss403a_ai_mlss,
+                recd_dt,
+                flag
+            from
+            st_intelligent_schema.wot_vol_tag_clct
+            where recd_dt &lt;= #{time}
+            and flag=#{flag}
+            order by recd_dt desc
+            limit 24*60
+        ),
+        t2 as (
+            select
+                nh4_dnsty as nh4_n_cncn,
+                no3_dnsty as no3_n_cncn,
+                recd_dt,
+                flag
+            FROM st_intelligent_schema.denipho_sers_msur_dnsty
+            where recd_dt &lt;= #{time}
+            and flag=#{flag}
+            order by recd_dt desc
+            limit 24*60
+        )
+        select *
+        from t1
+        left outer join t2 on t1.recd_dt = t2.recd_dt
+        order by t1.recd_dt asc
+    </select>
+    <select id="psbrStatus" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 as(
+            select orp1002_ai_orp, mlss1003_ai_mlss, flag, recd_dt
+            from wot_vol_tag_clct
+            where recd_dt &lt;= #{time} and flag=#{flag}
+            order by recd_dt desc limit 24*60
+        ),
+        t2 as(
+            select do1002_ai_do, nh1002_ai_nh4, no1002_ai_no3, recd_dt, flag
+            from new_eqp_tag_clct
+            where recd_dt &lt;= #{time} and flag=#{flag}
+            order by recd_dt desc limit 24*60
+        )
+        select *
+        from t1
+        join t2 on t1.recd_dt = t2.recd_dt
+        order by t1.recd_dt asc
     </select>
     <select id="monitoringSettlingTank" parameterType="hashMap" resultType="MonSettlingTankVo">
         with
@@ -520,7 +598,8 @@
         FROM alarm_prcp_hst
         WHERE recd_dt &lt;= #{endTime}::timestamp
         AND recd_dt &gt;= #{startTime}::timestamp
-        and split_part(alarm_prcp_hst.fclt_flag,'.',5) = #{fcltFlag}
+        and alarm_prcp_hst.fclt_flag LIKE '%진동센서%'
+        and alarm_prcp_hst.fclt_flag LIKE '%'||#{fcltFlag}
         GROUP BY recd_hour
         ) AS alarms ON hours.recd_dt = alarms.recd_hour
         GROUP BY recd_dt, ${fcltTag}
@@ -529,7 +608,9 @@
     <select id="getVbrtAlarmCnt" parameterType="hashMap" resultType="hashMap">
         select count(*)
         from alarm_prcp_hst
-        where split_part(alarm_prcp_hst.fclt_flag,'.',5) = #{fcltFlag}
+        where alarm_prcp_hst.fclt_flag LIKE '%진동센서%'
+        and alarm_prcp_hst.fclt_flag LIKE '%'||#{fcltFlag}
         and recd_dt &gt;= #{startTime}::timestamp
+        and recd_dt &lt;= #{startTime}::timestamp + INTERVAL '1 day' - INTERVAL '1 second';
     </select>
 </mapper>
