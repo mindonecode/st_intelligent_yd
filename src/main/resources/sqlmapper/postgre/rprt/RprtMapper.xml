@@ -469,7 +469,7 @@
             date_part('dow',recd_dt) as date_type,
         </if>
         <if test='type == "month"'>
-            date_part('month',recd_dt) as date_type,
+            to_char(recd_dt, 'yyyy년 mm월') as date_type,
         </if>
 	</sql>
 	<sql id="dateGroupType">

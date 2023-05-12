@@ -100,7 +100,7 @@
     </insert>
     <update id="updateAuthInfo" parameterType="AuthInfo">
         UPDATE auth_info
-        SET use_yn = #{use_yn}, updt_id = #{updt_id}, updt_dt = now()
+        SET auth_nm = #{auth_nm}, use_yn = #{use_yn}, updt_id = #{updt_id}, updt_dt = now()
         WHERE auth_cd = #{auth_cd};
     </update>
     <select id="getFullAuthMenuList" parameterType="string" resultType="hashMap">
