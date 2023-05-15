@@ -25,7 +25,7 @@ public class EmailController extends BaseContoller {
 
     @PostMapping("/sendEmail")
     public ResponseEntity<String> sendEmail() {
-        String recipient = "xogh2120@gmail.com";
+        String recipient = "";
         String subject = "로그 경보";
         String messageText = "로그 이상징후 발생";
         try {
