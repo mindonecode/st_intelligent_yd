@@ -46,14 +46,6 @@ public class MonitoringController extends BaseContoller {
 
 	MainMonService mainMonService;
 	@ApiOperation(
-			value = "유입하수 모니터링 테이블만의 지정날짜 36시간 데이터 출력",
-			notes = "최근 날짜로부터 36시간의 데이터를 출력"
-	)
-	@GetMapping("/getMonInflow/{select_date}/{flag}")
-	public ResponseObject<List<MonInflowVo>> monMainInflow(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringInflow(select_date, flag));
-	}
-	@ApiOperation(
 			value = "분배조 상태를 가져오는 함수",
 			notes = "분배조 상태를 가져오는 함수"
 	)
@@ -106,52 +98,12 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.psbrStatus(select_date, flag));
 	}
 	@ApiOperation(
-			value = "반응조 감시에 대한 데이터 지정날짜 36시간 출력",
-			notes = "반응조 관련된 데이터 출력"
-	)
-	@GetMapping("/getMonReactionTank/{select_date}/{flag}")
-	public ResponseObject<List<MonReactionTankVo>> monReactionTank(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringReactionTank(select_date, flag));
-	}
-	@ApiOperation(
-			value = "nh4 지정날짜 이후 값 가져오기",
-			notes = "nh4 정보만 전달."
-	)
-	@GetMapping("/getNh4Percent/")
-	public ResponseObject<AnlyPsbrStatVo> getNh4Percent() {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getNh4Percent());
-	}
-	@ApiOperation(
-			value = "nh4 no3 최대 최소값 가져오는 API",
-			notes = "nh4 no3 최대 최소값"
-	)
-	@GetMapping("/nh4no3Info/")
-	public ResponseObject<Map<String, Double>> nh4no3Info(){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.nh4no3Info());
-	}
-	@ApiOperation(
-			value = "monitoring inflow 지정날짜 36개 데이터 출력",
-			notes = "태그 정보만 입력하여 가져옴"
-	)
-	@GetMapping("/lastInflow/{flag}")
-	public ResponseObject<MonInflowVo> lastInflow(@PathVariable String flag) {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringLastInflow(flag));
-	}
-	@ApiOperation(
 			value = "메인화면 전력량 합계 및 진동센서 합계",
 			notes = "메인화면에 나올 전력량 합계 및 진동센서 합계 정보"
 	)
 	@GetMapping("/getMainWhKx/{select_date}/{flag}")
 	public ResponseObject<List<MonMainVo>> mainWhKx(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.mainWhKx(select_date, flag));
-	}
-	@ApiOperation(
-	value = "2차 침전지 감시에 대한 데이터 지정날짜 36시간 출력",
-	notes = "2차 침전지에서 가져올 날짜 및 cur 플래그 값 입력."
-			)
-	@GetMapping("/getMonSettlingTank/{select_date}/{flag}")
-	public ResponseObject<List<MonSettlingTankVo>> monSettlingTank(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringSettlingTank(select_date, flag));
 	}
 	@ApiOperation(
 	value = "2차 침전지 감시에 대한 데이터 지정날짜 36시간 출력",
@@ -178,32 +130,6 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.pacInpt(startDate, endDate, flag));
 	}
 
-
-
-	@ApiOperation(
-			value = "총인처리시설 감시에 대한 데이터 지정날짜 36시간 출력",
-			notes = "총인처리시설에서 가져올 날짜 및 cur 플래그 값 입력."
-	)
-	@GetMapping("/getMonPacInpt/{select_date}/{flag}")
-	public ResponseObject<List<MonPacInptVo>> monPacInpt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringPacInpt(select_date, flag));
-	}
-	@ApiOperation(
-			value = "유입유량 시간별 비율",
-			notes = "유입유량 시간별 비율 데이터"
-	)
-	@GetMapping("/getTimeRating/")
-	public ResponseObject<Map<String, Double>> getInflTimeRating() {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getTimeRating());
-	}
-	@ApiOperation(
-			value = "그래프2 관련 데이터만 가져오는 API",
-			notes = "그래프2 관련 데이터"
-	)
-	@GetMapping("/getGraph2Data/")
-	public ResponseObject<Map<String, Double>> getGraph2Data() {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getGraph2Data());
-	}
 	@ApiOperation(
 			value = "최근 날씨 정보",
 			notes = "가장 최근에 들어온 날씨 정보를 출력"
@@ -323,14 +249,6 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getTmsInfo(startDate, endDate, flag));
 	}
 	@ApiOperation(
-			value = "1개월치 유입유량 데이터",
-			notes = "1개월치 데이터 분산 데이터 표현 구조"
-	)
-	@GetMapping("/getMonthInflow/{selectDate}/{flag}")
-	public ResponseObject<List<MonInflowVo>> getMonthInflow(@PathVariable String selectDate, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonthInflow(selectDate, flag));
-	}
-	@ApiOperation(
 			value = "강우량 시간당 평균 데이터",
 			notes = "강우량 시간당 데이터"
 	)
@@ -354,41 +272,6 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<RainFallVo>> getAvg(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag, @PathVariable String dateType) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getAvg(startDate, endDate, flag, dateType));
 	}
-
-	@ApiOperation(
-			value = "TMS 정보 입력",
-			notes = "엑셀로 만들어진 데이터 입력"
-	)
-	@PostMapping(path="/setTmsInfo/", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	public ResponseObject<Integer> setMchnHmiExcelData(
-			@Parameter(description = multiFile)
-			@RequestPart(file)
-			MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.setExcelTms(xlsxFile));
-	}
-	@ApiOperation(
-			value = "유입량 정보 입력",
-			notes = "엑셀로 만들어진 유입량 데이터 입력"
-	)
-	@PostMapping(path="/setMonInflow/", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	public ResponseObject<Integer> setMonInflow(
-			@Parameter(description = multiFile)
-			@RequestPart(file)
-			MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.setExcelInflow(xlsxFile));
-	}
-	@ApiOperation(
-			value = "강우량 정보 입력",
-			notes = "엑셀로 만들어진 강우량 데이터 입력"
-	)
-	@PostMapping(path="/setExcelRainFall/", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	public ResponseObject<Integer> setExcelRainFall(
-			@Parameter(description = multiFile)
-			@RequestPart(file)
-			MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.setExcelRainFall(xlsxFile));
-	}
-
 	@ApiOperation(
 			value = "진동데이터에 대한 6개 태그의 데이터 지정날짜 12~36시간 출력",
 			notes = "날짜에 해당하는 진동데이터 36시간 데이터 출력"
@@ -397,15 +280,6 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<Map<String, Object>>> getMonStVbrtNew(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringVbrtNew(select_date, flag));
 	}
-	@ApiOperation(
-			value = "진동데이터에 분단위에 해당하는 그룹 데이터",
-			notes = "날짜에 해당하는 진동데이터 데이터 출력"
-	)
-	@GetMapping("/getMonGrpVbrt/{selectTime}/{flag}")
-	public ResponseObject<List<Map<String, Object>>> getMonGrpVbrt(@PathVariable String selectTime, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonGrpVbrt(selectTime, flag));
-	}
-
 	@ApiOperation(
 			value = "메인페이지 - 3D보기 - 유입침사 데이터 API",
 			notes = "금일 펌프별 전력량, 직전 15일 전력량, 직전 30일 전력량"

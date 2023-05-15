@@ -28,20 +28,6 @@ public class MonitoringService extends BaseService {
     MonitoringMapper monitoringMapper;
     PreInflowMapper preInflowMapper;
     JWTSecret jwtSecret;
-	public List<MonInflowVo> monitoringInflow(String time, String flag) throws ParseException {
-        Map<String, Object> hashMap = mapMaker(time, flag);
-        return monitoringMapper.monitoringSum(hashMap);
-    }
-
-    public List<MonReactionTankVo> monitoringReactionTank(String time, String flag) throws ParseException {
-        Map<String, Object> hashMap = mapMaker(time, flag);
-
-        return monitoringMapper.monitoringReactionTank(hashMap);
-    }
-
-    public MonInflowVo monitoringLastInflow(String flag) {
-        return monitoringMapper.monitoringLastInflow(flag);
-    }
 
     public List<Map<String, Object>> deniphoStatus(String date, String flag) throws ParseException {
         Map<String, Object> hashMap = mapMaker(date, flag);
@@ -113,87 +99,12 @@ public class MonitoringService extends BaseService {
         return monitoringMapper.mainWhKx(hashMap);
     }
 
-    public List<MonSettlingTankVo> monitoringSettlingTank(String date, String flag) throws ParseException {
-        Map<String, Object> hashMap = mapMaker(date, flag);
-        return monitoringMapper.monitoringSettlingTank(hashMap);
-    }
-
-    public AnlyPsbrStatVo getNh4Percent() {
-        Map<String, Object> hashMap = new HashMap<>();
-        Calendar calendar = GregorianCalendar.getInstance();
-        calendar.set(GregorianCalendar.HOUR, calendar.get(Calendar.HOUR_OF_DAY) - 11);
-        Date date = calendar.getTime();
-        hashMap.put("time", date);
-        hashMap.put(FLAG, "avg");
-        return monitoringMapper.getNh4Percent(hashMap);
-    }
-
-    public List<MonPacInptVo> monitoringPacInpt(String date, String flag) throws ParseException {
-        return monitoringMapper.monitoringPacInpt(mapMaker(date, flag));
-    }
-
     private Map<String, Object> mapMaker(String time, String flag) throws ParseException {
         Date date = ISO8601Utils.parse(time, new ParsePosition(0));
         Map<String, Object> hashMap = new HashMap<>();
         hashMap.put("time", date);
         hashMap.put(FLAG, flag);
         return hashMap;
-    }
-
-    public Map<String, Double> getTimeRating() {
-        return monitoringMapper.getTimeRating();
-    }
-
-    public Map<String, Double> getGraph2Data() {
-        return monitoringMapper.getGraph2Data();
-    }
-
-    public Map<String, Double> nh4no3Info() {
-        return monitoringMapper.nh4no3Info();
-    }
-
-    public int setExcelTms(MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-        Map<String, Integer> map = new HashMap<>();
-        map.put("year", 0);
-        map.put("month", 1);
-        map.put("day", 2);
-        map.put("time", 3);
-        map.put("tms_ss", 4);
-        map.put("tms_toc", 5);
-        map.put("tms_tn", 6);
-        map.put("tms_tp", 7);
-        PoiExcelParser<TmsVo> poiExcelParser = new PoiExcelParser<>();
-        return poiExcelParser.insertData(TmsVo.class, poiExcelParser.getWorkBook(xlsxFile), map, 1, (insertObjs, sheetName) -> {
-            insertObjs.forEach(tmsVo -> {
-                try {
-                    tmsVo.update_time = ISO8601Utils.parse(tmsVo.year + "-" + tmsVo.month + "-" + tmsVo.day + "T" + tmsVo.time + ":00+0900", new ParsePosition(0));
-                } catch (ParseException e) {
-                    throw new RuntimeException(e);
-                }
-            });
-            return monitoringMapper.insertTms(insertObjs);
-        });
-    }
-
-    public int setExcelInflow(MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-        Map<String, Integer> map = new HashMap<>();
-        map.put("update_time", 0);
-        map.put("fi102_ai_fl", 1);
-        map.put("fi301_ai_fl", 2);
-        map.put(FLAG, 3);
-        PoiExcelParser<MonInflowVo> poiExcelParser = new PoiExcelParser<>();
-        return poiExcelParser.insertData(MonInflowVo.class, poiExcelParser.getWorkBook(xlsxFile), map, 1,
-                (insertObjs, sheetName) -> monitoringMapper.insertInflow(insertObjs));
-    }
-
-    public int setExcelRainFall(MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-        Map<String, Integer> map = new HashMap<>();
-        map.put("clct_dt", 0);
-        map.put("rgn_area_cd", 1);
-        map.put("rn1", 2);
-        PoiExcelParser<RainFallVo> poiExcelParser = new PoiExcelParser<>();
-        return poiExcelParser.insertData(RainFallVo.class, poiExcelParser.getWorkBook(xlsxFile), map, 1,
-                (insertObjs, sheetName) -> monitoringMapper.insertRainFall(insertObjs));
     }
 
     public List<Map<String, Object>> getTmsInfo(String selectDate) throws ParseException {
@@ -203,12 +114,6 @@ public class MonitoringService extends BaseService {
     }
     public List<Map<String, Object>> getTmsInfo(String startDate, String endDate, String flag) throws ParseException {
         return monitoringMapper.getTmsInfo(mapMaker(startDate, endDate, flag));
-    }
-
-    public List<MonInflowVo> getMonthInflow(String selectDate, String flag) throws ParseException {
-        Map<String, Object> dateMap = makeMonthDate(selectDate);
-        dateMap.put(FLAG, flag);
-        return monitoringMapper.getMonthInflow(dateMap);
     }
 
     public List<RainFallVo> getAvg(String startDate, String endDate, String flag, String dateType) throws ParseException {
@@ -266,15 +171,6 @@ public class MonitoringService extends BaseService {
             return monitoringMapper.monitoringVbrtPre(hashMap);
         }
         return monitoringMapper.monitoringVbrtNew(hashMap);
-    }
-
-    public List<Map<String, Object>> getMonGrpVbrt(String selectTime, String flag) {
-        List<String> columns = monitoringMapper.getTableColumn("vibrat_tag_clct");
-        Map<String, Object> map = new HashMap<>();
-        map.put("selectTime", selectTime);
-        map.put(FLAG, flag);
-        map.put("columns", columns);
-        return monitoringMapper.getMonGrpVbrt(map);
     }
 
     public List<Map<String, Object>> getMonWotVolForMain(String startDate, String endDate) {

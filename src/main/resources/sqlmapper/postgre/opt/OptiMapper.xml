@@ -332,41 +332,34 @@
     <select id="getOptiWatt" parameterType="hashMap" resultType="OptiWattVo">
         with
         t1 as (
-            select row_number() over (), *
-            from (
-                select fi102_ai_fl, lt101_ai_lev, recd_dt update_time
-                from infl_vol_tag_clct
-                where recd_dt &gt;= #{startDate}
-                and recd_dt &lt;= #{endDate}
-                and flag=#{flag}
-                order by recd_dt desc
-            ) as temp
+            select fi102_ai_fl, lt101_ai_lev, recd_dt update_time
+            from infl_vol_tag_clct
+            where recd_dt &gt;= #{startDate}
+            and recd_dt &lt;= #{endDate}
+            and flag=#{flag}
+            order by recd_dt desc
         ), t2 as(
-            select row_number() over (), *
-            from (
-                select
-                    pwrer_tag_clct_id prcs_anly_infl_pump_id,
-                    recd_dt update_time,
-                    flag,
-                    m117a_ai_w,
-                    m117a_ai_wh,
-                    m117b_ai_w,
-                    m117b_ai_wh,
-                    m117c_ai_w,
-                    m117c_ai_wh,
-                    m118_ai_w,
-                    m118_ai_wh
-                from pwrer_tag_clct
-                where recd_dt &gt;= #{startDate}
-                and recd_dt &lt;= #{endDate}
-                and flag=#{flag}
-                order by recd_dt desc
-            ) as temp
+            select
+                pwrer_tag_clct_id prcs_anly_infl_pump_id,
+                recd_dt update_time,
+                flag,
+                m117a_ai_w,
+                m117a_ai_wh,
+                m117b_ai_w,
+                m117b_ai_wh,
+                m117c_ai_w,
+                m117c_ai_wh,
+                m118_ai_w,
+                m118_ai_wh
+            from pwrer_tag_clct
+            where recd_dt &gt;= #{startDate}
+            and recd_dt &lt;= #{endDate}
+            and flag=#{flag}
+            order by recd_dt desc
         )
         select *
         from t1
-        inner join t2
-        on t1.update_time = t2.update_time
+        inner join t2  on t1.recd_dt = t2.recd_dt
         order by t1.update_time asc;
     </select>
     <insert id="putOptiPump" parameterType="OptiPumpVo">

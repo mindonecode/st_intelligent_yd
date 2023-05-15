@@ -34,86 +34,6 @@
         left join t2
         on t1.recd_dt = t2.recd_dt
         order by t1.recd_dt asc;
-
-    </select>
-    <select id="getNh4Percent" parameterType="hashMap" resultType="AnlyPsbrStatVo">
-        SELECT max(nh1002_ai_nh4) nh1002_ai_nh4, min(nh1002_ai_nh4) nh1002_ai_nh4, flag FROM new_eqp_tag_clct
-        where flag=#{flag}
-        and recd_dt&gt;=#{time}
-        group by flag
-        order by recd_dt asc
-    </select>
-    <select id="getTimeRating" resultType="hashMap">
-        select
-        (select fi102_ai_fl from infl_vol_tag_clct
-        where flag='cur'
-        order by recd_dt desc limit 1) fi102_ai_fl,
-        (select fi102_ai_fl from infl_vol_tag_clct
-        where recd_dt &gt;= now() - interval '1 hour'
-        and flag='cur' limit 1) as fi102_ai_fl_hour,
-        (select fi102_ai_fl from infl_vol_tag_clct
-        where recd_dt &gt;= now() - interval '1 day'
-        and flag='cur' limit 1) as fi102_ai_fl_day,
-        (select fi102_ai_fl from infl_vol_tag_clct
-        where recd_dt &gt;= now() - interval '1 month'
-        and flag='cur' limit 1) as fi102_ai_fl_month,
-        (select ss201_ai_ss from new_eqp_tag_clct
-        where flag='cur' order by recd_dt desc limit 1) ss201_ai_ss,
-        (select ss201_ai_ss from new_eqp_tag_clct
-        where recd_dt &gt;= now() - interval '1 hour'
-        and flag='cur' limit 1) as ss201_ai_ss_hour,
-        (select ss201_ai_ss from new_eqp_tag_clct
-        where recd_dt &gt;= now() - interval '1 day'
-        and flag='cur' limit 1) as ss201_ai_ss_day,
-        (select ss201_ai_ss from new_eqp_tag_clct
-        where recd_dt &gt;= now() - interval '1 month'
-        and flag='cur' limit 1) as ss201_ai_ss_month
-    </select>
-    <select id="getGraph2Data" resultType="hashMap">
-        select
-        (SELECT fi301_ai_fl
-        FROM infl_vol_tag_clct
-        where flag='cur'
-        order by recd_dt desc limit 1) fi301_ai_fl,
-        (SELECT sum(fi301_ai_fl)/60
-        FROM infl_vol_tag_clct
-        where flag='cur'
-        and recd_dt&gt;=now() - interval '1 day'
-        group by flag) fi301_ai_fl_sum,
-        (SELECT fi102_ai_fl-fi301_ai_fl
-        FROM infl_vol_tag_clct
-        where flag='cur'
-        order by recd_dt desc limit 1) infl_tank,
-        (SELECT sum(fi102_ai_fl-fi301_ai_fl)/60
-        FROM infl_vol_tag_clct
-        where flag='cur'
-        and recd_dt&gt;=now() - interval '1 day'
-        group by flag) infl_tank_sum,
-        (
-        ( (SELECT fi301_ai_fl
-        FROM infl_vol_tag_clct
-        where flag='cur'
-        order by recd_dt desc limit 1) -
-        (select ss201_ai_ss from new_eqp_tag_clct
-        where flag='cur' order by recd_dt desc limit 1)
-        )/1000) as first_sedi,
-
-        (( (SELECT sum(fi301_ai_fl)
-        FROM infl_vol_tag_clct
-        where flag='cur'
-        and recd_dt&gt;=now() - interval '1 day'
-        group by flag
-        ) *
-        (select sum(ss201_ai_ss) from new_eqp_tag_clct
-        where flag='cur'
-        and recd_dt&gt;=now() - interval '1 day'
-        group by flag
-        ))/60/1000) first_sedi_day,
-        ai.*
-        from (select lt201_ai_lev, fi201_ai_fl, fte101_ai_fl
-        FROM infl_vol_tag_clct
-        where flag='cur'
-        order by recd_dt desc limit 1) ai
     </select>
     <select id="nh4no3Info" resultType="hashMap">
         SELECT min(no1002_ai_no3) no1002_ai_no3_min,
@@ -133,27 +53,6 @@
         and recd_dt>=now() - interval '1 day'
         group by flag
     </select>
-    <insert id="insertTms" parameterType="TmsVo">
-        insert into eflec_pnlv(recd_dt, eflec_pnlv_ss, eflec_pnlv_toc, eflec_pnlv_tn, eflec_pnlv_tp)
-        values
-        <foreach collection="list" item="item" separator=",">
-            ( #{item.updateTime}, #{item.tmsSS}, #{item.tmsToc}, #{item.tmsTn}, #{item.tmsTp})
-        </foreach>
-    </insert>
-    <insert id="insertInflow" parameterType="MonInflowVo">
-        insert into infl_vol_tag_clct(recd_dt, fi102_ai_fl, fi301_ai_fl, flag)
-        values
-        <foreach collection="list" item="item" separator=",">
-            ( #{item.recd_dt}, #{item.fi102_ai_fl}, #{item.fi301_ai_fl}, #{item.flag})
-        </foreach>
-    </insert>
-    <insert id="insertRainFall" parameterType="RainFallVo">
-        insert into kma_srtpd_actl(clct_dt, ara_cd, per_hr_prcpt_vol)
-        values
-        <foreach collection="list" item="item" separator=",">
-            ( #{item.clct_dt}, #{item.rgn_area_cd}, #{item.rn1})
-        </foreach>
-    </insert>
     <select id="getTmsInfo" resultType="hashMap" parameterType="hashMap">
         select
         eflec_pnlv_id as prcs_tms_id,
