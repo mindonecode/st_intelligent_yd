@@ -19,8 +19,6 @@ public class EmailService {
         String host = "smtp.gmail.com";
         String username = "mindone2001@gmail.com";  // 보내는 사람 이메일 주소
         String password = "juxuhakudgjeydug";  // 보내는 사람 이메일 비밀번호
-//        String username = "mindone2001@gmail.com";  // 보내는 사람 이메일 주소
-//        String password = "!P@ssw0rd";  // 보내는 사람 이메일 비밀번호
 
         // 메일 속성 설정
         Properties props = new Properties();

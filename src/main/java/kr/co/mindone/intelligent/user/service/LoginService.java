@@ -19,10 +19,7 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
 import java.nio.file.attribute.UserPrincipalNotFoundException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 @Service
 @Slf4j
@@ -58,6 +55,8 @@ public class LoginService {
             UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
             if(loginUser == null){
                 userInfo.salt_key = EncryptUtil.getSalt();
+                byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
+                userInfo.user_pwd = new String(decodedBytes);
                 userInfo.user_pwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, userInfo.salt_key);
             }else{
                 throw new AlreadyUserException(userInfo.user_id);
@@ -80,6 +79,8 @@ public class LoginService {
         AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(loginUserInfo.auth_cd, MENU_CODE);
         if(loginUser !=null && authMenuInfo.update_yn.equals("y")){
             userInfo.salt_key = EncryptUtil.getSalt();
+            byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
+            userInfo.user_pwd = new String(decodedBytes);
             userInfo.user_pwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, userInfo.salt_key);
             return loginMapper.saveUserInfo(userInfo);
         }else {
@@ -102,6 +103,8 @@ public class LoginService {
         UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
         if(loginUser !=null){
             loginMapper.tryLogin(loginUser);
+            byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
+            userInfo.user_pwd = new String(decodedBytes);
             String wrotePwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, loginUser.salt_key);
             if(loginUser.user_pwd.equals(wrotePwd)){
                 loginMapper.login(loginUser);
@@ -145,6 +148,8 @@ public class LoginService {
         UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
         if(loginUser !=null){
             loginMapper.tryLogin(loginUser);
+            byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
+            userInfo.user_pwd = new String(decodedBytes);
             String wrotePwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, loginUser.salt_key);
             if(loginUser.user_pwd.equals(wrotePwd)){
                 loginMapper.login(loginUser);
