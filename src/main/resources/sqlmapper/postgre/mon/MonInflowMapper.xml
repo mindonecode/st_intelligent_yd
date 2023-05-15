@@ -1,57 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper">
-    <select id="monitoringInflow" parameterType="hashMap" resultType="MonInflowVo">
-        with
-        t1 as (
-            select row_number() over (), *
-            from (
-                select
-                infl_vol_tag_clct_id,
-                recd_dt as update_time,
-                flag,
-                fi102_ai_fl,
-                fi804_ai_fl,
-                p_fi102_ai_fl,
-                p_fi101_ai_fl,
-                fi201_ai_fl,
-                lt201_ai_lev,
-                fte101_ai_fl,
-                fi101_ai_fl,
-                fi301_ai_fl,
-                lt101_ai_lev,
-                ftn101_ai_fl,
-                ftn102_ai_fl,
-                fi601_ai_fl,
-                fi701_ai_fl,
-                (fi102_ai_fl - fi301_ai_fl) as psbr_ai_fl, (fi301_ai_fl - fi701_ai_fl) as denipho_ai_fl
-                from infl_vol_tag_clct
-                where recd_dt &lt;= #{time}
-                and flag=#{flag}
-                order by recd_dt desc
-                limit 36*60
-            ) as temp
-        ),
-        t2 as (
-            select row_number() over(), *
-            from(
-                SELECT
-                TIMESTAMP WITHOUT TIME ZONE 'epoch' +
-                INTERVAL '1 second' * round(extract('epoch' from clct_dt) / 60) * 60 as clctdt,
-                AVG(per_hr_prcpt_vol::float) as rain_fall
-                FROM kma_srtpd_actl
-                where clct_dt &lt;= #{time}
-                GROUP BY
-                round(extract('epoch' from clct_dt) / 60)
-                ORDER BY clctdt DESC limit 36*60
-            ) as temp
-        )
-        select *
-        from t1
-        left join t2
-        on t1.update_time = t2.clctdt
-        order by t1.row_number desc;
-    </select>
     <select id="getInflowInfo" parameterType="hashMap" resultType="hashMap">
         with
         t1 as (
@@ -191,6 +140,153 @@
         inner join t2
         on t1.row_number = t2.row_number
         order by t1.row_number desc;
+    </select>
+    <select id="getRainFall" parameterType="hashMap" resultType="hashMap">
+        SELECT
+        TIMESTAMP WITHOUT TIME ZONE 'epoch' +
+        INTERVAL '1 second' * round(extract('epoch' from clct_dt) / 60) * 60 as clctdt,
+        AVG(per_hr_prcpt_vol::float) as rain_fall
+        FROM kma_srtpd_actl
+        where clct_dt &lt;= #{startDate}
+        and clct_dt &gt;= #{endDate}
+        GROUP BY
+        round(extract('epoch' from clct_dt) / 60)
+        ORDER BY clctdt DESC
+    </select>
+    <select id="getInflowPage" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 as (
+            SELECT lt101_ai_lev, fi102_ai_fl, recd_dt, flag
+            FROM infl_vol_tag_clct
+            where recd_dt &gt;= #{startDate}
+            and recd_dt &lt;= #{endDate}
+            and flag = #{flag}
+        ),
+        t2 as(
+            select ss201_ai_ss, recd_dt, flag
+            from new_eqp_tag_clct
+            where recd_dt &gt;= #{startDate}
+            and recd_dt &lt;= #{endDate}
+            and flag = #{flag}
+        )
+        select *
+        from t1
+        join t2 on t1.recd_dt = t2.recd_dt
+    </select>
+    <select id="divideStatus" parameterType="hashMap" resultType="hashMap">
+        select fi301_ai_fl, (fi102_ai_fl - fi301_ai_fl) as psbr_ai_fl, lt201_ai_lev, recd_dt, flag
+        from infl_vol_tag_clct
+        where recd_dt&lt;=#{endDate}
+        and recd_dt&gt;=#{startDate}
+        and flag=#{flag};
+    </select>
+    <select id="deniphoValues" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 as (
+            select (fi301_ai_fl - fi701_ai_fl) as denipho_ai_fl, recd_dt, flag
+            from infl_vol_tag_clct
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        ),
+        t2 as (
+            select toc301_ai_toc, recd_dt, flag
+            from new_eqp_tag_clct
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        ),
+        t3 as (
+            select fi402_ai_fl, mlss403a_ai_mlss,
+            do401a_ai_do, orp402c_ai_orp, recd_dt, flag
+            from wot_vol_tag_clct
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        ),
+        t4 as (
+            select nh4_dnsty as nh4_n_cncn, no3_dnsty as no3_n_cncn, recd_dt, flag
+            FROM denipho_sers_msur_dnsty
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        )
+        select *
+        from t1
+        join t2 on t1.recd_dt = t2.recd_dt
+        join t3 on t1.recd_dt = t3.recd_dt
+        join t4 on t1.recd_dt = t4.recd_dt
+    </select>
+    <select id="settlingTank" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 as (
+            select dt501_ai_ph, fi502_al_fl, lt501_ai_lev, recd_dt, flag
+            from frst_sdmt_tank_tag_clct
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        ),
+        t2 as (
+            select ss201_ai_ss, ss501_ai_ss, slt502a_ai_slt, slt502b_ai_slt, slt502c_ai_slt, recd_dt, flag
+            from new_eqp_tag_clct
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        ),
+        t3 as (
+            select mlss403a_ai_mlss, recd_dt, flag
+            from wot_vol_tag_clct
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        ),
+        t4 as(
+            select pfi1001_ai_po4p, recd_dt, flag
+            from pac_inpt_vol_predict_data
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        )
+        select *
+        from t1
+        join t2 on t1.recd_dt = t2.recd_dt
+        join t3 on t1.recd_dt = t3.recd_dt
+        join t4 on t1.recd_dt = t4.recd_dt
+    </select>
+    <select id="pacInpt" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 as (
+            select pfi1001_ai_po4p, pfi1001_ai_fl, pfi1003_ai_fl, fi1002_ai_fl, recd_dt, flag
+            from pac_inpt_vol_predict_data
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        ),
+        t2 as(
+            select plt101_ai_lev, recd_dt, flag
+            from wot_vol_tag_clct
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        )
+        select *
+        from t1
+        join t2 on t1.recd_dt = t2.recd_dt
+    </select>
+    <select id="psbrInfos" parameterType="hashMap" resultType="hashMap">
+        with
+        t1 as (
+            select fi1004_ai_fl, fi1003_ai_fl, recd_dt, flag
+            from frst_sdmt_tank_tag_clct
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        ),
+        t2 as (
+            select ss1002_ai_ss, do1002_ai_do, nh1002_ai_nh4, no1002_ai_no3, recd_dt, flag
+            from new_eqp_tag_clct
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        ),
+        t3 as (
+            select fi1001_ai_fl, orp1002_ai_orp, recd_dt, flag
+            from wot_vol_tag_clct
+            where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
+            and flag=#{flag}
+        )
+        select *
+        from t1
+        join t2 on t1.recd_dt = t2.recd_dt
+        join t3 on t1.recd_dt = t3.recd_dt
     </select>
     <select id="deniphoStatus" parameterType="hashMap" resultType="hashMap">
         with
@@ -406,22 +502,6 @@
         on t1.row_number = t5.row_number
         order by t1.row_number desc;
     </select>
-    <select id="psbrStat" parameterType="hashMap" resultType="AnlyPsbrStatVo">
-        select A.*
-        from (SELECT
-            psbr_pnlv_stus_id as prcs_anly_psbr_stat_id,
-            flag,
-            no1002_ai_no3,
-            do1002_ai_do,
-            nh1002_ai_nh4,
-            recd_dt	as update_time
-        FROM psbr_pnlv_stus
-        where
-        flag=#{flag}
-        order by update_time desc limit 36*60) A
-        order by update_time asc;
-    </select>
-
 
     <select id="monitoringLastInflow" parameterType="string" resultType="MonInflowVo">
         select
@@ -552,18 +632,6 @@
         and flag=#{flag}
         group by to_char(recd_dt,'yyyymmhh24:mi')
         order by to_char(recd_dt,'yyyymmhh24:mi')
-    </select>
-    <select id="getMonInflVolForAvg" resultType="MonInfoVolAvgVo">
-        SELECT
-            date_trunc('day', recd_dt) as recd_dt,
-            ROUND(SUM(fi301_ai_fl) / 60, 2)      as fi301_ai_fl_avg,
-            ROUND(SUM(fi201_ai_fl) / 60, 2)      as fi201_ai_fl_avg,
-            ROUND(SUM(fte101_ai_fl) / 60, 2)     as fte101_ai_fl_avg
-        FROM infl_vol_tag_clct
-        WHERE recd_dt > now() - interval '15 days'
-        GROUP BY date_trunc('day', recd_dt)
-        ORDER BY date_trunc('day', recd_dt)
-        limit 15;
     </select>
     <select id="getThrhid" parameterType="String" resultType="Double">
         SELECT
