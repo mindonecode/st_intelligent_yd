@@ -666,7 +666,8 @@
         FROM alarm_prcp_hst
         WHERE recd_dt &lt;= #{endTime}::timestamp
         AND recd_dt &gt;= #{startTime}::timestamp
-        and split_part(alarm_prcp_hst.fclt_flag,'.',5) = #{fcltFlag}
+        and alarm_prcp_hst.fclt_flag LIKE '%진동센서%'
+        and alarm_prcp_hst.fclt_flag LIKE '%'||#{fcltFlag}
         GROUP BY recd_hour
         ) AS alarms ON hours.recd_dt = alarms.recd_hour
         GROUP BY recd_dt, ${fcltTag}
@@ -675,7 +676,9 @@
     <select id="getVbrtAlarmCnt" parameterType="hashMap" resultType="hashMap">
         select count(*)
         from alarm_prcp_hst
-        where split_part(alarm_prcp_hst.fclt_flag,'.',5) = #{fcltFlag}
+        where alarm_prcp_hst.fclt_flag LIKE '%진동센서%'
+        and alarm_prcp_hst.fclt_flag LIKE '%'||#{fcltFlag}
         and recd_dt &gt;= #{startTime}::timestamp
+        and recd_dt &lt;= #{startTime}::timestamp + INTERVAL '1 day' - INTERVAL '1 second';
     </select>
 </mapper>
