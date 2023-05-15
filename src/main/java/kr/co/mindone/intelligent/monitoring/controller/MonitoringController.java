@@ -54,12 +54,20 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringInflow(select_date, flag));
 	}
 	@ApiOperation(
-			value = "유입하수 전체데이터 지정날짜 36시간 데이터 출력",
-			notes = "하수도 유입량에 관련된 데이터 출력"
+			value = "분배조 상태를 가져오는 함수",
+			notes = "분배조 상태를 가져오는 함수"
 	)
-	@GetMapping("/getMonStInflow/{select_date}/{flag}")
-	public ResponseObject<List<MonInflowVo>> monStInflow(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringSTInflow(select_date, flag));
+	@GetMapping("/divideStatus/{start_date}/{end_date}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> divideStatus(@PathVariable String start_date, @PathVariable String end_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.divideStatus(start_date, end_date, flag));
+	}
+	@ApiOperation(
+			value = "데니포 값을 가져오는 함수",
+			notes = "데니포 값를 가져오는 함수"
+	)
+	@GetMapping("/deniphoValues/{start_date}/{end_date}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> deniphoValues(@PathVariable String start_date, @PathVariable String end_date, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.deniphoValues(start_date, end_date, flag));
 	}
 	@ApiOperation(
 			value = "데니포 상태를 가져오는 함수",
@@ -76,6 +84,18 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/inflowInfo/{startDate}/{endDate}/{flag}")
 	public ResponseObject<List<Map<String, Object>>> getInflowInfo(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getInflowInfo(startDate, endDate, flag));
+	}
+	@ApiOperation(
+			value = "유입침사지 상태를 가져오는 함수",
+			notes = "유입침사지 상태를 가져오는 함수"
+	)
+	@GetMapping("/inflowPage/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> getInflowPage(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getInflowPage(startDate, endDate, flag));
+	}
+	@GetMapping("/rainFall/{startDate}/{endDate}/")
+	public ResponseObject<List<Map<String, Object>>> getRainFall(@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getRainFall(startDate, endDate));
 	}
 	@ApiOperation(
 			value = "PSBR 상태를 가져오는 함수",
@@ -102,14 +122,6 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.getNh4Percent());
 	}
 	@ApiOperation(
-			value = "nh4 지정날짜 이후 값 가져오기",
-			notes = "nh4 정보만 전달."
-	)
-	@GetMapping("/psbrStat/{select_date}/{flag}")
-	public ResponseObject<List<AnlyPsbrStatVo>> psbrStat(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.psbrStat(select_date, flag));
-	}
-	@ApiOperation(
 			value = "nh4 no3 최대 최소값 가져오는 API",
 			notes = "nh4 no3 최대 최소값"
 	)
@@ -134,19 +146,43 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.mainWhKx(select_date, flag));
 	}
 	@ApiOperation(
-			value = "2차 침전지 감시에 대한 데이터 지정날짜 36시간 출력",
-			notes = "2차 침전지에서 가져올 날짜 및 cur같은 플래그 값 입력."
-	)
+	value = "2차 침전지 감시에 대한 데이터 지정날짜 36시간 출력",
+	notes = "2차 침전지에서 가져올 날짜 및 cur 플래그 값 입력."
+			)
 	@GetMapping("/getMonSettlingTank/{select_date}/{flag}")
 	public ResponseObject<List<MonSettlingTankVo>> monSettlingTank(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.monitoringSettlingTank(select_date, flag));
+	}
+	@ApiOperation(
+	value = "2차 침전지 감시에 대한 데이터 지정날짜 36시간 출력",
+	notes = "2차 침전지에서 가져올 날짜 및 cur 플래그 값 입력."
+			)
+	@GetMapping("/settlingTank/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> settlingTank(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.settlingTank(startDate, endDate, flag));
+	}
+	@ApiOperation(
+			value = "psbr 감시에 대한 데이터 지정날짜 36시간 출력",
+			notes = "psbr 가져올 날짜 및 cur 플래그 값 입력."
+	)
+	@GetMapping("/psbrInfos/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> psbrInfos(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.psbrInfos(startDate, endDate, flag));
+	}
+	@ApiOperation(
+			value = "pac 감시에 대한 데이터 지정날짜 36시간 출력",
+			notes = "pac 가져올 날짜 및 cur 플래그 값 입력."
+	)
+	@GetMapping("/pacInpt/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> pacInpt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,monitoringService.pacInpt(startDate, endDate, flag));
 	}
 
 
 
 	@ApiOperation(
 			value = "총인처리시설 감시에 대한 데이터 지정날짜 36시간 출력",
-			notes = "총인처리시설에서 가져올 날짜 및 cur같은 플래그 값 입력."
+			notes = "총인처리시설에서 가져올 날짜 및 cur 플래그 값 입력."
 	)
 	@GetMapping("/getMonPacInpt/{select_date}/{flag}")
 	public ResponseObject<List<MonPacInptVo>> monPacInpt(@PathVariable String select_date, @PathVariable String flag) throws ParseException {
@@ -370,14 +406,6 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonGrpVbrt(selectTime, flag));
 	}
 
-	@ApiOperation(
-			value = "직전 15일 일평균 유입량 및 처리비율",
-			notes = "일평균 유입량 및 처리비율"
-	)
-	@GetMapping("/getMonInflVolForAvg")
-	public ResponseObject<List<MonInfoVolAvgVo>> getMonInflVolForAvg() {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getMonInflVolForAvg());
-	}
 	@ApiOperation(
 			value = "메인페이지 - 3D보기 - 유입침사 데이터 API",
 			notes = "금일 펌프별 전력량, 직전 15일 전력량, 직전 30일 전력량"

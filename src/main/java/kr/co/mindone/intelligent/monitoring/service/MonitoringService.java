@@ -1,6 +1,5 @@
 package kr.co.mindone.intelligent.monitoring.service;
 
-import com.google.gson.Gson;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
@@ -44,10 +43,6 @@ public class MonitoringService extends BaseService {
         return monitoringMapper.monitoringLastInflow(flag);
     }
 
-    public List<MonInflowVo> monitoringSTInflow(String date, String flag) throws ParseException {
-        Map<String, Object> hashMap = mapMaker(date, flag);
-        return monitoringMapper.monitoringInflow(hashMap);
-    }
     public List<Map<String, Object>> deniphoStatus(String date, String flag) throws ParseException {
         Map<String, Object> hashMap = mapMaker(date, flag);
         return monitoringMapper.deniphoStatus(hashMap);
@@ -58,6 +53,54 @@ public class MonitoringService extends BaseService {
         hashMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
         hashMap.put("flag", flag);
         return monitoringMapper.getInflowInfo(hashMap);
+    }
+    public List<Map<String, Object>> divideStatus(String startDate, String endDate, String flag) throws ParseException {
+        Map<String, Object> hashMap = new HashMap<>();
+        hashMap.put("startDate",ISO8601Utils.parse(startDate, new ParsePosition(0)));
+        hashMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+        hashMap.put("flag", flag);
+        return monitoringMapper.divideStatus(hashMap);
+    }
+    public List<Map<String, Object>> deniphoValues(String startDate, String endDate, String flag) throws ParseException {
+        Map<String, Object> hashMap = new HashMap<>();
+        hashMap.put("startDate",ISO8601Utils.parse(startDate, new ParsePosition(0)));
+        hashMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+        hashMap.put("flag", flag);
+        return monitoringMapper.deniphoValues(hashMap);
+    }
+    public List<Map<String, Object>> psbrInfos(String startDate, String endDate, String flag) throws ParseException {
+        Map<String, Object> hashMap = new HashMap<>();
+        hashMap.put("startDate",ISO8601Utils.parse(startDate, new ParsePosition(0)));
+        hashMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+        hashMap.put("flag", flag);
+        return monitoringMapper.psbrInfos(hashMap);
+    }
+    public List<Map<String, Object>> settlingTank(String startDate, String endDate, String flag) throws ParseException {
+        Map<String, Object> hashMap = new HashMap<>();
+        hashMap.put("startDate",ISO8601Utils.parse(startDate, new ParsePosition(0)));
+        hashMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+        hashMap.put("flag", flag);
+        return monitoringMapper.settlingTank(hashMap);
+    }
+    public List<Map<String, Object>> pacInpt(String startDate, String endDate, String flag) throws ParseException {
+        Map<String, Object> hashMap = new HashMap<>();
+        hashMap.put("startDate",ISO8601Utils.parse(startDate, new ParsePosition(0)));
+        hashMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+        hashMap.put("flag", flag);
+        return monitoringMapper.pacInpt(hashMap);
+    }
+    public List<Map<String, Object>> getRainFall(String startDate, String endDate) throws ParseException {
+        Map<String, Object> hashMap = new HashMap<>();
+        hashMap.put("startDate",ISO8601Utils.parse(startDate, new ParsePosition(0)));
+        hashMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+        return monitoringMapper.getRainFall(hashMap);
+    }
+    public List<Map<String, Object>> getInflowPage(String startDate, String endDate, String flag) throws ParseException {
+        Map<String, Object> hashMap = new HashMap<>();
+        hashMap.put("startDate",ISO8601Utils.parse(startDate, new ParsePosition(0)));
+        hashMap.put("endDate", ISO8601Utils.parse(endDate, new ParsePosition(0)));
+        hashMap.put("flag", flag);
+        return monitoringMapper.getInflowPage(hashMap);
     }
     public List<Map<String, Object>> psbrStatus(String date, String flag) throws ParseException {
         Map<String, Object> hashMap = mapMaker(date, flag);
@@ -83,10 +126,6 @@ public class MonitoringService extends BaseService {
         hashMap.put("time", date);
         hashMap.put(FLAG, "avg");
         return monitoringMapper.getNh4Percent(hashMap);
-    }
-
-    public List<AnlyPsbrStatVo> psbrStat(String date, String flag) throws ParseException {
-        return monitoringMapper.psbrStat(mapMaker(date, flag));
     }
 
     public List<MonPacInptVo> monitoringPacInpt(String date, String flag) throws ParseException {
@@ -236,10 +275,6 @@ public class MonitoringService extends BaseService {
         map.put(FLAG, flag);
         map.put("columns", columns);
         return monitoringMapper.getMonGrpVbrt(map);
-    }
-
-    public List<MonInfoVolAvgVo> getMonInflVolForAvg() {
-        return monitoringMapper.getMonInflVolForAvg();
     }
 
     public List<Map<String, Object>> getMonWotVolForMain(String startDate, String endDate) {
