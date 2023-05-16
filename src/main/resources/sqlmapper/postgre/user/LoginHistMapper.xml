@@ -13,4 +13,11 @@
         where lgn_dt &gt;= now() - interval '5 day'
         order by lgn_dt desc;
     </select>
+    <select id="getLoginHist" parameterType="string" resultType="int">
+        select count(lgn_dt)
+        FROM
+        lgn_hst
+        where lgn_dt >= current_date
+        and usr_acnt=#{userId}
+    </select>
 </mapper >

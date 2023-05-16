@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.exception.aop;
 
 import io.jsonwebtoken.JwtException;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
+import kr.co.mindone.intelligent.exception.exception.AlreadyUserException;
 import kr.co.mindone.intelligent.exception.exception.ExcelException;
 import kr.co.mindone.intelligent.exception.exception.JWTExpireException;
 import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
@@ -46,6 +47,14 @@ public class ErrorHandler {
 //        log.error(e.getMessage());
 //        e.printStackTrace();
         return e.getClass().getSimpleName();
+    }
+    @ExceptionHandler(AlreadyUserException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public String alreadyUserException(final AlreadyUserException e, HttpServletRequest request) {
+        setErrHist(e.getMessage(), request);
+//        log.error(e.getMessage());
+//        e.printStackTrace();
+        return "too_many_hist";
     }
     @ExceptionHandler(SQLException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)

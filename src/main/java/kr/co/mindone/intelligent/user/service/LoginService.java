@@ -7,6 +7,7 @@ import kr.co.mindone.intelligent.common.util.NetworkUtil;
 import kr.co.mindone.intelligent.exception.exception.AlreadyUserException;
 import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
 import kr.co.mindone.intelligent.user.mapper.AuthMapper;
+import kr.co.mindone.intelligent.user.mapper.LoginHistMapper;
 import kr.co.mindone.intelligent.user.mapper.LoginMapper;
 import kr.co.mindone.intelligent.user.vo.AuthInfo;
 import kr.co.mindone.intelligent.user.vo.AuthMenuInfo;
@@ -26,9 +27,11 @@ import java.util.*;
 @AllArgsConstructor
 public class LoginService {
     LoginMapper loginMapper;
+    LoginHistMapper loginHistMapper;
     AuthMapper authMapper;
     JWTSecret jwtSecret;
     private static final String MENU_CODE = "FN-CU-003";
+    private static final int MAX_LOGIN = 1000;
 
     public List<UserInfo> getUsers(String token){
         UserInfo loginUser = jwtSecret.getUserInfoFromToken(token);
@@ -99,9 +102,17 @@ public class LoginService {
             throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
         }
     }
-	public String login(HttpServletRequest req, UserInfo userInfo) throws PasswordIncorrectException, UserPrincipalNotFoundException {
+	public String login(HttpServletRequest req, UserInfo userInfo) throws PasswordIncorrectException, UserPrincipalNotFoundException, AlreadyUserException {
         UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
         if(loginUser !=null){
+            int loginCnt = loginHistMapper.getLoginHist(loginUser.user_id);
+            if(loginCnt >MAX_LOGIN){
+                LoginHist loginHist = new LoginHist();
+                loginHist.user_id=loginUser.user_id;
+                loginHist.login_ip = NetworkUtil.getIp(req);
+                loginMapper.loginHist(loginHist);
+                throw new AlreadyUserException(userInfo.user_id);
+            }
             loginMapper.tryLogin(loginUser);
             byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
             userInfo.user_pwd = new String(decodedBytes);
@@ -115,9 +126,17 @@ public class LoginService {
                 loginMapper.loginHist(loginHist);
                 return jwtSecret.makeJwtToken(loginUser);
             }else{
+                LoginHist loginHist = new LoginHist();
+                loginHist.user_id=loginUser.user_id;
+                loginHist.login_ip = NetworkUtil.getIp(req);
+                loginMapper.loginHist(loginHist);
                 throw new PasswordIncorrectException(userInfo.user_id);
             }
         }else {
+            LoginHist loginHist = new LoginHist();
+            loginHist.user_id=loginUser.user_id;
+            loginHist.login_ip = NetworkUtil.getIp(req);
+            loginMapper.loginHist(loginHist);
             throw new UserPrincipalNotFoundException(userInfo.user_id);
         }
 	}

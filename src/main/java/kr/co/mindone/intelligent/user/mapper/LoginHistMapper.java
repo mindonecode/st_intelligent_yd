@@ -9,4 +9,6 @@ import java.util.List;
 public interface LoginHistMapper {
 
     List<LoginHist> getLoginHistList();
+
+	int getLoginHist(String userId);
 }
