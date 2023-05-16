@@ -88,7 +88,15 @@ public class ManageController extends BaseContoller {
         alarmService.PostWorkingListForUpdate(workingVoList);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
     }
-
+    @ApiOperation(
+            value = "작업 일지 삭제",
+            notes = "작업 일지 삭제 delete"
+    )
+    @DeleteMapping("/PostWorkingDelete")
+    public ResponseObject<String> PostWorkingDelete(@RequestBody WorkingVo workingVo){
+        alarmService.PostWorkingDelete(workingVo);
+        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "ok");
+    }
 
     @ApiOperation(
             value = "그룹코드 추가 및 수정",

@@ -47,4 +47,6 @@ public class AlarmService {
         alarmMapper.PostWorkingListForUpdate(workingVoList);
     }
 
+	public void PostWorkingDelete(WorkingVo workingVo) {alarmMapper.PostWorkingDelete(workingVo);
+	}
 }
