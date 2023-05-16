@@ -77,9 +77,20 @@ public class LoginService {
     }
 
 	public int updateUserInfo(UserInfo userInfo, String token) throws UserPrincipalNotFoundException {
+        if(userInfo == null ||token == null){
+            throw new NullPointerException(ResponseMessage.NO_CONTENT);
+        }
         UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
         UserInfo loginUserInfo = jwtSecret.getUserInfoFromToken(token);
+        if(loginUserInfo == null){
+            throw new NullPointerException(ResponseMessage.NO_CONTENT);
+        }
         AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(loginUserInfo.auth_cd, MENU_CODE);
+
+        if(loginUser == null || authMenuInfo == null){
+            throw new NullPointerException(ResponseMessage.NO_CONTENT);
+        }
+
         if(loginUser !=null && authMenuInfo.update_yn.equals("y")){
             userInfo.salt_key = EncryptUtil.getSalt();
             byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
@@ -142,6 +153,9 @@ public class LoginService {
 	}
 
     public int logout(String token){
+        if(token == null){
+            throw new NullPointerException(ResponseMessage.NO_CONTENT);
+        }
         UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
         LoginHist loginHist = new LoginHist();
         loginHist.user_id = userInfo.user_id;
@@ -149,6 +163,9 @@ public class LoginService {
     }
 
     public String refreshToken(String token) {
+        if(token == null){
+            throw new NullPointerException(ResponseMessage.NO_CONTENT);
+        }
         return jwtSecret.refreshToken(token);
     }
 
