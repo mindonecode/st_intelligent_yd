@@ -226,8 +226,7 @@ public class MonitoringService extends BaseService {
         Date endTime = ISO8601Utils.parse(time, new ParsePosition(0));
         hashMap.put("endTime", endTime);
         hashMap.put("fcltFlag", fcltFlag);
-        String fcltTag = fcltFlag;
-        hashMap.put("fcltTag", fcltTag);
+        hashMap.put("tagKey", "fcltTag");
         return monitoringMapper.getVbrtAlarmVal(hashMap);
     }
     public List<Map<String, Object>> getVbrtAlarmCnt(String time, String fcltFlag) throws ParseException {

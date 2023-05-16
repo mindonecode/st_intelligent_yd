@@ -422,7 +422,7 @@
         );
     </insert>
     <select id="getVbrtAlarmVal" parameterType="hashMap" resultType="hashMap">
-        SELECT recd_dt, COALESCE(alarms.alarm_val_avg, 0) AS ${fcltTag}
+        SELECT recd_dt, COALESCE(alarms.alarm_val_avg, 0) AS #{tagKey}
         FROM (
         SELECT generate_series(date_trunc('hour',#{startTime}::timestamp), date_trunc('hour',#{endTime}::timestamp), '1 hour') AS recd_dt
         ) AS hours
@@ -435,7 +435,7 @@
         and alarm_prcp_hst.fclt_flag LIKE '%'||#{fcltFlag}
         GROUP BY recd_hour
         ) AS alarms ON hours.recd_dt = alarms.recd_hour
-        GROUP BY recd_dt, ${fcltTag}
+        GROUP BY recd_dt, #{tagKey}
         ORDER BY recd_dt;
     </select>
     <select id="getVbrtAlarmCnt" parameterType="hashMap" resultType="hashMap">

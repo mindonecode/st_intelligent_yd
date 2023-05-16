@@ -22,7 +22,7 @@
         FROM alarm_hst
         WHERE 1 =1
         <if test="action_flag != ''">
-            AND  actn_yn = ${action_flag}
+            AND  actn_yn = #{action_flag}
         </if>
         <if test="alrm_level != ''">
             AND  alarm_lvl = #{alrm_level}
@@ -31,10 +31,10 @@
             AND  ctgry_knd = #{category}
         </if>
         <if test="content != ''">
-            AND  alarm_cn like '%${content}%'
+            AND  alarm_cn like '%#{content}%'
         </if>
         <if test="confirmor_name != ''">
-            AND  idfr_nm like '%${confirmor_name}%'
+            AND  idfr_nm like '%#{confirmor_name}%'
         </if>
         <if test="start_time != ''">
             AND  alarm_hst_dt BETWEEN #{start_time}::timestamp AND #{end_time}::timestamp
@@ -48,7 +48,7 @@
             actn_yn = true,
             idnty_dt = #{confirm_time},
             actn_dsctn = #{action_details}
-        WHERE alarm_id = ${alarm_id};
+        WHERE alarm_id = #{alarm_id};
     </update>
 
 
