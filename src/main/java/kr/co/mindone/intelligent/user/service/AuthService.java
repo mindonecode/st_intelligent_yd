@@ -42,22 +42,37 @@ public class AuthService {
 	 * 검색된 정보의 menu 리스트 정보.
 	 */
 	public List<AuthMenuInfo> getAuthMenuList(String token, String auth_cd){
+		if (token == null || auth_cd == null) {
+			throw new IllegalArgumentException(ResponseMessage.NO_CONTENT);
+		}
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
-//		log.debug("getAuthMenuList : "+new Gson().toJson(authMenuInfo));
-		if(authMenuInfo.select_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
+
+		if (authMenuInfo == null || authMenuInfo.select_yn == null) {
+			throw new IllegalArgumentException(ResponseMessage.NO_CONTENT);
+		}
+
+		if (authMenuInfo.select_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())) {
 			return authMapper.getAuthMenuList(auth_cd);
-		} else{
+		} else {
 			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
 		}
 	}
 
 	public void saveAuthInfo(AuthInfo authInfo, String token) {
+		if(authInfo == null || token == null){
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
+
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
+
+		if(userInfo == null || authMenuInfo == null) {
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 //		log.debug("saveAuthInfo : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.insert_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
-			if(authInfo.auth_nm.trim().isEmpty() || authInfo.auth_nm == null){
+			if(authInfo.auth_nm == null || authInfo.auth_nm.trim().isEmpty()){
 				throw new NullPointerException(ResponseMessage.NO_CONTENT);
 			}else{
 				authInfo.regt_id = userInfo.user_id;
@@ -65,6 +80,9 @@ public class AuthService {
 				AuthMenuInfo setAuthMenuInfo = new AuthMenuInfo();
 				setAuthMenuInfo.auth_cd = authInfo.auth_cd;
 				setAuthMenuInfo.regt_id = userInfo.user_id;
+				if(setAuthMenuInfo == null){
+					throw new NullPointerException(ResponseMessage.NO_CONTENT);
+				}
 				authMapper.settingAuthInfoMenu(setAuthMenuInfo);
 			}
 		} else{
@@ -73,11 +91,17 @@ public class AuthService {
 	}
 
 	public void updateAuthInfo(AuthInfo authInfo, String token) {
+		if(authInfo == null || token == null){
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
+		if(userInfo == null || authMenuInfo == null) {
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 //		log.debug("updateAuthInfo : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.update_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
-			if(authInfo.auth_nm.trim().isEmpty() || authInfo.auth_nm == null){
+			if(authInfo.auth_nm == null || authInfo.auth_nm.trim().isEmpty()){
 				throw new NullPointerException(ResponseMessage.NO_CONTENT);
 			}else {
 				authInfo.updt_id = userInfo.user_id;
@@ -89,8 +113,15 @@ public class AuthService {
 	}
 
 	public void updateAuthMenu(AuthMenuInfo authMenuInfo, String token) {
+		if(authMenuInfo == null || token == null){
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		AuthMenuInfo authMenuInfo2 = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
+		if(userInfo == null || authMenuInfo2 == null){
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
+
 //		log.debug("updateAuthMenu : "+new Gson().toJson(authMenuInfo2));
 		if(authMenuInfo2.update_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
 			authMenuInfo.updt_id = userInfo.user_id;
@@ -102,8 +133,14 @@ public class AuthService {
 
 
 	public List<Map<String, String>> getFullAuthMenuList(String token, String auth_cd) {
+		if(token == null || auth_cd == null){
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
+		if(userInfo == null || authMenuInfo == null){
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 //		log.debug("getFullAuthMenuList : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.select_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
 			return authMapper.getFullAuthMenuList(auth_cd);
