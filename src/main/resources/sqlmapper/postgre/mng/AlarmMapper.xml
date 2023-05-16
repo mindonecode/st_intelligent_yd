@@ -75,9 +75,13 @@
             SET cmmn_cd = #{item.cmmn_cd},
                 recd_dt = #{item.update_time}::timestamp,
                 alarm_cn = #{item.content}
-            WHERE actn_job_hst_id=${item.working_id}
+            WHERE actn_job_hst_id=#{item.working_id}
         </foreach>
     </update>
 
+    <delete id="PostWorkingDelete" parameterType="WorkingVo">
+        DELETE FROM actn_job_hst
+        WHERE actn_job_hst_id=#{working_id};
+    </delete>
 
 </mapper>

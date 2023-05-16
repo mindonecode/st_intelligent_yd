@@ -20,4 +20,5 @@ public interface AlarmMapper {
 
     void PostWorkingListForUpdate(List<WorkingVo> workingVo);
 
+	void PostWorkingDelete(WorkingVo workingVo);
 }
