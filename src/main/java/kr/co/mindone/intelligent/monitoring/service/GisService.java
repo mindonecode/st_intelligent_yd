@@ -106,41 +106,53 @@ public class GisService extends BaseService {
     private void applyDBFromResultText() throws IOException {
 
         gisUploadingPercent = 85;
+        BufferedReader bufferedReader = null;
+        try {
+            bufferedReader = new BufferedReader(new FileReader(PATH+"yd.rpt"));
+            String fileLineText;
 
-        BufferedReader bufferedReader = new BufferedReader(new FileReader(PATH+"yd.rpt"));
-        String fileLineText;
+            List<Map<String, Object>> resultDataList = new ArrayList<>();
+            Map<String, Object> datasMap;
 
-        List<Map<String, Object>> resultDataList = new ArrayList<>();
-        Map<String, Object> datasMap;
+            boolean firstLinkCase = true;
 
-        boolean firstLinkCase = true;
+            while ((fileLineText = bufferedReader.readLine()) != null) {
 
-        while ((fileLineText = bufferedReader.readLine()) != null) {
-
-            datasMap = new HashMap<>();
-            if (fileLineText.contains("<<< Node")) {    //manhole
+                datasMap = new HashMap<>();
+                if (fileLineText.contains("<<< Node")) {    //manhole
 //                System.out.println("fileLineText = " + fileLineText);
-                getFileDataList(bufferedReader, fileLineText, resultDataList, datasMap, 5);
-            } else if (fileLineText.contains("<<< Link")) { //pipe
+                    getFileDataList(bufferedReader, fileLineText, resultDataList, datasMap, 5);
+                } else if (fileLineText.contains("<<< Link")) { //pipe
 //                System.out.println("fileLineText = " + fileLineText);
-                if (firstLinkCase == true) {
-                    firstLinkCase = false;
-                    gisMapper.inputGisCmdResultManholeInfo(resultDataList);  //멘홀 DB insert 진행
-                    resultDataList = new ArrayList<>();      //초기화
+                    if (firstLinkCase == true) {
+                        firstLinkCase = false;
+                        gisMapper.inputGisCmdResultManholeInfo(resultDataList);  //멘홀 DB insert 진행
+                        resultDataList = new ArrayList<>();      //초기화
+                    }
+                    getFileDataList(bufferedReader, fileLineText, resultDataList, datasMap, 3);
                 }
-                getFileDataList(bufferedReader, fileLineText, resultDataList, datasMap, 3);
             }
+
+            if (resultDataList.size() != 0) {
+                // 4. 배열/객체 DB insert/update 작업
+                //관로 DB insert 진행
+                gisMapper.inputGisCmdResultPipeInfo(resultDataList);
+            }
+
+        }catch (IOException e){
+            System.out.println(e);
+        }finally {
+            if(bufferedReader != null){
+                try {
+                    bufferedReader.close();
+                }catch (IOException e){
+                    System.out.println(e);
+                }
+            }
+            gisUploadingPercent = 100;
         }
 
-        if (resultDataList.size() != 0) {
-            // 4. 배열/객체 DB insert/update 작업
-            //관로 DB insert 진행
-            gisMapper.inputGisCmdResultPipeInfo(resultDataList);
-        }
 
-        bufferedReader.close();
-
-        gisUploadingPercent = 100;
 
     }
 
@@ -388,55 +400,75 @@ public class GisService extends BaseService {
     }
 
     private void modifyTextFIleForGis(List<Map<String, Object>> returnResult, double dirtyWaterTurnRate, int dayOfMonth, String usedMonth, String usedYear) throws IOException {
-        BufferedReader br = new BufferedReader(new FileReader(PATH+"yd_temp.inp"));
-        BufferedWriter bw = new BufferedWriter(new FileWriter(PATH+"yd.inp", false));
+        BufferedReader br = null;
+        BufferedWriter bw = null;
 
-        String fileLineText;
-        boolean skipFlag = false;
 
-        while ((fileLineText = br.readLine()) != null) {
+        try {
+            br = new BufferedReader(new FileReader(PATH+"yd_temp.inp"));
+            bw = new BufferedWriter(new FileWriter(PATH+"yd.inp", false));
+            String fileLineText;
+            boolean skipFlag = false;
 
-            if (fileLineText.startsWith("START_DATE")) {
-                bw.write(String.format("START_DATE          \t%s/01/%s\n", usedMonth, usedYear));
-            } else if (fileLineText.startsWith("REPORT_START_DATE")) {
-                bw.write(String.format("REPORT_START_DATE   \t%s/01/%s\n", usedMonth, usedYear));
-            } else if (fileLineText.startsWith("END_DATE")) {
-                bw.write(String.format("END_DATE            \t%s/02/%s\n", usedMonth, usedYear));
-            } else if (fileLineText.contains("[DWF]")) {    //manhole
+            while ((fileLineText = br.readLine()) != null) {
 
-                bw.write(fileLineText + "\n");
-                bw.write(";;Node          \tConstituent     \tBaseline  \tPatterns  \n");
-                bw.write(";;--------------\t----------------\t----------\t----------\n");
+                if (fileLineText.startsWith("START_DATE")) {
+                    bw.write(String.format("START_DATE          \t%s/01/%s\n", usedMonth, usedYear));
+                } else if (fileLineText.startsWith("REPORT_START_DATE")) {
+                    bw.write(String.format("REPORT_START_DATE   \t%s/01/%s\n", usedMonth, usedYear));
+                } else if (fileLineText.startsWith("END_DATE")) {
+                    bw.write(String.format("END_DATE            \t%s/02/%s\n", usedMonth, usedYear));
+                } else if (fileLineText.contains("[DWF]")) {    //manhole
 
-                StringBuilder makedText = new StringBuilder();
-                String tempString = "";
-
-                //수식 : (멘홀 물사용량 * 오수전환률) / (일수 * 86.4) = baseline 값
-                for (Map<String, Object> stringObjectMap : returnResult) {
-                    DecimalFormat df = new DecimalFormat("#.#########");
-                    double calculateResult = (Double.valueOf(String.valueOf(stringObjectMap.get("sum"))) * dirtyWaterTurnRate) / (dayOfMonth * 86.4);
-                    tempString = (stringObjectMap.get("manh_id")) + "\tFLOW\t\t\t\t" + df.format(calculateResult) + "\tYD_hrly\n";
-                    makedText.append(tempString);
-                }
-                bw.write(makedText.toString());
-                bw.newLine();
-                bw.flush();
-                skipFlag = true;
-
-            } else {
-                if (skipFlag == true) {
-                    if (fileLineText.contains("[CURVES]")) {
-                        skipFlag = false;
-                        bw.write(fileLineText + "\n");
-                    }
-                } else {
                     bw.write(fileLineText + "\n");
+                    bw.write(";;Node          \tConstituent     \tBaseline  \tPatterns  \n");
+                    bw.write(";;--------------\t----------------\t----------\t----------\n");
+
+                    StringBuilder makedText = new StringBuilder();
+                    String tempString = "";
+
+                    //수식 : (멘홀 물사용량 * 오수전환률) / (일수 * 86.4) = baseline 값
+                    for (Map<String, Object> stringObjectMap : returnResult) {
+                        DecimalFormat df = new DecimalFormat("#.#########");
+                        double calculateResult = (Double.valueOf(String.valueOf(stringObjectMap.get("sum"))) * dirtyWaterTurnRate) / (dayOfMonth * 86.4);
+                        tempString = (stringObjectMap.get("manh_id")) + "\tFLOW\t\t\t\t" + df.format(calculateResult) + "\tYD_hrly\n";
+                        makedText.append(tempString);
+                    }
+                    bw.write(makedText.toString());
+                    bw.newLine();
                     bw.flush();
+                    skipFlag = true;
+
+                } else {
+                    if (skipFlag == true) {
+                        if (fileLineText.contains("[CURVES]")) {
+                            skipFlag = false;
+                            bw.write(fileLineText + "\n");
+                        }
+                    } else {
+                        bw.write(fileLineText + "\n");
+                        bw.flush();
+                    }
+                }
+            }
+        }catch (IOException e){
+            System.out.println(e);
+        }finally {
+            if (br != null) {
+                try {
+                    br.close();
+                } catch (IOException e) {
+                    System.out.println(e);
+                }
+            }
+            if (bw != null) {
+                try {
+                    bw.close();
+                } catch (IOException e) {
+                    System.out.println(e);
                 }
             }
         }
-        br.close();
-        bw.close();
     }
 
 
