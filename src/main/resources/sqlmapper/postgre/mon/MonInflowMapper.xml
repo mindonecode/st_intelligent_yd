@@ -343,19 +343,6 @@
         order by recd_dt asc
     </select>
     <select id="monitoringVbrtPre" parameterType="hashMap" resultType="hashMap">
-<!--        select-->
-<!--        <foreach collection="columns" item="item">-->
-<!--            <if test='item!="flag" and item !="recd_dt" and item != "vibrat_tag_clct_id"' >-->
-<!--                COALESCE(avg(${item}),0) ${item},-->
-<!--            </if>-->
-<!--        </foreach>-->
-<!--        DATE_TRUNC('hour',recd_dt) recd_hour-->
-<!--        from vibrat_tag_clct-->
-<!--        where recd_dt &gt;= #{startTime}-->
-<!--        and flag='pre'-->
-<!--        and recd_dt &lt;= #{endTime}-->
-<!--        group by recd_hour-->
-<!--        order by recd_hour asc-->
             select
             <foreach collection="columns" item="item">
                 <if test='item!="flag" and item !="recd_dt" and item != "vibrat_tag_clct_id"' >
