@@ -34,9 +34,8 @@ public class ErrorHandler {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String exception(final Exception e, HttpServletRequest request) {
         setErrHist("Exception", request);
-//        log.error(e.getMess거age());
+//        log.error(e.getMessage());
         sendEmail("INTERNAL_SERVER_ERROR", e.getMessage());
-//        e.printStackTrace();
         return "";
     }
     @ExceptionHandler(JwtException.class)
@@ -44,7 +43,6 @@ public class ErrorHandler {
     public String jwtException(final JwtException e, HttpServletRequest request) {
         setErrHist(e.getMessage(), request);
 //        log.error(e.getMessage());
-//        e.printStackTrace();
         return e.getClass().getSimpleName();
     }
     @ExceptionHandler(SQLException.class)
@@ -53,7 +51,6 @@ public class ErrorHandler {
         setErrHist("SQLException", request);
 //        log.error(e.getMessage());
         sendEmail("SERVICE_UNAVAILABLE", e.getMessage());
-//        e.printStackTrace();
         return "";
     }
     @ExceptionHandler(JWTExpireException.class)
@@ -61,7 +58,6 @@ public class ErrorHandler {
     public String expiredJwtException(final JWTExpireException e, HttpServletRequest request) {
         setErrHist(e, request);
 //        log.error(e.getMessage());
-//        e.printStackTrace();
         return e.getClass().getSimpleName();
     }
     @ExceptionHandler(PermissionDeniedDataAccessException.class)
@@ -70,7 +66,6 @@ public class ErrorHandler {
         setErrHist(e.getMessage(), request);
 //        log.error(e.getMessage());
         sendEmail("FORBIDDEN", e.getMessage());
-//        e.printStackTrace();
         return e.getClass().getSimpleName();
     }
 
@@ -101,7 +96,6 @@ public class ErrorHandler {
     public String userDoesNotFoundException(final UserPrincipalNotFoundException e, HttpServletRequest request) {
         setErrHist("UserPrincipalNotFoundException", request);
 //        log.error(e.getMessage());
-//        e.printStackTrace();
         return UserPrincipalNotFoundException.class.getSimpleName();
     }
     @ExceptionHandler(PasswordIncorrectException.class)
@@ -109,7 +103,6 @@ public class ErrorHandler {
     public String passwordException(final PasswordIncorrectException e, HttpServletRequest request) {
         setErrHist(e, request);
 //        log.error(e.getMessage());
-//        e.printStackTrace();
         return e.getMsg();
     }
     @ExceptionHandler(ExcelException.class)
@@ -117,7 +110,6 @@ public class ErrorHandler {
     public String excelException(final ExcelException e, HttpServletRequest request) {
         setErrHist(e, request);
         log.error(e.getMessage());
-//        e.printStackTrace();
         return e.getMsg();
     }
     public void sendEmail(String subject, String messageText) {
@@ -125,7 +117,7 @@ public class ErrorHandler {
         try {
             emailService.sendEmail(recipient, subject, messageText);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            System.out.println("Failed to send email.");
         }
     }
 }
