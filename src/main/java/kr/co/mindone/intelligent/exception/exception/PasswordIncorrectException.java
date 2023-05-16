@@ -10,9 +10,7 @@ public class PasswordIncorrectException extends Exception{
 		super();
 		this.name = name;
 	}
-	@Override
-	public String getMessage() {
+	public String getMsg() {
 		return ResponseMessage.PASSWORD_NOT_CORRECT;
 	}
-
 }

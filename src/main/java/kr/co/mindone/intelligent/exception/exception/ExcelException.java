@@ -7,8 +7,7 @@ public class ExcelException extends IllegalAccessException{
 		this.msg = msg;
 	}
 
-	@Override
-	public String getMessage(){
+	public String getMsg(){
 		return msg;
 	}
 

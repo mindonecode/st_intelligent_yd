@@ -12,8 +12,7 @@ public class AlreadyUserException extends Exception {
 		id = user_id;
 	}
 
-	@Override
-	public String getMessage() {
+	public String getMsg() {
 		return ResponseMessage.USER_HAD+"(user id : "+id+")";
 	}
 }

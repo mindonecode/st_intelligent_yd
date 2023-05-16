@@ -34,7 +34,7 @@ public class ErrorHandler {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String exception(final Exception e, HttpServletRequest request) {
         setErrHist("Exception", request);
-//        log.error(e.getMessage());
+//        log.error(e.getMess거age());
         sendEmail("INTERNAL_SERVER_ERROR", e.getMessage());
 //        e.printStackTrace();
         return "";
@@ -45,7 +45,7 @@ public class ErrorHandler {
         setErrHist(e.getMessage(), request);
 //        log.error(e.getMessage());
 //        e.printStackTrace();
-        return e.getMessage();
+        return e.getClass().getSimpleName();
     }
     @ExceptionHandler(SQLException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
@@ -62,7 +62,7 @@ public class ErrorHandler {
         setErrHist(e, request);
 //        log.error(e.getMessage());
 //        e.printStackTrace();
-        return e.getMessage();
+        return e.getClass().getSimpleName();
     }
     @ExceptionHandler(PermissionDeniedDataAccessException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
@@ -71,7 +71,7 @@ public class ErrorHandler {
 //        log.error(e.getMessage());
         sendEmail("FORBIDDEN", e.getMessage());
 //        e.printStackTrace();
-        return e.getMessage();
+        return e.getClass().getSimpleName();
     }
 
     private void setErrHist(String message, HttpServletRequest request) {
@@ -102,7 +102,7 @@ public class ErrorHandler {
         setErrHist("UserPrincipalNotFoundException", request);
 //        log.error(e.getMessage());
 //        e.printStackTrace();
-        return ResponseMessage.USER_NOT_EXIST;
+        return UserPrincipalNotFoundException.class.getSimpleName();
     }
     @ExceptionHandler(PasswordIncorrectException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
@@ -110,7 +110,7 @@ public class ErrorHandler {
         setErrHist(e, request);
 //        log.error(e.getMessage());
 //        e.printStackTrace();
-        return e.getMessage();
+        return e.getMsg();
     }
     @ExceptionHandler(ExcelException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
@@ -118,7 +118,7 @@ public class ErrorHandler {
         setErrHist(e, request);
         log.error(e.getMessage());
 //        e.printStackTrace();
-        return e.getMessage();
+        return e.getMsg();
     }
     public void sendEmail(String subject, String messageText) {
         String recipient = "mindone2001@gmail.com";
