@@ -359,7 +359,7 @@
         )
         select *
         from t1
-        inner join t2  on t1.recd_dt = t2.recd_dt
+        inner join t2  on t1.update_time = t2.update_time
         order by t1.update_time asc;
     </select>
     <insert id="putOptiPump" parameterType="OptiPumpVo">
