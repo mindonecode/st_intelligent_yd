@@ -7,7 +7,7 @@ import io.swagger.annotations.ApiModelProperty;
 public class WorkingVo {
 
     @ApiModelProperty(value = "작업ID")
-    public String working_id;
+    public int working_id;
     @ApiModelProperty(value = "시설 코드")
     public String cmmn_cd;
     @ApiModelProperty(value = "작업일지 생성 시간")

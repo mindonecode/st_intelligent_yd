@@ -10,22 +10,8 @@ import java.util.Map;
 
 @Mapper
 public interface MonitoringMapper {
-	List<MonInflowVo> monitoringSum(Map<String, Object> map);
-//	List<PreBlowVol> monitoringBlowVol(Map<String, Object> map);
-	List<MonReactionTankVo> monitoringReactionTank(Map<String, Object> map);
-	List<MonSettlingTankVo> monitoringSettlingTank(Map<String, Object> map);
-	List<MonPacInptVo> monitoringPacInpt(Map<String, Object> map);
 	List<MonMainVo> mainWhKx(Map<String, Object> map);
-	AnlyPsbrStatVo getNh4Percent(Map<String, Object> map);
-	MonInflowVo monitoringLastInflow(String flag);
-	Map<String, Double> getTimeRating();
-	Map<String, Double> getGraph2Data();
-	Map<String, Double> nh4no3Info();
-	int insertTms(List<TmsVo> insertObjs);
 	List<Map<String, Object>> getTmsInfo(Map<String, Object> dateMap);
-	List<MonInflowVo> getMonthInflow(Map<String, Object> dateMap);
-	int insertInflow(List<MonInflowVo> insertObjs);
-	int insertRainFall(List<RainFallVo> insertObjs);
 	List<RainFallVo> getHoursAvg(Map<String, Object> dateMap);
 	List<RainFallVo> getAvg(Map<String, Object> dateMap);
 	List<Map<String, Object>> getMonHighLowVbrtNew(String selectTime, String flag);
@@ -33,7 +19,6 @@ public interface MonitoringMapper {
 	List<Map<String, Object>> monitoringVbrtPre(Map<String, Object> hashMap);
 	List<Map<String, Object>> getMonHighLowVbrt(String selectTime, String flag);
 	List<String> getTableColumn(String tableName);
-	List<Map<String, Object>> getMonGrpVbrt(Map<String, Object> map);
 	List<Map<String, Object>> getMonWotVolForMain(String startDate, String endDate);
 	List<Map<String, Object>> getMonPwrTagForMain(String startDate, String endDate);
 	List<Map<String, Object>> getMonWotVolForMainSecond(String startDate, String endDate);
