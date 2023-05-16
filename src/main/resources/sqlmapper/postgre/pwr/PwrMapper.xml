@@ -877,8 +877,8 @@
         <include refid="getWhSumEnergyData"/>
         FROM pwr_wh
         where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd 00:00:00') and
+        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
         group by
         date
         order by
@@ -892,8 +892,8 @@
         <include refid="getWhCurEnergyData"/>
         FROM pwr_wh
         where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
-        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
+        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
+        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
         order by
         date asc;
     </select>
@@ -908,8 +908,8 @@
         <include refid="getWhAvgEnergyData"/>
         FROM pwr_wh
         where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
+        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
         group by
         date
         order by
@@ -1362,8 +1362,8 @@
         where
         flag = 'avg'
         and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd 00:00:00') and
+        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
         group by
         date
         order by
@@ -1379,7 +1379,7 @@
         where
         flag = 'cur'
         and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
+        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
         to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
         group by
         date
@@ -1396,8 +1396,8 @@
         where
         flag = 'avg'
         and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
+        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
         group by
         date
         order by
@@ -1437,8 +1437,8 @@
         sum(m505c_ai_wh) as fnls_b_result_wh
         FROM pwr_wh
         where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
-        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
+        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
+        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss');
     </select>
     <sql id="setEnergymxmnAvrg">
         max(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
