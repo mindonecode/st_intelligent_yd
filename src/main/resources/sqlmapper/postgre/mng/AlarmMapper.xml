@@ -12,7 +12,7 @@
         (SELECT count(*) FROM alarm_hst WHERE actn_yn=false) AS alarm_count
         FROM alarm_hst
         WHERE actn_yn = false
-        and alarm_hst_dt >= current_date - interval '2day'
+        and alarm_hst_dt >= current_date - interval '14day'
         ORDER BY actn_yn ASC, alarm_hst_dt DESC
 
     </select>
@@ -75,9 +75,13 @@
             SET cmmn_cd = #{item.cmmn_cd},
                 recd_dt = #{item.update_time}::timestamp,
                 alarm_cn = #{item.content}
-            WHERE actn_job_hst_id=${item.working_id}
+            WHERE actn_job_hst_id=#{item.working_id}
         </foreach>
     </update>
 
+    <delete id="PostWorkingDelete" parameterType="WorkingVo">
+        DELETE FROM actn_job_hst
+        WHERE actn_job_hst_id=#{working_id};
+    </delete>
 
 </mapper>

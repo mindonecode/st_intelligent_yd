@@ -32,7 +32,6 @@ public class EmailController extends BaseContoller {
             emailService.sendEmail(recipient, subject, messageText);
             return ResponseEntity.ok("Email sent successfully.");
         } catch (Exception ex) {
-            ex.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to send email.");
         }
     }
