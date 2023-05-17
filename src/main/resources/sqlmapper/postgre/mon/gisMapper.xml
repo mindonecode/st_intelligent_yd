@@ -163,7 +163,7 @@
 	    mnhl_id	as manh_id,
 	    prcs_dvsn_nm as	treatment_area
         from rcptr_info
-        where rcptr_addr like '%${inputAddr}%'
+        where rcptr_addr like concat('%', #{inputAddr}, '%')
         limit 100;
     </select>
 
@@ -302,7 +302,7 @@
                SELECT
 				#{item.update_time} as recd_dt,
 				#{item.dmnd_no} as rcptr_id,
-				${item.month_value} as ${column_name}
+				#{item.month_value} as ${column_name}
             </foreach>
 	        )
 	        , insert_result as (
