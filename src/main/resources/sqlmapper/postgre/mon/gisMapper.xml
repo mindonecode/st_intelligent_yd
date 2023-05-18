@@ -302,21 +302,194 @@
                SELECT
 				#{item.update_time} as recd_dt,
 				#{item.dmnd_no} as rcptr_id,
-				#{item.month_value} as ${column_name}
+                <choose>
+                    <when test='column_name == "wtr_usg_mm_1"'>
+                        #{item.month_value} as wtr_usg_mm_1
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_2"'>
+                        #{item.month_value} as wtr_usg_mm_2
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_3"'>
+                        #{item.month_value} as wtr_usg_mm_3
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_4"'>
+                        #{item.month_value} as wtr_usg_mm_4
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_5"'>
+                        #{item.month_value} as wtr_usg_mm_5
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_6"'>
+                        #{item.month_value} as wtr_usg_mm_6
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_7"'>
+                        #{item.month_value} as wtr_usg_mm_7
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_8"'>
+                        #{item.month_value} as wtr_usg_mm_8
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_9"'>
+                        #{item.month_value} as wtr_usg_mm_9
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_10"'>
+                        #{item.month_value} as wtr_usg_mm_10
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_11"'>
+                        #{item.month_value} as wtr_usg_mm_11
+                    </when>
+                    <when test='column_name == "wtr_usg_mm_12"'>
+                        #{item.month_value} as wtr_usg_mm_12
+                    </when>
+                </choose>
             </foreach>
 	        )
 	        , insert_result as (
 	            INSERT
-	            INTO rcptr_wtr_usg (recd_dt, rcptr_id, ${column_name})
-	            SELECT it.recd_dt, it.rcptr_id, it.${column_name}
-	                FROM rcptr_info gci
-	                JOIN input_table it on gci.rcptr_no = it.rcptr_id
-	                ON CONFLICT (recd_dt, rcptr_id)
-	            DO UPDATE
-	            SET ${column_name} = EXCLUDED.${column_name}
-	            RETURNING recd_dt, rcptr_id, ${column_name}
-	        )
-	        select mnhl_id as manh_id, sum(${column_name})
+        <choose>
+            <when test='column_name == "wtr_usg_mm_1"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_1)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_1
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_1 = EXCLUDED.wtr_usg_mm_1
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_1
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_1)
+            </when>
+            <when test='column_name == "wtr_usg_mm_2"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_2)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_2
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_2 = EXCLUDED.wtr_usg_mm_2
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_2
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_2)
+            </when>
+            <when test='column_name == "wtr_usg_mm_3"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_3)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_3
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_3 = EXCLUDED.wtr_usg_mm_3
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_3
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_3)
+            </when>
+            <when test='column_name == "wtr_usg_mm_4"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_4)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_4
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_4 = EXCLUDED.wtr_usg_mm_4
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_4
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_4)
+            </when>
+            <when test='column_name == "wtr_usg_mm_5"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_5)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_5
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_5 = EXCLUDED.wtr_usg_mm_5
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_5
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_5)
+            </when>
+            <when test='column_name == "wtr_usg_mm_6"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_6)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_6
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_6 = EXCLUDED.wtr_usg_mm_6
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_6
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_6)
+            </when>
+            <when test='column_name == "wtr_usg_mm_7"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_7)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_7
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_7 = EXCLUDED.wtr_usg_mm_7
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_7
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_7)
+            </when>
+            <when test='column_name == "wtr_usg_mm_8"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_8)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_8
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_8 = EXCLUDED.wtr_usg_mm_8
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_8
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_8)
+            </when>
+            <when test='column_name == "wtr_usg_mm_9"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_9)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_9
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_9 = EXCLUDED.wtr_usg_mm_9
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_9
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_9)
+            </when>
+            <when test='column_name == "wtr_usg_mm_10"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_10)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_10
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_10 = EXCLUDED.wtr_usg_mm_10
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_10
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_10)
+            </when>
+            <when test='column_name == "wtr_usg_mm_11"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_11)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_11
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_11 = EXCLUDED.wtr_usg_mm_11
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_11
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_11)
+            </when>
+            <when test='column_name == "wtr_usg_mm_12"'>
+                INTO rcptr_wtr_usg (recd_dt, rcptr_id, wtr_usg_mm_12)
+                SELECT it.recd_dt, it.rcptr_id, it.wtr_usg_mm_12
+                FROM rcptr_info gci
+                JOIN input_table it on gci.rcptr_no = it.rcptr_id
+                ON CONFLICT (recd_dt, rcptr_id)
+                DO UPDATE
+                SET wtr_usg_mm_12 = EXCLUDED.wtr_usg_mm_12
+                RETURNING recd_dt, rcptr_id, wtr_usg_mm_12
+                )
+                select mnhl_id as manh_id, sum(wtr_usg_mm_12)
+            </when>
+        </choose>
 	        from insert_result ir
 	        join  rcptr_info gi
 	        on ir.rcptr_id = gi.rcptr_no
