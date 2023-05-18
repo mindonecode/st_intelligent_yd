@@ -346,7 +346,7 @@
             select
             <foreach collection="columns" item="item">
                 <if test='item!="flag" and item !="recd_dt" and item != "vibrat_tag_clct_id"' >
-                    COALESCE(avg(${item}),0) ${item},
+                    COALESCE(avg(#{item}::TEXT),0) #{item},
                 </if>
             </foreach>
         recd_dt
