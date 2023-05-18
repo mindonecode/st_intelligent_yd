@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.monitoring.service;
 
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.common.base.BaseService;
+import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper;
@@ -213,7 +214,13 @@ public class MonitoringService extends BaseService {
         return monitoringMapper.getThrhid(fcltFlag);
     }
     public void setThrhid(HashMap<String, Object> thrhidInfo, String token) {
+        if(token == null){
+            throw new NullPointerException(ResponseMessage.NO_CONTENT);
+        }
         UserInfo loginUserInfo = jwtSecret.getUserInfoFromToken(token);
+        if(loginUserInfo == null){
+            throw new NullPointerException(ResponseMessage.NO_CONTENT);
+        }
         thrhidInfo.put("reg_id", loginUserInfo.user_id);
         monitoringMapper.setThrhid(thrhidInfo);
     }
