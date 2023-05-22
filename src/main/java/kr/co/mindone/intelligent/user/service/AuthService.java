@@ -65,9 +65,12 @@ public class AuthService {
 		}
 
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+		if(userInfo == null) {
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
 
-		if(userInfo == null || authMenuInfo == null) {
+		if(authMenuInfo == null) {
 			throw new NullPointerException(ResponseMessage.NO_CONTENT);
 		}
 //		log.debug("saveAuthInfo : "+new Gson().toJson(authMenuInfo));
@@ -95,8 +98,11 @@ public class AuthService {
 			throw new NullPointerException(ResponseMessage.NO_CONTENT);
 		}
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+		if(userInfo == null) {
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
-		if(userInfo == null || authMenuInfo == null) {
+		if(authMenuInfo == null) {
 			throw new NullPointerException(ResponseMessage.NO_CONTENT);
 		}
 //		log.debug("updateAuthInfo : "+new Gson().toJson(authMenuInfo));
@@ -117,8 +123,11 @@ public class AuthService {
 			throw new NullPointerException(ResponseMessage.NO_CONTENT);
 		}
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+		if(userInfo == null){
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 		AuthMenuInfo authMenuInfo2 = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
-		if(userInfo == null || authMenuInfo2 == null){
+		if(authMenuInfo2 == null){
 			throw new NullPointerException(ResponseMessage.NO_CONTENT);
 		}
 
@@ -137,8 +146,11 @@ public class AuthService {
 			throw new NullPointerException(ResponseMessage.NO_CONTENT);
 		}
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
+		if(userInfo == null){
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(userInfo.auth_cd, MENU_CODE);
-		if(userInfo == null || authMenuInfo == null){
+		if(authMenuInfo == null){
 			throw new NullPointerException(ResponseMessage.NO_CONTENT);
 		}
 //		log.debug("getFullAuthMenuList : "+new Gson().toJson(authMenuInfo));

@@ -19,6 +19,7 @@ import org.springframework.dao.PermissionDeniedDataAccessException;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.util.*;
 
@@ -35,6 +36,9 @@ public class LoginService {
 
 	public List<UserInfo> getUsers(String token) {
 		UserInfo loginUser = jwtSecret.getUserInfoFromToken(token);
+		if(loginUser == null) {
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(loginUser.auth_cd, MENU_CODE);
 		List<UserInfo> returnUsers = new ArrayList<>();
 		if (loginUser != null && authMenuInfo.select_yn.equals("y")) {
@@ -53,13 +57,16 @@ public class LoginService {
 
 	public int saveUserInfo(UserInfo userInfo, String token) throws PasswordIncorrectException, AlreadyUserException {
 		UserInfo loginUserInfo = jwtSecret.getUserInfoFromToken(token);
+		if(loginUserInfo == null) {
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(loginUserInfo.auth_cd, MENU_CODE);
 		if (userInfo.user_pwd != null && !Objects.equals(userInfo.user_pwd, "")) {
 			UserInfo loginUser = loginMapper.getUser(userInfo.user_id);
 			if (loginUser == null) {
 				userInfo.salt_key = EncryptUtil.getSalt();
 				byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
-				userInfo.user_pwd = new String(decodedBytes);
+				userInfo.user_pwd = new String(decodedBytes, StandardCharsets.UTF_8);
 				userInfo.user_pwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, userInfo.salt_key);
 			} else {
 				throw new AlreadyUserException(userInfo.user_id);
@@ -94,7 +101,7 @@ public class LoginService {
 		if (loginUser != null && authMenuInfo.update_yn.equals("y")) {
 			userInfo.salt_key = EncryptUtil.getSalt();
 			byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
-			userInfo.user_pwd = new String(decodedBytes);
+			userInfo.user_pwd = new String(decodedBytes, StandardCharsets.UTF_8);
 			userInfo.user_pwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, userInfo.salt_key);
 			return loginMapper.saveUserInfo(userInfo);
 		} else {
@@ -105,6 +112,9 @@ public class LoginService {
 
 	public int deleteUserInfo(UserInfo userInfo, String token) throws UserPrincipalNotFoundException {
 		UserInfo loginUser = jwtSecret.getUserInfoFromToken(token);
+		if(loginUser == null) {
+			throw new NullPointerException(ResponseMessage.NO_CONTENT);
+		}
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(loginUser.auth_cd, MENU_CODE);
 		if (loginUser != null && authMenuInfo.delete_yn.equals("y")) {
 			return loginMapper.deleteUserInfo(userInfo);
@@ -127,7 +137,7 @@ public class LoginService {
 			}
 			loginMapper.tryLogin(loginUser);
 			byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
-			userInfo.user_pwd = new String(decodedBytes);
+			userInfo.user_pwd = new String(decodedBytes, StandardCharsets.UTF_8);
 			String wrotePwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, loginUser.salt_key);
 			if (loginUser.user_pwd.equals(wrotePwd)) {
 				loginMapper.login(loginUser);
@@ -146,7 +156,7 @@ public class LoginService {
 			}
 		} else {
 			LoginHist loginHist = new LoginHist();
-			loginHist.user_id = loginUser.user_id;
+			loginHist.user_id = "null";
 			loginHist.login_ip = NetworkUtil.getIp(req);
 			loginMapper.loginHist(loginHist);
 			throw new UserPrincipalNotFoundException(userInfo.user_id);
@@ -187,7 +197,7 @@ public class LoginService {
 		if (loginUser != null) {
 			loginMapper.tryLogin(loginUser);
 			byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
-			userInfo.user_pwd = new String(decodedBytes);
+			userInfo.user_pwd = new String(decodedBytes, StandardCharsets.UTF_8);
 			String wrotePwd = EncryptUtil.encryptSHA256(userInfo.user_pwd, loginUser.salt_key);
 			if (loginUser.user_pwd.equals(wrotePwd)) {
 				loginMapper.login(loginUser);

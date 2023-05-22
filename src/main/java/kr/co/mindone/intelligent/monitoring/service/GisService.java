@@ -15,11 +15,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.util.*;
 
 import static java.lang.Float.parseFloat;
-
 @Service
 @Slf4j
 @AllArgsConstructor
@@ -93,7 +93,7 @@ public class GisService extends BaseService {
         BufferedReader reader = null;
         try {
             process = builder.start();
-            reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8));
 //        String line;
 
             gisUploadingPercent = 40;
@@ -108,7 +108,7 @@ public class GisService extends BaseService {
                 try {
                     reader.close();
                 } catch (IOException e) {
-                    // Handle the exception
+                    System.out.println("readerNotClose!!");
                 }
             }
             if (process != null) {
@@ -122,7 +122,7 @@ public class GisService extends BaseService {
         gisUploadingPercent = 85;
         BufferedReader bufferedReader = null;
         try {
-            bufferedReader = new BufferedReader(new FileReader(PATH+"yd.rpt"));
+            bufferedReader = new BufferedReader(new FileReader(PATH+"yd.rpt", StandardCharsets.UTF_8));
             String fileLineText;
 
             List<Map<String, Object>> resultDataList = new ArrayList<>();
@@ -419,8 +419,8 @@ public class GisService extends BaseService {
 
 
         try {
-            br = new BufferedReader(new FileReader(PATH+"yd_temp.inp"));
-            bw = new BufferedWriter(new FileWriter(PATH+"yd.inp", false));
+            br = new BufferedReader(new FileReader(PATH+"yd_temp.inp", StandardCharsets.UTF_8));
+            bw = new BufferedWriter(new FileWriter(PATH+"yd.inp", StandardCharsets.UTF_8, false));
             String fileLineText;
             boolean skipFlag = false;
 
@@ -444,10 +444,12 @@ public class GisService extends BaseService {
                     //수식 : (멘홀 물사용량 * 오수전환률) / (일수 * 86.4) = baseline 값
                     for (Map<String, Object> stringObjectMap : returnResult) {
                         DecimalFormat df = new DecimalFormat("#.#########");
-                        double calculateResult = (Double.valueOf(String.valueOf(stringObjectMap.get("sum"))) * dirtyWaterTurnRate) / (dayOfMonth * 86.4);
+                        double sum = Double.parseDouble(String.valueOf(stringObjectMap.get("sum")));
+                        double calculateResult = (sum * dirtyWaterTurnRate) / (dayOfMonth * 86.4);
                         tempString = (stringObjectMap.get("manh_id")) + "\tFLOW\t\t\t\t" + df.format(calculateResult) + "\tYD_hrly\n";
                         makedText.append(tempString);
                     }
+
                     bw.write(makedText.toString());
                     bw.newLine();
                     bw.flush();
