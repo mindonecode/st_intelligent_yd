@@ -496,9 +496,21 @@
 	        group by mnhl_id;
     </select>
 
-    <select id="getGisCustomerIdList" resultType="java.util.HashMap">
+    <select id="getGisCustomerIdList" resultType="hashMap">
         SELECT DISTINCT rcptr_no as dmnd_no
         FROM rcptr_info;
+    </select>
+
+    <select id="getMahnUpper" resultType="hashMap">
+        with t1 as(
+            WITH RECURSIVE mine_record AS(
+                select * from ppline_info p where p.mnhl_end=#{manhId}
+                UNION all
+                SELECT p.* FROM ppline_info p, mine_record mr where p.mnhl_end = mr.mnhl_strt
+            )
+            select * from mine_record
+        )
+        select gid, mh_name, mh_area, ST_AsGeoJSON(geom) geom, t1.pipe_id from mnhl_ara_ctgry right outer join t1 on mh_name = t1.mnhl_strt
     </select>
 
 </mapper>

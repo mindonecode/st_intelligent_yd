@@ -343,7 +343,7 @@
         order by recd_dt asc
     </select>
     <select id="monitoringVbrtPre" parameterType="hashMap" resultType="hashMap">
-            select
+        select
             <foreach collection="columns" item="item">
                 <if test='item!="flag" and item !="recd_dt" and item != "vibrat_tag_clct_id"' >
                     COALESCE(avg(#{item}::TEXT),0) #{item},
@@ -351,25 +351,25 @@
             </foreach>
         recd_dt
         FROM (
-        SELECT generate_series(date_trunc('hour',#{startTime}::timestamp), date_trunc('hour',#{endTime}::timestamp), '1 hour') AS recd_dt
+            SELECT generate_series(date_trunc('hour',#{startTime}::timestamp), date_trunc('hour',#{endTime}::timestamp), '1 hour') AS recd_dt
         ) AS hours
         left join (
-        select
-        <foreach collection="columns" item="item">
-            <if test='item!="flag" and item !="recd_dt" and item != "vibrat_tag_clct_id"' >
-                COALESCE(avg(${item}),0) ${item},
-            </if>
-        </foreach>
-        DATE_TRUNC('hour', recd_dt) recd_hour
-        from
-        st_intelligent_schema.vibrat_tag_clct
-        where recd_dt &gt;= #{startTime}
-        and flag='pre'
-        and recd_dt &lt;= #{endTime}
-        group by
-        recd_hour
-        order by
-        recd_hour asc
+            select
+            <foreach collection="columns" item="item">
+                <if test='item!="flag" and item !="recd_dt" and item != "vibrat_tag_clct_id"' >
+                    COALESCE(avg(${item}),0) ${item},
+                </if>
+            </foreach>
+            DATE_TRUNC('hour', recd_dt) recd_hour
+            from
+            st_intelligent_schema.vibrat_tag_clct
+            where recd_dt &gt;= #{startTime}
+            and flag='pre'
+            and recd_dt &lt;= #{endTime}
+            group by
+            recd_hour
+            order by
+            recd_hour asc
         ) as tmp
         on
         DATE_TRUNC('hour', hours.recd_dt) = DATE_TRUNC('hour', tmp.recd_hour)
@@ -411,16 +411,16 @@
     <select id="getVbrtAlarmVal" parameterType="hashMap" resultType="hashMap">
         SELECT recd_dt, COALESCE(alarms.alarm_val_avg, 0) AS #{tagKey}
         FROM (
-        SELECT generate_series(date_trunc('hour',#{startTime}::timestamp), date_trunc('hour',#{endTime}::timestamp), '1 hour') AS recd_dt
+            SELECT generate_series(date_trunc('hour',#{startTime}::timestamp), date_trunc('hour',#{endTime}::timestamp), '1 hour') AS recd_dt
         ) AS hours
         LEFT JOIN (
-        SELECT avg(alarm_val) AS alarm_val_avg, date_trunc('hour', recd_dt) AS recd_hour
-        FROM alarm_prcp_hst
-        WHERE recd_dt &lt;= #{endTime}::timestamp
-        AND recd_dt &gt;= #{startTime}::timestamp
-        and alarm_prcp_hst.fclt_flag LIKE '%진동센서%'
-        and alarm_prcp_hst.fclt_flag LIKE '%'||#{fcltFlag}
-        GROUP BY recd_hour
+            SELECT avg(alarm_val) AS alarm_val_avg, date_trunc('hour', recd_dt) AS recd_hour
+            FROM alarm_prcp_hst
+            WHERE recd_dt &lt;= #{endTime}::timestamp
+            AND recd_dt &gt;= #{startTime}::timestamp
+            and alarm_prcp_hst.fclt_flag LIKE '%진동센서%'
+            and alarm_prcp_hst.fclt_flag LIKE '%'||#{fcltFlag}
+            GROUP BY recd_hour
         ) AS alarms ON hours.recd_dt = alarms.recd_hour
         GROUP BY recd_dt, #{tagKey}
         ORDER BY recd_dt;

@@ -11,6 +11,7 @@ import java.util.Map;
 public interface GisMapper {
 
     List<GisManholeVo> getGisManHole();
+    List<Map<String, Object>> getMahnUpper(String manhId);
     List<GisPipeVo> getGisPipe();
     List<GisCustomerVo> getGisCustomer();
     List<Map<String, String>> getGisCustomerIdList();
