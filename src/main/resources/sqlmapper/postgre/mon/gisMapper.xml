@@ -70,7 +70,7 @@
     <select id="inputGisChartInfo" parameterType="GisChartRequestVo" resultType="java.util.HashMap">
             <if test="elementType == 'ManHole'">
                 SELECT
-	            recd_dt	as update_time,
+                recd_date	as update_time,
 	            mnhl_id	as id,
 	            mnhl_dpwt_hr_01	as hour01,
 	            mnhl_dpwt_hr_02	as hour02,
@@ -97,7 +97,7 @@
 	            mnhl_dpwt_hr_23	as hour23,
 	            mnhl_dpwt_hr_24	as hour24
                 FROM mnhl_wtr_usg
-                WHERE recd_dt = #{date}
+                WHERE recd_date = #{date}
                 AND mnhl_id = #{id}
             </if>
             <if test="elementType == 'Pipe'">
@@ -170,7 +170,7 @@
 
     <insert id="inputGisCmdResultManholeInfo" parameterType="java.util.List">
         INSERT INTO mnhl_wtr_usg (
-	    recd_dt,
+        recd_date,
 	    mnhl_id,
 	    mnhl_dpwt_hr_01,
 	    mnhl_dpwt_hr_02,
@@ -228,7 +228,7 @@
             #{item.hour24}
             )
         </foreach>
-        ON CONFLICT (recd_dt, mnhl_id)
+        ON CONFLICT (recd_date, mnhl_id)
         DO NOTHING;
     </insert>
 
