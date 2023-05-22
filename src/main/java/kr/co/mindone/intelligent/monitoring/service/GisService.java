@@ -89,18 +89,32 @@ public class GisService extends BaseService {
     private void runWindowCmdProcess() throws IOException, InterruptedException {
         ProcessBuilder builder = new ProcessBuilder("cmd.exe", "/c", "cd \"C:\\giscmd\" && runswmm.exe yd.inp yd.rpt");
         builder.redirectErrorStream(true);
-        Process p = builder.start();
-//        BufferedReader r =
-        new BufferedReader(new InputStreamReader(p.getInputStream()));
+        Process process = null;
+        BufferedReader reader = null;
+        try {
+            process = builder.start();
+            reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
 //        String line;
 
-        gisUploadingPercent = 40;
+            gisUploadingPercent = 40;
 
 //        int rc = 0;
 //        rc =
-        p.waitFor();
+            process.waitFor();
 
-        gisUploadingPercent = 60;
+            gisUploadingPercent = 60;
+        }finally {
+            if (reader != null) {
+                try {
+                    reader.close();
+                } catch (IOException e) {
+                    // Handle the exception
+                }
+            }
+            if (process != null) {
+                process.destroy();
+            }
+        }
     }
 
     private void applyDBFromResultText() throws IOException {
@@ -184,8 +198,8 @@ public class GisService extends BaseService {
         return gisMapper.inputGisChartInfo(gisChartRequestVo);
     }
 
-    public List<Map<String, Object>> GisAddrList(GisAddrListVo gisAddrListVo) throws IOException {
-        return gisMapper.GisAddrList(gisAddrListVo);
+    public List<Map<String, Object>> gisAddrList(GisAddrListVo gisAddrListVo) throws IOException {
+        return gisMapper.gisAddrList(gisAddrListVo);
     }
 
     private List<HashMap<String, Object>> xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException, ExcelParsingException {
@@ -413,11 +427,11 @@ public class GisService extends BaseService {
             while ((fileLineText = br.readLine()) != null) {
 
                 if (fileLineText.startsWith("START_DATE")) {
-                    bw.write(String.format("START_DATE          \t%s/01/%s\n", usedMonth, usedYear));
+                    bw.write(String.format("START_DATE          \t%s/01/%s%n", usedMonth, usedYear));
                 } else if (fileLineText.startsWith("REPORT_START_DATE")) {
-                    bw.write(String.format("REPORT_START_DATE   \t%s/01/%s\n", usedMonth, usedYear));
+                    bw.write(String.format("REPORT_START_DATE   \t%s/01/%s%n", usedMonth, usedYear));
                 } else if (fileLineText.startsWith("END_DATE")) {
-                    bw.write(String.format("END_DATE            \t%s/02/%s\n", usedMonth, usedYear));
+                    bw.write(String.format("END_DATE            \t%s/02/%s%n", usedMonth, usedYear));
                 } else if (fileLineText.contains("[DWF]")) {    //manhole
 
                     bw.write(fileLineText + "\n");

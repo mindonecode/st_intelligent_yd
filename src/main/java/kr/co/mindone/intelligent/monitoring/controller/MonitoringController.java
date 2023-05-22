@@ -230,7 +230,7 @@ public class MonitoringController extends BaseContoller {
 	)
 	@PostMapping("/ajaxGisAddrList")
 	public ResponseObject<List<Map<String, Object>>> monPostGisAddrList(@RequestBody GisAddrListVo gisAddrListVo) throws IOException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.GisAddrList(gisAddrListVo));
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisAddrList(gisAddrListVo));
 	}
 	@ApiOperation(
 			value = "TMS 정보 조회",
