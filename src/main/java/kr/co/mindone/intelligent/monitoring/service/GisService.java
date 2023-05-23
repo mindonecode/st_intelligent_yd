@@ -37,6 +37,9 @@ public class GisService extends BaseService {
     public List<GisManholeVo> gisManhole() {
         return gisMapper.getGisManHole();
     }
+    public List<Map<String, Object>> getMahnArea(String manhId) {
+        return gisMapper.getMahnUpper(manhId);
+    }
 
     public List<GisPipeVo> gisPipe() {
         return gisMapper.getGisPipe();

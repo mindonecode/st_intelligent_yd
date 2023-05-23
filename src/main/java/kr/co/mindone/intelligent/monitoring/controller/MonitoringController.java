@@ -151,6 +151,14 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<GisManholeVo>> monGisManHole() {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisManhole());
 	}
+	@ApiOperation(
+			value = "맨홀 담당 지역",
+			notes = "맨홀이 담당하는 지역 폴리곤"
+	)
+	@GetMapping("/getGisManHolePolygon/{mhName}")
+	public ResponseObject<List<Map<String, Object>>> getMahnArea(@PathVariable String mhName) {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.getMahnArea(mhName));
+	}
 
 	@ApiOperation(
 			value = "GIS 관로 정보",

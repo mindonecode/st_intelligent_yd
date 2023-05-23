@@ -374,3 +374,19 @@ public class WebConfig implements WebMvcConfigurer {
 
 ```
 
+
+## PostGis설치 방법
+
+* postgis 다운 및 설치 먼저 실행
+
+* psql posgres 접속 후 확장 플러그인 생성
+
+```psql
+create extension postgis
+```
+
+* 확장 플러그인 스키마 변경
+```sql
+ALTER EXTENSION postgis SET SCHEMA {schema};
+```
+* 변경 후 서비스 재시작.
