@@ -10,6 +10,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.jetbrains.annotations.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -22,10 +23,10 @@ import java.util.*;
 
 @Slf4j
 @Service
-@AllArgsConstructor
 public class OptiService extends BaseService {
+	@Autowired
 	OptiMapper optiMapper;
-	PreInflowMapper preInflowMapper;
+	@Autowired
 	PoiExcelParser<HmiMchnVo> poiExcelParser;
 
 	public List<OptiPumpVo> getOptiPump() {

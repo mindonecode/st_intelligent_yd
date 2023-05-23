@@ -9,6 +9,7 @@ import kr.co.mindone.intelligent.user.vo.AuthMenuInfo;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.PermissionDeniedDataAccessException;
 import org.springframework.stereotype.Service;
 
@@ -17,10 +18,11 @@ import java.util.Map;
 
 @Service
 @Slf4j
-@AllArgsConstructor
 public class AuthService {
 	private static final String MENU_CODE = "FN-CU-004";
+	@Autowired
 	AuthMapper authMapper;
+	@Autowired
 	JWTSecret jwtSecret;
 	public int saveAuthInfoMenu(AuthMenuInfo authMenuInfo){
 		if(!authMenuInfo.auth_cd.equals("AU00000001")){

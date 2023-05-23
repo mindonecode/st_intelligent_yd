@@ -15,6 +15,7 @@ import kr.co.mindone.intelligent.user.vo.LoginHist;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.PermissionDeniedDataAccessException;
 import org.springframework.stereotype.Service;
 
@@ -25,11 +26,14 @@ import java.util.*;
 
 @Service
 @Slf4j
-@AllArgsConstructor
 public class LoginService {
+	@Autowired
 	LoginMapper loginMapper;
+	@Autowired
 	LoginHistMapper loginHistMapper;
+	@Autowired
 	AuthMapper authMapper;
+	@Autowired
 	JWTSecret jwtSecret;
 	private static final String MENU_CODE = "FN-CU-003";
 	private static final int MAX_LOGIN = 1000;

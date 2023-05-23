@@ -24,10 +24,8 @@ import java.util.*;
 
 @Service
 @Slf4j
-@AllArgsConstructor
 public class MonitoringService extends BaseService {
     MonitoringMapper monitoringMapper;
-    PreInflowMapper preInflowMapper;
     JWTSecret jwtSecret;
 
     public List<Map<String, Object>> deniphoStatus(String date, String flag) throws ParseException {

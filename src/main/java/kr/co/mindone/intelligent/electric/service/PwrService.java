@@ -16,7 +16,6 @@ import java.util.*;
 @AllArgsConstructor
 public class PwrService extends BaseService {
     PwrMapper pwrMapper;
-    MonitoringMapper monitoringMapper;
     public List<Map<String, Object>> getEnergyUsageHour(String startDate, String endDate) {
         String dateKey = "hour";
         List<Map<String, Object>> hourList =

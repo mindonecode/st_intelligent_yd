@@ -20,6 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -34,16 +35,18 @@ import java.util.List;
 import java.util.Map;
 
 
-@AllArgsConstructor
 @Slf4j
 @Api(tags = "Monitoring")
 @RequestMapping("mon")
 @RestController
 public class MonitoringController extends BaseContoller {
+	@Autowired
 	MonitoringService monitoringService;
+	@Autowired
 	WeatherService weatherService;
+	@Autowired
 	GisService gisService;
-
+	@Autowired
 	MainMonService mainMonService;
 	@ApiOperation(
 			value = "분배조 상태를 가져오는 함수",

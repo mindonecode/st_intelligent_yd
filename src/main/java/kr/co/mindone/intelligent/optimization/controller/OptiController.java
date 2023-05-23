@@ -9,6 +9,7 @@ import kr.co.mindone.intelligent.optimization.service.OptiService;
 import kr.co.mindone.intelligent.optimization.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.text.ParseException;
@@ -19,9 +20,9 @@ import java.util.Map;
 @Api(tags="Optimization")
 @Slf4j
 @RequestMapping("opti")
-@AllArgsConstructor
 @RestController
 public class OptiController extends BaseContoller {
+	@Autowired
 	OptiService optiService;
 	@ApiOperation(
 			value = "최적화 펌프 데이터",
