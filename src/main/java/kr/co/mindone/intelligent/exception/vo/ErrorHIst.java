@@ -1,9 +1,13 @@
 package kr.co.mindone.intelligent.exception.vo;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.Date;
 
+@Getter
+@Setter
 public class ErrorHIst {
-	public int hist_id;
-	public String user_id, err_ctnt, err_url;
-	public Date err_dt;
+	private int hist_id;
+	private String user_id, err_ctnt, err_url;
 }

@@ -129,7 +129,7 @@ public class PoiExcelParser<T> {
 	}
 
 	public List<T> insertSheetData(Class<T> oClass, Sheet sheet, Map<String, Integer> map, int startNum, List<Date> expList) throws InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
-		String sheetName = sheet.getSheetName();
+//		String sheetName = sheet.getSheetName();
 //		log.debug("sheet name : " + sheetName);
 		int lastNum = sheet.getLastRowNum() - 1;
 		List<T> hmiMchnVos = getRowValues(oClass, sheet, map, startNum, lastNum, false, expList);

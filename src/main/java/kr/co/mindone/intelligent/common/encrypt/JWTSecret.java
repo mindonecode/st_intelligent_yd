@@ -69,7 +69,7 @@ public class JWTSecret {
         validationAuthorizationHeader(authorizationHeader); // (1)
         String token = extractToken(authorizationHeader); // (2)
 
-        Jwt jwt = Jwts.parserBuilder()
+                Jwts.parserBuilder()
                 .setSigningKey(publicKey) // (3)
                 .build()
                 .parse(token);

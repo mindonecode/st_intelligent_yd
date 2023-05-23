@@ -145,9 +145,9 @@ public class OptiService extends BaseService {
 		OptiMchnDataVo vo = optiMapper.getMchnData(hashMap);
 		Map<String, BigDecimal> hm = optiMapper.getAiWh(hashMap);
 		if(vo !=null) {
-			vo.ai_wh_avg = 0;
+			vo.setAi_wh_avg(0);
 			if (hm != null && hm.containsKey("last_ai_wh") && hm.containsKey("first_ai_wh")) {
-				vo.ai_wh_avg = hm.get("last_ai_wh").subtract(hm.get("first_ai_wh")).doubleValue();
+				vo.setAi_wh_avg(hm.get("last_ai_wh").subtract(hm.get("first_ai_wh")).doubleValue());
 			}
 		}
 		return vo;

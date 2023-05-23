@@ -18,9 +18,9 @@ public class ErrHistService {
 	public int saveErrHist(String token, ErrorHIst errorHIst){
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		if(userInfo==null){
-			errorHIst.user_id = "";
+			errorHIst.setUser_id("");
 		}else{
-			errorHIst.user_id = userInfo.user_id;
+			errorHIst.setUser_id(userInfo.user_id);
 		}
 		return errHistMapper.saveErrHist(errorHIst);
 	}

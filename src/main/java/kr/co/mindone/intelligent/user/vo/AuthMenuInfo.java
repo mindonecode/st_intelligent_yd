@@ -2,6 +2,8 @@ package kr.co.mindone.intelligent.user.vo;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Date;
 
@@ -33,9 +35,13 @@ public class AuthMenuInfo {
 	@ApiModelProperty(value = "삭제 가능 여부")
 	public String delete_yn;
 	@ApiModelProperty(value = "생성자")
-	public String regt_id;
+	@Getter
+	@Setter
+	private String regt_id;
 	@ApiModelProperty(value = "수정자")
-	public String updt_id;
+	@Getter
+	@Setter
+	private String updt_id;
 	@ApiModelProperty(value = "생성일")
 	public Date regt_dt;
 	@ApiModelProperty(value = "수정일")

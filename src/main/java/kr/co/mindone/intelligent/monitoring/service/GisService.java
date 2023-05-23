@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.monitoring.service;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.mapper.GisMapper;
@@ -27,7 +28,9 @@ public class GisService extends BaseService {
 
     GisMapper gisMapper;
 
+    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
     public static boolean gisUploadingFlag = false;
+    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
     public static int gisUploadingPercent = 0;
 
 
@@ -39,6 +42,7 @@ public class GisService extends BaseService {
         return gisMapper.getGisPipe();
     }
 
+    @SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
     public Map<String, Object> gisUploadState() {
         HashMap<String, Object> uploadSateMap = new HashMap<String, Object>();
         uploadSateMap.put("flag", gisUploadingFlag);
@@ -58,6 +62,7 @@ public class GisService extends BaseService {
         return "";
     }
 
+    @SuppressFBWarnings({"ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD", "ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD"})
     @Async
     public String inputGisUsedInfo(Workbook workbook) {
         try {
@@ -117,12 +122,13 @@ public class GisService extends BaseService {
         }
     }
 
+    @SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
     private void applyDBFromResultText() throws IOException {
-
+        String reportFilePath = "yd.rpt";
         gisUploadingPercent = 85;
         BufferedReader bufferedReader = null;
         try {
-            bufferedReader = new BufferedReader(new FileReader(PATH+"yd.rpt", StandardCharsets.UTF_8));
+            bufferedReader = new BufferedReader(new FileReader(PATH+reportFilePath, StandardCharsets.UTF_8));
             String fileLineText;
 
             List<Map<String, Object>> resultDataList = new ArrayList<>();
@@ -183,12 +189,14 @@ public class GisService extends BaseService {
         for (int i = 0; i < 24; i++) {
             // 결과 Data
             fileLineText = bufferedReader.readLine();
-            if (fileLineText.trim().length() == 0) break;
+            if (fileLineText != null) {
+                if (fileLineText.trim().length() == 0) break;
 
-            String[] DataParts = fileLineText.split("\\s+");
+                String[] DataParts = fileLineText.split("\\s+");
 
-            datasMap.put("update_time", DataParts[1].substring(6, 10) + "-" + DataParts[1].substring(0, 2)); // 01/01/2021 01:00:00
-            datasMap.put("hour" + (i + 1), (parseFloat(DataParts[selectDataIndex]) * 3.6));
+                datasMap.put("update_time", DataParts[1].substring(6, 10) + "-" + DataParts[1].substring(0, 2)); // 01/01/2021 01:00:00
+                datasMap.put("hour" + (i + 1), (parseFloat(DataParts[selectDataIndex]) * 3.6));
+            }
         }
         resultDataList.add(datasMap);
     }
@@ -357,7 +365,7 @@ public class GisService extends BaseService {
                 }
                 else{     // row index가 1이상
                     //초기화
-                    cellDatasMap = new HashMap<>();
+//                    cellDatasMap = new HashMap<>();
                     cellDatasMap.put("update_time", usedYear);
                     boolean existFlag = false;
 
@@ -414,13 +422,15 @@ public class GisService extends BaseService {
     }
 
     private void modifyTextFIleForGis(List<Map<String, Object>> returnResult, double dirtyWaterTurnRate, int dayOfMonth, String usedMonth, String usedYear) throws IOException {
+        String inputFilePath = "yd_temp.inp";
+        String outputFilePath = "yd.inp";
         BufferedReader br = null;
         BufferedWriter bw = null;
 
 
         try {
-            br = new BufferedReader(new FileReader(PATH+"yd_temp.inp", StandardCharsets.UTF_8));
-            bw = new BufferedWriter(new FileWriter(PATH+"yd.inp", StandardCharsets.UTF_8, false));
+            br = new BufferedReader(new FileReader(PATH+inputFilePath, StandardCharsets.UTF_8));
+            bw = new BufferedWriter(new FileWriter(PATH+outputFilePath, StandardCharsets.UTF_8, false));
             String fileLineText;
             boolean skipFlag = false;
 

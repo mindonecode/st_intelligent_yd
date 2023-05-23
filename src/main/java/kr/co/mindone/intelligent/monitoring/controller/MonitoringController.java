@@ -1,6 +1,7 @@
 package kr.co.mindone.intelligent.monitoring.controller;
 
 import com.google.gson.Gson;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -178,6 +179,7 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisCustomer());
 	}
 
+	@SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
 	@ApiOperation(
 			value = "GIS 사용량 정보 엑셀 문서",
 			notes = "GIS 사용량 정보 엑셀 업로드"

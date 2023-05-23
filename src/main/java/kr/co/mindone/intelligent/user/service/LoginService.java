@@ -45,7 +45,7 @@ public class LoginService {
 		}
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(loginUser.auth_cd, MENU_CODE);
 		List<UserInfo> returnUsers = new ArrayList<>();
-		if (loginUser != null && authMenuInfo.select_yn.equals("y")) {
+		if (authMenuInfo.select_yn.equals("y")) {
 			returnUsers = loginMapper.getUsers();
 		} else {
 			returnUsers.add(loginMapper.getUser(loginUser.user_id));
@@ -79,7 +79,7 @@ public class LoginService {
 			throw new PasswordIncorrectException(userInfo.user_id);
 		}
 //        log.debug("saveUserInfo");
-		if (loginUserInfo != null && authMenuInfo.insert_yn.equals("y")) {
+		if (authMenuInfo.insert_yn.equals("y")) {
 			return loginMapper.saveUserInfo(userInfo);
 		} else {
 			//throw new UserPrincipalNotFoundException(userInfo.user_id);
@@ -102,7 +102,7 @@ public class LoginService {
 			throw new NullPointerException(ResponseMessage.NO_CONTENT);
 		}
 
-		if (loginUser != null && authMenuInfo.update_yn.equals("y")) {
+		if (authMenuInfo.update_yn.equals("y")) {
 			userInfo.salt_key = EncryptUtil.getSalt();
 			byte[] decodedBytes = Base64.getDecoder().decode(userInfo.user_pwd); // Base64 디코딩
 			userInfo.user_pwd = new String(decodedBytes, StandardCharsets.UTF_8);
@@ -120,7 +120,7 @@ public class LoginService {
 			throw new NullPointerException(ResponseMessage.NO_CONTENT);
 		}
 		AuthMenuInfo authMenuInfo = authMapper.getAuthMenu(loginUser.auth_cd, MENU_CODE);
-		if (loginUser != null && authMenuInfo.delete_yn.equals("y")) {
+		if (authMenuInfo.delete_yn.equals("y")) {
 			return loginMapper.deleteUserInfo(userInfo);
 		} else {
 			//throw new UserPrincipalNotFoundException(userInfo.user_id);
@@ -134,8 +134,8 @@ public class LoginService {
 			int loginCnt = loginHistMapper.getLoginHist(loginUser.user_id);
 			if (loginCnt > MAX_LOGIN) {
 				LoginHist loginHist = new LoginHist();
-				loginHist.user_id = loginUser.user_id;
-				loginHist.login_ip = NetworkUtil.getIp(req);
+				loginHist.setUser_id(loginUser.user_id);
+				loginHist.setLogin_ip(NetworkUtil.getIp(req));
 				loginMapper.loginHist(loginHist);
 				throw new AlreadyUserException(userInfo.user_id);
 			}
@@ -146,22 +146,22 @@ public class LoginService {
 			if (loginUser.user_pwd.equals(wrotePwd)) {
 				loginMapper.login(loginUser);
 				LoginHist loginHist = new LoginHist();
-				loginHist.user_id = loginUser.user_id;
-				loginHist.login_ip = NetworkUtil.getIp(req);
+				loginHist.setUser_id(loginUser.user_id);
+				loginHist.setLogin_ip(NetworkUtil.getIp(req));
 //                log.debug("login_ip : "+loginHist.login_ip);
 				loginMapper.loginHist(loginHist);
 				return jwtSecret.makeJwtToken(loginUser);
 			} else {
 				LoginHist loginHist = new LoginHist();
-				loginHist.user_id = loginUser.user_id;
-				loginHist.login_ip = NetworkUtil.getIp(req);
+				loginHist.setUser_id(loginUser.user_id);
+				loginHist.setLogin_ip(NetworkUtil.getIp(req));
 				loginMapper.loginHist(loginHist);
 				throw new PasswordIncorrectException(userInfo.user_id);
 			}
 		} else {
 			LoginHist loginHist = new LoginHist();
-			loginHist.user_id = "null";
-			loginHist.login_ip = NetworkUtil.getIp(req);
+			loginHist.setUser_id("null");
+			loginHist.setLogin_ip(NetworkUtil.getIp(req));
 			loginMapper.loginHist(loginHist);
 			throw new UserPrincipalNotFoundException(userInfo.user_id);
 		}
@@ -173,7 +173,7 @@ public class LoginService {
 		}
 		UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
 		LoginHist loginHist = new LoginHist();
-		loginHist.user_id = userInfo.user_id;
+		loginHist.setUser_id(userInfo.user_id);
 		return loginMapper.logoutHist(loginHist);
 	}
 

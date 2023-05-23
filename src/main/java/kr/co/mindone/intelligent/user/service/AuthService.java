@@ -77,14 +77,14 @@ public class AuthService {
 		}
 //		log.debug("saveAuthInfo : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.insert_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
-			if(authInfo.auth_nm == null || authInfo.auth_nm.trim().isEmpty()){
+			if(authInfo.getAuth_nm() == null || authInfo.getAuth_nm().trim().isEmpty()){
 				throw new NullPointerException(ResponseMessage.NO_CONTENT);
 			}else{
-				authInfo.regt_id = userInfo.user_id;
+				authInfo.setRegt_id(userInfo.user_id);
 				authMapper.saveAuthInfo(authInfo);
 				AuthMenuInfo setAuthMenuInfo = new AuthMenuInfo();
-				setAuthMenuInfo.auth_cd = authInfo.auth_cd;
-				setAuthMenuInfo.regt_id = userInfo.user_id;
+				setAuthMenuInfo.auth_cd = authInfo.getAuth_cd();
+				setAuthMenuInfo.setRegt_id(userInfo.user_id);
 				if(setAuthMenuInfo == null){
 					throw new NullPointerException(ResponseMessage.NO_CONTENT);
 				}
@@ -109,10 +109,10 @@ public class AuthService {
 		}
 //		log.debug("updateAuthInfo : "+new Gson().toJson(authMenuInfo));
 		if(authMenuInfo.update_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
-			if(authInfo.auth_nm == null || authInfo.auth_nm.trim().isEmpty()){
+			if(authInfo.getAuth_nm() == null || authInfo.getAuth_nm().trim().isEmpty()){
 				throw new NullPointerException(ResponseMessage.NO_CONTENT);
 			}else {
-				authInfo.updt_id = userInfo.user_id;
+				authInfo.setUpdt_id(userInfo.user_id);
 				authMapper.updateAuthInfo(authInfo);
 			}
 		} else {
@@ -135,7 +135,7 @@ public class AuthService {
 
 //		log.debug("updateAuthMenu : "+new Gson().toJson(authMenuInfo2));
 		if(authMenuInfo2.update_yn.equals(AuthMenuInfo.PERMISSION.GRANT.toString())){
-			authMenuInfo.updt_id = userInfo.user_id;
+			authMenuInfo.setUpdt_id(userInfo.user_id);
 			authMapper.updateAuthMenu(authMenuInfo);
 		} else {
 			throw new PermissionDeniedDataAccessException(ResponseMessage.FORBIDDEN, null);
