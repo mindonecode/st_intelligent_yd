@@ -24,6 +24,7 @@ import java.util.*;
 
 @Service
 @Slf4j
+@AllArgsConstructor
 public class MonitoringService extends BaseService {
     MonitoringMapper monitoringMapper;
     JWTSecret jwtSecret;
