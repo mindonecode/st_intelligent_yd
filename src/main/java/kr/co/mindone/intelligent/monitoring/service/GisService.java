@@ -324,6 +324,7 @@ public class GisService extends BaseService {
         return rowDataList;
     }
 
+    @SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
     private void xlsxFileToObjectForGisUsed(@NotNull Workbook workbook) throws IOException {
 
         gisUploadingPercent = 0;

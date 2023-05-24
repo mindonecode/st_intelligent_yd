@@ -344,23 +344,6 @@
     </select>
     <select id="monitoringVbrtPre" parameterType="hashMap" resultType="hashMap">
         select
-                <if test='item!="flag" and item !="recd_dt" and item != "vibrat_tag_clct_id"' >
-                    COALESCE(avg(m1002a_ai_kx), 0) AS m1002a_ai_kx,
-                    COALESCE(avg(m1002b_ai_kx), 0) AS m1002b_ai_kx,
-                    COALESCE(avg(m1007a_ai_kx), 0) AS m1007a_ai_kx,
-                    COALESCE(avg(m1007b_ai_kx), 0) AS m1007b_ai_kx,
-                    COALESCE(avg(m1201a_ai_kx), 0) AS m1201a_ai_kx,
-                    COALESCE(avg(m1201b_ai_kx), 0) AS m1201b_ai_kx,
-                    COALESCE(avg(m1207a_ai_kx), 0) AS m1207a_ai_kx,
-                    COALESCE(avg(m1207b_ai_kx), 0) AS m1207b_ai_kx,
-                    COALESCE(avg(m405a_ai_kx), 0) AS m405a_ai_kx,
-                    COALESCE(avg(m405b_ai_kx), 0) AS m405b_ai_kx,
-                    COALESCE(avg(m505a_ai_kx), 0) AS m505a_ai_kx,
-                    COALESCE(avg(m505b_ai_kx), 0) AS m505b_ai_kx,
-                    COALESCE(avg(m805a_ai_kx), 0) AS m805a_ai_kx,
-                    COALESCE(avg(m805b_ai_kx), 0) AS m805b_ai_kx,
-                    COALESCE(avg(m820a_ai_kx), 0) AS m820a_ai_kx,
-                    COALESCE(avg(m820b_ai_kx), 0) AS m820b_ai_kx,
                     COALESCE(avg(m1002a_ai_pvx), 0) AS m1002a_ai_pvx,
                     COALESCE(avg(m1002a_ai_pvy), 0) AS m1002a_ai_pvy,
                     COALESCE(avg(m1002a_ai_pvz), 0) AS m1002a_ai_pvz,
@@ -457,30 +440,12 @@
                     COALESCE(avg(m820b_ai_rax), 0) AS m820b_ai_rax,
                     COALESCE(avg(m820b_ai_ray), 0) AS m820b_ai_ray,
                     COALESCE(avg(m820b_ai_raz), 0) AS m820b_ai_raz,
-                </if>
         recd_dt
         FROM (
             SELECT generate_series(date_trunc('hour',#{startTime}::timestamp), date_trunc('hour',#{endTime}::timestamp), '1 hour') AS recd_dt
         ) AS hours
         left join (
             select
-                <if test='item!="flag" and item !="recd_dt" and item != "vibrat_tag_clct_id"' >
-                    COALESCE(avg(m1002a_ai_kx), 0) AS m1002a_ai_kx,
-                    COALESCE(avg(m1002b_ai_kx), 0) AS m1002b_ai_kx,
-                    COALESCE(avg(m1007a_ai_kx), 0) AS m1007a_ai_kx,
-                    COALESCE(avg(m1007b_ai_kx), 0) AS m1007b_ai_kx,
-                    COALESCE(avg(m1201a_ai_kx), 0) AS m1201a_ai_kx,
-                    COALESCE(avg(m1201b_ai_kx), 0) AS m1201b_ai_kx,
-                    COALESCE(avg(m1207a_ai_kx), 0) AS m1207a_ai_kx,
-                    COALESCE(avg(m1207b_ai_kx), 0) AS m1207b_ai_kx,
-                    COALESCE(avg(m405a_ai_kx), 0) AS m405a_ai_kx,
-                    COALESCE(avg(m405b_ai_kx), 0) AS m405b_ai_kx,
-                    COALESCE(avg(m505a_ai_kx), 0) AS m505a_ai_kx,
-                    COALESCE(avg(m505b_ai_kx), 0) AS m505b_ai_kx,
-                    COALESCE(avg(m805a_ai_kx), 0) AS m805a_ai_kx,
-                    COALESCE(avg(m805b_ai_kx), 0) AS m805b_ai_kx,
-                    COALESCE(avg(m820a_ai_kx), 0) AS m820a_ai_kx,
-                    COALESCE(avg(m820b_ai_kx), 0) AS m820b_ai_kx,
                     COALESCE(avg(m1002a_ai_pvx), 0) AS m1002a_ai_pvx,
                     COALESCE(avg(m1002a_ai_pvy), 0) AS m1002a_ai_pvy,
                     COALESCE(avg(m1002a_ai_pvz), 0) AS m1002a_ai_pvz,
@@ -577,7 +542,6 @@
                     COALESCE(avg(m820b_ai_rax), 0) AS m820b_ai_rax,
                     COALESCE(avg(m820b_ai_ray), 0) AS m820b_ai_ray,
                     COALESCE(avg(m820b_ai_raz), 0) AS m820b_ai_raz,
-                </if>
             DATE_TRUNC('hour', recd_dt) recd_hour
             from
             st_intelligent_schema.vibrat_tag_clct
@@ -627,7 +591,7 @@
         );
     </insert>
     <select id="getVbrtAlarmVal" parameterType="hashMap" resultType="hashMap">
-        SELECT recd_dt, COALESCE(alarms.alarm_val_avg, 0) AS #{tagKey}
+        SELECT recd_dt, COALESCE(alarms.alarm_val_avg, 0) AS alarm_val_avg
         FROM (
             SELECT generate_series(date_trunc('hour',#{startTime}::timestamp), date_trunc('hour',#{endTime}::timestamp), '1 hour') AS recd_dt
         ) AS hours
@@ -640,7 +604,7 @@
             and alarm_prcp_hst.fclt_flag LIKE '%'||#{fcltFlag}
             GROUP BY recd_hour
         ) AS alarms ON hours.recd_dt = alarms.recd_hour
-        GROUP BY recd_dt, #{tagKey}
+        GROUP BY recd_dt, alarm_val_avg
         ORDER BY recd_dt;
     </select>
     <select id="getVbrtAlarmCnt" parameterType="hashMap" resultType="hashMap">

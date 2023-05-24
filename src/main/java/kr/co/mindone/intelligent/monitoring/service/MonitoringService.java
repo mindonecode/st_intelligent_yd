@@ -12,6 +12,7 @@ import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -24,9 +25,10 @@ import java.util.*;
 
 @Service
 @Slf4j
-@AllArgsConstructor
 public class MonitoringService extends BaseService {
+    @Autowired
     MonitoringMapper monitoringMapper;
+    @Autowired
     JWTSecret jwtSecret;
 
     public List<Map<String, Object>> deniphoStatus(String date, String flag) throws ParseException {
@@ -232,7 +234,6 @@ public class MonitoringService extends BaseService {
         Date endTime = ISO8601Utils.parse(time, new ParsePosition(0));
         hashMap.put("endTime", endTime);
         hashMap.put("fcltFlag", fcltFlag);
-        hashMap.put("tagKey", "fcltTag");
         return monitoringMapper.getVbrtAlarmVal(hashMap);
     }
     public List<Map<String, Object>> getVbrtAlarmCnt(String time, String fcltFlag) throws ParseException {
