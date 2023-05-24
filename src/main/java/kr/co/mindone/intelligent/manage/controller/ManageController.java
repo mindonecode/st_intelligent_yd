@@ -10,6 +10,7 @@ import kr.co.mindone.intelligent.manage.service.*;
 import kr.co.mindone.intelligent.manage.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,12 +19,14 @@ import java.util.List;
 @Api(tags = "Manage")
 @RequestMapping("mng")
 @RestController
-@AllArgsConstructor
 public class ManageController extends BaseContoller {
+    @Autowired
     CodeService codeService;
+    @Autowired
     MenuService menuService;
-    UserService userService;
+    @Autowired
     FcltyService fcltyService;
+    @Autowired
     AlarmService alarmService;
 
 //    코드관리 시작
@@ -72,9 +75,9 @@ public class ManageController extends BaseContoller {
             notes = "작업 일지 추가 insert"
     )
     @PostMapping("/PostWorkingList")
-    public ResponseObject<String> PostWorkingList(@RequestBody List<WorkingVo> workingVoList){
+    public ResponseObject<String> postWorkingList(@RequestBody List<WorkingVo> workingVoList){
 
-        alarmService.PostWorkingList(workingVoList);
+        alarmService.postWorkingList(workingVoList);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
     }
 
@@ -83,9 +86,9 @@ public class ManageController extends BaseContoller {
             notes = "작업 일지 수정 update"
     )
     @PostMapping("/PostWorkingListForUpdate")
-    public ResponseObject<String> PostWorkingListForUpdate(@RequestBody List<WorkingVo> workingVoList){
+    public ResponseObject<String> postWorkingListForUpdate(@RequestBody List<WorkingVo> workingVoList){
 
-        alarmService.PostWorkingListForUpdate(workingVoList);
+        alarmService.postWorkingListForUpdate(workingVoList);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
     }
     @ApiOperation(
@@ -93,8 +96,8 @@ public class ManageController extends BaseContoller {
             notes = "작업 일지 삭제 delete"
     )
     @DeleteMapping("/PostWorkingDelete")
-    public ResponseObject<String> PostWorkingDelete(@RequestBody WorkingVo workingVo){
-        alarmService.PostWorkingDelete(workingVo);
+    public ResponseObject<String> postWorkingDelete(@RequestBody WorkingVo workingVo){
+        alarmService.postWorkingDelete(workingVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "ok");
     }
 

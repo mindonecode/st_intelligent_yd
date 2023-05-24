@@ -22,7 +22,7 @@ public class EmailService {
         String host = "smtp.gmail.com";
         String username = "mindone2001@gmail.com";  // 보내는 사람 이메일 주소
         String password = environment.getProperty("mailpw"); // 프로퍼티에서 비밀번호 가져오기
-//        String password = "juxuhakudgjeydug";
+        
         // 메일 속성 설정
         Properties props = new Properties();
         props.put("mail.smtp.starttls.enable", "true");

@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.monitoring.service;
 
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.common.base.BaseService;
+import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.encrypt.JWTSecret;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.monitoring.mapper.MonitoringMapper;
@@ -11,6 +12,7 @@ import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -23,10 +25,10 @@ import java.util.*;
 
 @Service
 @Slf4j
-@AllArgsConstructor
 public class MonitoringService extends BaseService {
+    @Autowired
     MonitoringMapper monitoringMapper;
-    PreInflowMapper preInflowMapper;
+    @Autowired
     JWTSecret jwtSecret;
 
     public List<Map<String, Object>> deniphoStatus(String date, String flag) throws ParseException {
@@ -213,7 +215,13 @@ public class MonitoringService extends BaseService {
         return monitoringMapper.getThrhid(fcltFlag);
     }
     public void setThrhid(HashMap<String, Object> thrhidInfo, String token) {
+        if(token == null){
+            throw new NullPointerException(ResponseMessage.NO_CONTENT);
+        }
         UserInfo loginUserInfo = jwtSecret.getUserInfoFromToken(token);
+        if(loginUserInfo == null){
+            throw new NullPointerException(ResponseMessage.NO_CONTENT);
+        }
         thrhidInfo.put("reg_id", loginUserInfo.user_id);
         monitoringMapper.setThrhid(thrhidInfo);
     }
@@ -226,8 +234,6 @@ public class MonitoringService extends BaseService {
         Date endTime = ISO8601Utils.parse(time, new ParsePosition(0));
         hashMap.put("endTime", endTime);
         hashMap.put("fcltFlag", fcltFlag);
-        String fcltTag = fcltFlag;
-        hashMap.put("fcltTag", fcltTag);
         return monitoringMapper.getVbrtAlarmVal(hashMap);
     }
     public List<Map<String, Object>> getVbrtAlarmCnt(String time, String fcltFlag) throws ParseException {

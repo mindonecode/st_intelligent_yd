@@ -326,7 +326,7 @@
 			from
 				infl_vol_tag_clct
 			where
-				flag = 'cur'
+				flag = 'avg'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
@@ -355,7 +355,7 @@
 			from
 				new_eqp_tag_clct
 			where
-				flag = 'cur'
+				flag = 'avg'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
@@ -398,7 +398,7 @@
 			from
 				wot_vol_tag_clct
 			where
-				flag = 'cur'
+				flag = 'avg'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
@@ -421,7 +421,7 @@
 			from
 				frst_sdmt_tank_tag_clct
 			where
-				flag = 'cur'
+				flag = 'avg'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
@@ -434,7 +434,7 @@
 			from
 				flux_eqlt_eqp_tag_clct
 			where
-				flag = 'cur'
+				flag = 'avg'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
@@ -447,7 +447,7 @@
 			from
 				pac_inpt_vol_predict_data
 			where
-				flag = 'cur'
+				flag = 'avg'
 				and
 				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		)
@@ -466,10 +466,10 @@
             date_part('hour',recd_dt) as date_type,
         </if>
         <if test='type == "week"'>
-            date_part('dow',recd_dt) as date_type,
+			CASE WHEN date_part('dow', recd_dt) = 0 THEN 7 ELSE date_part('dow', recd_dt) END AS date_type,
         </if>
         <if test='type == "month"'>
-            to_char(recd_dt, 'yyyy년 mm월') as date_type,
+            to_char(recd_dt, 'mm월') as date_type,
         </if>
 	</sql>
 	<sql id="dateGroupType">
@@ -621,7 +621,7 @@
 		from
 		infl_vol_tag_clct
 		where
-		flag = 'cur'
+		flag = 'avg'
 		and
 		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		AND FI102_AI_FL IS NOT NULL
@@ -649,7 +649,7 @@
 		from
 		new_eqp_tag_clct
 		where
-		flag = 'cur'
+		flag = 'avg'
 		and
 		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and SS201_AI_SS is not null
@@ -685,7 +685,7 @@
 		from
 		wot_vol_tag_clct
 		where
-		flag = 'cur'
+		flag = 'avg'
 		and
 		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and FI402_AI_FL is not null
@@ -718,7 +718,7 @@
 		from
 		frst_sdmt_tank_tag_clct
 		where
-		flag = 'cur'
+		flag = 'avg'
 		and
 		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and fi501_ai_fl is not null
@@ -736,7 +736,7 @@
 		from
 		flux_eqlt_eqp_tag_clct
 		where
-		flag = 'cur'
+		flag = 'avg'
 		and
 		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and FI201_AI_FL is not null
@@ -749,7 +749,7 @@
 		from
 		pac_inpt_vol_predict_data
 		where
-		flag = 'cur'
+		flag = 'avg'
 		and
 		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and PFI1001_AI_FL is not null

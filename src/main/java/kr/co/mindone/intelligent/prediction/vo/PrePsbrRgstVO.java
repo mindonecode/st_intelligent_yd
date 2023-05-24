@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.prediction.vo;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
@@ -54,6 +55,7 @@ public class PrePsbrRgstVO {
     @ApiModelProperty(value = "수정일시")
     public Date updt_dt;
 
+    @SuppressFBWarnings("HE_EQUALS_USE_HASHCODE")
     @Override
     public boolean equals(Object obj) {
         if(obj != null && obj instanceof PrePsbrRgstVO){

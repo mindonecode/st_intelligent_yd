@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.monitoring.service;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.mapper.GisMapper;
@@ -15,11 +16,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.util.*;
 
 import static java.lang.Float.parseFloat;
-
 @Service
 @Slf4j
 @AllArgsConstructor
@@ -27,18 +28,24 @@ public class GisService extends BaseService {
 
     GisMapper gisMapper;
 
+    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
     public static boolean gisUploadingFlag = false;
+    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
     public static int gisUploadingPercent = 0;
 
 
     public List<GisManholeVo> gisManhole() {
         return gisMapper.getGisManHole();
     }
+    public List<Map<String, Object>> getMahnArea(String manhId) {
+        return gisMapper.getMahnUpper(manhId);
+    }
 
     public List<GisPipeVo> gisPipe() {
         return gisMapper.getGisPipe();
     }
 
+    @SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
     public Map<String, Object> gisUploadState() {
         HashMap<String, Object> uploadSateMap = new HashMap<String, Object>();
         uploadSateMap.put("flag", gisUploadingFlag);
@@ -58,6 +65,7 @@ public class GisService extends BaseService {
         return "";
     }
 
+    @SuppressFBWarnings({"ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD", "ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD"})
     @Async
     public String inputGisUsedInfo(Workbook workbook) {
         try {
@@ -89,26 +97,41 @@ public class GisService extends BaseService {
     private void runWindowCmdProcess() throws IOException, InterruptedException {
         ProcessBuilder builder = new ProcessBuilder("cmd.exe", "/c", "cd \"C:\\giscmd\" && runswmm.exe yd.inp yd.rpt");
         builder.redirectErrorStream(true);
-        Process p = builder.start();
-//        BufferedReader r =
-        new BufferedReader(new InputStreamReader(p.getInputStream()));
+        Process process = null;
+        BufferedReader reader = null;
+        try {
+            process = builder.start();
+            reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8));
 //        String line;
 
-        gisUploadingPercent = 40;
+            gisUploadingPercent = 40;
 
 //        int rc = 0;
 //        rc =
-        p.waitFor();
+            process.waitFor();
 
-        gisUploadingPercent = 60;
+            gisUploadingPercent = 60;
+        }finally {
+            if (reader != null) {
+                try {
+                    reader.close();
+                } catch (IOException e) {
+                    System.out.println("readerNotClose!!");
+                }
+            }
+            if (process != null) {
+                process.destroy();
+            }
+        }
     }
 
+    @SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
     private void applyDBFromResultText() throws IOException {
-
+        String reportFilePath = "yd.rpt";
         gisUploadingPercent = 85;
         BufferedReader bufferedReader = null;
         try {
-            bufferedReader = new BufferedReader(new FileReader(PATH+"yd.rpt"));
+            bufferedReader = new BufferedReader(new FileReader(PATH+reportFilePath, StandardCharsets.UTF_8));
             String fileLineText;
 
             List<Map<String, Object>> resultDataList = new ArrayList<>();
@@ -169,12 +192,14 @@ public class GisService extends BaseService {
         for (int i = 0; i < 24; i++) {
             // 결과 Data
             fileLineText = bufferedReader.readLine();
-            if (fileLineText.trim().length() == 0) break;
+            if (fileLineText != null) {
+                if (fileLineText.trim().length() == 0) break;
 
-            String[] DataParts = fileLineText.split("\\s+");
+                String[] DataParts = fileLineText.split("\\s+");
 
-            datasMap.put("update_time", DataParts[1].substring(6, 10) + "-" + DataParts[1].substring(0, 2)); // 01/01/2021 01:00:00
-            datasMap.put("hour" + (i + 1), (parseFloat(DataParts[selectDataIndex]) * 3.6));
+                datasMap.put("update_time", DataParts[1].substring(6, 10) + "-" + DataParts[1].substring(0, 2)); // 01/01/2021 01:00:00
+                datasMap.put("hour" + (i + 1), (parseFloat(DataParts[selectDataIndex]) * 3.6));
+            }
         }
         resultDataList.add(datasMap);
     }
@@ -184,8 +209,8 @@ public class GisService extends BaseService {
         return gisMapper.inputGisChartInfo(gisChartRequestVo);
     }
 
-    public List<Map<String, Object>> GisAddrList(GisAddrListVo gisAddrListVo) throws IOException {
-        return gisMapper.GisAddrList(gisAddrListVo);
+    public List<Map<String, Object>> gisAddrList(GisAddrListVo gisAddrListVo) throws IOException {
+        return gisMapper.gisAddrList(gisAddrListVo);
     }
 
     private List<HashMap<String, Object>> xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException, ExcelParsingException {
@@ -299,6 +324,7 @@ public class GisService extends BaseService {
         return rowDataList;
     }
 
+    @SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
     private void xlsxFileToObjectForGisUsed(@NotNull Workbook workbook) throws IOException {
 
         gisUploadingPercent = 0;
@@ -343,7 +369,7 @@ public class GisService extends BaseService {
                 }
                 else{     // row index가 1이상
                     //초기화
-                    cellDatasMap = new HashMap<>();
+//                    cellDatasMap = new HashMap<>();
                     cellDatasMap.put("update_time", usedYear);
                     boolean existFlag = false;
 
@@ -400,24 +426,26 @@ public class GisService extends BaseService {
     }
 
     private void modifyTextFIleForGis(List<Map<String, Object>> returnResult, double dirtyWaterTurnRate, int dayOfMonth, String usedMonth, String usedYear) throws IOException {
+        String inputFilePath = "yd_temp.inp";
+        String outputFilePath = "yd.inp";
         BufferedReader br = null;
         BufferedWriter bw = null;
 
 
         try {
-            br = new BufferedReader(new FileReader(PATH+"yd_temp.inp"));
-            bw = new BufferedWriter(new FileWriter(PATH+"yd.inp", false));
+            br = new BufferedReader(new FileReader(PATH+inputFilePath, StandardCharsets.UTF_8));
+            bw = new BufferedWriter(new FileWriter(PATH+outputFilePath, StandardCharsets.UTF_8, false));
             String fileLineText;
             boolean skipFlag = false;
 
             while ((fileLineText = br.readLine()) != null) {
 
                 if (fileLineText.startsWith("START_DATE")) {
-                    bw.write(String.format("START_DATE          \t%s/01/%s\n", usedMonth, usedYear));
+                    bw.write(String.format("START_DATE          \t%s/01/%s%n", usedMonth, usedYear));
                 } else if (fileLineText.startsWith("REPORT_START_DATE")) {
-                    bw.write(String.format("REPORT_START_DATE   \t%s/01/%s\n", usedMonth, usedYear));
+                    bw.write(String.format("REPORT_START_DATE   \t%s/01/%s%n", usedMonth, usedYear));
                 } else if (fileLineText.startsWith("END_DATE")) {
-                    bw.write(String.format("END_DATE            \t%s/02/%s\n", usedMonth, usedYear));
+                    bw.write(String.format("END_DATE            \t%s/02/%s%n", usedMonth, usedYear));
                 } else if (fileLineText.contains("[DWF]")) {    //manhole
 
                     bw.write(fileLineText + "\n");
@@ -430,10 +458,12 @@ public class GisService extends BaseService {
                     //수식 : (멘홀 물사용량 * 오수전환률) / (일수 * 86.4) = baseline 값
                     for (Map<String, Object> stringObjectMap : returnResult) {
                         DecimalFormat df = new DecimalFormat("#.#########");
-                        double calculateResult = (Double.valueOf(String.valueOf(stringObjectMap.get("sum"))) * dirtyWaterTurnRate) / (dayOfMonth * 86.4);
+                        double sum = Double.parseDouble(String.valueOf(stringObjectMap.get("sum")));
+                        double calculateResult = (sum * dirtyWaterTurnRate) / (dayOfMonth * 86.4);
                         tempString = (stringObjectMap.get("manh_id")) + "\tFLOW\t\t\t\t" + df.format(calculateResult) + "\tYD_hrly\n";
                         makedText.append(tempString);
                     }
+
                     bw.write(makedText.toString());
                     bw.newLine();
                     bw.flush();

@@ -16,7 +16,6 @@ import java.util.*;
 @AllArgsConstructor
 public class PwrService extends BaseService {
     PwrMapper pwrMapper;
-    MonitoringMapper monitoringMapper;
     public List<Map<String, Object>> getEnergyUsageHour(String startDate, String endDate) {
         String dateKey = "hour";
         List<Map<String, Object>> hourList =
@@ -163,11 +162,9 @@ public class PwrService extends BaseService {
     }
 
     public List<Map<String, Object>> getElectricGroup(String selectTime) {
-        List<String> columns = monitoringMapper.getTableColumn("pwrer_tag_clct");
         Map<String, Object> map = new HashMap<>();
         map.put("selectTime", selectTime);
         map.put("flag", "cur");
-        map.put("columns", columns);
         return pwrMapper.getElectricGroup(map);
     }
     public static String adjustDate(String dateString, int days, int hours) throws ParseException {

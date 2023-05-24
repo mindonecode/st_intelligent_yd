@@ -10,6 +10,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.jetbrains.annotations.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -22,10 +23,10 @@ import java.util.*;
 
 @Slf4j
 @Service
-@AllArgsConstructor
 public class OptiService extends BaseService {
+	@Autowired
 	OptiMapper optiMapper;
-	PreInflowMapper preInflowMapper;
+	@Autowired
 	PoiExcelParser<HmiMchnVo> poiExcelParser;
 
 	public List<OptiPumpVo> getOptiPump() {
@@ -144,9 +145,9 @@ public class OptiService extends BaseService {
 		OptiMchnDataVo vo = optiMapper.getMchnData(hashMap);
 		Map<String, BigDecimal> hm = optiMapper.getAiWh(hashMap);
 		if(vo !=null) {
-			vo.ai_wh_avg = 0;
+			vo.setAi_wh_avg(0);
 			if (hm != null && hm.containsKey("last_ai_wh") && hm.containsKey("first_ai_wh")) {
-				vo.ai_wh_avg = hm.get("last_ai_wh").subtract(hm.get("first_ai_wh")).doubleValue();
+				vo.setAi_wh_avg(hm.get("last_ai_wh").subtract(hm.get("first_ai_wh")).doubleValue());
 			}
 		}
 		return vo;

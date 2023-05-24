@@ -1,12 +1,16 @@
 package kr.co.mindone.intelligent.monitoring.vo;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.Date;
 
+@Getter
+@Setter
 public class RainFallVo {
-	public Date clct_dt;
-	public double rgn_area_cd;
-	public double rn1;
-	public String hour_time;
-	public double fi102_ai_fl;
-	public double fi301_ai_fl;
+	private double rgn_area_cd;
+	private double rn1;
+	private String hour_time;
+	private double fi102_ai_fl;
+	private double fi301_ai_fl;
 }

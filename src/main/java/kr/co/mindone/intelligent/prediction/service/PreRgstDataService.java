@@ -13,6 +13,7 @@ import org.apache.poi.openxml4j.util.ZipSecureFile;
 import org.apache.poi.ss.formula.functions.T;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.jetbrains.annotations.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -25,14 +26,16 @@ import java.util.stream.Collectors;
 
 @Service
 @Slf4j
-@AllArgsConstructor
 public class PreRgstDataService extends BaseService {
+    @Autowired
     PreRgstDataMapper preRgstDataMapper;
-
-    PoiExcelParser<PreRgstDataVO> poiExcelParser;
+    @Autowired
     PoiExcelParser<PreDeniphoRgstVO> poiExcelParserDenipho;
+    @Autowired
     PoiExcelParser<PrePsbrRgstVO> poiExcelParserPsbr;
+    @Autowired
     PoiExcelParser<PreEffiRgstVO> poiExcelParserEffi;
+    @Autowired
     JWTSecret jwtSecret;
     public int setPreRgstExcelData(MultipartFile xlsxFile, String token) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
         UserInfo userInfo = jwtSecret.getUserInfoFromToken(token);
