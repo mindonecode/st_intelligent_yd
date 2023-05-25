@@ -94,6 +94,6 @@
 
     <delete id="deleteProgmList" parameterType="MenuVo">
         delete from pgm_info
-        where pgm_cd=#{pgm_cd};
+        where pgm_cd=#{progm_cd};
     </delete>
 </mapper>

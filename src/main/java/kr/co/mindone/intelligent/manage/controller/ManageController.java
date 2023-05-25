@@ -116,19 +116,19 @@ public class ManageController extends BaseContoller {
             value = "상세 공통코드 삭제",
             notes = "상세 공통코드 DELETE"
     )
-    @DeleteMapping("/deleteCommonCode")
-    public @ResponseBody ResponseObject<String> deleteCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
-        int delCnt = codeService.deleteCommonCode(codeInfo);
-        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete : "+ delCnt);
+    @PostMapping("/deleteCommonCode")
+    public ResponseObject<String> deleteCommonCode(@RequestBody CodeInfo codeInfo){
+        codeService.deleteCommonCode(codeInfo);
+        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete : ");
     }
     @ApiOperation(
             value = "그룹코드 삭제",
             notes = "그룹코드 DELETE"
     )
-    @DeleteMapping("/deleteDetailCommonCode")
-    public @ResponseBody ResponseObject<String> deleteDetailCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
-        int delCnt = codeService.deleteDetailCommonCode(codeInfo);
-        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete : "+ delCnt);
+    @PostMapping("/deleteDetailCommonCode")
+    public ResponseObject<String> deleteDetailCommonCode(@RequestBody CodeInfo codeInfo){
+        codeService.deleteDetailCommonCode(codeInfo);
+        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete : ");
     }
     //코드관리 끝
 
@@ -189,7 +189,7 @@ public class ManageController extends BaseContoller {
             notes = "메뉴 목록 DELETE"
     )
     @DeleteMapping("/deleteMenuList")
-    public @ResponseBody ResponseObject<String> deleteMenuList(@RequestBody MenuVo menuVo) throws NullPointerException {
+    public ResponseObject<String> deleteMenuList(@RequestBody MenuVo menuVo) {
         menuService.deleteMenuList(menuVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
@@ -198,7 +198,7 @@ public class ManageController extends BaseContoller {
             notes = "프로그램 목록 DELETE"
     )
     @DeleteMapping("/deleteProgmList")
-    public @ResponseBody ResponseObject<String> deleteProgmList(@RequestBody MenuVo menuVo) throws NullPointerException {
+    public ResponseObject<String> deleteProgmList(@RequestBody MenuVo menuVo){
         menuService.deleteProgmList(menuVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
