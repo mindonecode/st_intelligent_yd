@@ -11,7 +11,7 @@ public class CodeInfo {
     @ApiModelProperty(value = "공통코드명")
     public String cmmn_cd_nm;
     @ApiModelProperty(value = "그룹코드")
-    public String  grp_cd;
+    public String grp_cd;
     @ApiModelProperty(value = "그룹코드명")
     public String grp_cd_nm;
     @ApiModelProperty(value = "사용 여부")

@@ -5,7 +5,7 @@
     <select id="getCommonCode" parameterType="CodeInfo" resultType="CodeInfo">
         SELECT group_cd as grp_cd, group_cd_nm as grp_cd_nm, use_yn, indct_yn as dsply_yn, sort_ordr, reg_dt as regt_dt, reg_id as regt_id, updt_dt, updt_id, rm as remark
         FROM cmmn_group_cd_info
-        WHERE 1=1
+        WHERE indct_yn='Y'
         <if test="grp_cd != null and grp_cd != ''.toString()">
             and group_cd = #{grp_cd}
         </if>
@@ -59,7 +59,7 @@
         ,T2.updt_dt
         ,T2.updt_id
         FROM cmmn_group_cd_info T1 , cmmn_cd_info T2
-        WHERE 1=1
+        WHERE T2.indct_yn='Y'
         AND T1.group_cd = T2.group_cd
         <if test="grp_cd!=null and grp_cd!=''">
             AND T1.group_cd = #{grp_cd}
@@ -102,15 +102,17 @@
         ;
     </insert>
 
-    <!--    &lt;!&ndash;    공통코드 정보삭제&ndash;&gt;-->
-    <!--    <delete id="deleteCommonCode" parameterType="CodeInfo">-->
-    <!--        delete from syst_mngm_grp_cmmn_info-->
-    <!--        where grp_cd=#{grp_cd};-->
-    <!--    </delete>-->
-    <!--    &lt;!&ndash;    공통코드 상세정보 삭제&ndash;&gt;-->
-    <!--    <delete id="deleteDetailCommonCode" parameterType="CodeInfo">-->
-    <!--        delete from syst_mngm_cmmn_info-->
-    <!--        where cmmn_cd = #{cmmn_cd};-->
-    <!--    </delete>-->
+        <!--    공통코드 정보삭제-->
+        <update id="deleteCommonCode" parameterType="CodeInfo">
+            update cmmn_group_cd_info
+            set indct_yn='N'
+            where group_cd=#{grp_cd};
+        </update>
+        <!--    공통코드 상세정보 삭제-->
+        <update id="deleteDetailCommonCode" parameterType="CodeInfo">
+            update cmmn_cd_info
+            set indct_yn='N'
+            where cmmn_cd = #{cmmn_cd};
+        </update>
 
 </mapper>
