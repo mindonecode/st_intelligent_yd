@@ -7,15 +7,14 @@ import java.util.Map;
 
 @Mapper
 public interface PwrMapper {
-    List<Map<String, Object>> getEnergyUsageDay(String startDate, String endDate);
+    List<Map<String, Object>> getEnergyUsageDay(String startDate, String endDate, String type);
 
-    List<Map<String, Object>> getEnergyUsageMonth(String startDate, String endDate);
+    List<Map<String, Object>> getEnergyUsageMonth(String startDate, String endDate, String type);
 
-    List<Map<String, Object>> getEnergyUsageYear(String startDate, String endDate);
+    List<Map<String, Object>> getEnergyUsageYear(String startDate, String endDate, String type);
 
     List<Map<String, Object>> getEnergyUnitLvl(String startDate, String endDate, String type);
 
-    List<Map<String, Object>> getEnergyUsageMinute(String startDate, String endDate);
 
     List<Map<String, Object>> getEnergyMinuteActual(String startDate, String endDate);
 
@@ -23,19 +22,6 @@ public interface PwrMapper {
 
     List<Map<String, Object>> getElectricMinutePattern(String selectTime);
 
-    List<Map<String, Object>> getEnergyUsageDayW(String startDate, String endDate);
-
-    List<Map<String, Object>> getEnergyUsageMonthW(String startDate, String endDate);
-
-    List<Map<String, Object>> getEnergyUsageYearW(String startDate, String endDate);
-
-    List<Map<String, Object>> getEnergyUsageMinuteW(String startDate, String endDate);
-
-    List<Map<String, Object>> getEnergyUsageSeasonW(String startDate, String endDate);
-
-    List<Map<String, Object>> getEnergyUsageHourW(String startDate, String endDate);
-
-    List<Map<String, Object>> getEnergyUsageWeekW(String startDate, String endDate);
 
     List<Map<String, Object>> getEnergyDateActualW(String startDate, String endDate);
 
@@ -66,14 +52,16 @@ public interface PwrMapper {
     List<Map<String, Object>> getEnergyDateActual(String startDate, String endDate);
 
     List<Map<String, Object>> getEnergyHourAvg(String startDate, String endDate);
-    List<Map<String, Object>> getEnergyUsageWeek(String startDate, String endDate);
+    List<Map<String, Object>> getEnergyUsageWeek(String startDate, String endDate, String type);
 
-    List<Map<String, Object>> getEnergyUsageSeason(String startDate, String endDate);
+    List<Map<String, Object>> getEnergyUsageSeason(String startDate, String endDate, String type);
 
 
-    List<Map<String, Object>> getEnergyUsageHour(String startDate, String endDate);
+    List<Map<String, Object>> getEnergyUsageHour(String startDate, String endDate, String type);
 
     Integer getPwrThrhidCnt(String selectTime, String fclt_tag);
 
     List<Map<String, Object>> getPwrThrhidVal(String selectTime, String fclt_tag);
+
+    List<Map<String, Object>> getEnergyUsageMinute(String startDate, String endDate, String type);
 }

@@ -1,52 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="kr.co.mindone.intelligent.electric.mapper.PwrMapper">
-    <sql id="getEnergyData">
-        AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
-        + m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
-        + m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
-        + m505a_ai_wh + m505c_ai_wh) as all_result_wh,
-        AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
-        AVG(m117a_ai_wh) as infl_a_result_wh,
-        AVG(m117b_ai_wh) as infl_b_result_wh,
-        AVG(m117c_ai_wh) as infl_c_result_wh,
-        AVG(m118_ai_wh) as infl_d_result_wh,
-        AVG(m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as rctr_result_wh,
-        AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
-        AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
-        AVG(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
-        AVG(m820a_ai_wh + m820b_ai_wh) as all_cncn_result_wh,
-        AVG(m805a_ai_wh + m805b_ai_wh) as all_dhyd_result_wh,
-        AVG(m820a_ai_wh) as cncn_a_result_wh,
-        AVG(m820b_ai_wh) as cncn_b_result_wh,
-        AVG(m805a_ai_wh) as dhyd_a_result_wh,
-        AVG(m805b_ai_wh) as dhyd_b_result_wh,
-        AVG(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh,
-        AVG(m505a_ai_wh) as fnls_a_result_wh,
-        AVG(m505c_ai_wh) as fnls_b_result_wh,
-        AVG(m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per
-        + m405a_ai_per + m405b_ai_per + m1002a_ai_per + m1002b_ai_per
-        + m820a_ai_per + m820b_ai_per + m805a_ai_per + m805b_ai_per
-        + m505a_ai_per + m505c_ai_per) as all_result_per,
-        AVG(m117a_ai_per + m117b_ai_per + m117c_ai_per + m118_ai_per) as all_infl_result_per,
-        AVG(m117a_ai_per) as infl_a_result_per,
-        AVG(m117b_ai_per) as infl_b_result_per,
-        AVG(m117c_ai_per) as infl_c_result_per,
-        AVG(m118_ai_per) as infl_d_result_per,
-        AVG(m405a_ai_per + m405b_ai_per + m1002a_ai_per + m1002b_ai_per) as rctr_result_per,
-        AVG(m405a_ai_per + m405b_ai_per) as denipho_result_per,
-        AVG(m1002a_ai_per + m1002b_ai_per) as psbr_result_per,
-        AVG(m820a_ai_per + m820b_ai_per + m805a_ai_per + m805b_ai_per) as sldg_result_per,
-        AVG(m820a_ai_per + m820b_ai_per) as all_cncn_result_per,
-        AVG(m805a_ai_per + m805b_ai_per) as all_dhyd_result_per,
-        AVG(m820a_ai_per) as cncn_a_result_per,
-        AVG(m820b_ai_per) as cncn_b_result_per,
-        AVG(m805a_ai_per) as dhyd_a_result_per,
-        AVG(m805b_ai_per) as dhyd_b_result_per,
-        AVG(m505a_ai_per + m505c_ai_per) as fnls_result_per,
-        AVG(m505a_ai_per) as fnls_a_result_per,
-        AVG(m505c_ai_per) as fnls_b_result_per
-    </sql>
     <sql id="getEnergyWData">
         AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w
         + m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w
@@ -72,11 +26,15 @@
         AVG(m505c_ai_w)/1000 as fnls_b_result_w
     </sql>
     <sql id="getWhAvgEnergyData">
-        AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
-        + m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
-        + m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
-        + m505a_ai_wh + m505c_ai_wh) as all_result_wh,
-        AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+        AVG(m117a_ai_w)/1000 as infl_a_result_w,
+        AVG(m117b_ai_w)/1000 as infl_b_result_w,
+        AVG(m117c_ai_w)/1000 as infl_c_result_w,
+        AVG(m118_ai_w)/1000 as infl_d_result_w,
+        AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 as rctr_result_w,
+        AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
+        AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
+        AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 as sldg_result_w,
+        AVG(m505a_ai_w + m505c_ai_w)/1000 as fnls_result_w,
         AVG(m117a_ai_wh) as infl_a_result_wh,
         AVG(m117b_ai_wh) as infl_b_result_wh,
         AVG(m117c_ai_wh) as infl_c_result_wh,
@@ -85,22 +43,18 @@
         AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
         AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
         AVG(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
-        AVG(m820a_ai_wh + m820b_ai_wh) as all_cncn_result_wh,
-        AVG(m805a_ai_wh + m805b_ai_wh) as all_dhyd_result_wh,
-        AVG(m820a_ai_wh) as cncn_a_result_wh,
-        AVG(m820b_ai_wh) as cncn_b_result_wh,
-        AVG(m805a_ai_wh) as dhyd_a_result_wh,
-        AVG(m805b_ai_wh) as dhyd_b_result_wh,
-        AVG(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh,
-        AVG(m505a_ai_wh) as fnls_a_result_wh,
-        AVG(m505c_ai_wh) as fnls_b_result_wh
+        AVG(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh
     </sql>
     <sql id="getWhSumEnergyData">
-        SUM(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
-        + m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
-        + m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
-        + m505a_ai_wh + m505c_ai_wh) as all_result_wh,
-        SUM(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+        AVG(m117a_ai_w)/1000 as infl_a_result_w,
+        AVG(m117b_ai_w)/1000 as infl_b_result_w,
+        AVG(m117c_ai_w)/1000 as infl_c_result_w,
+        AVG(m118_ai_w)/1000 as infl_d_result_w,
+        AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 as rctr_result_w,
+        AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
+        AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
+        AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 as sldg_result_w,
+        AVG(m505a_ai_w + m505c_ai_w)/1000 as fnls_result_w,
         SUM(m117a_ai_wh) as infl_a_result_wh,
         SUM(m117b_ai_wh) as infl_b_result_wh,
         SUM(m117c_ai_wh) as infl_c_result_wh,
@@ -109,121 +63,158 @@
         SUM(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
         SUM(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
         SUM(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
-        SUM(m820a_ai_wh + m820b_ai_wh) as all_cncn_result_wh,
-        SUM(m805a_ai_wh + m805b_ai_wh) as all_dhyd_result_wh,
-        SUM(m820a_ai_wh) as cncn_a_result_wh,
-        SUM(m820b_ai_wh) as cncn_b_result_wh,
-        SUM(m805a_ai_wh) as dhyd_a_result_wh,
-        SUM(m805b_ai_wh) as dhyd_b_result_wh,
-        SUM(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh,
-        SUM(m505a_ai_wh) as fnls_a_result_wh,
-        SUM(m505c_ai_wh) as fnls_b_result_wh
+        SUM(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh
     </sql>
-    <sql id="getWhCurEnergyData">
-        m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
-        + m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
-        + m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
-        + m505a_ai_wh + m505c_ai_wh as all_result_wh,
-        m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh as all_infl_result_wh,
-        m117a_ai_wh as infl_a_result_wh,
-        m117b_ai_wh as infl_b_result_wh,
-        m117c_ai_wh as infl_c_result_wh,
-        m118_ai_wh as infl_d_result_wh,
-        m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh as rctr_result_wh,
-        m405a_ai_wh + m405b_ai_wh as denipho_result_wh,
-        m1002a_ai_wh + m1002b_ai_wh as psbr_result_wh,
-        m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as sldg_result_wh,
-        m820a_ai_wh + m820b_ai_wh as all_cncn_result_wh,
-        m805a_ai_wh + m805b_ai_wh as all_dhyd_result_wh,
-        m820a_ai_wh as cncn_a_result_wh,
-        m820b_ai_wh as cncn_b_result_wh,
-        m805a_ai_wh as dhyd_a_result_wh,
-        m805b_ai_wh as dhyd_b_result_wh,
-        m505a_ai_wh + m505c_ai_wh as fnls_result_wh,
-        m505a_ai_wh as fnls_a_result_wh,
-        m505c_ai_wh as fnls_b_result_wh
+    <sql id="getOnlyWhSum">
+        SUM(m117a_ai_wh) as infl_a_result_wh,
+        SUM(m117b_ai_wh) as infl_b_result_wh,
+        SUM(m117c_ai_wh) as infl_c_result_wh,
+        SUM(m118_ai_wh) as infl_d_result_wh,
+        SUM(m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as rctr_result_wh,
+        SUM(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+        SUM(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+        SUM(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
+        SUM(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh
     </sql>
-    <sql id="setEnergyCnvMinute">
-        (m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w) / 1000 / 60 as all_infl_result_wh,
-        (m117a_ai_w) / 1000 / 60 as infl_a_result_wh,
-        (m117b_ai_w) / 1000 / 60 as infl_b_result_wh,
-        (m117c_ai_w) / 1000 / 60 as infl_c_result_wh,
-        (m118_ai_w) / 1000 / 60 as infl_d_result_wh,
-        (m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w) / 1000 / 60 as rctr_result_wh,
-        (m405a_ai_w + m405b_ai_w) / 1000 / 60 as denipho_result_wh,
-        (m1002a_ai_w + m1002b_ai_w) / 1000 / 60 as psbr_result_wh,
-        (m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w) / 1000 / 60 as sldg_result_wh,
-        (m820a_ai_w + m820b_ai_w) / 1000 / 60 as all_cncn_result_wh,
-        (m805a_ai_w + m805b_ai_w) / 1000 / 60 as all_dhyd_result_wh,
-        (m820a_ai_w) / 1000 / 60 as cncn_a_result_wh,
-        (m820b_ai_w) / 1000 / 60 as cncn_b_result_wh,
-        (m805a_ai_w) / 1000 / 60 as dhyd_a_result_wh,
-        (m805b_ai_w) / 1000 / 60 as dhyd_b_result_wh,
-        (m505a_ai_w + m505c_ai_w) / 1000 / 60 as fnls_result_wh,
-        (m505a_ai_w) / 1000 / 60 as fnls_a_result_wh,
-        (m505c_ai_w) / 1000 / 60 as fnls_b_result_wh
+    <sql id="getOnlyWAvg">
+        AVG(m117a_ai_w)/1000 as infl_a_result_w,
+        AVG(m117b_ai_w)/1000 as infl_b_result_w,
+        AVG(m117c_ai_w)/1000 as infl_c_result_w,
+        AVG(m118_ai_w)/1000 as infl_d_result_w,
+        AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 as rctr_result_w,
+        AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
+        AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
+        AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 as sldg_result_w,
+        AVG(m505a_ai_w + m505c_ai_w)/1000 as fnls_result_w
     </sql>
-    <sql id="setEnergyCnvAvg">
-        AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 / 60 as all_infl_result_wh,
-        AVG(m117a_ai_w)/1000 / 60 as infl_a_result_wh,
-        AVG(m117b_ai_w)/1000 / 60 as infl_b_result_wh,
-        AVG(m117c_ai_w)/1000 / 60 as infl_c_result_wh,
-        AVG(m118_ai_w)/1000 / 60 as infl_d_result_wh,
-        AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 / 60 as rctr_result_wh,
-        AVG(m405a_ai_w + m405b_ai_w)/1000 / 60 as denipho_result_wh,
-        AVG(m1002a_ai_w + m1002b_ai_w)/1000 / 60 as psbr_result_wh,
-        AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 / 60 as sldg_result_wh,
-        AVG(m820a_ai_w + m820b_ai_w)/1000 / 60 as all_cncn_result_wh,
-        AVG(m805a_ai_w + m805b_ai_w)/1000 / 60 as all_dhyd_result_wh,
-        AVG(m820a_ai_w)/1000 / 60 as cncn_a_result_wh,
-        AVG(m820b_ai_w)/1000 / 60 as cncn_b_result_wh,
-        AVG(m805a_ai_w)/1000 / 60 as dhyd_a_result_wh,
-        AVG(m805b_ai_w)/1000 / 60 as dhyd_b_result_wh,
-        AVG(m505a_ai_w + m505c_ai_w)/1000 / 60 as fnls_result_wh,
-        AVG(m505a_ai_w)/1000 / 60 as fnls_a_result_wh,
-        AVG(m505c_ai_w)/1000 / 60 as fnls_b_result_wh
+    <sql id="enrUseCurCol">
+        a.infl_a_result_w as infl_a_result_w,
+        a.infl_b_result_w as infl_b_result_w,
+        a.infl_c_result_w as infl_c_result_w,
+        a.infl_d_result_w as infl_d_result_w,
+        a.rctr_result_w as rctr_result_w,
+        a.denipho_result_w as denipho_result_w,
+        a.psbr_result_w as psbr_result_w,
+        a.sldg_result_w as sldg_result_w,
+        a.fnls_result_w as fnls_result_w,
+        a.infl_a_result_wh as infl_a_result_wh,
+        a.infl_b_result_wh as infl_b_result_wh,
+        a.infl_c_result_wh as infl_c_result_wh,
+        a.infl_d_result_wh as infl_d_result_wh,
+        a.rctr_result_wh as rctr_result_wh,
+        a.denipho_result_wh as denipho_result_wh,
+        a.psbr_result_wh as psbr_result_wh,
+        a.sldg_result_wh as sldg_result_wh,
+        a.fnls_result_wh as fnls_result_wh,
     </sql>
-    <sql id="setEnergyCnvAvgHour">
-        AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 as all_infl_result_wh,
-        AVG(m117a_ai_w)/1000 as infl_a_result_wh,
-        AVG(m117b_ai_w)/1000 as infl_b_result_wh,
-        AVG(m117c_ai_w)/1000 as infl_c_result_wh,
-        AVG(m118_ai_w)/1000 as infl_d_result_wh,
-        AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 as rctr_result_wh,
-        AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_wh,
-        AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_wh,
-        AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 as sldg_result_wh,
-        AVG(m820a_ai_w + m820b_ai_w)/1000 as all_cncn_result_wh,
-        AVG(m805a_ai_w + m805b_ai_w)/1000 as all_dhyd_result_wh,
-        AVG(m820a_ai_w)/1000 as cncn_a_result_wh,
-        AVG(m820b_ai_w)/1000 as cncn_b_result_wh,
-        AVG(m805a_ai_w)/1000 as dhyd_a_result_wh,
-        AVG(m805b_ai_w)/1000 as dhyd_b_result_wh,
-        AVG(m505a_ai_w + m505c_ai_w)/1000 as fnls_result_wh,
-        AVG(m505a_ai_w)/1000 as fnls_a_result_wh,
-        AVG(m505c_ai_w)/1000 as fnls_b_result_wh
+    <sql id="enrUseAvgCol">
+        c.infl_a_result_w as infl_a_result_w,
+        c.infl_b_result_w as infl_b_result_w,
+        c.infl_c_result_w as infl_c_result_w,
+        c.infl_d_result_w as infl_d_result_w,
+        c.rctr_result_w as rctr_result_w,
+        c.denipho_result_w as denipho_result_w,
+        c.psbr_result_w as psbr_result_w,
+        c.sldg_result_w as sldg_result_w,
+        c.fnls_result_w as fnls_result_w,
+        a.infl_a_result_wh as infl_a_result_wh,
+        a.infl_b_result_wh as infl_b_result_wh,
+        a.infl_c_result_wh as infl_c_result_wh,
+        a.infl_d_result_wh as infl_d_result_wh,
+        a.rctr_result_wh as rctr_result_wh,
+        a.denipho_result_wh as denipho_result_wh,
+        a.psbr_result_wh as psbr_result_wh,
+        a.sldg_result_wh as sldg_result_wh,
+        a.fnls_result_wh as fnls_result_wh,
+    </sql>        
+    <sql id="enrUseUnitlvl">
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.infl_a_result_wh = 0 THEN 0
+        ELSE a.infl_a_result_wh / b.day_cnt
+        END AS infl_a_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.infl_b_result_wh = 0 THEN 0
+        ELSE a.infl_b_result_wh / b.day_cnt
+        END AS infl_b_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.infl_c_result_wh = 0 THEN 0
+        ELSE a.infl_c_result_wh / b.day_cnt
+        END AS infl_c_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.infl_d_result_wh = 0 THEN 0
+        ELSE a.infl_d_result_wh / b.day_cnt
+        END AS infl_d_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.denipho_result_wh = 0 THEN 0
+        ELSE a.denipho_result_wh / b.day_cnt
+        END AS denipho_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.psbr_result_wh = 0 THEN 0
+        ELSE a.psbr_result_wh / b.day_cnt
+        END AS psbr_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.sldg_result_wh = 0 THEN 0
+        ELSE a.sldg_result_wh / b.day_cnt
+        END AS sldg_result_unitlvl,
+        CASE
+        WHEN b.day_cnt = 0 THEN 0
+        WHEN a.fnls_result_wh = 0 THEN 0
+        ELSE a.fnls_result_wh / b.day_cnt
+        END AS fnls_result_unitlvl
     </sql>
-    <sql id="setEnergyCnvSum">
-        SUM(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 / 60 as all_infl_result_wh,
-        SUM(m117a_ai_w)/1000 / 60 as infl_a_result_wh,
-        SUM(m117b_ai_w)/1000 / 60 as infl_b_result_wh,
-        SUM(m117c_ai_w)/1000 / 60 as infl_c_result_wh,
-        SUM(m118_ai_w)/1000 / 60 as infl_d_result_wh,
-        SUM(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 / 60 as rctr_result_wh,
-        SUM(m405a_ai_w + m405b_ai_w)/1000 / 60 as denipho_result_wh,
-        SUM(m1002a_ai_w + m1002b_ai_w)/1000 / 60 as psbr_result_wh,
-        SUM(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 / 60 as sldg_result_wh,
-        SUM(m820a_ai_w + m820b_ai_w)/1000 / 60 as all_cncn_result_wh,
-        SUM(m805a_ai_w + m805b_ai_w)/1000 / 60 as all_dhyd_result_wh,
-        SUM(m820a_ai_w)/1000 / 60 as cncn_a_result_wh,
-        SUM(m820b_ai_w)/1000 / 60 as cncn_b_result_wh,
-        SUM(m805a_ai_w)/1000 / 60 as dhyd_a_result_wh,
-        SUM(m805b_ai_w)/1000 / 60 as dhyd_b_result_wh,
-        SUM(m505a_ai_w + m505c_ai_w)/1000 / 60 as fnls_result_wh,
-        SUM(m505a_ai_w)/1000 / 60 as fnls_a_result_wh,
-        SUM(m505c_ai_w)/1000 / 60 as fnls_b_result_wh
+    <sql id="energyWUseData">
+        select
+        <if test='type == "minute"'>
+            to_char(recd_dt, 'hh24:mi') as date,
+        </if>
+        <if test='type == "hour"'>
+            date_part('hour',recd_dt) as hour,
+        </if>
+        <if test='type == "day"'>
+            to_char(recd_dt,'mm/dd') as date,
+        </if>
+        <if test='type == "month"'>
+            date_part('MONTH',recd_dt) as date,
+        </if>
+        <if test='type == "year"'>
+            date_part('year',recd_dt) as date,
+        </if>
+        <if test='type == "week"'>
+            date_part('dow',recd_dt) as week,
+        </if>
+        <if test='type == "season"'>
+            case
+            when date_part('MONTH',recd_dt) &gt;= 3 and date_part('MONTH',recd_dt) &lt;= 5 then '1'
+            when date_part('MONTH',recd_dt) &gt;= 6 and date_part('MONTH',recd_dt) &lt;= 8 then '2'
+            when date_part('MONTH',recd_dt) &gt;= 9 and date_part('MONTH',recd_dt) &lt;= 11 then '3'
+            when date_part('MONTH',recd_dt) &gt;= 12 or date_part('MONTH',recd_dt) &lt;= 2 then '4' end as
+            season,
+        </if>
+        <include refid="getOnlyWAvg"/>
+        from
+        pwrer_tag_clct
+        where
+            flag = 'avg'
+        and
+        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
+        hh24:mi:ss')
+        group by
+        <if test='type == "minute"'>date</if>
+        <if test='type == "hour"'>hour</if>
+        <if test='type == "day"'>date</if>
+        <if test='type == "month"'>date</if>
+        <if test='type == "year"'>date</if>
+        <if test='type == "week"'>week</if>
+        <if test='type == "season"'>season</if>
     </sql>
-    <sql id="getWhIntgData">
+    <sql id="getWhIntgCurData">
         with pwr_wh as (
         select
         to_char(recd_dt,'yyyy-mm-dd hh24:mi:ss') as recd_dt,
@@ -242,87 +233,73 @@
         m505a_ai_w,
         m505c_ai_w,
         case
-        when m117a_ai_wh != 0 and lag(m117a_ai_wh, 1) over(order by recd_dt) != 0 then m117a_ai_wh - lag(m117a_ai_wh, 1)
-        over(order by recd_dt)
-        when m117a_ai_w != 0 then m117a_ai_w / 1000 / 60
+        when m117a_ai_wh != 0 and lag(m117a_ai_wh, 1) over(order by recd_dt) != 0 and m117a_ai_wh >= lag(m117a_ai_wh, 1) over(order by recd_dt)
+        then m117a_ai_wh - lag(m117a_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m117a_ai_wh,
         case
-        when m117b_ai_wh != 0 and lag(m117b_ai_wh, 1) over(order by recd_dt) != 0 then m117b_ai_wh - lag(m117b_ai_wh, 1)
-        over(order by recd_dt)
-        when m117b_ai_w != 0 then m117b_ai_w / 1000 / 60
+        when m117b_ai_wh != 0 and lag(m117b_ai_wh, 1) over(order by recd_dt) != 0 and m117b_ai_wh >= lag(m117b_ai_wh, 1) over(order by recd_dt)
+        then m117b_ai_wh - lag(m117b_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m117b_ai_wh,
         case
-        when m117c_ai_wh != 0 and lag(m117c_ai_wh, 1) over(order by recd_dt) != 0 then m117c_ai_wh - lag(m117c_ai_wh, 1)
-        over(order by recd_dt)
-        when m117c_ai_w != 0 then m117c_ai_w / 1000 / 60
+        when m117c_ai_wh != 0 and lag(m117c_ai_wh, 1) over(order by recd_dt) != 0 and m117c_ai_wh >= lag(m117c_ai_wh, 1) over(order by recd_dt)
+        then m117c_ai_wh - lag(m117c_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m117c_ai_wh,
         case
-        when m118_ai_wh != 0 and lag(m118_ai_wh, 1) over(order by recd_dt) != 0 then m118_ai_wh - lag(m118_ai_wh, 1)
-        over(order by recd_dt)
-        when m118_ai_w != 0 then m118_ai_w / 1000 / 60
+        when m118_ai_wh != 0 and lag(m118_ai_wh, 1) over(order by recd_dt) != 0 and m118_ai_wh >= lag(m118_ai_wh, 1) over(order by recd_dt)
+        then m118_ai_wh - lag(m118_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m118_ai_wh,
         case
-        when m405a_ai_wh != 0 and lag(m405a_ai_wh, 1) over(order by recd_dt) != 0 then m405a_ai_wh - lag(m405a_ai_wh, 1)
-        over(order by recd_dt)
-        when m405a_ai_w != 0 then m405a_ai_w / 1000 / 60
+        when m405a_ai_wh != 0 and lag(m405a_ai_wh, 1) over(order by recd_dt) != 0 and m405a_ai_wh >= lag(m405a_ai_wh, 1) over(order by recd_dt)
+        then m405a_ai_wh - lag(m405a_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m405a_ai_wh,
         case
-        when m405b_ai_wh != 0 and lag(m405b_ai_wh, 1) over(order by recd_dt) != 0 then m405b_ai_wh - lag(m405b_ai_wh, 1)
-        over(order by recd_dt)
-        when m405b_ai_w != 0 then m405b_ai_w / 1000 / 60
+        when m405b_ai_wh != 0 and lag(m405b_ai_wh, 1) over(order by recd_dt) != 0 and m405b_ai_wh >= lag(m405b_ai_wh, 1) over(order by recd_dt)
+        then m405b_ai_wh - lag(m405b_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m405b_ai_wh,
         case
-        when m1002a_ai_wh != 0 and lag(m1002a_ai_wh, 1) over(order by recd_dt) != 0 then m1002a_ai_wh -
-        lag(m1002a_ai_wh, 1) over(order by recd_dt)
-        when m1002a_ai_w != 0 then m1002a_ai_w / 1000 / 60
+        when m1002a_ai_wh != 0 and lag(m1002a_ai_wh, 1) over(order by recd_dt) != 0 and m1002a_ai_wh >= lag(m1002a_ai_wh, 1) over(order by recd_dt)
+        then m1002a_ai_wh - lag(m1002a_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m1002a_ai_wh,
         case
-        when m1002b_ai_wh != 0 and lag(m1002b_ai_wh, 1) over(order by recd_dt) != 0 then m1002b_ai_wh -
-        lag(m1002b_ai_wh, 1) over(order by recd_dt)
-        when m1002b_ai_w != 0 then m1002b_ai_w / 1000 / 60
+        when m1002b_ai_wh != 0 and lag(m1002b_ai_wh, 1) over(order by recd_dt) != 0 and m1002b_ai_wh >= lag(m1002b_ai_wh, 1) over(order by recd_dt)
+        then m1002b_ai_wh - lag(m1002b_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m1002b_ai_wh,
         case
-        when m820a_ai_wh != 0 and lag(m820a_ai_wh, 1) over(order by recd_dt) != 0 then m820a_ai_wh - lag(m820a_ai_wh, 1)
-        over(order by recd_dt)
-        when m820a_ai_w != 0 then m820a_ai_w / 1000 / 60
+        when m820a_ai_wh != 0 and lag(m820a_ai_wh, 1) over(order by recd_dt) != 0 and m820a_ai_wh >= lag(m820a_ai_wh, 1) over(order by recd_dt)
+        then m820a_ai_wh - lag(m820a_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m820a_ai_wh,
         case
-        when m820b_ai_wh != 0 and lag(m820b_ai_wh, 1) over(order by recd_dt) != 0 then m820b_ai_wh - lag(m820b_ai_wh, 1)
-        over(order by recd_dt)
-        when m820b_ai_w != 0 then m820b_ai_w / 1000 / 60
+        when m820b_ai_wh != 0 and lag(m820b_ai_wh, 1) over(order by recd_dt) != 0 and m820b_ai_wh >= lag(m820b_ai_wh, 1) over(order by recd_dt)
+        then m820b_ai_wh - lag(m820b_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m820b_ai_wh,
         case
-        when m805a_ai_wh != 0 and lag(m805a_ai_wh, 1) over(order by recd_dt) != 0 then m805a_ai_wh - lag(m805a_ai_wh, 1)
-        over(order by recd_dt)
-        when m805a_ai_w != 0 then m805a_ai_w / 1000 / 60
+        when m805a_ai_wh != 0 and lag(m805a_ai_wh, 1) over(order by recd_dt) != 0 and m805a_ai_wh >= lag(m805a_ai_wh, 1) over(order by recd_dt)
+        then m805a_ai_wh - lag(m805a_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m805a_ai_wh,
         case
-        when m805b_ai_wh != 0 and lag(m805b_ai_wh, 1) over(order by recd_dt) != 0 then m805b_ai_wh - lag(m805b_ai_wh, 1)
-        over(order by recd_dt)
-        when m805b_ai_w != 0 then m805b_ai_w / 1000 / 60
+        when m805b_ai_wh != 0 and lag(m805b_ai_wh, 1) over(order by recd_dt) != 0 and m805b_ai_wh >= lag(m805b_ai_wh, 1) over(order by recd_dt)
+        then m805b_ai_wh - lag(m805b_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m805b_ai_wh,
         case
-        when m505a_ai_wh != 0 and lag(m505a_ai_wh, 1) over(order by recd_dt) != 0 then m505a_ai_wh - lag(m505a_ai_wh, 1)
-        over(order by recd_dt)
-        when m505a_ai_w != 0 then m505a_ai_w / 1000 / 60
+        when m505a_ai_wh != 0 and lag(m505a_ai_wh, 1) over(order by recd_dt) != 0 and m505a_ai_wh >= lag(m505a_ai_wh, 1) over(order by recd_dt)
+        then m505a_ai_wh - lag(m505a_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m505a_ai_wh,
         case
-        when m505c_ai_wh != 0 and lag(m505c_ai_wh, 1) over(order by recd_dt) != 0 then m505c_ai_wh - lag(m505c_ai_wh, 1)
-        over(order by recd_dt)
-        when m505c_ai_w != 0 then m505c_ai_w / 1000 / 60
+        when m505c_ai_wh != 0 and lag(m505c_ai_wh, 1) over(order by recd_dt) != 0 and m505c_ai_wh >= lag(m505c_ai_wh, 1) over(order by recd_dt)
+        then m505c_ai_wh - lag(m505c_ai_wh, 1) over(order by recd_dt)
         else 0.0
         end as m505c_ai_wh
         from
@@ -334,311 +311,87 @@
         to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
         )
     </sql>
-    <sql id="setEnergyUsageMinuteWh">
-        <include refid="getWhIntgData"/>
-        select
-        to_char(recd_dt::timestamp, 'hh24:mi') as date,
-        <include refid="getWhAvgEnergyData"/>
-        FROM pwr_wh
-        where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
-        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
-        group by
-        date
-        order by
-        date
-    </sql>
-
-
-    <sql id="setEnergyUsageHourWh">
-        <include refid="getWhIntgData"/>
-        select
-        date_part('hour',recd_dt::timestamp) as hour,
-        <include refid="getWhSumEnergyData"/>
-        FROM pwr_wh
-        where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        hour
-        order by
-        hour
-    </sql>
-
-    <sql id="setEnergyUsageWeekWh">
-        <include refid="getWhIntgData"/>
-        select
-        date_part('dow',recd_dt::timestamp) as week,
-        <include refid="getWhSumEnergyData"/>
-        FROM pwr_wh
-        where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        week
-        order by
-        week
-    </sql>
-
-    <sql id="setEnergyUsageSeasonWh">
-        <include refid="getWhIntgData"/>
-        select
-        case
-        when date_part('MONTH',recd_dt::timestamp) &gt;= 3 and date_part('MONTH',recd_dt::timestamp) &lt;= 5 then '1'
-        when date_part('MONTH',recd_dt::timestamp) &gt;= 6 and date_part('MONTH',recd_dt::timestamp) &lt;= 8 then '2'
-        when date_part('MONTH',recd_dt::timestamp) &gt;= 9 and date_part('MONTH',recd_dt::timestamp) &lt;= 11 then '3'
-        when date_part('MONTH',recd_dt::timestamp) &gt;= 12 or date_part('MONTH',recd_dt::timestamp) &lt;= 2 then '4'
-        end as season,
-        <include refid="getWhSumEnergyData"/>
-        FROM pwr_wh
-        where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        season
-        order by
-        season
-    </sql>
-
-    <sql id="setEnergyUsageDayWh">
-        <include refid="getWhIntgData"/>
-        select
-        to_char(recd_dt::timestamp, 'mm/dd') as date,
-        <include refid="getWhSumEnergyData"/>
-        FROM pwr_wh
-        where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        date
-        order by
-        date
-    </sql>
-
-    <sql id="setEnergyUsageMonthWh">
-        <include refid="getWhIntgData"/>
-        select
-        date_part('MONTH',recd_dt::timestamp) as date,
-        <include refid="getWhSumEnergyData"/>
-        FROM pwr_wh
-        where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        date
-        order by
-        date
-    </sql>
-
-    <sql id="setEnergyUsageYearWh">
-        <include refid="getWhIntgData"/>
-        select
-        date_part('year',recd_dt::timestamp) as date,
-        <include refid="getWhSumEnergyData"/>
-        FROM pwr_wh
-        where
-        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        date
-        order by
-        date
-    </sql>
-
-    <sql id="setEnergyUsageMinuteW">
-        select
-        to_char(recd_dt, 'hh24:mi') as date,
-        <include refid="getEnergyWData"/>
-        FROM pwrer_tag_clct
-        where
-        flag = 'cur'
-        and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and to_timestamp(#{endDate},'yyyy-mm-dd
-        hh24:mi:ss')
-        group by
-        date
-        order by
-        date
-    </sql>
-
-    <sql id="setEnergyUsageHourW">
-        select
-        date_part('hour',recd_dt) as hour,
-        <include refid="getEnergyWData"/>
-        FROM pwrer_tag_clct
-        where
-        flag = 'avg'
-        and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        hour
-        order by
-        hour
-    </sql>
-
-    <sql id="setEnergyUsageWeekW">
-        select
-        date_part('dow',recd_dt) as week,
-        <include refid="getEnergyWData"/>
-        FROM pwrer_tag_clct
-        where
-        flag = 'avg'
-        and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        week
-        order by
-        week
-    </sql>
-
-    <sql id="setEnergyUsageSeasonW">
-        select
-        case
-        when date_part('MONTH',recd_dt) &gt;= 3 and date_part('MONTH',recd_dt) &lt;= 5 then '1'
-        when date_part('MONTH',recd_dt) &gt;= 6 and date_part('MONTH',recd_dt) &lt;= 8 then '2'
-        when date_part('MONTH',recd_dt) &gt;= 9 and date_part('MONTH',recd_dt) &lt;= 11 then '3'
-        when date_part('MONTH',recd_dt) &gt;= 12 or date_part('MONTH',recd_dt) &lt;= 2 then '4' end as season,
-        <include refid="getEnergyWData"/>
-        FROM pwrer_tag_clct
-        where
-        flag = 'avg'
-        and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        season
-        order by
-        season
-    </sql>
-
-    <sql id="setEnergyUsageDayW">
-        select
-        to_char(recd_dt, 'mm/dd') as date,
-        <include refid="getEnergyWData"/>
-        FROM pwrer_tag_clct
-        where
-        flag = 'avg'
-        and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        date
-        order by
-        date
-    </sql>
-
-    <sql id="setEnergyUsageMonthW">
-        select
-        date_part('MONTH',recd_dt) as date,
-        <include refid="getEnergyWData"/>
-        FROM pwrer_tag_clct
-        where
-        flag = 'avg'
-        and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        date
-        order by
-        date
-    </sql>
-
-    <sql id="setEnergyUsageYearW">
-        select
-        date_part('year',recd_dt) as date,
-        <include refid="getEnergyWData"/>
-        FROM pwrer_tag_clct
-        where
-        flag = 'avg'
-        and
-        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
-        group by
-        date
-        order by
-        date
-    </sql>
-
-    <select id="getEnergyUsageMinute" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageMinuteWh"/>
-    </select>
-
-    <select id="getEnergyUsageHour" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageHourWh"/>
-    </select>
-
-    <select id="getEnergyUsageWeek" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageWeekWh"/>
-    </select>
-
-    <select id="getEnergyUsageSeason" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageSeasonWh"/>
-    </select>
-
-    <select id="getEnergyUsageDay" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageDayWh"/>
-    </select>
-
-    <select id="getEnergyUsageMonth" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageMonthWh"/>
-    </select>
-
-    <select id="getEnergyUsageYear" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageYearWh"/>
-    </select>
-
-    <select id="getEnergyUsageMinuteW" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageMinuteW"/>
-    </select>
-
-    <select id="getEnergyUsageHourW" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageHourW"/>
-    </select>
-
-    <select id="getEnergyUsageWeekW" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageWeekW"/>
-    </select>
-
-    <select id="getEnergyUsageSeasonW" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageSeasonW"/>
-    </select>
-
-    <select id="getEnergyUsageDayW" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageDayW"/>
-    </select>
-
-    <select id="getEnergyUsageMonthW" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageMonthW"/>
-    </select>
-
-    <select id="getEnergyUsageYearW" parameterType="String" resultType="hashMap">
-        <include refid="setEnergyUsageYearW"/>
-    </select>
-
-    <sql id="getTypeData">
-        <if test='type == "minute"'>
-            <include refid="setEnergyUsageMinuteWh"/>
-        </if>
-        <if test='type == "hour"'>
-            <include refid="setEnergyUsageHourWh"/>
-        </if>
-        <if test='type == "day"'>
-            <include refid="setEnergyUsageDayWh"/>
-        </if>
-        <if test='type == "season"'>
-            <include refid="setEnergyUsageSeasonWh"/>
-        </if>
-        <if test='type == "week"'>
-            <include refid="setEnergyUsageWeekWh"/>
-        </if>
-        <if test='type == "month"'>
-            <include refid="setEnergyUsageMonthWh"/>
-        </if>
-        <if test='type == "year"'>
-            <include refid="setEnergyUsageYearWh"/>
-        </if>
+    <sql id="getWhIntgAvgData">
+        with pwr_wh as (
+            select
+            to_char(recd_dt,'yyyy-mm-dd hh24:mi') as recd_dt,
+            case
+            when m117a_ai_wh != 0 and lag(m117a_ai_wh, 1) over(order by recd_dt) != 0 and m117a_ai_wh >= lag(m117a_ai_wh, 1) over(order by recd_dt)
+            then (m117a_ai_wh - lag(m117a_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m117a_ai_wh,
+            case
+            when m117b_ai_wh != 0 and lag(m117b_ai_wh, 1) over(order by recd_dt) != 0 and m117b_ai_wh >= lag(m117b_ai_wh, 1) over(order by recd_dt)
+            then (m117b_ai_wh - lag(m117b_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m117b_ai_wh,
+            case
+            when m117c_ai_wh != 0 and lag(m117c_ai_wh, 1) over(order by recd_dt) != 0 and m117c_ai_wh >= lag(m117c_ai_wh, 1) over(order by recd_dt)
+            then (m117c_ai_wh - lag(m117c_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m117c_ai_wh,
+            case
+            when m118_ai_wh != 0 and lag(m118_ai_wh, 1) over(order by recd_dt) != 0 and m118_ai_wh >= lag(m118_ai_wh, 1) over(order by recd_dt)
+            then (m118_ai_wh - lag(m118_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m118_ai_wh,
+            case
+            when m405a_ai_wh != 0 and lag(m405a_ai_wh, 1) over(order by recd_dt) != 0 and m405a_ai_wh >= lag(m405a_ai_wh, 1) over(order by recd_dt)
+            then (m405a_ai_wh - lag(m405a_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m405a_ai_wh,
+            case
+            when m405b_ai_wh != 0 and lag(m405b_ai_wh, 1) over(order by recd_dt) != 0 and m405b_ai_wh >= lag(m405b_ai_wh, 1) over(order by recd_dt)
+            then (m405b_ai_wh - lag(m405b_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m405b_ai_wh,
+            case
+            when m1002a_ai_wh != 0 and lag(m1002a_ai_wh, 1) over(order by recd_dt) != 0 and m1002a_ai_wh >= lag(m1002a_ai_wh, 1) over(order by recd_dt)
+            then (m1002a_ai_wh - lag(m1002a_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m1002a_ai_wh,
+            case
+            when m1002b_ai_wh != 0 and lag(m1002b_ai_wh, 1) over(order by recd_dt) != 0 and m1002b_ai_wh >= lag(m1002b_ai_wh, 1) over(order by recd_dt)
+            then (m1002b_ai_wh - lag(m1002b_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m1002b_ai_wh,
+            case
+            when m820a_ai_wh != 0 and lag(m820a_ai_wh, 1) over(order by recd_dt) != 0 and m820a_ai_wh >= lag(m820a_ai_wh, 1) over(order by recd_dt)
+            then (m820a_ai_wh - lag(m820a_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m820a_ai_wh,
+            case
+            when m820b_ai_wh != 0 and lag(m820b_ai_wh, 1) over(order by recd_dt) != 0 and m820b_ai_wh >= lag(m820b_ai_wh, 1) over(order by recd_dt)
+            then (m820b_ai_wh - lag(m820b_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m820b_ai_wh,
+            case
+            when m805a_ai_wh != 0 and lag(m805a_ai_wh, 1) over(order by recd_dt) != 0 and m805a_ai_wh >= lag(m805a_ai_wh, 1) over(order by recd_dt)
+            then (m805a_ai_wh - lag(m805a_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m805a_ai_wh,
+            case
+            when m805b_ai_wh != 0 and lag(m805b_ai_wh, 1) over(order by recd_dt) != 0 and m805b_ai_wh >= lag(m805b_ai_wh, 1) over(order by recd_dt)
+            then (m805b_ai_wh - lag(m805b_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m805b_ai_wh,
+            case
+            when m505a_ai_wh != 0 and lag(m505a_ai_wh, 1) over(order by recd_dt) != 0 and m505a_ai_wh >= lag(m505a_ai_wh, 1) over(order by recd_dt)
+            then (m505a_ai_wh - lag(m505a_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m505a_ai_wh,
+            case
+            when m505c_ai_wh != 0 and lag(m505c_ai_wh, 1) over(order by recd_dt) != 0 and m505c_ai_wh >= lag(m505c_ai_wh, 1) over(order by recd_dt)
+            then (m505c_ai_wh - lag(m505c_ai_wh, 1) over(order by recd_dt))
+            else 0.0
+            end as m505c_ai_wh
+            from
+            pwrer_tag_clct
+            where
+            flag = 'avg'
+            and
+            recd_dt between (#{startDate}::timestamp - '1 minute'::interval)::timestamp and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
+        )
     </sql>
 
     <sql id="getThroughput">
@@ -696,109 +449,7 @@
         <if test='type == "week"'>week</if>
         <if test='type == "season"'>season</if>
     </sql>
-
-    <sql id="dateSelect">
-        <if test='type == "minute"'>
-            a.date
-        </if>
-        <if test='type == "hour"'>
-            a.hour
-        </if>
-        <if test='type == "day"'>
-            a.date
-        </if>
-        <if test='type == "week"'>
-            a.week
-        </if>
-        <if test='type == "month"'>
-            a.date
-        </if>
-        <if test='type == "year"'>
-            a.date
-        </if>
-        <if test='type == "season"'>
-            a.season
-        </if>
-    </sql>
-
-    <sql id="dateWhere">
-        <if test='type == "minute"'>
-            a.date = b.date
-        </if>
-        <if test='type == "hour"'>
-            a.hour = b.hour
-        </if>
-        <if test='type == "day"'>
-            a.date = b.date
-        </if>
-        <if test='type == "week"'>
-            a.week = b.week
-        </if>
-        <if test='type == "month"'>
-            a.date = b.date
-        </if>
-        <if test='type == "year"'>
-            a.date = b.date
-        </if>
-        <if test='type == "season"'>
-            a.season = b.season
-        </if>
-    </sql>
-
-    <select id="getEnergyUnitLvl" parameterType="String" resultType="hashMap" fetchSize="1000">
-        select
-        <include refid="dateSelect"/>,
-        CASE
-        WHEN b.day_cnt = 0 THEN 0
-        WHEN a.infl_a_result_wh = 0 THEN 0
-        ELSE a.infl_a_result_wh / b.day_cnt
-        END AS infl_a_result_unitlvl,
-        CASE
-        WHEN b.day_cnt = 0 THEN 0
-        WHEN a.infl_b_result_wh = 0 THEN 0
-        ELSE a.infl_b_result_wh / b.day_cnt
-        END AS infl_b_result_unitlvl,
-        CASE
-        WHEN b.day_cnt = 0 THEN 0
-        WHEN a.infl_c_result_wh = 0 THEN 0
-        ELSE a.infl_c_result_wh / b.day_cnt
-        END AS infl_c_result_unitlvl,
-        CASE
-        WHEN b.day_cnt = 0 THEN 0
-        WHEN a.infl_d_result_wh = 0 THEN 0
-        ELSE a.infl_d_result_wh / b.day_cnt
-        END AS infl_d_result_unitlvl,
-        CASE
-        WHEN b.day_cnt = 0 THEN 0
-        WHEN a.denipho_result_wh = 0 THEN 0
-        ELSE a.denipho_result_wh / b.day_cnt
-        END AS denipho_result_unitlvl,
-        CASE
-        WHEN b.day_cnt = 0 THEN 0
-        WHEN a.psbr_result_wh = 0 THEN 0
-        ELSE a.psbr_result_wh / b.day_cnt
-        END AS psbr_result_unitlvl,
-        CASE
-        WHEN b.day_cnt = 0 THEN 0
-        WHEN a.sldg_result_wh = 0 THEN 0
-        ELSE a.sldg_result_wh / b.day_cnt
-        END AS sldg_result_unitlvl,
-        CASE
-        WHEN b.day_cnt = 0 THEN 0
-        WHEN a.fnls_result_wh = 0 THEN 0
-        ELSE a.fnls_result_wh / b.day_cnt
-        END AS fnls_result_unitlvl
-        from
-        (
-        <include refid="getTypeData"/>
-        ) a,
-        (
-        <include refid="getThroughput"/>
-        ) b
-        where
-        <include refid="dateWhere"/>
-        group by
-        <include refid="dateSelect"/>,
+    <sql id="useGroupCurBy">
         infl_a_result_unitlvl,
         infl_b_result_unitlvl,
         infl_c_result_unitlvl,
@@ -806,9 +457,307 @@
         denipho_result_unitlvl,
         psbr_result_unitlvl,
         sldg_result_unitlvl,
-        fnls_result_unitlvl
+        fnls_result_unitlvl,
+        a.infl_a_result_w,
+        a.infl_b_result_w,
+        a.infl_c_result_w,
+        a.infl_d_result_w,
+        a.rctr_result_w,
+        a.denipho_result_w,
+        a.psbr_result_w,
+        a.sldg_result_w,
+        a.fnls_result_w,
+        a.infl_a_result_wh,
+        a.infl_b_result_wh,
+        a.infl_c_result_wh,
+        a.infl_d_result_wh,
+        a.rctr_result_wh,
+        a.denipho_result_wh,
+        a.psbr_result_wh,
+        a.sldg_result_wh,
+        a.fnls_result_wh
+    </sql>
+    <sql id="useGroupAvgBy">
+        infl_a_result_unitlvl,
+        infl_b_result_unitlvl,
+        infl_c_result_unitlvl,
+        infl_d_result_unitlvl,
+        denipho_result_unitlvl,
+        psbr_result_unitlvl,
+        sldg_result_unitlvl,
+        fnls_result_unitlvl,
+        c.infl_a_result_w,
+        c.infl_b_result_w,
+        c.infl_c_result_w,
+        c.infl_d_result_w,
+        c.rctr_result_w,
+        c.denipho_result_w,
+        c.psbr_result_w,
+        c.sldg_result_w,
+        c.fnls_result_w,
+        a.infl_a_result_wh,
+        a.infl_b_result_wh,
+        a.infl_c_result_wh,
+        a.infl_d_result_wh,
+        a.rctr_result_wh,
+        a.denipho_result_wh,
+        a.psbr_result_wh,
+        a.sldg_result_wh,
+        a.fnls_result_wh
+    </sql>
+    <select id="getEnergyUsageMinute" parameterType="String" resultType="hashMap">
+        select
+            a.date as date,
+            <include refid="enrUseCurCol"/>
+            <include refid="enrUseUnitlvl"/>
+        from
+        (
+            <include refid="getWhIntgCurData"/>
+            select
+            to_char(recd_dt::timestamp, 'hh24:mi') as date,
+            <include refid="getWhAvgEnergyData"/>
+            FROM pwr_wh
+            where
+            recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
+            to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
+            group by
+            date
+            order by
+            date
+        ) a,
+        (
+            <include refid="getThroughput"/>
+        ) b
+        where
+        a.date = b.date
+        group by
+        a.date,
+        <include refid="useGroupCurBy"/>
         order by
-        <include refid="dateSelect"/>
+        a.date
+    </select>
+
+
+    <select id="getEnergyUsageHour" parameterType="String" resultType="hashMap">
+        select
+        a.hour as hour,
+        <include refid="enrUseCurCol"/>
+        <include refid="enrUseUnitlvl"/>
+        from
+        (
+        <include refid="getWhIntgCurData"/>
+        select
+        date_part('hour',recd_dt::timestamp) as hour,
+        <include refid="getWhSumEnergyData"/>
+        FROM pwr_wh
+        where
+        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+        hour
+        order by
+        hour
+        ) a,
+        (
+        <include refid="getThroughput"/>
+        ) b
+        where
+        a.hour = b.hour
+        group by
+        a.hour,
+        <include refid="useGroupCurBy"/>
+        order by
+        a.hour
+    </select>
+
+    <select id="getEnergyUsageWeek" parameterType="String" resultType="hashMap">
+        select
+        a.week as week,
+        <include refid="enrUseAvgCol"/>
+        <include refid="enrUseUnitlvl"/>
+        from
+        (
+            <include refid="getWhIntgAvgData"/>
+            select
+            date_part('dow',recd_dt::timestamp) as week,
+            <include refid="getOnlyWhSum"/>
+            FROM pwr_wh
+            where
+            recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+            ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+            group by
+            week
+            order by
+            week
+        ) a,
+        (
+            <include refid="getThroughput"/>
+        ) b,
+        (
+            <include refid="energyWUseData"/>
+        ) c
+        where
+        a.week = b.week
+        and
+        a.week = c.week
+        group by
+        a.week,
+        <include refid="useGroupAvgBy"/>
+        order by
+        a.week
+    </select>
+
+    <select id="getEnergyUsageSeason" parameterType="String" resultType="hashMap">
+        select
+        a.season as season,
+        <include refid="enrUseAvgCol"/>
+        <include refid="enrUseUnitlvl"/>
+        from
+        (
+        <include refid="getWhIntgAvgData"/>
+        select
+        case
+        when date_part('MONTH',recd_dt::timestamp) &gt;= 3 and date_part('MONTH',recd_dt::timestamp) &lt;= 5 then '1'
+        when date_part('MONTH',recd_dt::timestamp) &gt;= 6 and date_part('MONTH',recd_dt::timestamp) &lt;= 8 then '2'
+        when date_part('MONTH',recd_dt::timestamp) &gt;= 9 and date_part('MONTH',recd_dt::timestamp) &lt;= 11 then '3'
+        when date_part('MONTH',recd_dt::timestamp) &gt;= 12 or date_part('MONTH',recd_dt::timestamp) &lt;= 2 then '4'
+        end as season,
+        <include refid="getOnlyWhSum"/>
+        FROM pwr_wh
+        where
+        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+        season
+        order by
+        season
+        ) a,
+        (
+        <include refid="getThroughput"/>
+        ) b,
+        (
+        <include refid="energyWUseData"/>
+        ) c
+        where
+        a.season = b.season
+        and
+        a.season = c.season
+        group by
+        a.season,
+        <include refid="useGroupAvgBy"/>
+        order by
+        a.season
+    </select>
+
+    <select id="getEnergyUsageDay" parameterType="String" resultType="hashMap">
+        select
+        a.date as date,
+        <include refid="enrUseAvgCol"/>
+        <include refid="enrUseUnitlvl"/>
+        from
+        (
+        <include refid="getWhIntgAvgData"/>
+        select
+        to_char(recd_dt::timestamp, 'mm/dd') as date,
+        <include refid="getOnlyWhSum"/>
+        FROM pwr_wh
+        where
+        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+        date
+        order by
+        date
+        ) a,
+        (
+        <include refid="getThroughput"/>
+        ) b,
+        (
+        <include refid="energyWUseData"/>
+        ) c
+        where
+        a.date = b.date
+        and
+        a.date = c.date
+        group by
+        a.date,
+        <include refid="useGroupAvgBy"/>
+        order by
+        a.date
+    </select>
+
+    <select id="getEnergyUsageMonth" parameterType="String" resultType="hashMap">
+        select
+        a.date as date,
+        <include refid="enrUseAvgCol"/>
+        <include refid="enrUseUnitlvl"/>
+        from
+        (
+        <include refid="getWhIntgAvgData"/>
+        select
+        date_part('MONTH',recd_dt::timestamp) as date,
+        <include refid="getOnlyWhSum"/>
+        FROM pwr_wh
+        where
+        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+        ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+        date
+        order by
+        date
+        ) a,
+        (
+        <include refid="getThroughput"/>
+        ) b,
+        (
+        <include refid="energyWUseData"/>
+        ) c
+        where
+        a.date = b.date
+        and
+        a.date = c.date
+        group by
+        a.date,
+        <include refid="useGroupAvgBy"/>
+        order by
+        a.date
+    </select>
+
+    <select id="getEnergyUsageYear" parameterType="String" resultType="hashMap">
+        select
+        a.date as date,
+        <include refid="enrUseAvgCol"/>
+        <include refid="enrUseUnitlvl"/>
+        from
+        (
+            <include refid="getWhIntgAvgData"/>
+            select
+                date_part('year',recd_dt::timestamp) as date,
+                <include refid="getOnlyWhSum"/>
+            FROM pwr_wh
+            where
+                recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+                ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+            group by
+                date
+            order by
+                date
+        ) a,
+        (
+        <include refid="getThroughput"/>
+        ) b,
+        (
+        <include refid="energyWUseData"/>
+        ) c
+        where
+        a.date = b.date
+        and
+        a.date = c.date
+        group by
+        a.date,
+        <include refid="useGroupAvgBy"/>
+        order by
+        a.date
     </select>
 
     <select id="getEnergyPrdct" parameterType="String" resultType="hashMap">
@@ -871,10 +820,45 @@
     </select>
 
     <select id="getEnergyDateActual" parameterType="String" resultType="hashMap">
-        <include refid="getWhIntgData"/>
+        <include refid="getWhIntgCurData"/>
         select
         to_char(recd_dt::timestamp, 'mm/dd') as date,
-        <include refid="getWhSumEnergyData"/>
+        AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 as all_infl_result_w,
+        AVG(m117a_ai_w)/1000 as infl_a_result_w,
+        AVG(m117b_ai_w)/1000 as infl_b_result_w,
+        AVG(m117c_ai_w)/1000 as infl_c_result_w,
+        AVG(m118_ai_w)/1000 as infl_d_result_w,
+        AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 as rctr_result_w,
+        AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
+        AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
+        AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 as sldg_result_w,
+        AVG(m820a_ai_w + m820b_ai_w)/1000 as all_cncn_result_w,
+        AVG(m805a_ai_w + m805b_ai_w)/1000 as all_dhyd_result_w,
+        AVG(m820a_ai_w)/1000 as cncn_a_result_w,
+        AVG(m820b_ai_w)/1000 as cncn_b_result_w,
+        AVG(m805a_ai_w)/1000 as dhyd_a_result_w,
+        AVG(m805b_ai_w)/1000 as dhyd_b_result_w,
+        AVG(m505a_ai_w + m505c_ai_w)/1000 as fnls_result_w,
+        AVG(m505a_ai_w)/1000 as fnls_a_result_w,
+        AVG(m505c_ai_w)/1000 as fnls_b_result_w,
+        SUM(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+        SUM(m117a_ai_wh) as infl_a_result_wh,
+        SUM(m117b_ai_wh) as infl_b_result_wh,
+        SUM(m117c_ai_wh) as infl_c_result_wh,
+        SUM(m118_ai_wh) as infl_d_result_wh,
+        SUM(m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as rctr_result_wh,
+        SUM(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+        SUM(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+        SUM(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
+        SUM(m820a_ai_wh + m820b_ai_wh) as all_cncn_result_wh,
+        SUM(m805a_ai_wh + m805b_ai_wh) as all_dhyd_result_wh,
+        SUM(m820a_ai_wh) as cncn_a_result_wh,
+        SUM(m820b_ai_wh) as cncn_b_result_wh,
+        SUM(m805a_ai_wh) as dhyd_a_result_wh,
+        SUM(m805b_ai_wh) as dhyd_b_result_wh,
+        SUM(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh,
+        SUM(m505a_ai_wh) as fnls_a_result_wh,
+        SUM(m505c_ai_wh) as fnls_b_result_wh
         FROM pwr_wh
         where
         recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd 00:00:00') and
@@ -886,10 +870,31 @@
     </select>
 
     <select id="getEnergyMinuteActual" parameterType="String" resultType="hashMap">
-        <include refid="getWhIntgData"/>
+        <include refid="getWhIntgCurData"/>
         select
         to_char(recd_dt::timestamp, 'mm/dd hh24:mi') as date,
-        <include refid="getWhCurEnergyData"/>
+        m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh
+        + m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh
+        + m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh
+        + m505a_ai_wh + m505c_ai_wh as all_result_wh,
+        m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh as all_infl_result_wh,
+        m117a_ai_wh as infl_a_result_wh,
+        m117b_ai_wh as infl_b_result_wh,
+        m117c_ai_wh as infl_c_result_wh,
+        m118_ai_wh as infl_d_result_wh,
+        m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh as rctr_result_wh,
+        m405a_ai_wh + m405b_ai_wh as denipho_result_wh,
+        m1002a_ai_wh + m1002b_ai_wh as psbr_result_wh,
+        m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as sldg_result_wh,
+        m820a_ai_wh + m820b_ai_wh as all_cncn_result_wh,
+        m805a_ai_wh + m805b_ai_wh as all_dhyd_result_wh,
+        m820a_ai_wh as cncn_a_result_wh,
+        m820b_ai_wh as cncn_b_result_wh,
+        m805a_ai_wh as dhyd_a_result_wh,
+        m805b_ai_wh as dhyd_b_result_wh,
+        m505a_ai_wh + m505c_ai_wh as fnls_result_wh,
+        m505a_ai_wh as fnls_a_result_wh,
+        m505c_ai_wh as fnls_b_result_wh
         FROM pwr_wh
         where
         recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
@@ -899,13 +904,48 @@
     </select>
 
     <select id="getEnergyHourAvg" parameterType="String" resultType="hashMap">
-        <include refid="getWhIntgData"/>
+        <include refid="getWhIntgCurData"/>
         select
         case
         when date_part('hour',recd_dt::timestamp) &lt; 10 then concat('0',date_part('hour',recd_dt::timestamp),':00')
         when date_part('hour',recd_dt::timestamp) &gt;= 10 then concat(date_part('hour',recd_dt::timestamp),':00') end
         as date,
-        <include refid="getWhAvgEnergyData"/>
+        AVG(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w)/1000 as all_infl_result_w,
+        AVG(m117a_ai_w)/1000 as infl_a_result_w,
+        AVG(m117b_ai_w)/1000 as infl_b_result_w,
+        AVG(m117c_ai_w)/1000 as infl_c_result_w,
+        AVG(m118_ai_w)/1000 as infl_d_result_w,
+        AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 as rctr_result_w,
+        AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
+        AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
+        AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 as sldg_result_w,
+        AVG(m820a_ai_w + m820b_ai_w)/1000 as all_cncn_result_w,
+        AVG(m805a_ai_w + m805b_ai_w)/1000 as all_dhyd_result_w,
+        AVG(m820a_ai_w)/1000 as cncn_a_result_w,
+        AVG(m820b_ai_w)/1000 as cncn_b_result_w,
+        AVG(m805a_ai_w)/1000 as dhyd_a_result_w,
+        AVG(m805b_ai_w)/1000 as dhyd_b_result_w,
+        AVG(m505a_ai_w + m505c_ai_w)/1000 as fnls_result_w,
+        AVG(m505a_ai_w)/1000 as fnls_a_result_w,
+        AVG(m505c_ai_w)/1000 as fnls_b_result_w,
+        sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
+        sum(m117a_ai_wh) as infl_a_result_wh,
+        sum(m117b_ai_wh) as infl_b_result_wh,
+        sum(m117c_ai_wh) as infl_c_result_wh,
+        sum(m118_ai_wh) as infl_d_result_wh,
+        sum(m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as rctr_result_wh,
+        sum(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+        sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+        sum(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
+        sum(m820a_ai_wh + m820b_ai_wh) as all_cncn_result_wh,
+        sum(m805a_ai_wh + m805b_ai_wh) as all_dhyd_result_wh,
+        sum(m820a_ai_wh) as cncn_a_result_wh,
+        sum(m820b_ai_wh) as cncn_b_result_wh,
+        sum(m805a_ai_wh) as dhyd_a_result_wh,
+        sum(m805b_ai_wh) as dhyd_b_result_wh,
+        sum(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh,
+        sum(m505a_ai_wh) as fnls_a_result_wh,
+        sum(m505c_ai_wh) as fnls_b_result_wh
         FROM pwr_wh
         where
         recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
@@ -1521,12 +1561,9 @@
         (avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 as all_infl_result_w,
         (avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w,
         (avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 as psbr_result_w,
-        avg(m820a_ai_w)/1000 as cncn_a_result_w,
-        avg(m820b_ai_w)/1000 as cncn_b_result_w,
-        avg(m805a_ai_w)/1000 as dhyd_a_result_w,
-        avg(m805b_ai_w)/1000 as dhyd_b_result_w,
-        avg(m505a_ai_w)/1000 as fnls_a_result_w,
-        avg(m505c_ai_w)/1000 as fnls_b_result_w
+        (avg(m820a_ai_w) + avg(m820b_ai_w)) / 1000 as cncn_result_w,
+        (avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 as dhyd_result_w,
+        (avg(m505a_ai_w) + avg(m505c_ai_w)) / 1000 as fnls_result_w
         FROM pwrer_tag_clct
         where
         flag = 'cur'
@@ -1536,17 +1573,14 @@
     </select>
 
     <select id="getEnergyPrcnDataWh" parameterType="String" resultType="hashMap">
-        <include refid="getWhIntgData"/>
+        <include refid="getWhIntgCurData"/>
         select
         sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
         sum(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
         sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
-        sum(m820a_ai_wh) as cncn_a_result_wh,
-        sum(m820b_ai_wh) as cncn_b_result_wh,
-        sum(m805a_ai_wh) as dhyd_a_result_wh,
-        sum(m805b_ai_wh) as dhyd_b_result_wh,
-        sum(m505a_ai_wh) as fnls_a_result_wh,
-        sum(m505c_ai_wh) as fnls_b_result_wh
+        sum(m820a_ai_wh) + sum(m820b_ai_wh) as cncn_result_wh,
+        sum(m805a_ai_wh) + sum(m805b_ai_wh) as dhyd_result_wh,
+        sum(m505a_ai_wh) + sum(m505c_ai_wh) as fnls_a_result_wh
         FROM pwr_wh
         where
         recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
@@ -1739,7 +1773,7 @@
         sum(psbr_result_wh) as psbr_result_wh_sum
         from
         (
-        <include refid="getWhIntgData"/>
+        <include refid="getWhIntgCurData"/>
         select
         to_char(recd_dt::timestamp, 'mm/dd') as date,
         avg(m117a_ai_w + m117b_ai_w + m117c_ai_w + m118_ai_w +
@@ -1767,7 +1801,7 @@
     </select>
 
     <select id="getEnergyUsageMinute2" parameterType="string" resultType="hashMap">
-        <include refid="getWhIntgData"/>
+        <include refid="getWhIntgCurData"/>
         select
         to_char(recd_dt::timestamp, 'mm/dd hh24:mi') as date,
         AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
@@ -1799,7 +1833,7 @@
         to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
     </select>
     <select id="getEnergyPrcnDataWh2" parameterType="String" resultType="hashMap">
-        <include refid="getWhIntgData"/>
+        <include refid="getWhIntgCurData"/>
         select
         AVG(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
         AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
