@@ -209,7 +209,7 @@
     <select id="settlingTank" parameterType="hashMap" resultType="hashMap">
         with
         t1 as (
-            select dt501_ai_ph, fi502_al_fl, lt501_ai_lev, recd_dt, flag
+            select dt501_ai_ph, fi502_ai_fl, lt501_ai_lev, recd_dt, flag
             from frst_sdmt_tank_tag_clct
             where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
             and flag=#{flag}
