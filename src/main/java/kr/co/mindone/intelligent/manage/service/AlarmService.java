@@ -39,12 +39,12 @@ public class AlarmService {
         return alarmMapper.getWorkingHistory(cmmn_cd);
     }
 
-    public void postWorkingList(List<WorkingVo> workingVoList) {
-        alarmMapper.postWorkingList(workingVoList);
+    public void postWorking(WorkingVo workingVo) {
+        alarmMapper.postWorking(workingVo);
     }
 
-    public void postWorkingListForUpdate(List<WorkingVo> workingVoList) {
-        alarmMapper.postWorkingListForUpdate(workingVoList);
+    public void postWorkingUpdate(WorkingVo workingVo) {
+        alarmMapper.postWorkingUpdate(workingVo);
     }
 
 	public void postWorkingDelete(WorkingVo workingVo) {alarmMapper.postWorkingDelete(workingVo);
