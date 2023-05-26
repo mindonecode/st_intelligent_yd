@@ -97,7 +97,7 @@
 	            mnhl_dpwt_hr_23	as hour23,
 	            mnhl_dpwt_hr_24	as hour24
                 FROM mnhl_wtr_usg
-                WHERE recd_dt = #{date}
+                WHERE recd_date = #{date}
                 AND mnhl_id = #{id}
             </if>
             <if test="elementType == 'Pipe'">
@@ -170,7 +170,7 @@
 
     <insert id="inputGisCmdResultManholeInfo" parameterType="java.util.List">
         INSERT INTO mnhl_wtr_usg (
-	    recd_dt,
+	    recd_date,
 	    mnhl_id,
 	    mnhl_dpwt_hr_01,
 	    mnhl_dpwt_hr_02,
@@ -504,7 +504,7 @@
     <select id="getMahnUpper" resultType="hashMap">
         with t1 as(
             WITH RECURSIVE mine_record AS(
-                select * from ppline_info p where p.mnhl_end=#{manhId}
+                select * from ppline_info p where p.mnhl_strt=#{manhId}
                 UNION all
                 SELECT p.* FROM ppline_info p, mine_record mr where p.mnhl_end = mr.mnhl_strt
             )
