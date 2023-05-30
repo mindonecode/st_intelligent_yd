@@ -474,16 +474,8 @@ public class GisService extends BaseService {
         }
     }
 
-
-//    private void insertDataList(List<HashMap<String, Object>> rowDataList, String sheetName) {
-//        switch (sheetName) {
-//            case "맨홀":       gisMapper.inputGisManholeInfo(rowDataList);   isMh=true;     break;
-//            case "관로":       gisMapper.inputGisPipeInfo(rowDataList);       isPipe=true;    break;
-//            case "수용가":     gisMapper.inputGisCustomerInfo(rowDataList);   isCustomer=true;    break;
-//            case "II분석결과":                                                     break;
-//        }
-//
-//    }
-
+    public Map<String, Object> getMahnRcptr(List<String> manhs){
+        return gisMapper.getMahnRcptr(manhs);
+    }
 }
 

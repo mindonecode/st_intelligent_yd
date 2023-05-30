@@ -13,8 +13,6 @@ import kr.co.mindone.intelligent.monitoring.service.MainMonService;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import kr.co.mindone.intelligent.monitoring.vo.*;
-import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
-import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
@@ -26,7 +24,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.util.HashMap;
@@ -155,6 +152,15 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<Map<String, Object>>> getMahnArea(@PathVariable String mhName) {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.getMahnArea(mhName));
 	}
+	@ApiOperation(
+			value = "맨홀에 해당하는 수용가 정보",
+			notes = "맨홀에 해당하는 수용가 정보"
+	)
+	@PostMapping("/getMahnRcptr/")
+	public ResponseObject<Map<String, Object>> getMahnRcptr(@RequestBody List<String> manhs) {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.getMahnRcptr(manhs));
+	}
+
 
 	@ApiOperation(
 			value = "GIS 관로 정보",
