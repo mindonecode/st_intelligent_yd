@@ -76,6 +76,17 @@
         SUM(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
         SUM(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh
     </sql>
+    <sql id="getOnlyWhAvg">
+        AVG(m117a_ai_wh) as infl_a_result_wh,
+        AVG(m117b_ai_wh) as infl_b_result_wh,
+        AVG(m117c_ai_wh) as infl_c_result_wh,
+        AVG(m118_ai_wh) as infl_d_result_wh,
+        AVG(m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as rctr_result_wh,
+        AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+        AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+        AVG(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
+        AVG(m505a_ai_wh + m505c_ai_wh) as fnls_result_wh
+    </sql>
     <sql id="getOnlyWAvg">
         AVG(m117a_ai_w)/1000 as infl_a_result_w,
         AVG(m117b_ai_w)/1000 as infl_b_result_w,
@@ -393,7 +404,6 @@
             recd_dt between (#{startDate}::timestamp - '1 minute'::interval)::timestamp and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
         )
     </sql>
-
     <sql id="getThroughput">
         select
         <if test='type == "minute"'>
@@ -577,14 +587,30 @@
         <include refid="enrUseUnitlvl"/>
         from
         (
-            <include refid="getWhIntgAvgData"/>
             select
-            date_part('dow',recd_dt::timestamp) as week,
-            <include refid="getOnlyWhSum"/>
-            FROM pwr_wh
-            where
-            recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
-            ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+                date_part('dow',recd_day) as week,
+                AVG(infl_a_result_wh) as infl_a_result_wh,
+                AVG(infl_b_result_wh) as infl_b_result_wh,
+                AVG(infl_c_result_wh) as infl_c_result_wh,
+                AVG(infl_d_result_wh) as infl_d_result_wh,
+                AVG(rctr_result_wh) as rctr_result_wh,
+                AVG(denipho_result_wh) as denipho_result_wh,
+                AVG(psbr_result_wh) as psbr_result_wh,
+                AVG(sldg_result_wh) as sldg_result_wh,
+                AVG(fnls_result_wh) as fnls_result_wh
+            from
+                (
+                    <include refid="getWhIntgAvgData"/>
+                    select
+                    date_trunc('day', recd_dt::timestamp) as recd_day,
+                    <include refid="getOnlyWhSum"/>
+                    FROM pwr_wh
+                    where
+                    recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},'
+                    ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+                    group by
+                    recd_day
+                ) subquery
             group by
             week
             order by
