@@ -99,6 +99,7 @@
                 FROM mnhl_wtr_usg
                 WHERE recd_date = #{date}
                 AND mnhl_id = #{id}
+                AND flag = 'opt'
             </if>
             <if test="elementType == 'Pipe'">
                 SELECT
@@ -131,6 +132,7 @@
                 FROM ppline_wtr_usg
                 WHERE recd_dt = #{date}
                 AND ppline_wtr_usg_id = #{id}
+                AND flag='opt'
             </if>
             <if test="elementType == 'Customer'">
                 SELECT
@@ -195,7 +197,8 @@
 	    mnhl_dpwt_hr_21,
 	    mnhl_dpwt_hr_22,
 	    mnhl_dpwt_hr_23,
-	    mnhl_dpwt_hr_24
+	    mnhl_dpwt_hr_24,
+        flag
 	    )
         VALUES
         <foreach collection="list" item="item" separator=",">
@@ -225,7 +228,8 @@
             #{item.hour21},
             #{item.hour22},
             #{item.hour23},
-            #{item.hour24}
+            #{item.hour24},
+            #{item.flag}
             )
         </foreach>
         ON CONFLICT (recd_date, mnhl_id)
@@ -259,7 +263,8 @@
 	    ppline_flux_hr_21,
 	    ppline_flux_hr_22,
 	    ppline_flux_hr_23,
-	    ppline_flux_hr_24
+	    ppline_flux_hr_24,
+        flag
 	    )
         VALUES
         <foreach collection="list" item="item" separator=",">
@@ -289,7 +294,8 @@
             #{item.hour21},
             #{item.hour22},
             #{item.hour23},
-            #{item.hour24}
+            #{item.hour24},
+            #{item.flag}
             )
         </foreach>
         ON CONFLICT (recd_dt, ppline_wtr_usg_id)

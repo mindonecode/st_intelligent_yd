@@ -222,6 +222,29 @@ public class MonitoringController extends BaseContoller {
 
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,result );
 	}
+	@ApiOperation(
+			value = "GIS 실측 유량 엑셀 문서",
+			notes = "GIS 실측 유량 엑셀 업로드"
+	)
+	@PostMapping(path="/postGisCurInflow", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ResponseObject<String> postGisCurInflow(@Parameter(description = multiFile)
+			@RequestPart(value = file) MultipartFile xlsxFile) throws IOException {
+		String result;
+		Workbook workbook = null;
+		if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith(".xls")) {
+			workbook = new HSSFWorkbook(xlsxFile.getInputStream());
+		} else if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith("xlsx")) {
+			workbook = new XSSFWorkbook(xlsxFile.getInputStream());
+		} else {
+			result = "postGisCurInflow is not excel file";
+		}
+		if(workbook != null) {
+			result = gisService.postGisCurInflow(workbook);
+		}else{
+			result = "NG";
+		}
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,result);
+	}
 
 	@ApiOperation(
 			value = "GIS 정보 엑셀 문서",

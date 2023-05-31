@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.monitoring.service;
 
+import com.google.gson.Gson;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
@@ -201,6 +202,7 @@ public class GisService extends BaseService {
                 datasMap.put("hour" + (i + 1), (parseFloat(DataParts[selectDataIndex]) * 3.6));
             }
         }
+        datasMap.put("flag", "opt");
         resultDataList.add(datasMap);
     }
 
@@ -503,6 +505,54 @@ public class GisService extends BaseService {
 
     public Map<String, Object> getMahnRcptr(List<String> manhs){
         return gisMapper.getMahnRcptr(manhs);
+    }
+
+    public String postGisCurInflow(Workbook workbook) {
+        HashMap<String, Object> workbookInput = new HashMap<>();
+        for (Sheet sheet:workbook) {
+            HashMap<String, Object> sheetInput = new HashMap<>();
+            Date dateStr;
+            Row firstRow = sheet.getRow(sheet.getFirstRowNum());
+            Cell cell = firstRow.getCell(1);
+            if(cell.getCellType() == CellType.NUMERIC){
+                dateStr = cell.getDateCellValue();
+            }else{
+                return "date 형식이 맞지 않습니다.";
+            }
+//            log.debug("dateStr : "+dateStr);
+            List<String> tags = new ArrayList<>();
+            Cell tag = firstRow.getCell(3);
+//            firstRow.getCell(6);
+            Iterator<Cell> iterCell = firstRow.cellIterator();
+            log.debug(tag.getStringCellValue());
+            while(iterCell.hasNext()){
+                Cell cellTitle = iterCell.next();
+                int column = cellTitle.getAddress().getColumn();
+                switch (cellTitle.getCellType()){
+                    case _NONE:
+                        break;
+                    case STRING:
+                        tags.add(cellTitle.getStringCellValue()+" "+column);
+                        break;
+                    default:
+                        tags.add("default "+column);
+                        break;
+                }
+            }
+            sheetInput.put("title",dateStr);
+            sheetInput.put("tags", tags);
+            sheetInput.put("start", firstRow.getFirstCellNum());
+            sheetInput.put("last", firstRow.getLastCellNum());
+            log.debug(new Gson().toJson(tags));
+            log.debug(sheet.getSheetName());
+            if(sheet.getSheetName().equals("관로(유량)")){
+
+            }else if(sheet.getSheetName().equals("맨홀(수심)")){
+
+            }
+            workbookInput.put(sheet.getSheetName(), sheetInput);
+        }
+        return new Gson().toJson(workbookInput);
     }
 }
 
