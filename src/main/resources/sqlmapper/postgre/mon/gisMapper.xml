@@ -504,7 +504,7 @@
     <select id="getMahnUpper" resultType="hashMap">
         with t1 as(
             WITH RECURSIVE mine_record AS(
-                select * from ppline_info p where p.mnhl_end=#{manhId}
+                select * from ppline_info p where p.mnhl_strt=#{manhId}
                 UNION all
                 SELECT p.* FROM ppline_info p, mine_record mr where p.mnhl_end = mr.mnhl_strt
             )

@@ -74,10 +74,10 @@ public class ManageController extends BaseContoller {
             value = "작업 일지 추가",
             notes = "작업 일지 추가 insert"
     )
-    @PostMapping("/PostWorkingList")
-    public ResponseObject<String> postWorkingList(@RequestBody List<WorkingVo> workingVoList){
+    @PostMapping("/postWorking")
+    public ResponseObject<String> postWorking(@RequestBody WorkingVo workingVo){
 
-        alarmService.postWorkingList(workingVoList);
+        alarmService.postWorking(workingVo);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
     }
 
@@ -85,17 +85,17 @@ public class ManageController extends BaseContoller {
             value = "작업 일지 수정",
             notes = "작업 일지 수정 update"
     )
-    @PostMapping("/PostWorkingListForUpdate")
-    public ResponseObject<String> postWorkingListForUpdate(@RequestBody List<WorkingVo> workingVoList){
+    @PostMapping("/postWorkingUpdate")
+    public ResponseObject<String> postWorkingUpdate(@RequestBody WorkingVo workingVo){
 
-        alarmService.postWorkingListForUpdate(workingVoList);
+        alarmService.postWorkingUpdate(workingVo);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
     }
     @ApiOperation(
             value = "작업 일지 삭제",
             notes = "작업 일지 삭제 delete"
     )
-    @DeleteMapping("/PostWorkingDelete")
+    @DeleteMapping("/postWorkingDelete")
     public ResponseObject<String> postWorkingDelete(@RequestBody WorkingVo workingVo){
         alarmService.postWorkingDelete(workingVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "ok");

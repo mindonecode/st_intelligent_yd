@@ -60,26 +60,21 @@
         ORDER BY recd_dt DESC;
     </select>
 
-    <insert id="PostWorkingList" parameterType="java.util.List">
+    <insert id="postWorking" parameterType="WorkingVo">
         INSERT INTO actn_job_hst (cmmn_cd, recd_dt, alarm_cn)
         VALUES
-        <foreach collection="list" item="item" separator=",">
-            (#{item.cmmn_cd}, #{item.update_time}::timestamp, #{item.content})
-        </foreach>
+        (#{cmmn_cd}, now(), #{content})
         ;
     </insert>
 
-    <update id="PostWorkingListForUpdate" parameterType="java.util.List">
-        <foreach collection="list" item="item" separator=";">
-            UPDATE actn_job_hst
-            SET cmmn_cd = #{item.cmmn_cd},
-                recd_dt = #{item.update_time}::timestamp,
-                alarm_cn = #{item.content}
-            WHERE actn_job_hst_id=#{item.working_id}
-        </foreach>
+    <update id="postWorkingUpdate" parameterType="WorkingVo">
+        UPDATE actn_job_hst
+        SET
+            alarm_cn = #{content}
+        WHERE actn_job_hst_id=#{working_id};
     </update>
 
-    <delete id="PostWorkingDelete" parameterType="WorkingVo">
+    <delete id="postWorkingDelete" parameterType="WorkingVo">
         DELETE FROM actn_job_hst
         WHERE actn_job_hst_id=#{working_id};
     </delete>
