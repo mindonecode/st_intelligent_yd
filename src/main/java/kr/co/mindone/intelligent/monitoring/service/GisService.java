@@ -2,6 +2,7 @@ package kr.co.mindone.intelligent.monitoring.service;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import kr.co.mindone.intelligent.common.base.BaseService;
+import kr.co.mindone.intelligent.exception.exception.ExcelException;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.mapper.GisMapper;
 import kr.co.mindone.intelligent.monitoring.vo.*;
@@ -60,9 +61,8 @@ public class GisService extends BaseService {
         return gisMapper.getGisCustomer();
     }
 
-    public String inputGisInfo(MultipartFile xlsxFile) throws IOException, ExcelParsingException {
-        xlsxFileToObject(xlsxFile);
-        return "";
+    public int inputGisInfo(MultipartFile xlsxFile) throws IOException, ExcelParsingException, ExcelException {
+        return xlsxFileToObject(xlsxFile);
     }
 
     @SuppressFBWarnings({"ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD", "ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD"})
@@ -212,20 +212,54 @@ public class GisService extends BaseService {
     public List<Map<String, Object>> gisAddrList(GisAddrListVo gisAddrListVo) throws IOException {
         return gisMapper.gisAddrList(gisAddrListVo);
     }
+    public static String convertToExcelRow(int number) {
+        if (number < 0) {
+            throw new IllegalArgumentException("숫자는 0 이상이어야 합니다.");
+        }
 
-    private List<HashMap<String, Object>> xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException, ExcelParsingException {
-
+        StringBuilder row = new StringBuilder();
+        while (number >= 0) {
+            int remainder = number % 26;
+            char digit = (char) ('A' + remainder);
+            row.insert(0, digit);
+            number = (number / 26) - 1;
+        }
+        return row.toString();
+    }
+    private int xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException, ExcelParsingException, ExcelException {
+        int returnSize = 0;
         ArrayList<String> titleArrList;
         List<HashMap<String, Object>> rowDataList = new ArrayList<>();
         Workbook workbook = null;
         HashMap<String, Object> cellDatasMap;
+        ArrayList<String> numericValColumns = new ArrayList<>();
+        numericValColumns.add("X");
+        numericValColumns.add("Y");
+        numericValColumns.add("INVERTELEV");
+        numericValColumns.add("RIMELEV");
+        numericValColumns.add("DEPTH");
+        numericValColumns.add("LENGTH");
+        numericValColumns.add("GEOM");
+        numericValColumns.add("SLOPE");
+//        numericValColumns.add("DMND_NO");
+        numericValColumns.add("X_coord");
+        numericValColumns.add("Y_coord");
+        ArrayList<String> stringValColumns = new ArrayList<>();
+        stringValColumns.add("NAME");
+        stringValColumns.add("INLETNODE");
+        stringValColumns.add("DMND_NO");
+        stringValColumns.add("OUTLETNODE");
+        stringValColumns.add("XSECTION");
+        stringValColumns.add("DMND_ADDR");
+        stringValColumns.add("MANH_NM");
+        stringValColumns.add("처리분구명");
 
         if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith(".xls")) {
             workbook = new HSSFWorkbook(xlsxFile.getInputStream());
         } else if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith("xlsx")) {
             workbook = new XSSFWorkbook(xlsxFile.getInputStream());
         } else {
-            return rowDataList;
+            return rowDataList.size();
         }
         //첫번째 sheet를 선택
         //Sheet sheet = workbook.getSheetAt(0);
@@ -236,9 +270,16 @@ public class GisService extends BaseService {
         for (Sheet sheet : workbook) {
 
             sheetName = sheet.getSheetName();
+            if(sheetName.equals("II분석결과"))
+                break;
             titleArrList = new ArrayList<>();
-
+            //나올 수 있는 경우의 수는 string, numeric, black 이 3가지
+            //각 타이틀 별로 미리 지정해 알맞은 type을 지정
+            //별개의 type일 경우 exception을 발동(해당 셀 위치 통보)
+            //마지막 row에 이상한 문자가 있을 시가 문제 됨
+            //update가 현재 제대로 이뤄지지 않고 있음(기준정보)
             for (Row row : sheet) {
+                int rowVal = row.getRowNum() + 1;
                 if (row.getRowNum() == 0) {  // row index가 0 : title을 의미
                     Iterator<Cell> cellIterator = row.cellIterator();
                     while (cellIterator.hasNext()) {
@@ -254,17 +295,28 @@ public class GisService extends BaseService {
                         Cell cell = row.getCell(i);
                         if (cell == null) {
                             cellDatasMap.put(titleArrList.get(i), "");
+//                            throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 Null이 삽입돼 업로드가 중단됐습니다.");
                         } else {
                             switch (cell.getCellType()) {
                                 case STRING:
+                                    for(String column : numericValColumns){
+                                        if(column.equals(titleArrList.get(i))){
+                                            throw new ExcelException("'"+ sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal) + "에 '" +cell.getStringCellValue()+"'가 삽입돼 업로드가 중단됐습니다.");
+                                        }
+                                    }
                                     cellDatasMap.put(titleArrList.get(i), cell.getStringCellValue());
                                     break;
                                 case NUMERIC:
+                                    for(String column : stringValColumns){
+                                        if(column.equals(titleArrList.get(i))){
+                                            throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal) + "에 '" +cell.getNumericCellValue()+"'가 삽입돼 업로드가 중단됐습니다.");
+                                        }
+                                    }
                                     cellDatasMap.put(titleArrList.get(i), cell.getNumericCellValue());
                                     break;
                                 case BLANK:
-                                    cellDatasMap.put(titleArrList.get(i), "");
-                                    break;
+//                                    cellDatasMap.put(titleArrList.get(i), "");
+                                    throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 공백이 삽입돼 업로드가 중단됐습니다.");
                                 default:
                                     break;
                             }
@@ -290,6 +342,7 @@ public class GisService extends BaseService {
                         case "II분석결과":
                             break;
                     }
+                    returnSize += rowDataList.size();
                     rowDataList = new ArrayList<>();
                 }
             } //end row for
@@ -311,6 +364,7 @@ public class GisService extends BaseService {
                     case "II분석결과":
                         break;
                 }
+                returnSize += rowDataList.size();
                 rowDataList = new ArrayList<>();
             }
 
@@ -321,11 +375,11 @@ public class GisService extends BaseService {
             throw new ExcelParsingException();
         }
         //row 별로 진행
-        return rowDataList;
+        return returnSize;
     }
 
     @SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
-    private void xlsxFileToObjectForGisUsed(@NotNull Workbook workbook) throws IOException {
+    private void xlsxFileToObjectForGisUsed(@NotNull Workbook workbook) throws IOException, ExcelException {
 
         gisUploadingPercent = 0;
 
@@ -354,6 +408,7 @@ public class GisService extends BaseService {
             titleArrList.add("dmnd_no");
             titleArrList.add("month_value");
             for (Row row : sheet) {
+                int rowVal = row.getRowNum()+1;
                 if (row.getRowNum() == 0) {
                     dirtyWaterTurnRate = row.getCell(4).getNumericCellValue();
                     calendar.setTime(row.getCell(6).getDateCellValue());
@@ -387,8 +442,9 @@ public class GisService extends BaseService {
                                     cellDatasMap.put(titleArrList.get(i), cell.getNumericCellValue());
                                     break;
                                 case BLANK:
-                                    cellDatasMap.put(titleArrList.get(i), "");
-                                    break;
+//                                    cellDatasMap.put(titleArrList.get(i), "");
+                                    throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 공백이 삽입돼 업로드가 중단됐습니다.");
+
                                 default:
                                     break;
                             }

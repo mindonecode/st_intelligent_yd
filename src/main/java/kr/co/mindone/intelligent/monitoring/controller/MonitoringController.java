@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
+import kr.co.mindone.intelligent.exception.exception.ExcelException;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.service.GisService;
 import kr.co.mindone.intelligent.monitoring.service.MainMonService;
@@ -222,9 +223,10 @@ public class MonitoringController extends BaseContoller {
 			notes = "GIS 정보 엑셀 업로드"
 	)
 	@PostMapping(path="/postGisInfo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	public ResponseObject<String> monPostGisInfo(@Parameter(description = multiFile)
-													 @RequestPart(file) MultipartFile xlsxFile) throws IOException, ExcelParsingException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisInfo(xlsxFile));
+	public ResponseObject<Integer> monPostGisInfo(@Parameter(description = multiFile)
+													 @RequestPart(file) MultipartFile xlsxFile) throws IOException, ExcelParsingException, ExcelException {
+		int uploadSize = gisService.inputGisInfo(xlsxFile);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, uploadSize);
 	}
 
 	@ApiOperation(
