@@ -16,9 +16,10 @@ public interface AlarmMapper {
 
 
     List<WorkingVo> getWorkingHistory(String cmmn_cd);
-    void PostWorkingList(List<WorkingVo> workingVo);
 
-    void PostWorkingListForUpdate(List<WorkingVo> workingVo);
+    void postWorkingUpdate(WorkingVo workingVo);
 
-	void PostWorkingDelete(WorkingVo workingVo);
+	void postWorkingDelete(WorkingVo workingVo);
+
+	void postWorking(WorkingVo workingVo);
 }

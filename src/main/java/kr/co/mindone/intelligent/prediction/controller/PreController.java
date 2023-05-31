@@ -11,6 +11,7 @@ import kr.co.mindone.intelligent.prediction.service.*;
 import kr.co.mindone.intelligent.prediction.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -28,16 +29,14 @@ import java.util.Map;
 @Api(tags = "Prediction")
 @RequestMapping("pre")
 @RestController
-@AllArgsConstructor
 public class PreController extends BaseContoller {
-
-    PreBlowVolService preBlowVolService;
+    @Autowired
     PreInflowService preinflowService;
-    PrePacInputService prePacInputService;
-    PreAbnormalService preAbnormalService;
+    @Autowired
     PreSettlingService preSettlingService;
-    PreFlowAdjService preFlowAdjService;
+    @Autowired
     PreRgstDataService preRgstDataService;
+    @Autowired
     PreAnlyTagService preAnlyTagService;
 
     @ApiOperation(

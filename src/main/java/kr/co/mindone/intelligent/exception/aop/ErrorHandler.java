@@ -80,8 +80,8 @@ public class ErrorHandler {
 
     private void setErrHist(String message, HttpServletRequest request) {
         ErrorHIst hist = new ErrorHIst();
-        hist.err_ctnt = message;
-        hist.err_url = request.getRequestURI();
+        hist.setErr_ctnt(message);
+        hist.setErr_url(request.getRequestURI());
         String token = request.getHeader(AUTHORIZATION);
         if(token !=null){
             errHistService.saveErrHist(token, hist);
@@ -91,12 +91,12 @@ public class ErrorHandler {
     }
     private void setErrHist(Exception e, HttpServletRequest request) {
         ErrorHIst hist = new ErrorHIst();
-        hist.err_ctnt = e.getMessage();
-        hist.err_url = request.getRequestURI();
+        hist.setErr_ctnt(e.getMessage());
+        hist.setErr_url(request.getRequestURI());
         if(e instanceof PasswordIncorrectException) {
-            hist.user_id = ((PasswordIncorrectException) e).getName();
+            hist.setUser_id(((PasswordIncorrectException) e).getName());
         }else if(e instanceof UserPrincipalNotFoundException){
-            hist.user_id = ((UserPrincipalNotFoundException) e).getName();
+            hist.setUser_id(((UserPrincipalNotFoundException) e).getName());
         }
         errHistService.saveErrHist(hist);
     }

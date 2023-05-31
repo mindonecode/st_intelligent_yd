@@ -10,6 +10,7 @@ import kr.co.mindone.intelligent.manage.service.*;
 import kr.co.mindone.intelligent.manage.vo.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,12 +19,14 @@ import java.util.List;
 @Api(tags = "Manage")
 @RequestMapping("mng")
 @RestController
-@AllArgsConstructor
 public class ManageController extends BaseContoller {
+    @Autowired
     CodeService codeService;
+    @Autowired
     MenuService menuService;
-    UserService userService;
+    @Autowired
     FcltyService fcltyService;
+    @Autowired
     AlarmService alarmService;
 
 //    코드관리 시작
@@ -71,10 +74,10 @@ public class ManageController extends BaseContoller {
             value = "작업 일지 추가",
             notes = "작업 일지 추가 insert"
     )
-    @PostMapping("/PostWorkingList")
-    public ResponseObject<String> PostWorkingList(@RequestBody List<WorkingVo> workingVoList){
+    @PostMapping("/postWorking")
+    public ResponseObject<String> postWorking(@RequestBody WorkingVo workingVo){
 
-        alarmService.PostWorkingList(workingVoList);
+        alarmService.postWorking(workingVo);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
     }
 
@@ -82,19 +85,19 @@ public class ManageController extends BaseContoller {
             value = "작업 일지 수정",
             notes = "작업 일지 수정 update"
     )
-    @PostMapping("/PostWorkingListForUpdate")
-    public ResponseObject<String> PostWorkingListForUpdate(@RequestBody List<WorkingVo> workingVoList){
+    @PostMapping("/postWorkingUpdate")
+    public ResponseObject<String> postWorkingUpdate(@RequestBody WorkingVo workingVo){
 
-        alarmService.PostWorkingListForUpdate(workingVoList);
+        alarmService.postWorkingUpdate(workingVo);
         return makeSuccessObj(ResponseMessage.INSERT_SUCCESS, "ok");
     }
     @ApiOperation(
             value = "작업 일지 삭제",
             notes = "작업 일지 삭제 delete"
     )
-    @DeleteMapping("/PostWorkingDelete")
-    public ResponseObject<String> PostWorkingDelete(@RequestBody WorkingVo workingVo){
-        alarmService.PostWorkingDelete(workingVo);
+    @DeleteMapping("/postWorkingDelete")
+    public ResponseObject<String> postWorkingDelete(@RequestBody WorkingVo workingVo){
+        alarmService.postWorkingDelete(workingVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "ok");
     }
 
@@ -113,19 +116,19 @@ public class ManageController extends BaseContoller {
             value = "상세 공통코드 삭제",
             notes = "상세 공통코드 DELETE"
     )
-    @DeleteMapping("/deleteCommonCode")
-    public @ResponseBody ResponseObject<String> deleteCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
-        int delCnt = codeService.deleteCommonCode(codeInfo);
-        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete : "+ delCnt);
+    @PostMapping("/deleteCommonCode")
+    public ResponseObject<String> deleteCommonCode(@RequestBody CodeInfo codeInfo){
+        codeService.deleteCommonCode(codeInfo);
+        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete : ");
     }
     @ApiOperation(
             value = "그룹코드 삭제",
             notes = "그룹코드 DELETE"
     )
-    @DeleteMapping("/deleteDetailCommonCode")
-    public @ResponseBody ResponseObject<String> deleteDetailCommonCode(@RequestBody CodeInfo codeInfo) throws NullPointerException {
-        int delCnt = codeService.deleteDetailCommonCode(codeInfo);
-        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete : "+ delCnt);
+    @PostMapping("/deleteDetailCommonCode")
+    public ResponseObject<String> deleteDetailCommonCode(@RequestBody CodeInfo codeInfo){
+        codeService.deleteDetailCommonCode(codeInfo);
+        return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete : ");
     }
     //코드관리 끝
 
@@ -186,7 +189,7 @@ public class ManageController extends BaseContoller {
             notes = "메뉴 목록 DELETE"
     )
     @DeleteMapping("/deleteMenuList")
-    public @ResponseBody ResponseObject<String> deleteMenuList(@RequestBody MenuVo menuVo) throws NullPointerException {
+    public ResponseObject<String> deleteMenuList(@RequestBody MenuVo menuVo) {
         menuService.deleteMenuList(menuVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }
@@ -195,7 +198,7 @@ public class ManageController extends BaseContoller {
             notes = "프로그램 목록 DELETE"
     )
     @DeleteMapping("/deleteProgmList")
-    public @ResponseBody ResponseObject<String> deleteProgmList(@RequestBody MenuVo menuVo) throws NullPointerException {
+    public ResponseObject<String> deleteProgmList(@RequestBody MenuVo menuVo){
         menuService.deleteProgmList(menuVo);
         return makeSuccessObj(ResponseMessage.DELETE_SUCCESS, "delete complete");
     }

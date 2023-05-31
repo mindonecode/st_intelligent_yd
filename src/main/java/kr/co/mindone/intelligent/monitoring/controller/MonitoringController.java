@@ -1,6 +1,7 @@
 package kr.co.mindone.intelligent.monitoring.controller;
 
 import com.google.gson.Gson;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -18,6 +19,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -31,16 +33,18 @@ import java.util.List;
 import java.util.Map;
 
 
-@AllArgsConstructor
 @Slf4j
 @Api(tags = "Monitoring")
 @RequestMapping("mon")
 @RestController
 public class MonitoringController extends BaseContoller {
+	@Autowired
 	MonitoringService monitoringService;
+	@Autowired
 	WeatherService weatherService;
+	@Autowired
 	GisService gisService;
-
+	@Autowired
 	MainMonService mainMonService;
 	@ApiOperation(
 			value = "분배조 상태를 가져오는 함수",
@@ -189,6 +193,7 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisCustomer());
 	}
 
+	@SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
 	@ApiOperation(
 			value = "GIS 사용량 정보 엑셀 문서",
 			notes = "GIS 사용량 정보 엑셀 업로드"
@@ -244,7 +249,7 @@ public class MonitoringController extends BaseContoller {
 	)
 	@PostMapping("/ajaxGisAddrList")
 	public ResponseObject<List<Map<String, Object>>> monPostGisAddrList(@RequestBody GisAddrListVo gisAddrListVo) throws IOException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.GisAddrList(gisAddrListVo));
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.gisAddrList(gisAddrListVo));
 	}
 	@ApiOperation(
 			value = "TMS 정보 조회",

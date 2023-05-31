@@ -70,7 +70,7 @@
     <select id="inputGisChartInfo" parameterType="GisChartRequestVo" resultType="java.util.HashMap">
             <if test="elementType == 'ManHole'">
                 SELECT
-	            recd_dt	as update_time,
+                recd_date	as update_time,
 	            mnhl_id	as id,
 	            mnhl_dpwt_hr_01	as hour01,
 	            mnhl_dpwt_hr_02	as hour02,
@@ -170,7 +170,7 @@
 
     <insert id="inputGisCmdResultManholeInfo" parameterType="java.util.List">
         INSERT INTO mnhl_wtr_usg (
-	    recd_date,
+        recd_date,
 	    mnhl_id,
 	    mnhl_dpwt_hr_01,
 	    mnhl_dpwt_hr_02,

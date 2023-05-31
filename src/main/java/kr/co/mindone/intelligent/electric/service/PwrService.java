@@ -16,46 +16,6 @@ import java.util.*;
 @AllArgsConstructor
 public class PwrService extends BaseService {
     PwrMapper pwrMapper;
-    MonitoringMapper monitoringMapper;
-    public List<Map<String, Object>> getEnergyUsageHour(String startDate, String endDate) {
-        String dateKey = "hour";
-        List<Map<String, Object>> hourList =
-                listSumTool(
-                        pwrMapper.getEnergyUsageHour(startDate, endDate),
-                        pwrMapper.getEnergyUsageHourW(startDate, endDate),
-                        dateKey
-                );
-
-        List<Map<String, Object>> hourUnitLvl = pwrMapper.getEnergyUnitLvl(startDate, endDate, "hour");
-        return listSumTool(hourList, hourUnitLvl, dateKey);
-    }
-
-    public List<Map<String, Object>> getEnergyUsageWeek(String startDate, String endDate) {
-        String dateKey = "week";
-        List<Map<String, Object>> weekList =
-                listSumTool(
-                        pwrMapper.getEnergyUsageWeek(startDate, endDate),
-                        pwrMapper.getEnergyUsageWeekW(startDate, endDate),
-                        dateKey
-                );
-
-        List<Map<String, Object>> weekUnitLvl = pwrMapper.getEnergyUnitLvl(startDate, endDate, "week");
-        return listSumTool(weekList, weekUnitLvl, dateKey);
-    }
-
-    public List<Map<String, Object>> getEnergyUsageSeason(String startDate, String endDate) {
-        String dateKey = "season";
-        List<Map<String, Object>> seasonList =
-                listSumTool(
-                        pwrMapper.getEnergyUsageSeason(startDate, endDate),
-                        pwrMapper.getEnergyUsageSeasonW(startDate, endDate),
-                        dateKey
-                );
-
-        List<Map<String, Object>> seasonUnitLvl = pwrMapper.getEnergyUnitLvl(startDate, endDate, "season");
-        return listSumTool(seasonList, seasonUnitLvl, dateKey);
-    }
-
     public List<Map<String, Object>> getEnergyDateActual(String startDate, String endDate) {
         return listSumTool(
                 pwrMapper.getEnergyDateActual(startDate, endDate),
@@ -72,40 +32,34 @@ public class PwrService extends BaseService {
         );
     }
 
+    public List<Map<String, Object>> getEnergyUsageMinute(String startDate, String endDate) {
+        return pwrMapper.getEnergyUsageMinute(startDate, endDate, "minute");
+    }
+
+    public List<Map<String, Object>> getEnergyUsageHour(String startDate, String endDate) {
+        String dateKey = "hour";
+        return pwrMapper.getEnergyUsageHour(startDate, endDate, "hour");
+
+    }
+
     public List<Map<String, Object>> getEnergyUsageDay(String startDate, String endDate) {
-        String dateKey = DATE;
-        List<Map<String, Object>> dayList =
-                listSumTool(
-                        pwrMapper.getEnergyUsageDay(startDate, endDate),
-                        pwrMapper.getEnergyUsageDayW(startDate, endDate),
-                        dateKey
-                );
-        List<Map<String, Object>> dayUnitLvl = pwrMapper.getEnergyUnitLvl(startDate, endDate, "day");
-        return listSumTool(dayList, dayUnitLvl, dateKey);
+        return pwrMapper.getEnergyUsageDay(startDate, endDate, "day");
+    }
+
+    public List<Map<String, Object>> getEnergyUsageWeek(String startDate, String endDate) {
+        return pwrMapper.getEnergyUsageWeek(startDate, endDate, "week");
     }
 
     public List<Map<String, Object>> getEnergyUsageMonth(String startDate, String endDate) {
-        String dateKey = DATE;
-        List<Map<String, Object>> monthList =
-                listSumTool(
-                        pwrMapper.getEnergyUsageMonth(startDate, endDate),
-                        pwrMapper.getEnergyUsageMonthW(startDate, endDate),
-                        dateKey
-                );
-        List<Map<String, Object>> monthUnitLvl = pwrMapper.getEnergyUnitLvl(startDate, endDate, "month");
-        return listSumTool(monthList, monthUnitLvl, dateKey);
+        return pwrMapper.getEnergyUsageMonth(startDate, endDate, "month");
+    }
+
+    public List<Map<String, Object>> getEnergyUsageSeason(String startDate, String endDate) {
+        return  pwrMapper.getEnergyUsageSeason(startDate, endDate, "season");
     }
 
     public List<Map<String, Object>> getEnergyUsageYear(String startDate, String endDate) {
-        String dateKey = DATE;
-        List<Map<String, Object>> yearList =
-                listSumTool(
-                        pwrMapper.getEnergyUsageYear(startDate, endDate),
-                        pwrMapper.getEnergyUsageYearW(startDate, endDate),
-                        dateKey
-                );
-        List<Map<String, Object>> yearUnitLvl = pwrMapper.getEnergyUnitLvl(startDate, endDate, "year");
-        return listSumTool(yearList, yearUnitLvl, dateKey);
+        return pwrMapper.getEnergyUsageYear(startDate, endDate, "year");
     }
 
     public List<Map<String, Object>> listSumTool(List<Map<String, Object>> list1, List<Map<String, Object>> list2, String dateKey) {
@@ -117,19 +71,6 @@ public class PwrService extends BaseService {
             }
         }
         return list1;
-    }
-
-    public List<Map<String, Object>> getEnergyUsageMinute(String startDate, String endDate) {
-        String dateKey = DATE;
-        List<Map<String, Object>> minuteList =
-                listSumTool(
-                        pwrMapper.getEnergyUsageMinute(startDate, endDate),
-                        pwrMapper.getEnergyUsageMinuteW(startDate, endDate),
-                        dateKey
-                );
-        List<Map<String, Object>> minuteUnitLvl = pwrMapper.getEnergyUnitLvl(startDate, endDate, "minute");
-
-        return listSumTool(minuteList, minuteUnitLvl, dateKey);
     }
 
     public List<Map<String, Object>> getEnergyMinuteActual(String startDate, String endDate) {
