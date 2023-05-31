@@ -47,7 +47,11 @@
             (#{item.X}, #{item.Y}, #{item.NAME}, #{item.INVERTELEV}, #{item.RIMELEV}, #{item.DEPTH})
         </foreach>
         ON CONFLICT (xcnts, ydnts)
-        DO NOTHING;
+        DO UPDATE SET
+        mnhl_id = excluded.mnhl_id,
+        mnhl_nm = excluded.mnhl_nm,
+        addr = excluded.addr,
+        prcs_dvsn_nm = excluded.prcs_dvsn_nm;
     </insert>
     <insert id="inputGisPipeInfo" parameterType="java.util.List">
         INSERT INTO ppline_info (pipe_id, mnhl_strt, mnhl_end, lt, sctn, pipe_dm, slt)
@@ -56,7 +60,13 @@
             (#{item.NAME}, #{item.INLETNODE}, #{item.OUTLETNODE}, #{item.LENGTH}, #{item.XSECTION}, #{item.GEOM}, #{item.SLOPE})
         </foreach>
         ON CONFLICT (pipe_id)
-        DO NOTHING;
+        DO UPDATE SET
+        mnhl_strt = excluded.mnhl_strt,
+        mnhl_end = excluded.mnhl_end,
+        lt = excluded.lt,
+        sctn = excluded.sctn,
+        pipe_dm = excluded.pipe_dm,
+        slt = excluded.slt;
     </insert>
     <insert id="inputGisCustomerInfo" parameterType="java.util.List">
         INSERT INTO rcptr_info (rcptr_no, xcnts, ydnts, rcptr_addr, mnhl_id, prcs_dvsn_nm)
@@ -65,7 +75,12 @@
             (#{item.DMND_NO}, #{item.X_coord}, #{item.Y_coord}, #{item.DMND_ADDR}, #{item.MANH_NM}, #{item.처리분구명})
         </foreach>
         ON CONFLICT (rcptr_no)
-        DO NOTHING;
+        DO UPDATE SET
+        xcnts = excluded.xcnts,
+        ydnts = excluded.ydnts,
+        rcptr_addr = excluded.rcptr_addr,
+        mnhl_id = excluded.mnhl_id,
+        prcs_dvsn_nm = excluded.prcs_dvsn_nm;
     </insert>
     <select id="inputGisChartInfo" parameterType="GisChartRequestVo" resultType="java.util.HashMap">
             <if test="elementType == 'ManHole'">
@@ -99,6 +114,7 @@
                 FROM mnhl_wtr_usg
                 WHERE recd_date = #{date}
                 AND mnhl_id = #{id}
+                AND flag = 'opt'
             </if>
             <if test="elementType == 'Pipe'">
                 SELECT
@@ -131,6 +147,7 @@
                 FROM ppline_wtr_usg
                 WHERE recd_dt = #{date}
                 AND ppline_wtr_usg_id = #{id}
+                AND flag='opt'
             </if>
             <if test="elementType == 'Customer'">
                 SELECT
@@ -154,7 +171,7 @@
             </if>
     </select>
 
-    <select id="GisAddrList" parameterType="GisAddrListVo" resultType="java.util.HashMap">
+    <select id="gisAddrList" parameterType="GisAddrListVo" resultType="java.util.HashMap">
         select
 	    rcptr_no as dmnd_no,
 	    xcnts as x_coord,
@@ -195,7 +212,8 @@
 	    mnhl_dpwt_hr_21,
 	    mnhl_dpwt_hr_22,
 	    mnhl_dpwt_hr_23,
-	    mnhl_dpwt_hr_24
+	    mnhl_dpwt_hr_24,
+        flag
 	    )
         VALUES
         <foreach collection="list" item="item" separator=",">
@@ -225,7 +243,8 @@
             #{item.hour21},
             #{item.hour22},
             #{item.hour23},
-            #{item.hour24}
+            #{item.hour24},
+            #{item.flag}
             )
         </foreach>
         ON CONFLICT (recd_date, mnhl_id)
@@ -259,7 +278,8 @@
 	    ppline_flux_hr_21,
 	    ppline_flux_hr_22,
 	    ppline_flux_hr_23,
-	    ppline_flux_hr_24
+	    ppline_flux_hr_24,
+        flag
 	    )
         VALUES
         <foreach collection="list" item="item" separator=",">
@@ -289,7 +309,8 @@
             #{item.hour21},
             #{item.hour22},
             #{item.hour23},
-            #{item.hour24}
+            #{item.hour24},
+            #{item.flag}
             )
         </foreach>
         ON CONFLICT (recd_dt, ppline_wtr_usg_id)
@@ -511,6 +532,22 @@
             select * from mine_record
         )
         select gid, mh_name, mh_area, ST_AsGeoJSON(geom) geom, t1.pipe_id from mnhl_ara_ctgry right outer join t1 on mh_name = t1.mnhl_strt
+    </select>
+    <select id="getMahnRcptr" parameterType="list" resultType="hashMap">
+        select count(rcptr_id), sum(wtr_usg_mm_1) wtr_usg_mm_1, sum(wtr_usg_mm_2) wtr_usg_mm_2,
+        sum(wtr_usg_mm_3) wtr_usg_mm_3, sum(wtr_usg_mm_4) wtr_usg_mm_4, sum(wtr_usg_mm_5) wtr_usg_mm_5,
+        sum(wtr_usg_mm_6) wtr_usg_mm_6, sum(wtr_usg_mm_7) wtr_usg_mm_7, sum(wtr_usg_mm_8) wtr_usg_mm_8,
+        sum(wtr_usg_mm_9) wtr_usg_mm_9, sum(wtr_usg_mm_10) wtr_usg_mm_10, sum(wtr_usg_mm_11) wtr_usg_mm_11,
+        sum(wtr_usg_mm_12) wtr_usg_mm_12, sum(mh_area) mh_area, recd_dt
+        from st_intelligent_schema.rcptr_info ri
+        join st_intelligent_schema.rcptr_wtr_usg rwu on rwu.rcptr_id = ri.rcptr_no
+        join st_intelligent_schema.mnhl_ara_ctgry mac on ri.mnhl_id = mac.mh_name
+        where mnhl_id in (
+        <foreach collection="list" item="item" separator=",">
+            #{item}
+        </foreach>
+        )
+        group by recd_dt order by recd_dt desc limit 1
     </select>
 
 </mapper>

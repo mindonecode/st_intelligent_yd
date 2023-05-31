@@ -189,7 +189,7 @@
         ),
         t3 as (
             select fi402_ai_fl, mlss403a_ai_mlss,
-            do401a_ai_do, orp402c_ai_orp, recd_dt, flag
+            (do401a_ai_do*10) do401a_ai_do, do401c_ai_do, orp402c_ai_orp, recd_dt, flag
             from wot_vol_tag_clct
             where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
             and flag=#{flag}
@@ -241,7 +241,7 @@
     <select id="pacInpt" parameterType="hashMap" resultType="hashMap">
         with
         t1 as (
-            select pfi1001_ai_po4p, pfi1001_ai_fl, pfi1003_ai_fl, fi1002_ai_fl, recd_dt, flag
+            select po4p403a_ai_po4p, po4p403b_ai_po4p, pfi1001_ai_fl, pfi1003_ai_fl, (po4p403b_ai_po4p*pfi1003_ai_fl) po4p_pfi, recd_dt, flag
             from pac_inpt_vol_predict_data
             where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
             and flag=#{flag}

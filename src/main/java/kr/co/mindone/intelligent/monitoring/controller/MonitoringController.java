@@ -8,14 +8,13 @@ import io.swagger.v3.oas.annotations.Parameter;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
+import kr.co.mindone.intelligent.exception.exception.ExcelException;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.service.GisService;
 import kr.co.mindone.intelligent.monitoring.service.MainMonService;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import kr.co.mindone.intelligent.monitoring.vo.*;
-import kr.co.mindone.intelligent.optimization.vo.AnlyPsbrStatVo;
-import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
@@ -28,7 +27,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.util.HashMap;
@@ -159,6 +157,15 @@ public class MonitoringController extends BaseContoller {
 	public ResponseObject<List<Map<String, Object>>> getMahnArea(@PathVariable String mhName) {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.getMahnArea(mhName));
 	}
+	@ApiOperation(
+			value = "맨홀에 해당하는 수용가 정보",
+			notes = "맨홀에 해당하는 수용가 정보"
+	)
+	@PostMapping("/getMahnRcptr/")
+	public ResponseObject<Map<String, Object>> getMahnRcptr(@RequestBody List<String> manhs) {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.getMahnRcptr(manhs));
+	}
+
 
 	@ApiOperation(
 			value = "GIS 관로 정보",
@@ -216,15 +223,39 @@ public class MonitoringController extends BaseContoller {
 
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,result );
 	}
+	@ApiOperation(
+			value = "GIS 실측 유량 엑셀 문서",
+			notes = "GIS 실측 유량 엑셀 업로드"
+	)
+	@PostMapping(path="/postGisCurInflow", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ResponseObject<String> postGisCurInflow(@Parameter(description = multiFile)
+			@RequestPart(value = file) MultipartFile xlsxFile) throws IOException {
+		String result;
+		Workbook workbook = null;
+		if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith(".xls")) {
+			workbook = new HSSFWorkbook(xlsxFile.getInputStream());
+		} else if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith("xlsx")) {
+			workbook = new XSSFWorkbook(xlsxFile.getInputStream());
+		} else {
+			result = "postGisCurInflow is not excel file";
+		}
+		if(workbook != null) {
+			result = gisService.postGisCurInflow(workbook);
+		}else{
+			result = "NG";
+		}
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,result);
+	}
 
 	@ApiOperation(
 			value = "GIS 정보 엑셀 문서",
 			notes = "GIS 정보 엑셀 업로드"
 	)
 	@PostMapping(path="/postGisInfo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	public ResponseObject<String> monPostGisInfo(@Parameter(description = multiFile)
-													 @RequestPart(file) MultipartFile xlsxFile) throws IOException, ExcelParsingException {
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.inputGisInfo(xlsxFile));
+	public ResponseObject<Integer> monPostGisInfo(@Parameter(description = multiFile)
+													 @RequestPart(file) MultipartFile xlsxFile) throws IOException, ExcelParsingException, ExcelException {
+		int uploadSize = gisService.inputGisInfo(xlsxFile);
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, uploadSize);
 	}
 
 	@ApiOperation(
