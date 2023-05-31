@@ -508,51 +508,50 @@ public class GisService extends BaseService {
     }
 
     public String postGisCurInflow(Workbook workbook) {
-        HashMap<String, Object> workbookInput = new HashMap<>();
         for (Sheet sheet:workbook) {
-            HashMap<String, Object> sheetInput = new HashMap<>();
-            Date dateStr;
-            Row firstRow = sheet.getRow(sheet.getFirstRowNum());
-            Cell cell = firstRow.getCell(1);
-            if(cell.getCellType() == CellType.NUMERIC){
-                dateStr = cell.getDateCellValue();
-            }else{
-                return "date 형식이 맞지 않습니다.";
-            }
-//            log.debug("dateStr : "+dateStr);
-            List<String> tags = new ArrayList<>();
-            Cell tag = firstRow.getCell(3);
-//            firstRow.getCell(6);
-            Iterator<Cell> iterCell = firstRow.cellIterator();
-            log.debug(tag.getStringCellValue());
-            while(iterCell.hasNext()){
-                Cell cellTitle = iterCell.next();
-                int column = cellTitle.getAddress().getColumn();
-                switch (cellTitle.getCellType()){
-                    case _NONE:
-                        break;
-                    case STRING:
-                        tags.add(cellTitle.getStringCellValue()+" "+column);
-                        break;
-                    default:
-                        tags.add("default "+column);
-                        break;
+            List<Map<String, Object>> tags = new ArrayList<>();
+            Date date = null;
+            for (int i = sheet.getFirstRowNum(); i <= sheet.getLastRowNum(); i++) {
+                Row row = sheet.getRow(i);
+                Iterator<Cell> iterCell = row.cellIterator();
+                int hour = 0;
+                while (iterCell.hasNext()) {
+                    Cell cell = iterCell.next();
+                    int column = cell.getAddress().getColumn();
+                    switch (cell.getCellType()) {
+                        case NUMERIC:
+                            if(i==sheet.getFirstRowNum()&& column == 1){
+                                date = cell.getDateCellValue();
+                            }else if(column ==3) {
+                                hour = (int) cell.getNumericCellValue();
+                                log.debug("hour : "+hour);
+                            }else if(column>3) {
+                                log.debug("cell.getNumericCellValue() : "+cell.getNumericCellValue()+" , hour : "+hour+", "+tags.get(column-4).get("id"));
+                                tags.get(column-4).put("hour"+hour, cell.getNumericCellValue());
+                            }
+                            break;
+                        case STRING:
+                            if(i==sheet.getFirstRowNum()&&column > 3) {
+                                HashMap<String, Object> cellTag = new HashMap<>();
+                                cellTag.put("id", cell.getStringCellValue());
+                                cellTag.put("update_time", (date.getYear()+1900) + "-" + (date.getMonth() + 1));
+                                cellTag.put("flag", "cur");
+                                tags.add(cellTag);
+                            }
+                            break;
+                        default:
+                            break;
+                    }
                 }
             }
-            sheetInput.put("title",dateStr);
-            sheetInput.put("tags", tags);
-            sheetInput.put("start", firstRow.getFirstCellNum());
-            sheetInput.put("last", firstRow.getLastCellNum());
             log.debug(new Gson().toJson(tags));
-            log.debug(sheet.getSheetName());
             if(sheet.getSheetName().equals("관로(유량)")){
-
+                gisMapper.inputGisCmdResultPipeInfo(tags);
             }else if(sheet.getSheetName().equals("맨홀(수심)")){
-
+                gisMapper.inputGisCmdResultManholeInfo(tags);
             }
-            workbookInput.put(sheet.getSheetName(), sheetInput);
         }
-        return new Gson().toJson(workbookInput);
+        return "OK";
     }
 }
 
