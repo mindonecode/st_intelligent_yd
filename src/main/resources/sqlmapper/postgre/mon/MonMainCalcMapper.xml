@@ -227,7 +227,7 @@
     </select>
 
     <select id="getMonPo4pInptForAvg" resultType="hashMap" parameterType="String">
-        select pfi1001_ai_po4p, recd_dt recd_day
+        select po4p403b_ai_po4p, recd_dt recd_day
         from st_intelligent_schema.pac_inpt_vol_predict_data
         where recd_dt &gt;= #{startDate}::timestamp
         and recd_dt &lt; #{endDate}::timestamp

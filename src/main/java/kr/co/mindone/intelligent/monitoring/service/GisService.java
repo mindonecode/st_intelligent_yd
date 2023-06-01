@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.monitoring.service;
 
+import com.google.gson.Gson;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.exception.exception.ExcelException;
@@ -201,6 +202,7 @@ public class GisService extends BaseService {
                 datasMap.put("hour" + (i + 1), (parseFloat(DataParts[selectDataIndex]) * 3.6));
             }
         }
+        datasMap.put("flag", "opt");
         resultDataList.add(datasMap);
     }
 
@@ -557,16 +559,55 @@ public class GisService extends BaseService {
         }
     }
 
+    public Map<String, Object> getMahnRcptr(List<String> manhs){
+        return gisMapper.getMahnRcptr(manhs);
+    }
 
-//    private void insertDataList(List<HashMap<String, Object>> rowDataList, String sheetName) {
-//        switch (sheetName) {
-//            case "맨홀":       gisMapper.inputGisManholeInfo(rowDataList);   isMh=true;     break;
-//            case "관로":       gisMapper.inputGisPipeInfo(rowDataList);       isPipe=true;    break;
-//            case "수용가":     gisMapper.inputGisCustomerInfo(rowDataList);   isCustomer=true;    break;
-//            case "II분석결과":                                                     break;
-//        }
-//
-//    }
-
+    public String postGisCurInflow(Workbook workbook) {
+        for (Sheet sheet:workbook) {
+            List<Map<String, Object>> tags = new ArrayList<>();
+            Date date = null;
+            for (int i = sheet.getFirstRowNum(); i <= sheet.getLastRowNum(); i++) {
+                Row row = sheet.getRow(i);
+                Iterator<Cell> iterCell = row.cellIterator();
+                int hour = 0;
+                while (iterCell.hasNext()) {
+                    Cell cell = iterCell.next();
+                    int column = cell.getAddress().getColumn();
+                    switch (cell.getCellType()) {
+                        case NUMERIC:
+                            if(i==sheet.getFirstRowNum()&& column == 1){
+                                date = cell.getDateCellValue();
+                            }else if(column ==3) {
+                                hour = (int) cell.getNumericCellValue();
+                                log.debug("hour : "+hour);
+                            }else if(column>3) {
+                                log.debug("cell.getNumericCellValue() : "+cell.getNumericCellValue()+" , hour : "+hour+", "+tags.get(column-4).get("id"));
+                                tags.get(column-4).put("hour"+hour, cell.getNumericCellValue());
+                            }
+                            break;
+                        case STRING:
+                            if(i==sheet.getFirstRowNum()&&column > 3) {
+                                HashMap<String, Object> cellTag = new HashMap<>();
+                                cellTag.put("id", cell.getStringCellValue());
+                                cellTag.put("update_time", (date.getYear()+1900) + "-" + (date.getMonth() + 1));
+                                cellTag.put("flag", "cur");
+                                tags.add(cellTag);
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+            log.debug(new Gson().toJson(tags));
+            if(sheet.getSheetName().equals("관로(유량)")){
+                gisMapper.inputGisCmdResultPipeInfo(tags);
+            }else if(sheet.getSheetName().equals("맨홀(수심)")){
+                gisMapper.inputGisCmdResultManholeInfo(tags);
+            }
+        }
+        return "OK";
+    }
 }
 
