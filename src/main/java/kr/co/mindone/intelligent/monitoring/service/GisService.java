@@ -23,6 +23,8 @@ import java.text.DecimalFormat;
 import java.util.*;
 
 import static java.lang.Float.parseFloat;
+import static org.apache.poi.ss.usermodel.CellType.NUMERIC;
+
 @Service
 @Slf4j
 @AllArgsConstructor
@@ -34,6 +36,8 @@ public class GisService extends BaseService {
     public static boolean gisUploadingFlag = false;
     @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
     public static int gisUploadingPercent = 0;
+    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
+    public static String gisUploadingErrString;
 
 
     public List<GisManholeVo> gisManhole() {
@@ -52,6 +56,7 @@ public class GisService extends BaseService {
         HashMap<String, Object> uploadSateMap = new HashMap<String, Object>();
         uploadSateMap.put("flag", gisUploadingFlag);
         uploadSateMap.put("percent", gisUploadingPercent);
+        uploadSateMap.put("errString", gisUploadingErrString);
         if (gisUploadingPercent < 0) {
             gisUploadingPercent = 0;
         }
@@ -83,7 +88,13 @@ public class GisService extends BaseService {
 
                 gisUploadingFlag = false;
             }
-        } catch (IllegalStateException le) {
+        }catch (ExcelException ex){
+            log.info(ex+"=> 엑셀 에러");
+            gisUploadingFlag = false;
+            gisUploadingErrString = ex.msg;
+            gisUploadingPercent = -30;
+        }
+        catch (IllegalStateException le) {
 //            le.printStackTrace();
             gisUploadingFlag = false;
             gisUploadingPercent = -20;
@@ -412,8 +423,22 @@ public class GisService extends BaseService {
             for (Row row : sheet) {
                 int rowVal = row.getRowNum()+1;
                 if (row.getRowNum() == 0) {
-                    dirtyWaterTurnRate = row.getCell(4).getNumericCellValue();
-                    calendar.setTime(row.getCell(6).getDateCellValue());
+                    Cell dirthRateCell = row.getCell(4);
+                    if(dirthRateCell.getCellType() != NUMERIC){
+                        throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(4)+(rowVal)+"에 숫자가 아닌 값이 삽입됐습니다.");
+                    }else{
+                        dirtyWaterTurnRate = row.getCell(4).getNumericCellValue();
+                    }
+
+                    Cell dateCell = row.getCell(6);
+
+//                    log.info(dateCell.getCellType()+"dete cell 셀 타입!!!@!!");
+                    if(dateCell.getCellType() != NUMERIC){
+                        throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(6)+(rowVal)+"에 날짜형식이 아닌 값이 삽입됐습니다.");
+                    }else{
+                        calendar.setTime(row.getCell(6).getDateCellValue());
+                    }
+
                     usedYear = String.valueOf(calendar.get(Calendar.YEAR));
                     usedMonth = String.valueOf(calendar.get(Calendar.MONTH) + 1);
                     dayOfMonth = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
@@ -438,10 +463,18 @@ public class GisService extends BaseService {
                         } else {
                             switch (cell.getCellType()) {
                                 case STRING:
-                                    cellDatasMap.put(titleArrList.get(i), cell.getStringCellValue());
+                                    if(titleArrList.get(i).equals("month_value")){
+                                        throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 문자열 타입 '"+ cell.getStringCellValue() +"'가 삽입돼 업로드가 중단됐습니다.");
+                                    }else{
+                                        cellDatasMap.put(titleArrList.get(i), cell.getStringCellValue());
+                                    }
                                     break;
                                 case NUMERIC:
-                                    cellDatasMap.put(titleArrList.get(i), cell.getNumericCellValue());
+                                    if(titleArrList.get(i).equals("dmnd_no")){
+                                        throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 숫자 타입 '"+ cell.getNumericCellValue() +"'가 삽입돼 업로드가 중단됐습니다.");
+                                    }else{
+                                        cellDatasMap.put(titleArrList.get(i), cell.getNumericCellValue());
+                                    }
                                     break;
                                 case BLANK:
 //                                    cellDatasMap.put(titleArrList.get(i), "");
