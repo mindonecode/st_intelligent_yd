@@ -247,7 +247,7 @@
             #{item.flag}
             )
         </foreach>
-        ON CONFLICT (recd_date, mnhl_id)
+        ON CONFLICT (recd_date, mnhl_id, flag)
         DO NOTHING;
     </insert>
 
@@ -313,7 +313,7 @@
             #{item.flag}
             )
         </foreach>
-        ON CONFLICT (recd_dt, ppline_wtr_usg_id)
+        ON CONFLICT (recd_dt, ppline_wtr_usg_id, flag)
         DO NOTHING;
     </insert>
 
