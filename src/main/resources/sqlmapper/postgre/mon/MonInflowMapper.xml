@@ -259,7 +259,7 @@
     <select id="psbrInfos" parameterType="hashMap" resultType="hashMap">
         with
         t1 as (
-            select fi1004_ai_fl, fi1003_ai_fl, recd_dt, flag
+            select fi1004_ai_fl, fi1003_ai_fl, COALESCE(slt1001_ai_ph, 0) as slt1001_ai_ph, recd_dt, flag
             from frst_sdmt_tank_tag_clct
             where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
             and flag=#{flag}
