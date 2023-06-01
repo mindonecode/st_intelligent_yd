@@ -38,6 +38,8 @@ public class GisService extends BaseService {
     public static int gisUploadingPercent = 0;
     @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
     public static String gisUploadingErrString;
+    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
+    public static int gisUploadingNumberCases = 0;
 
 
     public List<GisManholeVo> gisManhole() {
@@ -57,6 +59,7 @@ public class GisService extends BaseService {
         uploadSateMap.put("flag", gisUploadingFlag);
         uploadSateMap.put("percent", gisUploadingPercent);
         uploadSateMap.put("errString", gisUploadingErrString);
+        uploadSateMap.put("numberCases", gisUploadingNumberCases);
         if (gisUploadingPercent < 0) {
             gisUploadingPercent = 0;
         }
@@ -78,7 +81,7 @@ public class GisService extends BaseService {
             if (gisUploadingFlag == false) {
 
                 gisUploadingFlag = true;
-
+                gisUploadingNumberCases = 0;
                 // 1. 엑셀 > .inp 작업
                 xlsxFileToObjectForGisUsed(workbook);
                 // 2. inp > 프로그램 > rpt 작업
@@ -89,7 +92,6 @@ public class GisService extends BaseService {
                 gisUploadingFlag = false;
             }
         }catch (ExcelException ex){
-            log.info(ex+"=> 엑셀 에러");
             gisUploadingFlag = false;
             gisUploadingErrString = ex.msg;
             gisUploadingPercent = -30;
@@ -161,6 +163,7 @@ public class GisService extends BaseService {
 //                System.out.println("fileLineText = " + fileLineText);
                     if (firstLinkCase == true) {
                         firstLinkCase = false;
+                        gisUploadingNumberCases += resultDataList.size();
                         gisMapper.inputGisCmdResultManholeInfo(resultDataList);  //멘홀 DB insert 진행
                         resultDataList = new ArrayList<>();      //초기화
                     }
@@ -171,6 +174,7 @@ public class GisService extends BaseService {
             if (resultDataList.size() != 0) {
                 // 4. 배열/객체 DB insert/update 작업
                 //관로 DB insert 진행
+                gisUploadingNumberCases += resultDataList.size();
                 gisMapper.inputGisCmdResultPipeInfo(resultDataList);
             }
 
@@ -507,6 +511,7 @@ public class GisService extends BaseService {
             gisUploadingPercent = 10;
 
             if (rowDataList.size() > 0) {
+                gisUploadingNumberCases += rowDataList.size();
                 returnResult = gisMapper.inputGisCmdResultCustomerInfo(rowDataList, columnName);
             }
         }  // end sheet for
