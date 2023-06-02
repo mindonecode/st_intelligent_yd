@@ -46,6 +46,10 @@ public class GisService extends BaseService {
         return gisMapper.getGisPipe();
     }
 
+    public List<Map<String, Object>> getPrcsDvsn() {
+        return gisMapper.getPrcsDvsn();
+    }
+
     @SuppressFBWarnings("ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD")
     public Map<String, Object> gisUploadState() {
         HashMap<String, Object> uploadSateMap = new HashMap<String, Object>();

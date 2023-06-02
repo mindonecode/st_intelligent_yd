@@ -176,6 +176,15 @@ public class MonitoringController extends BaseContoller {
 	}
 
 	@ApiOperation(
+			value = "처리 분구",
+			notes = "처리 분구 폴리곤"
+	)
+	@GetMapping("/getPrcsDvsn")
+	public ResponseObject<List<Map<String, Object>>> getPrcsDvsn() {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.getPrcsDvsn());
+	}
+
+	@ApiOperation(
 			value = "GIS 업로드 상태",
 			notes = "GIS 업로드 상태 출력"
 	)
