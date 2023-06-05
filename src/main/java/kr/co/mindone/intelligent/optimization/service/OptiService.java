@@ -1,12 +1,11 @@
 package kr.co.mindone.intelligent.optimization.service;
 
+import com.google.gson.Gson;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.common.base.BaseService;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.optimization.mapper.OptiMapper;
 import kr.co.mindone.intelligent.optimization.vo.*;
-import kr.co.mindone.intelligent.prediction.mapper.PreInflowMapper;
-import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.jetbrains.annotations.NotNull;

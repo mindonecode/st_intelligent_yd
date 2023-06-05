@@ -241,7 +241,7 @@
     <select id="pacInpt" parameterType="hashMap" resultType="hashMap">
         with
         t1 as (
-            select po4p403a_ai_po4p, po4p403b_ai_po4p, pfi1001_ai_fl, pfi1003_ai_fl, (po4p403b_ai_po4p*pfi1003_ai_fl) po4p_pfi, recd_dt, flag
+            select po4p403a_ai_po4p, po4p403b_ai_po4p, pfi1001_ai_fl, pfi1003_ai_fl, (po4p403b_ai_po4p*pfi1001_ai_fl) po4p_pfi, recd_dt, flag
             from pac_inpt_vol_predict_data
             where recd_dt&lt;=#{endDate} and recd_dt&gt;=#{startDate}
             and flag=#{flag}
