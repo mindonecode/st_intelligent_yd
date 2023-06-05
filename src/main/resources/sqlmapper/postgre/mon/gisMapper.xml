@@ -550,4 +550,8 @@
         group by recd_dt order by recd_dt desc limit 1
     </select>
 
+    <select id="getPrcsDvsn" resultType="hashMap">
+        select prcs_dvsn, ST_AsGeoJSON(geom) geom
+        from prcs_dvsn_sb
+    </select>
 </mapper>
