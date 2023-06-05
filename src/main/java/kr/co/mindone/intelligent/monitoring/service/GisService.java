@@ -3,6 +3,7 @@ package kr.co.mindone.intelligent.monitoring.service;
 import com.google.gson.Gson;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import kr.co.mindone.intelligent.common.base.BaseService;
+import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.exception.exception.ExcelException;
 import kr.co.mindone.intelligent.exception.exception.ExcelParsingException;
 import kr.co.mindone.intelligent.monitoring.mapper.GisMapper;
@@ -23,6 +24,7 @@ import java.text.DecimalFormat;
 import java.util.*;
 
 import static java.lang.Float.parseFloat;
+import static kr.co.mindone.intelligent.common.util.PoiExcelParser.convertToExcelRow;
 import static org.apache.poi.ss.usermodel.CellType.NUMERIC;
 
 @Service
@@ -229,20 +231,7 @@ public class GisService extends BaseService {
     public List<Map<String, Object>> gisAddrList(GisAddrListVo gisAddrListVo) throws IOException {
         return gisMapper.gisAddrList(gisAddrListVo);
     }
-    public static String convertToExcelRow(int number) {
-        if (number < 0) {
-            throw new IllegalArgumentException("숫자는 0 이상이어야 합니다.");
-        }
 
-        StringBuilder row = new StringBuilder();
-        while (number >= 0) {
-            int remainder = number % 26;
-            char digit = (char) ('A' + remainder);
-            row.insert(0, digit);
-            number = (number / 26) - 1;
-        }
-        return row.toString();
-    }
     private int xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException, ExcelParsingException, ExcelException {
         int returnSize = 0;
         ArrayList<String> titleArrList;
