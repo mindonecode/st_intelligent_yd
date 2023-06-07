@@ -40,6 +40,7 @@
                 group_cd=#{grp_cd},
                 group_cd_nm= #{grp_cd_nm},
                 use_yn=#{use_yn},
+                indct_yn='Y',
                 sort_ordr=#{sort_ordr},
                 updt_dt=now(),
                 updt_id=#{updt_id}
@@ -94,6 +95,7 @@
                 cmmn_cd=#{cmmn_cd},
                 cmmn_cd_nm=#{cmmn_cd_nm},
                 group_cd=#{grp_cd},
+                indct_yn='Y',
                 use_yn=#{use_yn},
                 sort_ordr=#{sort_ordr},
                 updt_dt=#{updt_dt},
