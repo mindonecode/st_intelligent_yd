@@ -36,9 +36,9 @@ public class GisService extends BaseService {
     public static boolean gisUploadingFlag = false;
     @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
     public static int gisUploadingPercent = 0;
-    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
+    @SuppressFBWarnings({"MS_CANNOT_BE_FINAL", "MS_PKGPROTECT"})
     public static String gisUploadingErrString;
-    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
+    @SuppressFBWarnings({"MS_CANNOT_BE_FINAL", "MS_PKGPROTECT"})
     public static int gisUploadingNumberCases = 0;
 
 
