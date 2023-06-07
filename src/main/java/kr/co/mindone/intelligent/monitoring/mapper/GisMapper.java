@@ -14,6 +14,9 @@ public interface GisMapper {
     List<Map<String, Object>> getMahnUpper(String manhId);
     Map<String, Object> getMahnRcptr(List<String> manhIds);
     List<GisPipeVo> getGisPipe();
+
+    List<Map<String, Object>> getPrcsDvsn();
+
     List<GisCustomerVo> getGisCustomer();
     List<Map<String, String>> getGisCustomerIdList();
 
