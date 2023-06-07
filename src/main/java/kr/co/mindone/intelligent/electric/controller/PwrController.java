@@ -112,14 +112,9 @@ public class PwrController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyMinuteActual(startDate, endDate));
 	}
 
-	@GetMapping("/getEnergyPrcnDataW/{startDate}/{endDate}")
-	public ResponseObject<Map<String, Object>> getEnergyPrcnDataW(@PathVariable String startDate, @PathVariable String endDate){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyPrcnDataW(startDate, endDate));
-	}
-
-	@GetMapping("/getEnergyPrcnDataWh/{startDate}/{endDate}")
-	public ResponseObject<Map<String, Object>> getEnergyPrcnDataWh(@PathVariable String startDate, @PathVariable String endDate){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyPrcnDataWh(startDate, endDate));
+	@GetMapping("/getPwrMonitoringPrcnData/{startDate}/{endDate}")
+	public ResponseObject<Map<String, Object>> getPwrMonitoringPrcnData(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getPwrMonitoringPrcnData(startDate, endDate));
 	}
 
 	@ApiOperation(
@@ -135,19 +130,14 @@ public class PwrController extends BaseContoller {
 			value = "에너지 사용량 기간내 분 데이터 출력(원단위 제외)",
 			notes = "mm/dd hh24:mm 형식 출력"
 	)
-	@GetMapping("/getEnergyUsageMinute2/{startDate}/{endDate}")
-	public ResponseObject<List<Map<String, Object>>> getEnergyUsageMinute2(@PathVariable String startDate, @PathVariable String endDate){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyUsageMinute2(startDate, endDate));
+	@GetMapping("/getEnergyAnlyMinuteData/{startDate}/{endDate}")
+	public ResponseObject<List<Map<String, Object>>> getEnergyAnlyMinuteData(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyAnlyMinuteData(startDate, endDate));
 	}
 
-	@GetMapping("/getEnergyPrcnDataW2/{startDate}/{endDate}")
-	public ResponseObject<Map<String, Object>> getEnergyPrcnDataW2(@PathVariable String startDate, @PathVariable String endDate){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyPrcnDataW2(startDate, endDate));
-	}
-
-	@GetMapping("/getEnergyPrcnDataWh2/{startDate}/{endDate}")
-	public ResponseObject<Map<String, Object>> getEnergyPrcnDataWh2(@PathVariable String startDate, @PathVariable String endDate){
-		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyPrcnDataWh2(startDate, endDate));
+	@GetMapping("/getEnergyAnlyPrcnData/{startDate}/{endDate}")
+	public ResponseObject<Map<String, Object>> getEnergyAnlyPrcnData(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getEnergyAnlyPrcnData(startDate, endDate));
 	}
 	@GetMapping("/getElectricGroup/{selectTime}/")
 	public ResponseObject<List<Map<String, Object>>> getElectricGroup(@PathVariable String selectTime){

@@ -82,25 +82,19 @@ public class PwrService extends BaseService {
 
     }
 
-    public Map<String, Object> getEnergyPrcnDataW(String startDate, String endDate) {
-        return pwrMapper.getEnergyPrcnDataW(startDate, endDate);
-    }
-
-    public Map<String, Object> getEnergyPrcnDataWh(String startDate, String endDate) {
-        return pwrMapper.getEnergyPrcnDataWh(startDate, endDate);
+    public Map<String, Object> getPwrMonitoringPrcnData(String startDate, String endDate) {
+        return pwrMapper.getPwrMonitoringPrcnData(startDate, endDate);
     }
     public Map<String, Object> getEnergymxmnAvrg(String startDate, String endDate) {
         return pwrMapper.getEnergymxmnAvrg(startDate, endDate);
     }
-    public List<Map<String, Object>> getEnergyUsageMinute2(String startDate, String endDate) {
+    public List<Map<String, Object>> getEnergyAnlyMinuteData(String startDate, String endDate) {
 //        String dateKey = DATE;
-        return pwrMapper.getEnergyUsageMinute2(startDate, endDate);
+        return pwrMapper.getEnergyAnlyMinuteData(startDate, endDate);
     }
-    public Map<String, Object> getEnergyPrcnDataW2(String startDate, String endDate) {
-        return pwrMapper.getEnergyPrcnDataW2(startDate, endDate);
-    }
-    public Map<String, Object> getEnergyPrcnDataWh2(String startDate, String endDate) {
-        return pwrMapper.getEnergyPrcnDataWh2(startDate, endDate);
+
+    public Map<String, Object> getEnergyAnlyPrcnData(String startDate, String endDate) {
+        return pwrMapper.getEnergyAnlyPrcnData(startDate, endDate);
     }
 
     public List<Map<String, Object>> getElectricGroup(String selectTime) {

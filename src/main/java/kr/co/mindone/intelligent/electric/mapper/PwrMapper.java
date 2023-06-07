@@ -13,8 +13,6 @@ public interface PwrMapper {
 
     List<Map<String, Object>> getEnergyUsageYear(String startDate, String endDate, String type);
 
-    List<Map<String, Object>> getEnergyUnitLvl(String startDate, String endDate, String type);
-
 
     List<Map<String, Object>> getEnergyMinuteActual(String startDate, String endDate);
 
@@ -29,23 +27,19 @@ public interface PwrMapper {
 
     List<Map<String, Object>> getEnergyMinuteActualW(String startDate, String endDate);
 
-    Map<String, Object> getEnergyPrcnDataW(String startDate, String endDate);
-
-    Map<String, Object> getEnergyPrcnDataWh(String startDate, String endDate);
+    Map<String, Object> getPwrMonitoringPrcnData(String startDate, String endDate);
 
     Map<String, Object> getEnergymxmnAvrg(String startDate, String endDate);
 
-    List<Map<String, Object>> getEnergyUsageMinute2(String startDate, String endDate);
+    List<Map<String, Object>> getEnergyAnlyMinuteData(String startDate, String endDate);
 
-    Map<String, Object> getEnergyPrcnDataW2(String startDate, String endDate);
 
-    Map<String, Object> getEnergyPrcnDataWh2(String startDate, String endDate);
+
+    Map<String, Object> getEnergyAnlyPrcnData(String startDate, String endDate);
 
     List<Map<String, Object>> getEnergyPrdct(String startDate, String endDate);
 
     List<Map<String, Object>> getElectricHourCurrentData(String startDate, String endDate);
-
-    List<Map<String, Object>> getElectricCurrentPrdct(String startDate, String endDate);
 
     List<Map<String, Object>> getElectricGroup(Map selectTime);
 
