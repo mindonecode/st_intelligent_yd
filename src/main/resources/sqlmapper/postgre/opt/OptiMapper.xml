@@ -27,7 +27,7 @@
     <select id="getMchnData" parameterType="hashMap" resultType="OptiMchnDataVo">
         select infl.*, blow.*,
         (
-            SELECT count(m117a_ai_w>0)+ count(m117b_ai_w>0) + count(m117c_ai_w>0) + count(m118_ai_w>0)/60 as ai_w_cnt
+            SELECT count(m117a_ai_w>0 or m117b_ai_w>0 or m117c_ai_w>0 or m118_ai_w>0)/60 as ai_w_cnt
             FROM st_intelligent_schema.pwrer_tag_clct
             where flag='cur'
             and recd_dt &lt;= #{endDate}
