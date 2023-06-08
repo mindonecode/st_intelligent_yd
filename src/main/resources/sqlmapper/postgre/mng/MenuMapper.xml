@@ -37,6 +37,7 @@
         set
         menu_cd=#{menu_cd},
         menu_nm=#{menu_nm},
+        indct_yn='Y',
         use_yn=#{use_yn},
         updt_dt=now(),
         updt_id=#{updt_id}
@@ -81,6 +82,7 @@
         menu_cd=#{menu_cd},
         pgm_cd=#{progm_cd},
         pgm_nm=#{progm_nm},
+        indct_yn='Y',
         pgm_addr=#{progm_url},
         use_yn=#{use_yn},
         updt_dt=now(),
