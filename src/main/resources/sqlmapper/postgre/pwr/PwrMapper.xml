@@ -1564,22 +1564,30 @@
         date asc;
     </select>
     
-
-    <select id="getPwrMonitoringPrcnData" parameterType="String" resultType="hashMap">
-        <include refid="getWhIntgCurData"/>
+    <select id="getPwrMonitoringPrcnWData" parameterType="String" resultType="hashMap">
         select
         (avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 as all_infl_result_w,
         (avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w,
         (avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 as psbr_result_w,
         (avg(m820a_ai_w) + avg(m820b_ai_w)) / 1000 as cncn_result_w,
         (avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 as dhyd_result_w,
-        (avg(m505a_ai_w) + avg(m505c_ai_w)) / 1000 as fnls_result_w,
+        (avg(m505a_ai_w) + avg(m505c_ai_w)) / 1000 as fnls_result_w
+        FROM pwrer_tag_clct
+        where
+        flag = 'cur'
+        and
+        recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms') and
+        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms');
+    </select>
+    <select id="getPwrMonitoringPrcnData" parameterType="String" resultType="hashMap">
+        <include refid="getWhIntgCurData"/>
+        select
         sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
         sum(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
         sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
         sum(m820a_ai_wh) + sum(m820b_ai_wh) as cncn_result_wh,
         sum(m805a_ai_wh) + sum(m805b_ai_wh) as dhyd_result_wh,
-        sum(m505a_ai_wh) + sum(m505c_ai_wh) as fnls_a_result_wh
+        sum(m505a_ai_wh) + sum(m505c_ai_wh) as fnls_result_wh
         FROM pwr_wh
         where
         recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss') and
