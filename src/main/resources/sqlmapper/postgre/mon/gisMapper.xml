@@ -180,10 +180,9 @@
 	    mnhl_id	as manh_id,
 	    prcs_dvsn_nm as	treatment_area
         from rcptr_info
-        where rcptr_addr like concat('%', #{inputAddr}, '%')
+        where rcptr_addr like concat('%', #{inputAddr}, '%') or rcptr_no like concat('%', #{inputAddr}, '%')
         limit 100;
     </select>
-
 
     <insert id="inputGisCmdResultManholeInfo" parameterType="java.util.List">
         INSERT INTO mnhl_wtr_usg (

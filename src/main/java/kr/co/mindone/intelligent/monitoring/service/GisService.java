@@ -38,9 +38,9 @@ public class GisService extends BaseService {
     public static boolean gisUploadingFlag = false;
     @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
     public static int gisUploadingPercent = 0;
-    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
+    @SuppressFBWarnings({"MS_CANNOT_BE_FINAL", "MS_PKGPROTECT"})
     public static String gisUploadingErrString;
-    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
+    @SuppressFBWarnings({"MS_CANNOT_BE_FINAL", "MS_PKGPROTECT"})
     public static int gisUploadingNumberCases = 0;
 
 
@@ -448,7 +448,7 @@ public class GisService extends BaseService {
                 }
                 else{     // row index가 1이상
                     //초기화
-//                    cellDatasMap = new HashMap<>();
+                    cellDatasMap = new HashMap<>();
                     cellDatasMap.put("update_time", usedYear);
                     boolean existFlag = false;
 
@@ -504,8 +504,8 @@ public class GisService extends BaseService {
             gisUploadingPercent = 10;
 
             if (rowDataList.size() > 0) {
-                gisUploadingNumberCases += rowDataList.size();
                 returnResult = gisMapper.inputGisCmdResultCustomerInfo(rowDataList, columnName);
+                gisUploadingNumberCases += rowDataList.size();
             }
         }  // end sheet for
 
