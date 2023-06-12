@@ -116,6 +116,10 @@ public class PwrController extends BaseContoller {
 	public ResponseObject<Map<String, Object>> getPwrMonitoringPrcnData(@PathVariable String startDate, @PathVariable String endDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getPwrMonitoringPrcnData(startDate, endDate));
 	}
+	@GetMapping("/getPwrMonitoringPrcnWData/{startDate}/{endDate}")
+	public ResponseObject<Map<String, Object>> getPwrMonitoringPrcnWData(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getPwrMonitoringPrcnWData(startDate, endDate));
+	}
 
 	@ApiOperation(
 			value = "전력 및 전력량 최대, 최소, 평균값",
