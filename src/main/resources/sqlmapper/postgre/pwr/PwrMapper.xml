@@ -14,6 +14,10 @@
         AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 as rctr_result_w,
         AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
         AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
+        AVG(m405a_ai_w)/1000 as denipho_a_result_w,
+        AVG(m405b_ai_w)/1000 as denipho_b_result_w,
+        AVG(m1002a_ai_w)/1000 as psbr_a_result_w,
+        AVG(m1002b_ai_w)/1000 as psbr_b_result_w,
         AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 as sldg_result_w,
         AVG(m820a_ai_w + m820b_ai_w)/1000 as all_cncn_result_w,
         AVG(m805a_ai_w + m805b_ai_w)/1000 as all_dhyd_result_w,
@@ -857,6 +861,10 @@
         AVG(m405a_ai_w + m405b_ai_w + m1002a_ai_w + m1002b_ai_w)/1000 as rctr_result_w,
         AVG(m405a_ai_w + m405b_ai_w)/1000 as denipho_result_w,
         AVG(m1002a_ai_w + m1002b_ai_w)/1000 as psbr_result_w,
+        AVG(m405a_ai_w)/1000 as denipho_a_result_w,
+        AVG(m405b_ai_w)/1000 as denipho_b_result_w,
+        AVG(m1002a_ai_w)/1000 as psbr_a_result_w,
+        AVG(m1002b_ai_w)/1000 as psbr_b_result_w,
         AVG(m820a_ai_w + m820b_ai_w + m805a_ai_w + m805b_ai_w)/1000 as sldg_result_w,
         AVG(m820a_ai_w + m820b_ai_w)/1000 as all_cncn_result_w,
         AVG(m805a_ai_w + m805b_ai_w)/1000 as all_dhyd_result_w,
@@ -875,6 +883,10 @@
         SUM(m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as rctr_result_wh,
         SUM(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
         SUM(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+        SUM(m405a_ai_wh) as denipho_a_result_wh,
+        SUM(m405b_ai_wh) as denipho_b_result_wh,
+        SUM(m1002a_ai_wh) as psbr_a_result_wh,
+        SUM(m1002b_ai_wh) as psbr_b_result_wh,
         SUM(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
         SUM(m820a_ai_wh + m820b_ai_wh) as all_cncn_result_wh,
         SUM(m805a_ai_wh + m805b_ai_wh) as all_dhyd_result_wh,
@@ -911,6 +923,10 @@
         m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh as rctr_result_wh,
         m405a_ai_wh + m405b_ai_wh as denipho_result_wh,
         m1002a_ai_wh + m1002b_ai_wh as psbr_result_wh,
+        m405a_ai_wh as denipho_a_result_wh,
+        m405b_ai_wh as denipho_b_result_wh,
+        m1002a_ai_wh as psbr_a_result_wh,
+        m1002b_ai_wh as psbr_b_result_wh,
         m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh as sldg_result_wh,
         m820a_ai_wh + m820b_ai_wh as all_cncn_result_wh,
         m805a_ai_wh + m805b_ai_wh as all_dhyd_result_wh,
@@ -944,6 +960,10 @@
         AVG(m405a_ai_wh + m405b_ai_wh + m1002a_ai_wh + m1002b_ai_wh) as rctr_result_wh,
         AVG(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
         AVG(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+        AVG(m405a_ai_wh) as denipho_a_result_wh,
+        AVG(m405b_ai_wh) as denipho_b_result_wh,
+        AVG(m1002a_ai_wh) as psbr_a_result_wh,
+        AVG(m1002b_ai_wh) as psbr_b_result_wh,
         AVG(m820a_ai_wh + m820b_ai_wh + m805a_ai_wh + m805b_ai_wh) as sldg_result_wh,
         AVG(m820a_ai_wh + m820b_ai_wh) as all_cncn_result_wh,
         AVG(m805a_ai_wh + m805b_ai_wh) as all_dhyd_result_wh,
@@ -1569,6 +1589,10 @@
         (avg(m117a_ai_w) + avg(m117b_ai_w) + avg(m117c_ai_w) + avg(m118_ai_w)) / 1000 as all_infl_result_w,
         (avg(m405a_ai_w) + avg(m405b_ai_w)) / 1000 as denipho_result_w,
         (avg(m1002a_ai_w) + avg(m1002b_ai_w)) / 1000 as psbr_result_w,
+<!--        (avg(m405a_ai_w)) / 1000 as denipho_a_result_w,-->
+<!--        (avg(m405b_ai_w)) / 1000 as denipho_b_result_w,-->
+<!--        (avg(m1002a_ai_w)) / 1000 as psbr_a_result_w,-->
+<!--        (avg(m1002b_ai_w)) / 1000 as psbr_b_result_w,-->
         (avg(m820a_ai_w) + avg(m820b_ai_w)) / 1000 as cncn_result_w,
         (avg(m805a_ai_w) + avg(m805b_ai_w)) / 1000 as dhyd_result_w,
         (avg(m505a_ai_w) + avg(m505c_ai_w)) / 1000 as fnls_result_w
@@ -1585,6 +1609,10 @@
         sum(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as all_infl_result_wh,
         sum(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
         sum(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh,
+<!--        sum(m405a_ai_wh) as denipho_a_result_wh,-->
+<!--        sum(m405b_ai_wh) as denipho_b_result_wh,-->
+<!--        sum(m1002a_ai_wh) as psbr_a_result_wh,-->
+<!--        sum(m1002b_ai_wh) as psbr_b_result_wh,-->
         sum(m820a_ai_wh) + sum(m820b_ai_wh) as cncn_result_wh,
         sum(m805a_ai_wh) + sum(m805b_ai_wh) as dhyd_result_wh,
         sum(m505a_ai_wh) + sum(m505c_ai_wh) as fnls_result_wh
