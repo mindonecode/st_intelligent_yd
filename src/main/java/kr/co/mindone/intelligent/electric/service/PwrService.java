@@ -134,5 +134,9 @@ public class PwrService extends BaseService {
         return thrhidMap;
 
     }
+
+	public Map<String, Object> getPwrMonitoringPrcnWData(String startDate, String endDate) {
+        return pwrMapper.getPwrMonitoringPrcnWData(startDate, endDate);
+	}
 }
 
