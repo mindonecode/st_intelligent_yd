@@ -413,11 +413,12 @@ public class GisService extends BaseService {
         for (Sheet sheet : workbook) {
 
             String columnName = "";
-
+            int lastRow = sheet.getLastRowNum();
             titleArrList = new ArrayList<>();
             titleArrList.add("dmnd_no");
             titleArrList.add("month_value");
-            for (Row row : sheet) {
+            rowFor : for (Row row : sheet) {
+                int blankCnt = 0;
                 int rowVal = row.getRowNum()+1;
                 if (row.getRowNum() == 0) {
                     Cell dirthRateCell = row.getCell(4);
@@ -429,7 +430,7 @@ public class GisService extends BaseService {
 
                     Cell dateCell = row.getCell(6);
 
-//                    log.info(dateCell.getCellType()+"dete cell 셀 타입!!!@!!");
+
                     if(dateCell.getCellType() != NUMERIC){
                         throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(6)+(rowVal)+"에 날짜형식이 아닌 값이 삽입됐습니다.");
                     }else{
@@ -474,8 +475,19 @@ public class GisService extends BaseService {
                                     }
                                     break;
                                 case BLANK:
+                                    if(row.getRowNum() < lastRow){
+                                        if(sheet.getRow(row.getRowNum()+1).getCell(i)!=null){
+                                            break rowFor;
+                                        }else if(row.getCell(0)==null&&row.getCell(1)==null){
+//                                            break rowFor;
+                                            throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 공백이 삽입돼 업로드가 중단됐습니다.");
+                                        }else{
+                                            throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 공백이 삽입돼 업로드가 중단됐습니다.");
+                                        }
+                                    }else{
 //                                    cellDatasMap.put(titleArrList.get(i), "");
-                                    throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 공백이 삽입돼 업로드가 중단됐습니다.");
+                                        throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 공백이 삽입돼 업로드가 중단됐습니다.");
+                                    }
 
                                 default:
                                     break;
