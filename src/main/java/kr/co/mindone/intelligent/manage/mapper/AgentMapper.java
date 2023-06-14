@@ -10,7 +10,7 @@ import java.util.Map;
 
 @Mapper
 public interface AgentMapper {
-	List<AgentVo> getAgentMonitoringData(AgentVo agentVo);
+	List<Map<String, Object>> getAgentMonitoringData(AgentVo agentVo);
 
-	int getAgentCount(String code);
+	int getAgentCount(AgentVo agentVo);
 }

@@ -20,9 +20,9 @@ public class AgentService {
 		Map<String, Object> returnMap = new HashMap<>();
 		returnMap.put("rows", agentMapper.getAgentMonitoringData(agentVo));
 		System.out.println(returnMap.get("rows"));
-		int totalRecords = agentMapper.getAgentCount(agentVo.code);
-		int totalPages = (int) Math.ceil((double) totalRecords / agentVo.pageSize);
-		returnMap.put("totalPages",totalPages);
+		int totalRecords = agentMapper.getAgentCount(agentVo);
+//		int totalPages = (int) Math.ceil((double) totalRecords / agentVo.pageSize);
+		returnMap.put("totalRecords",totalRecords);
 		return returnMap;
 	}
 
