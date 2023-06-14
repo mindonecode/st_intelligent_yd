@@ -37,7 +37,8 @@
             AND  idfr_nm like '%#{confirmor_name}%'
         </if>
         <if test="start_time != ''">
-            AND  alarm_hst_dt BETWEEN #{start_time}::timestamp AND #{end_time}::timestamp
+            AND alarm_hst_dt >= #{start_time}::timestamp
+            AND alarm_hst_dt &lt;= (#{end_time}::timestamp + '23:59:59'::time)
         </if>
         ORDER BY actn_yn ASC, alarm_hst_dt DESC;
     </select>
