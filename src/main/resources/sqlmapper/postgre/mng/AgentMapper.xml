@@ -4,7 +4,11 @@
 	<select id="getAgentMonitoringData" resultType="hashMap" parameterType="AgentVo">
 		SELECT
 		recd_dt,
-		procs_sttus_cd, clct_data_val
+		procs_sttus_cd,
+		case
+			when clct_data_val = 0 then 8
+			else clct_data_val
+		end as clct_data_val
 		FROM clctr_stus_mntrg
 		WHERE
 		recd_dt &gt;= to_timestamp(#{startDate}, 'yyyy-mm-dd hh24:mi:ss.ms')
