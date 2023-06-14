@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.mindone.intelligent.manage.mapper.AgentMapper">
+	<select id="getAgentMonitoringData" resultType="hashMap" parameterType="AgentVo">
+		SELECT
+		recd_dt,
+		procs_sttus_cd, clct_data_val
+		FROM clctr_stus_mntrg
+		WHERE
+		recd_dt &gt;= to_timestamp(#{startDate}, 'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &lt;= to_timestamp(#{endDate}, 'yyyy-mm-dd hh24:mi:ss.ms')
+		<choose>
+			<when test="code == null or code == 'all'"/>
+			<otherwise>
+				and procs_sttus_cd like concat('%', #{code}, '%')
+			</otherwise>
+		</choose>
+		ORDER BY recd_dt desc
+		LIMIT #{pageSize} OFFSET #{offset}
+		;
+	</select>
+	
+	<select id="getAgentCount" resultType="int" parameterType="AgentVo">
+		SELECT COUNT(*) FROM
+		clctr_stus_mntrg
+		where
+		recd_dt &gt;= to_timestamp(#{startDate}, 'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &lt;= to_timestamp(#{endDate}, 'yyyy-mm-dd hh24:mi:ss.ms')
+		<choose>
+			<when test="code == null or code == 'all'"/>
+			<otherwise>
+				and procs_sttus_cd like concat('%', #{code}, '%')
+			</otherwise>
+		</choose>
+		;
+	</select>
+</mapper>
