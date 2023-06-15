@@ -368,40 +368,6 @@
         SET infl_vol=#{infl_num}, pump_optmz_val_a=#{pump_a}, pump_optmz_val_b=#{pump_b}, pump_optmz_val_a=#{pump_c}, pump_optmz_val_d=#{pump_d}
         WHERE infl_vol=#{infl_num};
     </insert>
-<!--    <insert id="insertHmi" parameterType="HmiMchnVo">-->
-<!--        INSERT INTO tmpr_tag_val (-->
-<!--            lt101_ai_lev,-->
-<!--            fi102_ai_fl,-->
-<!--            lt201_ai_lev,-->
-<!--            fi301_ai_fl,-->
-<!--            ftn101_ai_fl,-->
-<!--            ftn102_ai_fl,-->
-<!--            fi201_ai_fl,-->
-<!--            fte101_ai_fl,-->
-<!--            fi1001_ai_fl,-->
-<!--            fi402_ai_fl,-->
-<!--            data_cmpr_flag,-->
-<!--            recd_dt-->
-<!--        )-->
-<!--        VALUES-->
-<!--        <foreach collection="list" item="item" separator=",">-->
-<!--            (-->
-<!--            #{item.lt101_ai_lev},-->
-<!--            #{item.fi102_ai_fl},-->
-<!--            #{item.lt201_ai_lev},-->
-<!--            #{item.fi301_ai_fl},-->
-<!--            #{item.ftn101_ai_fl},-->
-<!--            #{item.ftn102_ai_fl},-->
-<!--            #{item.fi201_ai_fl},-->
-<!--            #{item.fte101_ai_fl},-->
-<!--            #{item.fi1001_ai_fl},-->
-<!--            #{item.fi402_ai_fl},-->
-<!--            'cur',-->
-<!--            #{item.update_time}-->
-<!--            )-->
-<!--        </foreach>-->
-<!--        ;-->
-<!--    </insert>-->
     <insert id="insertOptiHmi" parameterType="HmiMchnVo">
         INSERT INTO tmpr_tag_val (
             lt101_ai_lev,
@@ -478,27 +444,27 @@
         order by t1.update_time desc limit 1;
     </select>
     <select id="getCntrDeniphoVo_1" parameterType="hashMap" resultType="OptiCntrDeniphoVo">
-        SELECT fi402_ai_fl, do401a_ai_do, DATE_TRUNC('minute',recd_dt) update_time FROM st_intelligent_schema.wot_vol_tag_clct
+        SELECT fi402_ai_fl, do401a_ai_do, recd_dt update_time FROM st_intelligent_schema.wot_vol_tag_clct
         where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}
         and flag=#{flag}
     </select>
     <select id="getCntrDeniphoVo_4" parameterType="hashMap" resultType="OptiCntrDeniphoVo">
-        SELECT m405a_ai_wh, m405b_ai_wh, DATE_TRUNC('minute',recd_dt) update_time
+        SELECT m405a_ai_wh, m405b_ai_wh, recd_dt update_time
         FROM st_intelligent_schema.pwrer_tag_clct
         where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}
         and flag=#{flag}
     </select>
     <select id="getCntrDeniphoVo_3" parameterType="hashMap" resultType="OptiCntrDeniphoVo">
-        select fi301_ai_fl, fi701_ai_fl, lt101_ai_lev, DATE_TRUNC('minute',recd_dt) update_time
+        select fi301_ai_fl, fi701_ai_fl, lt101_ai_lev, recd_dt update_time
         from st_intelligent_schema.infl_vol_tag_clct
         where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}
         and flag=#{flag}
     </select>
     <select id="getCntrDeniphoVo_2" parameterType="hashMap" resultType="OptiCntrDeniphoVo">
-        select nh4_dnsty nh4_n_cncn, no3_dnsty no3_n_cncn, nh4_tmp nh4_n_clss, no3_tmp no3_n_clss, DATE_TRUNC('minute',recd_dt) update_time
+        select nh4_dnsty nh4_n_cncn, no3_dnsty no3_n_cncn, nh4_tmp nh4_n_clss, no3_tmp no3_n_clss, recd_dt update_time
         from st_intelligent_schema.denipho_sers_msur_dnsty
         where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}

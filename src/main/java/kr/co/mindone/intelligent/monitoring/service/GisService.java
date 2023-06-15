@@ -235,6 +235,18 @@ public class GisService extends BaseService {
     public List<Map<String, Object>> gisAddrList(GisAddrListVo gisAddrListVo) throws IOException {
         return gisMapper.gisAddrList(gisAddrListVo);
     }
+    public List<Map<String, Object>> getInflowMonth(String startDate, String endDate) throws IOException {
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("startDate", startDate);
+        map.put("endDate", endDate);
+        return gisMapper.getInflowMonth(map);
+    }
+    public Map<String, Object> getPplineData(String month) throws IOException {
+        return gisMapper.getPplineData(month);
+    }
+    public List<Map<String, Object>> getPplineCurData(String month) throws IOException {
+        return gisMapper.getPplineCurData(month);
+    }
 
     private int xlsxFileToObject(@NotNull MultipartFile xlsxFile) throws IOException, ExcelParsingException, ExcelException {
         int returnSize = 0;
@@ -621,7 +633,8 @@ public class GisService extends BaseService {
                             if(i==sheet.getFirstRowNum()&&column > 3) {
                                 HashMap<String, Object> cellTag = new HashMap<>();
                                 cellTag.put("id", cell.getStringCellValue());
-                                cellTag.put("update_time", (date.getYear()+1900) + "-" + (date.getMonth() + 1));
+                                int month=(date.getMonth() + 1);
+                                cellTag.put("update_time", (date.getYear()+1900) + "-" + (month>10?month:"0"+month));
                                 cellTag.put("flag", "cur");
                                 tags.add(cellTag);
                             }
@@ -638,7 +651,11 @@ public class GisService extends BaseService {
                 gisMapper.inputGisCmdResultManholeInfo(tags);
             }
         }
+
         return "OK";
+    }
+    public Map<String, Object> getRcptrCnt(String year){
+        return gisMapper.getRcptrCnt(year);
     }
 }
 
