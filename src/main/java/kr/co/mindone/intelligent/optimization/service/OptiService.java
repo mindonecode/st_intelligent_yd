@@ -3,6 +3,7 @@ package kr.co.mindone.intelligent.optimization.service;
 import com.google.gson.Gson;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.common.base.BaseService;
+import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.optimization.mapper.OptiMapper;
 import kr.co.mindone.intelligent.optimization.vo.*;
@@ -228,4 +229,10 @@ public class OptiService extends BaseService {
 		params.put(END_DATE, end);
 		return optiMapper.getOptiCntrCndt(params);
 	}
+
+    public List<Map<String, Object>> getIntlPacInpt(String startDate, String endDate, String flag) throws ParseException
+	{
+		return optiMapper.getIntlPacInpt(mapMaker(startDate, endDate, flag));
+	}
+
 }

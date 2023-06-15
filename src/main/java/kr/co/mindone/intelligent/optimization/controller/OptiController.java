@@ -130,6 +130,13 @@ public class OptiController extends BaseContoller {
 	public ResponseObject<List<DpthOpenVo>> getDpthOpenVo(){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getDpthOpenVo());
 	}
+
+	@ApiOperation(value = "지능화 PAC투입량 실측값", notes = "지능화 PAC투입량 실측값")
+	@GetMapping("getIntlPacInpt/{startDate}/{endDate}/")
+	public ResponseObject<List<Map<String, Object>>> getIntlPacInpt(@PathVariable String startDate, @PathVariable String endDate) throws ParseException{
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getIntlPacInpt(startDate, endDate, "cur"));
+	}
+
 //	@ApiOperation(value = "update", notes = "")
 //	@GetMapping("updateDeniphoMonth/{dateStr}")
 //	public ResponseObject<Integer> updateDenipho(String dateStr) throws ParseException {

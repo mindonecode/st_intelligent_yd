@@ -569,5 +569,13 @@
         from st_intelligent_schema.denipho_sers_msur_dnsty
         where recd_dt &lt;= #{date}
     </select>
+    <select id="getIntlPacInpt" resultType="hashMap" parameterType="hashMap">
+        SELECT sum(pfi1003_ai_fl/60) as pfi1003_ai_wh,
+        sum(pfi1001_ai_fl/60) as pfi1001_ai_wh
+        FROM pac_inpt_vol_predict_data
+        where recd_dt &gt;= #{startDate}
+        and recd_dt &lt;= #{endDate}
+        AND flag = 'cur'
+    </select>
 
 </mapper>
