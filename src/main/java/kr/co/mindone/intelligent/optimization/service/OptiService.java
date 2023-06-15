@@ -76,6 +76,9 @@ public class OptiService extends BaseService {
 	public List<OptiWattVo> getOptiWatt(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getOptiWatt(mapMaker(startDate, endDate, flag));
 	}
+	public List<HashMap<String, Object>> getOnlyPumpWatt(String startDate, String endDate, String flag) throws ParseException {
+		return optiMapper.getOnlyPumpWatt(mapMaker(startDate, endDate, flag));
+	}
 
 	public List<Map<String, Object>> getPsbrStat(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getPsbrStat(mapMaker(startDate, endDate, flag));

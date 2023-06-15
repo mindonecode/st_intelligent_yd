@@ -13,6 +13,7 @@ import java.util.Map;
 public interface OptiMapper {
 	List<OptiPumpVo> getOptiPump();
 	List<OptiWattVo> getOptiWatt(Map<String, Object> params);
+	List<HashMap<String, Object>> getOnlyPumpWatt(Map<String, Object> params);
 	OptiDeniVo getOptiDenipho();
 	List<OptiDeniVo> getOptiCntrAll();
 	List<Map<String, Object>> getPsbrStat(Map<String, Object> params);

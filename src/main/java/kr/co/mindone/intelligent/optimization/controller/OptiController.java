@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.text.ParseException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -37,6 +38,11 @@ public class OptiController extends BaseContoller {
 	@GetMapping("pumpWatt/{startDate}/{endDate}/{flag}")
 	public ResponseObject<List<OptiWattVo>> getOptiWatt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiWatt(startDate, endDate, flag));
+	}
+	@ApiOperation(value = "실제 펌프에서 사용하는 전력", notes = "실제 펌프에서 사용중인 전력 현황 정보")
+	@GetMapping("onlyPumpWatt/{startDate}/{endDate}/{flag}")
+	public ResponseObject<List<HashMap<String, Object>>> getOnlyPumpWatt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOnlyPumpWatt(startDate, endDate, flag));
 	}
 	@ApiOperation(value = "제어화면에서 필요한 데이터 추가", notes = "제어화면에서 필요한 데이터만 불러오는 정보.")
 	@GetMapping("cntrDenipho/{startDate}/{endDate}/{flag}")
