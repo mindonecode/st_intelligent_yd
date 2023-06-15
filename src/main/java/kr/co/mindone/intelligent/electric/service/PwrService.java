@@ -138,5 +138,9 @@ public class PwrService extends BaseService {
 	public Map<String, Object> getPwrMonitoringPrcnWData(String startDate, String endDate) {
         return pwrMapper.getPwrMonitoringPrcnWData(startDate, endDate);
 	}
+
+	public List<Map<String, Double>> getCntrDaysData(String startDate, String endDate) {
+        return pwrMapper.getCntrDaysData(startDate, endDate);
+	}
 }
 

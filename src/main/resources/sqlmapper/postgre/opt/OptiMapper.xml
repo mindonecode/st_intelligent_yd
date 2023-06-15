@@ -569,5 +569,49 @@
         from st_intelligent_schema.denipho_sers_msur_dnsty
         where recd_dt &lt;= #{date}
     </select>
+    <select id="getIntlPacInpt" resultType="hashMap" parameterType="hashMap">
+        SELECT sum(pfi1003_ai_fl/60) as pfi1003_ai_wh,
+        sum(pfi1001_ai_fl/60) as pfi1001_ai_wh
+        FROM pac_inpt_vol_predict_data
+        where recd_dt &gt;= #{startDate}
+        and recd_dt &lt;= #{endDate}
+        AND flag = 'cur'
+    </select>
+    <select id="getIntlDeniphoTrend" resultType="hashMap" parameterType="hashMap">
+        SELECT fi402_ai_fl, recd_dt
+        FROM wot_vol_tag_clct
+        <if test="hours == '72'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '72hours'
+        </if>
+        <if test="hours == '48'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '48hours'
+        </if>
+        <if test="hours == '24'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '24hours'
+        </if>
+        <if test="hours == '12'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '12hours'
+        </if>
+        AND flag = 'cur'
+    </select>
+
+    <select id="getIntlPsbrTrend" resultType="hashMap" parameterType="hashMap">
+        SELECT fi1001_ai_fl, recd_dt
+        FROM wot_vol_tag_clct
+        <if test="hours == '72'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '72hours'
+        </if>
+        <if test="hours == '48'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '48hours'
+        </if>
+        <if test="hours == '24'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '24hours'
+        </if>
+        <if test="hours == '12'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '12hours'
+        </if>
+        AND flag = 'cur'
+    </select>
+
 
 </mapper>
