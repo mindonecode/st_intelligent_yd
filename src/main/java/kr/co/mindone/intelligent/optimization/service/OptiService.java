@@ -235,4 +235,13 @@ public class OptiService extends BaseService {
 		return optiMapper.getIntlPacInpt(mapMaker(startDate, endDate, flag));
 	}
 
+	public List<Map<String, Object>> getIntlDeniphoTrend(String endDate, String hours) throws ParseException
+	{
+		return optiMapper.getIntlDeniphoTrend(endDate, hours);
+	}
+
+	public List<Map<String, Object>> getIntlPsbrTrend(String endDate, String hours) throws ParseException
+	{
+		return optiMapper.getIntlPsbrTrend(endDate, hours);
+	}
 }

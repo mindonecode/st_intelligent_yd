@@ -577,5 +577,41 @@
         and recd_dt &lt;= #{endDate}
         AND flag = 'cur'
     </select>
+    <select id="getIntlDeniphoTrend" resultType="hashMap" parameterType="hashMap">
+        SELECT fi402_ai_fl, recd_dt
+        FROM wot_vol_tag_clct
+        <if test="hours == '72'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '72hours'
+        </if>
+        <if test="hours == '48'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '48hours'
+        </if>
+        <if test="hours == '24'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '24hours'
+        </if>
+        <if test="hours == '12'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '12hours'
+        </if>
+        AND flag = 'cur'
+    </select>
+
+    <select id="getIntlPsbrTrend" resultType="hashMap" parameterType="hashMap">
+        SELECT fi1001_ai_fl, recd_dt
+        FROM wot_vol_tag_clct
+        <if test="hours == '72'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '72hours'
+        </if>
+        <if test="hours == '48'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '48hours'
+        </if>
+        <if test="hours == '24'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '24hours'
+        </if>
+        <if test="hours == '12'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '12hours'
+        </if>
+        AND flag = 'cur'
+    </select>
+
 
 </mapper>
