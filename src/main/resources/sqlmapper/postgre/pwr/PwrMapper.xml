@@ -1918,4 +1918,111 @@
         fclt_flag LIKE '%'||#{fclt_tag}
         group by hour;
     </select>
+    
+    <select id="getCntrDaysData" parameterType="String" resultType="hashMap">
+        with pwr_wh as (
+        select
+        to_char(recd_dt,'yyyy-mm-dd hh24:mi') as recd_dt,
+        case
+        when m117a_ai_wh != 0 and lag(m117a_ai_wh, 1) over(order by recd_dt) != 0 and m117a_ai_wh >= lag(m117a_ai_wh, 1) over(order by recd_dt)
+        then (m117a_ai_wh - lag(m117a_ai_wh, 1) over(order by recd_dt))
+        else 0.0
+        end as m117a_ai_wh,
+        case
+        when m117b_ai_wh != 0 and lag(m117b_ai_wh, 1) over(order by recd_dt) != 0 and m117b_ai_wh >= lag(m117b_ai_wh, 1) over(order by recd_dt)
+        then (m117b_ai_wh - lag(m117b_ai_wh, 1) over(order by recd_dt))
+        else 0.0
+        end as m117b_ai_wh,
+        case
+        when m117c_ai_wh != 0 and lag(m117c_ai_wh, 1) over(order by recd_dt) != 0 and m117c_ai_wh >= lag(m117c_ai_wh, 1) over(order by recd_dt)
+        then (m117c_ai_wh - lag(m117c_ai_wh, 1) over(order by recd_dt))
+        else 0.0
+        end as m117c_ai_wh,
+        case
+        when m118_ai_wh != 0 and lag(m118_ai_wh, 1) over(order by recd_dt) != 0 and m118_ai_wh >= lag(m118_ai_wh, 1) over(order by recd_dt)
+        then (m118_ai_wh - lag(m118_ai_wh, 1) over(order by recd_dt))
+        else 0.0
+        end as m118_ai_wh,
+        case
+        when m405a_ai_wh != 0 and lag(m405a_ai_wh, 1) over(order by recd_dt) != 0 and m405a_ai_wh >= lag(m405a_ai_wh, 1) over(order by recd_dt)
+        then (m405a_ai_wh - lag(m405a_ai_wh, 1) over(order by recd_dt))
+        else 0.0
+        end as m405a_ai_wh,
+        case
+        when m405b_ai_wh != 0 and lag(m405b_ai_wh, 1) over(order by recd_dt) != 0 and m405b_ai_wh >= lag(m405b_ai_wh, 1) over(order by recd_dt)
+        then (m405b_ai_wh - lag(m405b_ai_wh, 1) over(order by recd_dt))
+        else 0.0
+        end as m405b_ai_wh,
+        case
+        when m1002a_ai_wh != 0 and lag(m1002a_ai_wh, 1) over(order by recd_dt) != 0 and m1002a_ai_wh >= lag(m1002a_ai_wh, 1) over(order by recd_dt)
+        then (m1002a_ai_wh - lag(m1002a_ai_wh, 1) over(order by recd_dt))
+        else 0.0
+        end as m1002a_ai_wh,
+        case
+        when m1002b_ai_wh != 0 and lag(m1002b_ai_wh, 1) over(order by recd_dt) != 0 and m1002b_ai_wh >= lag(m1002b_ai_wh, 1) over(order by recd_dt)
+        then (m1002b_ai_wh - lag(m1002b_ai_wh, 1) over(order by recd_dt))
+        else 0.0
+        end as m1002b_ai_wh
+        from
+        pwrer_tag_clct
+        where
+        flag = 'avg'
+        and
+        recd_dt between (#{startDate}::timestamp - '1 minute'::interval)::timestamp and to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss')
+        ),
+        pwr_result AS (
+        select
+        to_char(recd_dt::timestamp, 'mm/dd') as recd_dt,
+        SUM(m117a_ai_wh + m117b_ai_wh + m117c_ai_wh + m118_ai_wh) as infl_result_wh,
+        SUM(m405a_ai_wh + m405b_ai_wh) as denipho_result_wh,
+        SUM(m1002a_ai_wh + m1002b_ai_wh) as psbr_result_wh
+        FROM pwr_wh
+        where
+        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss')
+        and
+        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+        to_char(recd_dt::timestamp, 'mm/dd')
+        order by
+        recd_dt
+        ),
+        pac_result AS (
+        select
+        to_char(recd_dt,'mm/dd') as recd_dt,
+        sum(PFI1003_AI_FL/60) / sum(PFI1001_AI_FL/60) as pac_inpt
+        from
+        pac_inpt_vol_predict_data
+        where
+        flag = 'cur'
+        and
+        recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms')
+        and
+        to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
+        group by
+        to_char(recd_dt, 'mm/dd')
+        order by
+        recd_dt),
+        infl_result as(
+            select
+            to_char(recd_dt, 'mm/dd') as recd_dt,
+            sum(FI102_AI_FL/60) as FI102_AI_FL
+            from
+            infl_vol_tag_clct
+            where
+            flag = 'cur'
+            and
+            recd_dt::timestamp between to_timestamp(#{startDate},'yyyy-mm-dd hh24:mi:ss.ms')
+            and
+            to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
+            group by
+            to_char(recd_dt, 'mm/dd')
+            order by
+            recd_dt
+        )
+        SELECT recd_dt, infl_result_wh / FI102_AI_FL as infl_result_wh, denipho_result_wh, psbr_result_wh, pac_inpt
+        FROM pwr_result
+        LEFT JOIN pac_result USING (recd_dt)
+        LEFT JOIN infl_result USING (recd_dt)
+        ORDER BY recd_dt;
+    </select>
 </mapper>
