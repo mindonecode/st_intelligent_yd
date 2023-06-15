@@ -42,4 +42,10 @@ public interface OptiMapper {
 	List<Map<String, Object>> getOptiMonthCndts(Map<String, Object> hashMap);
 
 	OptiCntrCndtVo getOptiCntrCndt(HashMap<String, Object> params);
+
+	List<Map<String, Object>> getIntlPacInpt(Map<String, Object> mapMaker);
+
+	List<Map<String, Object>> getIntlDeniphoTrend(String endDate, String hours);
+
+	List<Map<String, Object>> getIntlPsbrTrend(String endDate, String hours);
 }

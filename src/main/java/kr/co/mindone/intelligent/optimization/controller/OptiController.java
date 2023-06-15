@@ -135,6 +135,25 @@ public class OptiController extends BaseContoller {
 	public ResponseObject<List<DpthOpenVo>> getDpthOpenVo(){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getDpthOpenVo());
 	}
+
+	@ApiOperation(value = "지능화 PAC투입량 실측값", notes = "지능화 PAC투입량 실측값")
+	@GetMapping("getIntlPacInpt/{startDate}/{endDate}/")
+	public ResponseObject<List<Map<String, Object>>> getIntlPacInpt(@PathVariable String startDate, @PathVariable String endDate) throws ParseException{
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getIntlPacInpt(startDate, endDate, "cur"));
+	}
+
+	@ApiOperation(value = "지능화 Denipho 송풍량 실측값", notes = "지능화 Denipho 송풍량 실측값")
+	@GetMapping("getIntlDeniphoTrend/{endDate}/{hours}")
+	public ResponseObject<List<Map<String, Object>>> getIntlDeniphoTrend(@PathVariable String endDate, @PathVariable String hours) throws ParseException{
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getIntlDeniphoTrend(endDate, hours));
+	}
+
+	@ApiOperation(value = "지능화 PSBR 송풍량 실측값", notes = "지능화 PSBR 송풍량 실측값")
+	@GetMapping("getIntlPsbrTrend/{endDate}/{hours}")
+	public ResponseObject<List<Map<String, Object>>> getIntlPsbrTrend(@PathVariable String endDate, @PathVariable String hours) throws ParseException{
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getIntlPsbrTrend(endDate, hours));
+	}
+
 //	@ApiOperation(value = "update", notes = "")
 //	@GetMapping("updateDeniphoMonth/{dateStr}")
 //	public ResponseObject<Integer> updateDenipho(String dateStr) throws ParseException {

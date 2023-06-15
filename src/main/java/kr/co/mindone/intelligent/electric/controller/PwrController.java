@@ -116,6 +116,10 @@ public class PwrController extends BaseContoller {
 	public ResponseObject<Map<String, Object>> getPwrMonitoringPrcnData(@PathVariable String startDate, @PathVariable String endDate){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getPwrMonitoringPrcnData(startDate, endDate));
 	}
+	@GetMapping("/getPwrMonitoringPrcnWData/{startDate}/{endDate}")
+	public ResponseObject<Map<String, Object>> getPwrMonitoringPrcnWData(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getPwrMonitoringPrcnWData(startDate, endDate));
+	}
 
 	@ApiOperation(
 			value = "전력 및 전력량 최대, 최소, 평균값",
@@ -159,6 +163,11 @@ public class PwrController extends BaseContoller {
 	@GetMapping("/getPwrThrhid/{selectTime}/{fclt_tag}")
 	public ResponseObject<Map<String, Object>> getPwrThrhid(@PathVariable String selectTime, @PathVariable String fclt_tag){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getPwrThrhid(selectTime, fclt_tag));
+	}
+
+	@GetMapping("getCntrDaysData/{startDate}/{endDate}")
+	public ResponseObject<List<Map<String, Double>>> getCntrDaysData(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getCntrDaysData(startDate, endDate));
 	}
 
 }

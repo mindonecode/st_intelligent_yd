@@ -38,9 +38,9 @@ public class GisService extends BaseService {
     public static boolean gisUploadingFlag = false;
     @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
     public static int gisUploadingPercent = 0;
-    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
+    @SuppressFBWarnings({"MS_CANNOT_BE_FINAL", "MS_PKGPROTECT"})
     public static String gisUploadingErrString;
-    @SuppressFBWarnings("MS_CANNOT_BE_FINAL")
+    @SuppressFBWarnings({"MS_CANNOT_BE_FINAL", "MS_PKGPROTECT"})
     public static int gisUploadingNumberCases = 0;
 
 
@@ -425,11 +425,12 @@ public class GisService extends BaseService {
         for (Sheet sheet : workbook) {
 
             String columnName = "";
-
+            int lastRow = sheet.getLastRowNum();
             titleArrList = new ArrayList<>();
             titleArrList.add("dmnd_no");
             titleArrList.add("month_value");
-            for (Row row : sheet) {
+            rowFor : for (Row row : sheet) {
+                int blankCnt = 0;
                 int rowVal = row.getRowNum()+1;
                 if (row.getRowNum() == 0) {
                     Cell dirthRateCell = row.getCell(4);
@@ -441,7 +442,7 @@ public class GisService extends BaseService {
 
                     Cell dateCell = row.getCell(6);
 
-//                    log.info(dateCell.getCellType()+"dete cell 셀 타입!!!@!!");
+
                     if(dateCell.getCellType() != NUMERIC){
                         throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(6)+(rowVal)+"에 날짜형식이 아닌 값이 삽입됐습니다.");
                     }else{
@@ -460,7 +461,7 @@ public class GisService extends BaseService {
                 }
                 else{     // row index가 1이상
                     //초기화
-//                    cellDatasMap = new HashMap<>();
+                    cellDatasMap = new HashMap<>();
                     cellDatasMap.put("update_time", usedYear);
                     boolean existFlag = false;
 
@@ -486,8 +487,19 @@ public class GisService extends BaseService {
                                     }
                                     break;
                                 case BLANK:
+                                    if(row.getRowNum() < lastRow){
+                                        if(sheet.getRow(row.getRowNum()+1).getCell(i)!=null){
+                                            break rowFor;
+                                        }else if(row.getCell(0)==null&&row.getCell(1)==null){
+//                                            break rowFor;
+                                            throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 공백이 삽입돼 업로드가 중단됐습니다.");
+                                        }else{
+                                            throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 공백이 삽입돼 업로드가 중단됐습니다.");
+                                        }
+                                    }else{
 //                                    cellDatasMap.put(titleArrList.get(i), "");
-                                    throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 공백이 삽입돼 업로드가 중단됐습니다.");
+                                        throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + convertToExcelRow(i)+(rowVal)+"에 공백이 삽입돼 업로드가 중단됐습니다.");
+                                    }
 
                                 default:
                                     break;
@@ -516,8 +528,8 @@ public class GisService extends BaseService {
             gisUploadingPercent = 10;
 
             if (rowDataList.size() > 0) {
-                gisUploadingNumberCases += rowDataList.size();
                 returnResult = gisMapper.inputGisCmdResultCustomerInfo(rowDataList, columnName);
+                gisUploadingNumberCases += rowDataList.size();
             }
         }  // end sheet for
 
@@ -606,7 +618,8 @@ public class GisService extends BaseService {
         return gisMapper.getMahnRcptr(manhs);
     }
 
-    public String postGisCurInflow(Workbook workbook) {
+    public Integer postGisCurInflow(Workbook workbook) throws ExcelException {
+        int result = 0;
         for (Sheet sheet:workbook) {
             List<Map<String, Object>> tags = new ArrayList<>();
             Date date = null;
@@ -616,14 +629,17 @@ public class GisService extends BaseService {
                 int hour = 0;
                 while (iterCell.hasNext()) {
                     Cell cell = iterCell.next();
+                    String columnNum = convertToExcelRow(cell.getColumnIndex());
                     int column = cell.getAddress().getColumn();
                     switch (cell.getCellType()) {
                         case NUMERIC:
                             if(i==sheet.getFirstRowNum()&& column == 1){
                                 date = cell.getDateCellValue();
-                            }else if(column ==3) {
+                            }else if(i != sheet.getFirstRowNum()&&column ==3) {
                                 hour = (int) cell.getNumericCellValue();
                                 log.debug("hour : "+hour);
+                            }else if(i==sheet.getFirstRowNum()&&column > 3){
+                                throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + columnNum+(i+1)+"에 숫자 타입 " + cell.getNumericCellValue() + "가 삽입돼 업로드가 중단됐습니다.");
                             }else if(column>3) {
                                 log.debug("cell.getNumericCellValue() : "+cell.getNumericCellValue()+" , hour : "+hour+", "+tags.get(column-4).get("id"));
                                 tags.get(column-4).put("hour"+hour, cell.getNumericCellValue());
@@ -637,6 +653,12 @@ public class GisService extends BaseService {
                                 cellTag.put("update_time", (date.getYear()+1900) + "-" + (month>10?month:"0"+month));
                                 cellTag.put("flag", "cur");
                                 tags.add(cellTag);
+                            } else if (i==sheet.getFirstRowNum()&& column == 1) {
+                                throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + columnNum+(i+1)+"에 문자열 타입 '" + cell.getStringCellValue() + "'가 삽입돼 업로드가 중단됐습니다.");
+                            } else if (i != sheet.getFirstRowNum()&&column ==3) {
+                                throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + columnNum+(i+1)+"에 문자열 타입 '" + cell.getStringCellValue() + "'가 삽입돼 업로드가 중단됐습니다.");
+                            } else if (i != sheet.getFirstRowNum()&&column>3) {
+                                throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + columnNum+(i+1)+"에 문자열 타입 '" + cell.getStringCellValue() + "'가 삽입돼 업로드가 중단됐습니다.");
                             }
                             break;
                         default:
@@ -646,13 +668,17 @@ public class GisService extends BaseService {
             }
             log.debug(new Gson().toJson(tags));
             if(sheet.getSheetName().equals("관로(유량)")){
+                System.out.println(tags);
+                result += tags.size();
                 gisMapper.inputGisCmdResultPipeInfo(tags);
             }else if(sheet.getSheetName().equals("맨홀(수심)")){
+                System.out.println(tags);
+                result += tags.size();
                 gisMapper.inputGisCmdResultManholeInfo(tags);
             }
         }
 
-        return "OK";
+        return result;
     }
     public Map<String, Object> getRcptrCnt(String year){
         return gisMapper.getRcptrCnt(year);

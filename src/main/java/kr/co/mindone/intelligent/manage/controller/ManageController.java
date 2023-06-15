@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Api(tags = "Manage")
@@ -29,6 +30,8 @@ public class ManageController extends BaseContoller {
     @Autowired
     AlarmService alarmService;
 
+    @Autowired
+    AgentService agentService;
 //    코드관리 시작
     @ApiOperation(
             value = "그룹코드 출력",
@@ -257,4 +260,15 @@ public class ManageController extends BaseContoller {
         List<AlarmVo> list = alarmService.getAlrmHistoryForPopup();
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
     }
+
+    @ApiOperation(
+            value = "수집기상태감시 테이블 데이터 가져오는 api",
+            notes = "내림차순으로 최신 데이터를 가져옴"
+    )
+    @PostMapping("/getAgentMonitoringData")
+    public ResponseObject<Map<String, Object>> getAgentMonitoringData(@RequestBody AgentVo agentVo) {
+        System.out.println(agentVo);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, agentService.getAgentMonitoringData(agentVo));
+    }
+
 }

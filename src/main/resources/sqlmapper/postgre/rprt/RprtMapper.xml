@@ -54,7 +54,9 @@
 			where
 				flag = 'cur'
 				and
-				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+				and
+				recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
 		rprt_2 as(
 			select
@@ -113,7 +115,9 @@
 			where
 				flag = 'cur'
 				and
-				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+				and
+		        recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
 		rprt_3 as(
 			select
@@ -206,8 +210,10 @@
 				wot_vol_tag_clct
 			where
 				flag = 'cur'
-				and
-				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
 		rprt_4 as(
 			select
@@ -250,8 +256,10 @@
 				frst_sdmt_tank_tag_clct
 			where
 				flag = 'cur'
-				and
-				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
 		rprt_5 as(
 			select
@@ -269,8 +277,10 @@
 				flux_eqlt_eqp_tag_clct
 			where
 				flag = 'cur'
-				and
-				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
 		rprt_6 as(
 			select
@@ -288,8 +298,10 @@
 				pac_inpt_vol_predict_data
 			where
 				flag = 'cur'
-				and
-				recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		)
 		select
 			*
@@ -328,7 +340,9 @@
 			where
 				flag = 'avg'
 				and
-				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+				recd_dt &gt;= (#{endDate}::date - '1 year'::interval)::timestamp
+				and
+				recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
 		rprt_2 as(
 			select
@@ -356,8 +370,10 @@
 				new_eqp_tag_clct
 			where
 				flag = 'avg'
-				and
-				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= (#{endDate}::date - '1 year'::interval)::timestamp
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
 		rprt_3 as(
 			select
@@ -399,8 +415,10 @@
 				wot_vol_tag_clct
 			where
 				flag = 'avg'
-				and
-				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= (#{endDate}::date - '1 year'::interval)::timestamp
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
 		rprt_4 as(
 			select
@@ -422,8 +440,10 @@
 				frst_sdmt_tank_tag_clct
 			where
 				flag = 'avg'
-				and
-				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= (#{endDate}::date - '1 year'::interval)::timestamp
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
 		rprt_5 as(
 			select
@@ -435,8 +455,10 @@
 				flux_eqlt_eqp_tag_clct
 			where
 				flag = 'avg'
-				and
-				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= (#{endDate}::date - '1 year'::interval)::timestamp
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		),
 		rprt_6 as(
 			select
@@ -448,8 +470,10 @@
 				pac_inpt_vol_predict_data
 			where
 				flag = 'avg'
-				and
-				recd_dt between (#{endDate}::date - '1 year'::interval)::timestamp  and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= (#{endDate}::date - '1 year'::interval)::timestamp
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		)
 		select
 			*
@@ -510,7 +534,9 @@
 		where
 			flag = 'cur'
 			and
-			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+			recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+			and
+			recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		<include refid="dateGroupType"/>
 	</select>
 	<select id="getRprtChartDataNewEqp" parameterType="String" resultType="hashMap">
@@ -530,8 +556,10 @@
 			new_eqp_tag_clct
 		where
 			flag = 'cur'
+		and
+			recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
 			and
-			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+			recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		<include refid="dateGroupType"/>
 	</select>
 	<select id="getRprtChartDataWotVol" parameterType="String" resultType="hashMap">
@@ -558,8 +586,10 @@
 			wot_vol_tag_clct
 		where
 			flag = 'cur'
-			and
-			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		<include refid="dateGroupType"/>
 	</select>
 	<select id="getRprtChartDataFrstSdmt" parameterType="String" resultType="hashMap">
@@ -576,8 +606,10 @@
 			frst_sdmt_tank_tag_clct
 		where
 			flag = 'cur'
-			and
-			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		<include refid="dateGroupType"/>
 	</select>
 	<select id="getRprtChartDataFluxEqlt" parameterType="String" resultType="hashMap">
@@ -589,8 +621,10 @@
 			flux_eqlt_eqp_tag_clct
 		where
 			flag = 'cur'
-			and
-			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		<include refid="dateGroupType"/>
 	</select>
 	<select id="getRprtChartDataPacInpt" resultType="hashMap" parameterType="String">
@@ -602,8 +636,10 @@
 			pac_inpt_vol_predict_data
 		where
 			flag = 'cur'
-			and
-			recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		and
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		<include refid="dateGroupType"/>
 	</select>
 
@@ -623,7 +659,9 @@
 		where
 		flag = 'avg'
 		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		AND FI102_AI_FL IS NOT NULL
 		AND FI101_AI_FL IS NOT NULL
 		AND LT101_AI_LEV IS NOT NULL
@@ -651,7 +689,9 @@
 		where
 		flag = 'avg'
 		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and SS201_AI_SS is not null
 		and TOC301_AI_TOC is not null
 		and SS501_AI_SS is not null
@@ -687,7 +727,9 @@
 		where
 		flag = 'avg'
 		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and FI402_AI_FL is not null
 		and ORP402A_AI_ORP is not null
 		and ORP402B_AI_ORP is not null
@@ -720,7 +762,9 @@
 		where
 		flag = 'avg'
 		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and fi501_ai_fl is not null
 		and FI502_AI_FL is not null
 		and DT501_AI_PH is not null
@@ -738,7 +782,9 @@
 		where
 		flag = 'avg'
 		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and FI201_AI_FL is not null
 		and LT1001_AI_LEV is not null
 	</select>
@@ -751,7 +797,9 @@
 		where
 		flag = 'avg'
 		and
-		recd_dt between to_timestamp(#{startDate},'yyyy-mm-dd') and to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
+		recd_dt &gt;= to_timestamp(#{startDate},'yyyy-mm-dd')
+		and
+		recd_dt &lt;= to_timestamp(concat(#{endDate},' ','23:59:59.999'),'yyyy-mm-dd hh24:mi:ss.ms')
 		and PFI1001_AI_FL is not null
 		and PFI1003_AI_FL is not null
 	</select>

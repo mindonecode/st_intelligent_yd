@@ -237,21 +237,22 @@ public class MonitoringController extends BaseContoller {
 			notes = "GIS 실측 유량 엑셀 업로드"
 	)
 	@PostMapping(path="/postGisCurInflow", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	public ResponseObject<String> postGisCurInflow(@Parameter(description = multiFile)
-			@RequestPart(value = file) MultipartFile xlsxFile) throws IOException {
-		String result;
+	public ResponseObject<Integer> postGisCurInflow(@Parameter(description = multiFile)
+			@RequestPart(value = file) MultipartFile xlsxFile) throws IOException, ExcelException {
+		int result;
 		Workbook workbook = null;
 		if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith(".xls")) {
 			workbook = new HSSFWorkbook(xlsxFile.getInputStream());
 		} else if (xlsxFile.getOriginalFilename() != null && xlsxFile.getOriginalFilename().endsWith("xlsx")) {
 			workbook = new XSSFWorkbook(xlsxFile.getInputStream());
 		} else {
-			result = "postGisCurInflow is not excel file";
+//			result = "postGisCurInflow is not excel file";
+			throw new ExcelException("파일 포맷이 Excel 파일이 아닙니다.");
 		}
 		if(workbook != null) {
 			result = gisService.postGisCurInflow(workbook);
 		}else{
-			result = "NG";
+			throw new ExcelException("유효하지 않은 Excel 파일입니다.");
 		}
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,result);
 	}
