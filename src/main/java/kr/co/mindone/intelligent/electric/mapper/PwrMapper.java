@@ -60,4 +60,6 @@ public interface PwrMapper {
     List<Map<String, Object>> getEnergyUsageMinute(String startDate, String endDate, String type);
 
     Map<String, Object> getPwrMonitoringPrcnWData(String startDate, String endDate);
+
+    List<Map<String, Double>> getCntrDaysData(String startDate, String endDate);
 }

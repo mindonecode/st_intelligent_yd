@@ -165,4 +165,9 @@ public class PwrController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getPwrThrhid(selectTime, fclt_tag));
 	}
 
+	@GetMapping("getCntrDaysData/{startDate}/{endDate}")
+	public ResponseObject<List<Map<String, Double>>> getCntrDaysData(@PathVariable String startDate, @PathVariable String endDate){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, pwrService.getCntrDaysData(startDate, endDate));
+	}
+
 }
