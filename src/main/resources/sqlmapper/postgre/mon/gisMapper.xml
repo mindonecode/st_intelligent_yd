@@ -532,6 +532,27 @@
         )
         select mnhl_ara_ctgry_id, mnhl_nm, mnhl_ara, ST_AsGeoJSON(ara_info) ara_info, t1.pipe_id from mnhl_ara_ctgry right outer join t1 on mnhl_nm = t1.mnhl_strt
     </select>
+    <select id="getInflowMonth" resultType="hashMap" parameterType="hashMap">
+        select sum(fi102_ai_fl) sum_fi102, date_trunc('day', recd_dt) recd_dt from infl_vol_tag_clct
+        where flag ='avg' and recd_dt &lt; #{endDate}::timestamp and recd_dt &gt;= #{startDate}::timestamp
+        group by date_trunc('day', recd_dt) order by recd_dt
+    </select>
+    <select id="getPplineData" resultType="hashMap">
+        select * from ppline_wtr_usg where recd_dt=#{month} and ppline_wtr_usg_id='YDO-5070A' and flag='opt'
+    </select>
+    <select id="getPplineCurData" resultType="hashMap">
+        select * from ppline_wtr_usg where recd_dt=#{month} and ppline_wtr_usg_id in ('YDO-1168',
+        'YDO-1964', 'YDO-1857G', 'YDO-1880', 'YDO-1837', 'YDO-2171',
+        'YDO-3009', 'YDO-5214', 'YDO-3966', 'YDO-3985',
+        'YDO-1013',
+        'YDO-1174',
+        'YDO-2427',	'YDO-2329',
+        'OJO-01-007',
+        'YDO-2211',
+        'YDO-1528',
+        'YDO-2916', 'YDO-1697', 'YDO-1690',
+        'YDO-2838')
+    </select>
     <select id="getMahnRcptr" parameterType="list" resultType="hashMap">
         select count(rcptr_id), sum(wtr_usg_mm_1) wtr_usg_mm_1, sum(wtr_usg_mm_2) wtr_usg_mm_2,
         sum(wtr_usg_mm_3) wtr_usg_mm_3, sum(wtr_usg_mm_4) wtr_usg_mm_4, sum(wtr_usg_mm_5) wtr_usg_mm_5,
@@ -552,5 +573,8 @@
     <select id="getPrcsDvsn" resultType="hashMap">
         select prcs_dvsn, ST_AsGeoJSON(ara_info) geom
         from prcs_dvsn_info
+    </select>
+    <select id="getRcptrCnt" resultType="hashMap">
+        select count(rcptr_id) cnt, recd_dt from rcptr_wtr_usg where recd_dt=#{year} group by recd_dt
     </select>
 </mapper>

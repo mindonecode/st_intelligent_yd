@@ -13,6 +13,7 @@ import java.util.Map;
 public interface OptiMapper {
 	List<OptiPumpVo> getOptiPump();
 	List<OptiWattVo> getOptiWatt(Map<String, Object> params);
+	List<HashMap<String, Object>> getOnlyPumpWatt(Map<String, Object> params);
 	OptiDeniVo getOptiDenipho();
 	List<OptiDeniVo> getOptiCntrAll();
 	List<Map<String, Object>> getPsbrStat(Map<String, Object> params);
@@ -48,4 +49,10 @@ public interface OptiMapper {
 	List<Map<String, Object>> getIntlDeniphoTrend(String endDate, String hours);
 
 	List<Map<String, Object>> getIntlPsbrTrend(String endDate, String hours);
+	List<Map<String, Double>> getDrvnListData(String selectDate, String time);
+
+	List<Map<String, Object>> getIntlBlwrOpr(String kind, String flag);
+	List<Map<String, Object>> getDeniphoCntrPanelData(String selectDate, String time);
+
+	List<Map<String, Object>> getPsbrCntrPanelData(String selectDate, String time);
 }

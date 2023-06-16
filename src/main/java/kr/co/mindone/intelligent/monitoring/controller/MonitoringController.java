@@ -303,6 +303,30 @@ public class MonitoringController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getTmsInfo(startDate, endDate, flag));
 	}
 	@ApiOperation(
+			value = "유량 정보 일자별 합계",
+			notes = "한달치 유량 정보의 일자별 합계를 위한 API"
+	)
+	@GetMapping("/getInflowMonth/{startDate}/{endDate}/")
+	public ResponseObject<List<Map<String, Object>>> getInflowMonth(@PathVariable String startDate, @PathVariable String endDate) throws IOException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.getInflowMonth(startDate, endDate));
+	}
+	@ApiOperation(
+			value = "파이프 모의 유량",
+			notes = "최종 파이프의 모의 유량."
+	)
+	@GetMapping("/getPplineData/{month}/")
+	public ResponseObject<Map<String, Object>> getPplineData(@PathVariable String month) throws IOException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.getPplineData(month));
+	}
+	@ApiOperation(
+			value = "파이프 모의 유량",
+			notes = "최종 파이프의 모의 유량."
+	)
+	@GetMapping("/getPplineCurData/{month}/")
+	public ResponseObject<List<Map<String, Object>>> getPplineCurData(@PathVariable String month) throws IOException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.getPplineCurData(month));
+	}
+	@ApiOperation(
 			value = "강우량 시간당 평균 데이터",
 			notes = "강우량 시간당 데이터"
 	)
@@ -517,5 +541,13 @@ public class MonitoringController extends BaseContoller {
 	@GetMapping("/getVbrtAlarmCnt/{time}/{fcltFlag}")
 	public ResponseObject<List<Map<String, Object>>> getVbrtAlarmCnt(@PathVariable String time, @PathVariable String fcltFlag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, monitoringService.getVbrtAlarmCnt(time,fcltFlag));
+	}
+	@ApiOperation(
+			value = "수용가 갯수",
+			notes = "년도 기준으로 수용가의 갯수를 가져오는 함수."
+	)
+	@GetMapping("/getRcptrCnt/{year}")
+	public ResponseObject<Map<String, Object>> getRcptrCnt(@PathVariable String year) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, gisService.getRcptrCnt(year));
 	}
 }
