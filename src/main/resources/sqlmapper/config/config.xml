@@ -76,7 +76,7 @@
         <typeAlias alias="OptiMchnDataVo" type="kr.co.mindone.intelligent.optimization.vo.OptiMchnDataVo" />
         <typeAlias alias="HmiMchnVo" type="kr.co.mindone.intelligent.optimization.vo.HmiMchnVo" />
         <typeAlias alias="DpthOpenVo" type="kr.co.mindone.intelligent.optimization.vo.DpthOpenVo" />
-
+        <typeAlias alias="IntlBlwrVo" type="kr.co.mindone.intelligent.optimization.vo.IntlBlwrVo" />
 
         <typeAlias alias="MonVbrtVo" type="kr.co.mindone.intelligent.monitoring.vo.MonVbrtVo" />
         <typeAlias alias="GisChartRequestVo" type="kr.co.mindone.intelligent.monitoring.vo.GisChartRequestVo" />
