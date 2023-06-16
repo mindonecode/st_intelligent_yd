@@ -176,11 +176,29 @@ public class OptiController extends BaseContoller {
 
 	@ApiOperation(
 			value = "송풍기 제어 페이지 운전변수 데이터",
-			notes = "주어진 날짜에 대해 72시간 데이터 가져옴"
+			notes = "주어진 날짜에 대해 Time시간 데이터 가져옴"
 	)
 	@GetMapping("/getDrvnListData/{selectDate}/{time}")
 	public ResponseObject<List<Map<String, Double>>> getDrvnListData(@PathVariable String selectDate, @PathVariable String time){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getDrvnListData(selectDate, time));
+	}
+
+	@ApiOperation(
+			value = "Denipho 송풍기 제어 송풍량 제어 데이터",
+			notes = "주어진 날짜에 대해 Time시간 데이터 가져옴"
+	)
+	@GetMapping("/getDeniphoCntrPanelData/{selectDate}/{time}")
+	public ResponseObject<List<Map<String, Object>>> getDeniphoCntrPanelData(@PathVariable String selectDate, @PathVariable String time){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getDeniphoCntrPanelData(selectDate, time));
+	}
+
+	@ApiOperation(
+			value = "Denipho 송풍기 제어 송풍량 제어 데이터",
+			notes = "주어진 날짜에 대해 Time시간 데이터 가져옴"
+	)
+	@GetMapping("/getPsbrCntrPanelData/{selectDate}/{time}")
+	public ResponseObject<List<Map<String, Object>>> getPsbrCntrPanelData(@PathVariable String selectDate, @PathVariable String time){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getPsbrCntrPanelData(selectDate, time));
 	}
 }
 
