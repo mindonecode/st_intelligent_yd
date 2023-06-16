@@ -618,6 +618,14 @@
         recd_dt;
     </select>
 
+    <select id="getIntlBlwrOpr" resultType="hashMap" parameterType="hashMap">
+        SELECT blw_knd, opr_val, flag, opr_yn, recd_dt
+        FROM st_intelligent_schema.blw_oprat_val
+        WHERE blw_knd= #{kind}
+        AND flag= #{flag}
+        limit 1;
+    </select>
+
     <select id="getDrvnListData" resultType="hashMap" parameterType="String">
         with denipho_sers_result as (
         select
@@ -721,5 +729,6 @@
         LEFT JOIN new_eqp_result USING (recd_dt)
         ORDER BY recd_dt;
     </select>
+
 
 </mapper>

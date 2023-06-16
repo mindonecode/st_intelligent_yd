@@ -148,6 +148,11 @@ public class OptiController extends BaseContoller {
 	public ResponseObject<List<Map<String, Object>>> getIntlPsbrTrend(@PathVariable String endDate, @PathVariable String hours) throws ParseException{
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getIntlPsbrTrend(endDate, hours));
 	}
+	@ApiOperation(value = "송풍기 운전값", notes = "송풍기 운전값")
+	@GetMapping("getIntlBlwrOpr/{kind}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> getIntlBlwrOpr(@PathVariable String kind, @PathVariable String flag) throws ParseException{
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getIntlBlwrOpr(kind, flag));
+	}
 
 //	@ApiOperation(value = "update", notes = "")
 //	@GetMapping("updateDeniphoMonth/{dateStr}")

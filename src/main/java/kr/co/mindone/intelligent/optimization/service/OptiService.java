@@ -246,4 +246,8 @@ public class OptiService extends BaseService {
 		return optiMapper.getDrvnListData(selectDate, time);
 
 	}
+
+	public List<Map<String,Object>> getIntlBlwrOpr(String kind, String flag) {
+		return optiMapper.getIntlBlwrOpr(kind, flag);
+	}
 }
