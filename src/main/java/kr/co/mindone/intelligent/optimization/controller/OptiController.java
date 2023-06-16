@@ -168,5 +168,14 @@ public class OptiController extends BaseContoller {
 //		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnHmiExcelData(xlsxFile));
 //		else return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnOptiExcelData(xlsxFile));
 //	}
+
+	@ApiOperation(
+			value = "송풍기 제어 페이지 운전변수 데이터",
+			notes = "주어진 날짜에 대해 72시간 데이터 가져옴"
+	)
+	@GetMapping("/getDrvnListData/{selectDate}/{time}")
+	public ResponseObject<List<Map<String, Double>>> getDrvnListData(@PathVariable String selectDate, @PathVariable String time){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getDrvnListData(selectDate, time));
+	}
 }
 

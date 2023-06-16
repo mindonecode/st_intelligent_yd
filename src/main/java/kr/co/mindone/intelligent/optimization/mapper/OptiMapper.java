@@ -48,4 +48,5 @@ public interface OptiMapper {
 	List<Map<String, Object>> getIntlDeniphoTrend(String endDate, String hours);
 
 	List<Map<String, Object>> getIntlPsbrTrend(String endDate, String hours);
+	List<Map<String, Double>> getDrvnListData(String selectDate, String time);
 }
