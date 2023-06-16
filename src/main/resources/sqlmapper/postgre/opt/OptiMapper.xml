@@ -473,6 +473,7 @@
         where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}
         and flag=#{flag}
+        order by recd_dt
     </select>
     <select id="getCntrDeniphoVo_3" parameterType="hashMap" resultType="OptiCntrDeniphoVo">
         select fi301_ai_fl, fi701_ai_fl, lt101_ai_lev, recd_dt update_time
