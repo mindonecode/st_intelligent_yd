@@ -1,9 +1,7 @@
 package kr.co.mindone.intelligent.optimization.service;
 
-import com.google.gson.Gson;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.common.base.BaseService;
-import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.optimization.mapper.OptiMapper;
 import kr.co.mindone.intelligent.optimization.vo.*;
@@ -235,4 +233,7 @@ public class OptiService extends BaseService {
 		return optiMapper.getIntlPacInpt(mapMaker(startDate, endDate, flag));
 	}
 
+	public List<Map<String,Double>> getDrvnListData(String selectDate, String time) {
+		return optiMapper.getDrvnListData(selectDate, time);
+	}
 }

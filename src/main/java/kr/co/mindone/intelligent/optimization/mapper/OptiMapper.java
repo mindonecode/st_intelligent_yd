@@ -44,4 +44,6 @@ public interface OptiMapper {
 	OptiCntrCndtVo getOptiCntrCndt(HashMap<String, Object> params);
 
 	List<Map<String, Object>> getIntlPacInpt(Map<String, Object> mapMaker);
+
+	List<Map<String, Double>> getDrvnListData(String selectDate, String time);
 }

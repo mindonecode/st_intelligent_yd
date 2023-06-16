@@ -577,5 +577,107 @@
         and recd_dt &lt;= #{endDate}
         AND flag = 'cur'
     </select>
-
+    <select id="getDrvnListData" resultType="hashMap" parameterType="String">
+        with denipho_sers_result as (
+        select
+        to_char(recd_dt, 'mm/dd hh24:mi:ss') as recd_dt,
+        nh4_dnsty,
+        no3_dnsty,
+        nh4_tmp
+        from
+        denipho_sers_msur_dnsty
+        where
+        trim(flag) = 'cur'
+        and
+        <choose>
+            <when test="time == '12'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '12 HOUR'
+            </when>
+            <when test="time == '24'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '24 HOUR'
+            </when>
+            <when test="time == '36'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '36 HOUR'
+            </when>
+            <when test="time == '72'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '72 HOUR'
+            </when>
+        </choose>
+        and
+        to_timestamp(#{selectDate},'yyyy-mm-dd hh24:mi:ss.ms')
+        order by
+        recd_dt
+        ),
+        wot_vol_result as (
+        select
+        to_char(recd_dt, 'mm/dd hh24:mi:ss') as recd_dt,
+        do401c_ai_do
+        from
+        wot_vol_tag_clct
+        where
+        trim(flag) = 'cur'
+        and
+        <choose>
+            <when test="time == '12'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '12 HOUR'
+            </when>
+            <when test="time == '24'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '24 HOUR'
+            </when>
+            <when test="time == '36'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '36 HOUR'
+            </when>
+            <when test="time == '72'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '72 HOUR'
+            </when>
+        </choose>
+        and
+        to_timestamp(#{selectDate},'yyyy-mm-dd hh24:mi:ss.ms')
+        order by
+        recd_dt
+        ),
+        new_eqp_result as(
+        select
+        to_char(recd_dt, 'mm/dd hh24:mi:ss') as recd_dt,
+        no1002_ai_no3,
+        nh1002_ai_nh4,
+        do1002_ai_do
+        from
+        new_eqp_tag_clct
+        where
+        trim(flag) = 'cur'
+        and
+        <choose>
+            <when test="time == '12'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '12 HOUR'
+            </when>
+            <when test="time == '24'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '24 HOUR'
+            </when>
+            <when test="time == '36'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '36 HOUR'
+            </when>
+            <when test="time == '72'">
+                recd_dt::timestamp between to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss.ms') - INTERVAL '72 HOUR'
+            </when>
+        </choose>
+        and
+        to_timestamp(#{selectDate},'yyyy-mm-dd hh24:mi:ss.ms')
+        order by
+        recd_dt
+        )
+        select
+        recd_dt,
+        nh4_dnsty,
+        no3_dnsty,
+        nh4_tmp,
+        do401c_ai_do,
+        no1002_ai_no3,
+        nh1002_ai_nh4,
+        do1002_ai_do
+        FROM denipho_sers_result
+        LEFT JOIN wot_vol_result USING (recd_dt)
+        LEFT JOIN new_eqp_result USING (recd_dt)
+        ORDER BY recd_dt;
+    </select>
 </mapper>
