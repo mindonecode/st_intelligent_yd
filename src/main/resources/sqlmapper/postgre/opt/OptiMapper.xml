@@ -579,13 +579,13 @@
     </select>
 
     <select id="getIntlDeniphoTrend" resultType="hashMap" parameterType="hashMap">
-        SELECT fi402_ai_fl, recd_dt
+        SELECT fi402_ai_fl, to_char(recd_dt, 'mm/dd hh24:mi') as recd_dt
         FROM wot_vol_tag_clct
         <if test="hours == '72'">
             where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '72hours'
         </if>
-        <if test="hours == '48'">
-            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '48hours'
+        <if test="hours == '36'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '36hours'
         </if>
         <if test="hours == '24'">
             where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '24hours'
@@ -594,16 +594,18 @@
             where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '12hours'
         </if>
         AND flag = 'cur'
+        order by
+        recd_dt
     </select>
 
     <select id="getIntlPsbrTrend" resultType="hashMap" parameterType="hashMap">
-        SELECT fi1001_ai_fl, recd_dt
+        SELECT fi1001_ai_fl, to_char(recd_dt, 'mm/dd hh24:mi') as recd_dt
         FROM wot_vol_tag_clct
         <if test="hours == '72'">
             where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '72hours'
         </if>
-        <if test="hours == '48'">
-            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '48hours'
+        <if test="hours == '36'">
+            where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '36hours'
         </if>
         <if test="hours == '24'">
             where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '24hours'
@@ -612,12 +614,14 @@
             where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '12hours'
         </if>
         AND flag = 'cur'
+        order by
+        recd_dt;
     </select>
 
     <select id="getDrvnListData" resultType="hashMap" parameterType="String">
         with denipho_sers_result as (
         select
-        to_char(recd_dt, 'mm/dd hh24:mi:ss') as recd_dt,
+        to_char(recd_dt, 'mm/dd hh24:mi') as recd_dt,
         nh4_dnsty,
         no3_dnsty,
         nh4_tmp
@@ -647,7 +651,7 @@
         ),
         wot_vol_result as (
         select
-        to_char(recd_dt, 'mm/dd hh24:mi:ss') as recd_dt,
+        to_char(recd_dt, 'mm/dd hh24:mi') as recd_dt,
         do401c_ai_do
         from
         wot_vol_tag_clct
@@ -675,7 +679,7 @@
         ),
         new_eqp_result as(
         select
-        to_char(recd_dt, 'mm/dd hh24:mi:ss') as recd_dt,
+        to_char(recd_dt, 'mm/dd hh24:mi') as recd_dt,
         no1002_ai_no3,
         nh1002_ai_nh4,
         do1002_ai_do
