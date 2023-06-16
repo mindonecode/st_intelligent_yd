@@ -1,9 +1,7 @@
 package kr.co.mindone.intelligent.optimization.service;
 
-import com.google.gson.Gson;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import kr.co.mindone.intelligent.common.base.BaseService;
-import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.common.util.PoiExcelParser;
 import kr.co.mindone.intelligent.optimization.mapper.OptiMapper;
 import kr.co.mindone.intelligent.optimization.vo.*;
@@ -243,13 +241,68 @@ public class OptiService extends BaseService {
 		return optiMapper.getIntlPacInpt(mapMaker(startDate, endDate, flag));
 	}
 
+
 	public List<Map<String, Object>> getIntlDeniphoTrend(String endDate, String hours) throws ParseException
 	{
 		return optiMapper.getIntlDeniphoTrend(endDate, hours);
 	}
 
-	public List<Map<String, Object>> getIntlPsbrTrend(String endDate, String hours) throws ParseException
-	{
+	public List<Map<String, Object>> getIntlPsbrTrend(String endDate, String hours) throws ParseException {
 		return optiMapper.getIntlPsbrTrend(endDate, hours);
+	}
+	public List<Map<String,Double>> getDrvnListData(String selectDate, String time) {
+		return optiMapper.getDrvnListData(selectDate, time);
+
+	}
+
+
+	public List<Map<String,Object>> getIntlBlwrOpr(String kind, String flag) {
+		return optiMapper.getIntlBlwrOpr(kind, flag);
+	}
+	public List<Map<String,Object>> getDeniphoCntrPanelData(String selectDate, String time) {
+        List<Map<String, Object>> curData = optiMapper.getDeniphoCntrPanelData(selectDate, time);
+		return cntrPanelMake(curData);
+
+	}
+	public List<Map<String, Object>> cntrPanelMake(List<Map<String, Object>> curData){
+		List<Map<String, Object>> returnList = new ArrayList<>();
+		for(Map<String, Object> map : curData){
+			Map<String, Object> returnMap = new HashMap<>();
+			String date = (String) map.get("recd_dt");
+			BigDecimal bod = (BigDecimal) map.get("bod");
+			BigDecimal mlss = (BigDecimal) map.get("mlss");
+			BigDecimal do_stay = (BigDecimal) map.get("do_stay");
+			BigDecimal nh4 = (BigDecimal) map.get("nh4");
+			double orp402a_ai_orp = bod.doubleValue();
+			double mlss403a_ai_mlss = mlss.doubleValue();
+			double do401c_ai_do = do_stay.doubleValue();
+			double nh4_dnsty = nh4.doubleValue();
+			double oxygRqrm = orp402a_ai_orp + mlss403a_ai_mlss + do401c_ai_do + nh4_dnsty;
+//			double actOxyRqr = oxygRqrm * 0.93;
+			double rqrAirVlm = oxygRqrm * 0.93 / 0.07 / 24;
+
+			double orp402a_result = rqrAirVlm * (orp402a_ai_orp / oxygRqrm);
+			double mlss403a_result = rqrAirVlm * (mlss403a_ai_mlss / oxygRqrm);
+			double do401c_result = rqrAirVlm * (do401c_ai_do / oxygRqrm);
+			double nh4_result = rqrAirVlm * (nh4_dnsty / oxygRqrm);
+			double sum = orp402a_result + mlss403a_result + do401c_result + nh4_result;
+			double optSum = sum * 0.7;
+			returnMap.put("date", date);
+			returnMap.put("bod", orp402a_result);
+			returnMap.put("mlss", mlss403a_result);
+			returnMap.put("doStay", do401c_result);
+			returnMap.put("nh4", nh4_result);
+			returnMap.put("sum", sum);
+			returnMap.put("optSum", optSum);
+
+			returnList.add(returnMap);
+
+		}
+
+		return returnList;
+	}
+	public List<Map<String,Object>> getPsbrCntrPanelData(String selectDate, String time) {
+		List<Map<String, Object>> curData = optiMapper.getPsbrCntrPanelData(selectDate, time);
+		return cntrPanelMake(curData);
 	}
 }

@@ -159,6 +159,11 @@ public class OptiController extends BaseContoller {
 	public ResponseObject<List<Map<String, Object>>> getIntlPsbrTrend(@PathVariable String endDate, @PathVariable String hours) throws ParseException{
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getIntlPsbrTrend(endDate, hours));
 	}
+	@ApiOperation(value = "송풍기 운전값", notes = "송풍기 운전값")
+	@GetMapping("getIntlBlwrOpr/{kind}/{flag}")
+	public ResponseObject<List<Map<String, Object>>> getIntlBlwrOpr(@PathVariable String kind, @PathVariable String flag) throws ParseException{
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getIntlBlwrOpr(kind, flag));
+	}
 
 //	@ApiOperation(value = "update", notes = "")
 //	@GetMapping("updateDeniphoMonth/{dateStr}")
@@ -179,5 +184,32 @@ public class OptiController extends BaseContoller {
 //		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnHmiExcelData(xlsxFile));
 //		else return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.setMchnOptiExcelData(xlsxFile));
 //	}
+
+	@ApiOperation(
+			value = "송풍기 제어 페이지 운전변수 데이터",
+			notes = "주어진 날짜에 대해 Time시간 데이터 가져옴"
+	)
+	@GetMapping("/getDrvnListData/{selectDate}/{time}")
+	public ResponseObject<List<Map<String, Double>>> getDrvnListData(@PathVariable String selectDate, @PathVariable String time){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getDrvnListData(selectDate, time));
+	}
+
+	@ApiOperation(
+			value = "Denipho 송풍기 제어 송풍량 제어 데이터",
+			notes = "주어진 날짜에 대해 Time시간 데이터 가져옴"
+	)
+	@GetMapping("/getDeniphoCntrPanelData/{selectDate}/{time}")
+	public ResponseObject<List<Map<String, Object>>> getDeniphoCntrPanelData(@PathVariable String selectDate, @PathVariable String time){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getDeniphoCntrPanelData(selectDate, time));
+	}
+
+	@ApiOperation(
+			value = "Denipho 송풍기 제어 송풍량 제어 데이터",
+			notes = "주어진 날짜에 대해 Time시간 데이터 가져옴"
+	)
+	@GetMapping("/getPsbrCntrPanelData/{selectDate}/{time}")
+	public ResponseObject<List<Map<String, Object>>> getPsbrCntrPanelData(@PathVariable String selectDate, @PathVariable String time){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getPsbrCntrPanelData(selectDate, time));
+	}
 }
 
