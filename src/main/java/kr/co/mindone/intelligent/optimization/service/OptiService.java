@@ -246,4 +246,48 @@ public class OptiService extends BaseService {
 		return optiMapper.getDrvnListData(selectDate, time);
 
 	}
+
+	public List<Map<String,Object>> getDeniphoCntrPanelData(String selectDate, String time) {
+        List<Map<String, Object>> curData = optiMapper.getDeniphoCntrPanelData(selectDate, time);
+        List<Map<String, Object>> returnList = new ArrayList<>();
+
+		for(Map<String, Object> map : curData){
+			Map<String, Object> returnMap = new HashMap<>();
+			String date = (String) map.get("recd_dt");
+			BigDecimal orp402a_cur = (BigDecimal) map.get("orp402a_ai_orp");
+			BigDecimal mlss403a_cur = (BigDecimal) map.get("mlss403a_ai_mlss");
+			BigDecimal do401c_cur = (BigDecimal) map.get("do401c_ai_do");
+			BigDecimal nh4_cur = (BigDecimal) map.get("nh4_dnsty");
+			double orp402a_ai_orp = orp402a_cur.doubleValue();
+			double mlss403a_ai_mlss = mlss403a_cur.doubleValue();
+			double do401c_ai_do = do401c_cur.doubleValue();
+			double nh4_dnsty = nh4_cur.doubleValue();
+			double oxygRqrm = orp402a_ai_orp + mlss403a_ai_mlss + do401c_ai_do + nh4_dnsty;
+//			double actOxyRqr = oxygRqrm * 0.93;
+			double rqrAirVlm = oxygRqrm * 0.93 / 0.07 / 24;
+
+			double orp402a_result = rqrAirVlm * (orp402a_ai_orp / oxygRqrm);
+			double mlss403a_result = rqrAirVlm * (mlss403a_ai_mlss / oxygRqrm);
+			double do401c_result = rqrAirVlm * (do401c_ai_do / oxygRqrm);
+			double nh4_result = rqrAirVlm * (nh4_dnsty / oxygRqrm);
+			double sum = orp402a_result + mlss403a_result + do401c_result + nh4_result;
+			double optSum = sum * 0.7;
+			returnMap.put("date", date);
+			returnMap.put("orp402a_result", orp402a_result);
+			returnMap.put("mlss403a_result", mlss403a_result);
+			returnMap.put("do401c_result", do401c_result);
+			returnMap.put("nh4_result", nh4_result);
+			returnMap.put("sum", sum);
+			returnMap.put("optSum", optSum);
+
+			returnList.add(returnMap);
+
+		}
+		return returnList;
+
+	}
+
+	public List<Map<String,Object>> getPsbrCntrPanelData(String selectDate, String time) {
+		return optiMapper.getPsbrCntrPanelData(selectDate, time);
+	}
 }
