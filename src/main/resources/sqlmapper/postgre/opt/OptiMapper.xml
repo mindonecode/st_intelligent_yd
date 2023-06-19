@@ -578,6 +578,7 @@
         <if test="hours == '12'">
             where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '12hours'
         </if>
+        AND recd_dt &lt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
         AND flag = 'cur'
         order by
         recd_dt
@@ -598,6 +599,7 @@
         <if test="hours == '12'">
             where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '12hours'
         </if>
+        AND recd_dt &lt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
         AND flag = 'cur'
         order by
         recd_dt;
