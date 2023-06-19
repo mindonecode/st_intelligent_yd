@@ -22,4 +22,6 @@ public interface AlarmMapper {
 	void postWorkingDelete(WorkingVo workingVo);
 
 	void postWorking(WorkingVo workingVo);
+
+    List<AlarmVo> getAlrmHistoryForPopupInterval(String select_date);
 }

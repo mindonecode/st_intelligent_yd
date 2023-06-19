@@ -14,7 +14,15 @@
         WHERE actn_yn = false
         and alarm_hst_dt >= current_date - interval '30day'
         ORDER BY actn_yn ASC, alarm_hst_dt DESC
+    </select>
 
+    <select id="getAlrmHistoryForPopupInterval" resultType="AlarmVo">
+        SELECT alarm_lvl as alrm_level, ctgry_knd as category, alarm_cn as content, alarm_hst_dt as update_time, idnty_dt as confirm_time, actn_dsctn as action_details, idfr_nm as confirmor_name, actn_yn as action_flag, alarm_id,
+        (SELECT count(*) FROM alarm_hst WHERE actn_yn=false) AS alarm_count
+        FROM alarm_hst
+        WHERE actn_yn = false
+        and alarm_hst_dt >= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
+        ORDER BY actn_yn ASC, alarm_hst_dt DESC
     </select>
 
     <select id="getSearchAlrmHistory" parameterType="AlarmVo" resultType="AlarmVo">
