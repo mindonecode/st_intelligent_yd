@@ -49,4 +49,8 @@ public class AlarmService {
 
 	public void postWorkingDelete(WorkingVo workingVo) {alarmMapper.postWorkingDelete(workingVo);
 	}
+
+    public List<AlarmVo> getAlrmHistoryForPopupInterval(String select_date) {
+        return alarmMapper.getAlrmHistoryForPopupInterval(select_date);
+    }
 }
