@@ -530,7 +530,7 @@
             )
             select * from mine_record
         )
-        select mnhl_ara_ctgry_id, mnhl_nm, mnhl_ara, ST_AsGeoJSON(ara_info) ara_info, t1.pipe_id from mnhl_ara_ctgry right outer join t1 on mnhl_nm = t1.mnhl_strt
+        select distinct mnhl_ara_ctgry_id, mnhl_nm, mnhl_ara, ST_AsGeoJSON(ara_info) ara_info, t1.pipe_id from mnhl_ara_ctgry right outer join t1 on mnhl_nm = t1.mnhl_strt
     </select>
     <select id="getInflowMonth" resultType="hashMap" parameterType="hashMap">
         select sum(fi102_ai_fl) sum_fi102, date_trunc('day', recd_dt) recd_dt from infl_vol_tag_clct
