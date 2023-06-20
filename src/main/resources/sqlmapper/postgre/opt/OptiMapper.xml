@@ -462,7 +462,7 @@
         order by t1.update_time desc limit 1;
     </select>
     <select id="getCntrDeniphoVo_1" parameterType="hashMap" resultType="OptiCntrDeniphoVo">
-        SELECT fi402_ai_fl, do401a_ai_do, recd_dt update_time FROM st_intelligent_schema.wot_vol_tag_clct
+        SELECT fi402_ai_fl, do401c_ai_do, recd_dt update_time FROM st_intelligent_schema.wot_vol_tag_clct
         where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}
         and flag=#{flag}

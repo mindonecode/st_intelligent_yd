@@ -62,7 +62,7 @@ public class OptiService extends BaseService {
 				OptiCntrDeniphoVo tempVo = optiCntrDeniphoVos_1.get(i);
 //				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
 				vo.fi402_ai_fl = tempVo.fi402_ai_fl;
-				vo.do401a_ai_do = tempVo.do401a_ai_do;
+				vo.do401c_ai_do = tempVo.do401c_ai_do;
 //					vo.m405a_ai_wh = tempVo.m405a_ai_wh;
 //					vo.m405b_ai_wh = tempVo.m405b_ai_wh;
 //				}
