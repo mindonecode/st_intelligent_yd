@@ -291,7 +291,7 @@ public class OptiService extends BaseService {
 			if(type.equals("denipho")){
 				optSum = (1170 / 75) * blwrVal;
 			}else{
-				optSum = sum * 0.7;
+				optSum = sum * 0.8;
 			}
 			returnMap.put("date", date);
 			returnMap.put("bod", orp402a_result);
