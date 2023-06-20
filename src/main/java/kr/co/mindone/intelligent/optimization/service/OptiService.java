@@ -62,7 +62,7 @@ public class OptiService extends BaseService {
 				OptiCntrDeniphoVo tempVo = optiCntrDeniphoVos_1.get(i);
 //				if (tempVo != null && vo.update_time.equals(tempVo.update_time)) {
 				vo.fi402_ai_fl = tempVo.fi402_ai_fl;
-				vo.do401a_ai_do = tempVo.do401a_ai_do;
+				vo.do401c_ai_do = tempVo.do401c_ai_do;
 //					vo.m405a_ai_wh = tempVo.m405a_ai_wh;
 //					vo.m405b_ai_wh = tempVo.m405b_ai_wh;
 //				}
@@ -261,10 +261,11 @@ public class OptiService extends BaseService {
 	}
 	public List<Map<String,Object>> getDeniphoCntrPanelData(String selectDate, String time) {
         List<Map<String, Object>> curData = optiMapper.getDeniphoCntrPanelData(selectDate, time);
-		return cntrPanelMake(curData);
+		double blwVal = optiMapper.getBlwValLast();
+		return cntrPanelMake(curData, "denipho", blwVal);
 
 	}
-	public List<Map<String, Object>> cntrPanelMake(List<Map<String, Object>> curData){
+	public List<Map<String, Object>> cntrPanelMake(List<Map<String, Object>> curData, String type, double blwrVal){
 		List<Map<String, Object>> returnList = new ArrayList<>();
 		for(Map<String, Object> map : curData){
 			Map<String, Object> returnMap = new HashMap<>();
@@ -286,7 +287,13 @@ public class OptiService extends BaseService {
 			double do401c_result = rqrAirVlm * (do401c_ai_do / oxygRqrm);
 			double nh4_result = rqrAirVlm * (nh4_dnsty / oxygRqrm);
 			double sum = orp402a_result + mlss403a_result + do401c_result + nh4_result;
-			double optSum = sum * 0.7;
+			double optSum;
+			if(type.equals("denipho")){
+				optSum = (1170 / 75) * blwrVal;
+				System.out.println(blwrVal);
+			}else{
+				optSum = sum * 0.7;
+			}
 			returnMap.put("date", date);
 			returnMap.put("bod", orp402a_result);
 			returnMap.put("mlss", mlss403a_result);
@@ -303,7 +310,7 @@ public class OptiService extends BaseService {
 	}
 	public List<Map<String,Object>> getPsbrCntrPanelData(String selectDate, String time) {
 		List<Map<String, Object>> curData = optiMapper.getPsbrCntrPanelData(selectDate, time);
-		return cntrPanelMake(curData);
+		return cntrPanelMake(curData,"psbr",0);
 	}
 
 	public void postIntlBlwrOpr(IntlBlwrVo intlBlwrVo) {

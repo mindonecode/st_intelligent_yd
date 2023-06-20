@@ -462,7 +462,7 @@
         order by t1.update_time desc limit 1;
     </select>
     <select id="getCntrDeniphoVo_1" parameterType="hashMap" resultType="OptiCntrDeniphoVo">
-        SELECT fi402_ai_fl, do401a_ai_do, recd_dt update_time FROM st_intelligent_schema.wot_vol_tag_clct
+        SELECT fi402_ai_fl, do401c_ai_do, recd_dt update_time FROM st_intelligent_schema.wot_vol_tag_clct
         where recd_dt &gt;= #{startDate}
         and recd_dt &lt;= #{endDate}
         and flag=#{flag}
@@ -825,5 +825,19 @@
         to_timestamp(#{selectDate},'yyyy-mm-dd hh24:mi:ss.ms')
         order by
         recd_dt;
+    </select>
+    
+    <select id="getBlwValLast" resultType="double">
+        select
+        opr_val
+        from
+        blw_oprat_val
+        where
+        opr_yn = true
+        and
+        blw_knd = 'DeNiPho'
+        order by
+        recd_dt desc
+        limit 1;
     </select>
 </mapper>
