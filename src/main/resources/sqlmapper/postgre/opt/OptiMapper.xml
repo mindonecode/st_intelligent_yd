@@ -824,4 +824,18 @@
         order by
         recd_dt;
     </select>
+    
+    <select id="getBlwValLast" resultType="double">
+        select
+        opr_val
+        from
+        blw_oprat_val
+        where
+        opr_yn = true
+        and
+        blw_knd = 'DeNiPho'
+        order by
+        recd_dt desc
+        limit 1;
+    </select>
 </mapper>
