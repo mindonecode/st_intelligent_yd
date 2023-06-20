@@ -262,6 +262,16 @@ public class ManageController extends BaseContoller {
     }
 
     @ApiOperation(
+            value = "알람 history Interval",
+            notes = "알람 history Interval 팝업을 보여주는 데이터"
+    )
+    @GetMapping("/getAlrmHistoryForPopupInterval/{select_date}")
+    public ResponseObject<List<AlarmVo>> getAlrmHistoryForPopupInterval(@PathVariable String select_date){
+        List<AlarmVo> list = alarmService.getAlrmHistoryForPopupInterval(select_date);
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS,list);
+    }
+
+    @ApiOperation(
             value = "수집기상태감시 테이블 데이터 가져오는 api",
             notes = "내림차순으로 최신 데이터를 가져옴"
     )

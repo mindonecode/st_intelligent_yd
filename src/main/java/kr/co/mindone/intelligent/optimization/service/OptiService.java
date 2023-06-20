@@ -305,4 +305,8 @@ public class OptiService extends BaseService {
 		List<Map<String, Object>> curData = optiMapper.getPsbrCntrPanelData(selectDate, time);
 		return cntrPanelMake(curData);
 	}
+
+	public void postIntlBlwrOpr(IntlBlwrVo intlBlwrVo) {
+		optiMapper.postIntlBlwrOpr(intlBlwrVo);
+	}
 }

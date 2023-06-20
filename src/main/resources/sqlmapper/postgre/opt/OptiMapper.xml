@@ -578,6 +578,7 @@
         <if test="hours == '12'">
             where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '12hours'
         </if>
+        AND recd_dt &lt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
         AND flag = 'cur'
         order by
         recd_dt
@@ -598,6 +599,7 @@
         <if test="hours == '12'">
             where recd_dt &gt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms') - interval '12hours'
         </if>
+        AND recd_dt &lt;= to_timestamp(#{endDate},'yyyy-mm-dd hh24:mi:ss.ms')
         AND flag = 'cur'
         order by
         recd_dt;
@@ -608,8 +610,15 @@
         FROM st_intelligent_schema.blw_oprat_val
         WHERE blw_knd= #{kind}
         AND flag= #{flag}
+        order by recd_dt desc
         limit 1;
     </select>
+
+    <insert id="postIntlBlwrOpr" parameterType="IntlBlwrVo">
+        INSERT INTO st_intelligent_schema.blw_oprat_val
+        (blw_knd, opr_val, flag, opr_yn)
+        VALUES(#{blw_knd}, #{opr_val}, #{flag}, #{opr_yn});
+    </insert>
 
     <select id="getDrvnListData" resultType="hashMap" parameterType="String">
         with denipho_sers_result as (

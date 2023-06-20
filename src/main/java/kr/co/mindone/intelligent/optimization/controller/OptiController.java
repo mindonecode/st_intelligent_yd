@@ -1,5 +1,6 @@
 package kr.co.mindone.intelligent.optimization.controller;
 
+import com.google.gson.Gson;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import kr.co.mindone.intelligent.common.base.BaseContoller;
@@ -165,6 +166,13 @@ public class OptiController extends BaseContoller {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getIntlBlwrOpr(kind, flag));
 	}
 
+	@ApiOperation(value = "송풍기 운전값", notes = "송풍기 운전값")
+	@PostMapping("postIntlBlwrOpr/")
+	public ResponseObject<String> postIntlBlwrOpr(@RequestBody IntlBlwrVo intlBlwrVo) {
+		optiService.postIntlBlwrOpr(intlBlwrVo);
+		String intlListJson = new Gson().toJson(intlBlwrVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,intlListJson);
+	}
 //	@ApiOperation(value = "update", notes = "")
 //	@GetMapping("updateDeniphoMonth/{dateStr}")
 //	public ResponseObject<Integer> updateDenipho(String dateStr) throws ParseException {
