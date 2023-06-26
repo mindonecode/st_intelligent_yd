@@ -798,10 +798,10 @@
     <select id="getPsbrCntrPanelData" resultType="hashMap" parameterType="String">
         select
         to_char(recd_dt, 'yyyy/mm/dd hh24:mi') as recd_dt,
-        abs(no1002_ai_no3/2) as bod,
-        (ss1002_ai_ss/25.9) as mlss,
-        (nh1002_ai_nh4*36) as nh4,
-        (do1002_ai_do*22.5) as do_stay
+        abs(orp402c_ai_orp / 2 * 2) as bod,
+        (ss1002_ai_ss / 25.9) as mlss,
+        ((nh1002_ai_nh4 + no1002_ai_no3) * 36 * 2) as nh4,
+        (do1002_ai_do * 22.5) as do_stay
         from
         st_intelligent_schema.new_eqp_tag_clct
         where
