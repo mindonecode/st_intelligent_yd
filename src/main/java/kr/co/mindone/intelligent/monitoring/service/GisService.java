@@ -637,11 +637,9 @@ public class GisService extends BaseService {
                                 date = cell.getDateCellValue();
                             }else if(i != sheet.getFirstRowNum()&&column ==3) {
                                 hour = (int) cell.getNumericCellValue();
-                                log.debug("hour : "+hour);
                             }else if(i==sheet.getFirstRowNum()&&column > 3){
                                 throw new ExcelException("'" + sheet.getSheetName() + "'시트 " + columnNum+(i+1)+"에 숫자 타입 " + cell.getNumericCellValue() + "가 삽입돼 업로드가 중단됐습니다.");
                             }else if(column>3) {
-                                log.debug("cell.getNumericCellValue() : "+cell.getNumericCellValue()+" , hour : "+hour+", "+tags.get(column-4).get("id"));
                                 tags.get(column-4).put("hour"+hour, cell.getNumericCellValue());
                             }
                             break;
@@ -666,9 +664,7 @@ public class GisService extends BaseService {
                     }
                 }
             }
-            log.debug(new Gson().toJson(tags));
             if(sheet.getSheetName().equals("관로(유량)")){
-                System.out.println(tags);
                 result += tags.size();
                 gisMapper.inputGisCmdResultPipeInfo(tags);
             }else if(sheet.getSheetName().equals("맨홀(수심)")){
