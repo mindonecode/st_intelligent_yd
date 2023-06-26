@@ -318,7 +318,7 @@
     <select id="psbrStatus" parameterType="hashMap" resultType="hashMap">
         with
         t1 as(
-            select orp1002_ai_orp, mlss1003_ai_mlss, flag, recd_dt
+            select orp1002_ai_orp, mlss1003_ai_mlss, slt1001_ai_ph, flag, recd_dt
             from wot_vol_tag_clct
             where recd_dt &lt;= #{time} and flag=#{flag}
             order by recd_dt desc limit 24*60
