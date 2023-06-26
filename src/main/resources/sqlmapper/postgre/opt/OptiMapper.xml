@@ -259,7 +259,7 @@
             and recd_dt &lt;= #{endDate}
             and flag=#{flag}
         ), t2 as(
-            SELECT fi1001_ai_fl, fi402_ai_fl, DATE_TRUNC('minute',recd_dt) update_time
+            SELECT fi1001_ai_fl, DATE_TRUNC('minute',recd_dt) update_time
             FROM st_intelligent_schema.wot_vol_tag_clct
             where recd_dt &gt;= #{startDate}
             and recd_dt &lt;= #{endDate}
