@@ -85,7 +85,11 @@ public class PoiExcelParser<T> {
 					break rowLoop;
 				}
 				CellType cellType = cell.getCellType();
-				if (cellType.equals(CellType._NONE) || cellType.equals(CellType.BLANK) || cellType.equals(CellType.ERROR)) {
+				if(cellType.equals(CellType.ERROR)){
+//					throw new ExcelException(sheet.getSheetName() +" 시트 "+ convertToExcelRow(cellNum)+(i+1)+"에 에러가 있어 업로드가 중단됐습니다.");
+					field.set(o, 0);
+				}
+				if (cellType.equals(CellType._NONE) || cellType.equals(CellType.BLANK)) {
 //					log.debug("cellType : " + cellType);
 					break rowLoop;
 				}
