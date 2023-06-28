@@ -120,7 +120,6 @@
         GROUP BY date_series.recd_day
         ORDER BY date_series.recd_day
     </select>
-
     <select id="getMonPwrTagForMain" resultMap="MainMapVo" parameterType="String">
         select m405a_ai_wh + m405b_ai_wh - lag(m405a_ai_wh+m405b_ai_wh,1) over(order by recd_dt) as sum_405a, recd_dt recd_day
         from st_intelligent_schema.pwrer_tag_clct

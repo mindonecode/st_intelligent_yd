@@ -96,6 +96,11 @@ public class OptiController extends BaseContoller {
 	public ResponseObject<List<Map<String, Object>>> getPacInpt(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getPacInpt(startDate, endDate, flag));
 	}
+	@ApiOperation(value = "MLSS 날짜 형태에 따른 데이터", notes = "MLSS 정보를 월 평균, 일 평균 형태로 받을 수 있도록 적용.")
+	@GetMapping("mlssAvg/{startDate}/{endDate}/{flag}/{dateType}")
+	public ResponseObject<List<Map<String, Object>>> getMlssAvg(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag, @PathVariable String dateType) throws ParseException {
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getMlssAvg(startDate, endDate, flag, dateType));
+	}
 	@ApiOperation(value = "모의 현황 샘플데이터", notes = "모의 현황 샘플 데이터")
 	@GetMapping("mchnSmpl/{startDate}/{endDate}/{flag}")
 	public ResponseObject<List<HmiMchnVo>> getOptiSample(@PathVariable String startDate, @PathVariable String endDate, @PathVariable String flag) throws ParseException {

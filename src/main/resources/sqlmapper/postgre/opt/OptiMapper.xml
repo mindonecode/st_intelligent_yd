@@ -119,6 +119,11 @@
         left outer join t3 on t1.update_time = t3.recd_dt
         left outer join t4 on t1.update_time = t4.recd_dt
     </select>
+    <select id="getMlssAvg" resultType="hashMap" parameterType="hashMap">
+        select avg(mlss403a_ai_mlss) mlss403a_ai_mlss, DATE_TRUNC(#{dateType}, recd_dt) recd_day
+        from wot_vol_tag_clct
+        where recd_dt &gt; #{startDate} and recd_dt &lt; #{endDate} and flag = #{flag} group by recd_day order by recd_day
+    </select>
     <select id="getOptiCntrCndt" resultType="OptiCntrCndtVo">
         with
         t1 as (

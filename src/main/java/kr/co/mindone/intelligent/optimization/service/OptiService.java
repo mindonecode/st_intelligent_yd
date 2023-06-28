@@ -137,6 +137,11 @@ public class OptiService extends BaseService {
 	public List<Map<String, Object>> getPacInpt(String startDate, String endDate, String flag) throws ParseException {
 		return optiMapper.getPacInpt(mapMaker(startDate, endDate, flag));
 	}
+	public List<Map<String, Object>> getMlssAvg(String startDate, String endDate, String flag, String dateType) throws ParseException {
+		HashMap<String, Object> map = (HashMap<String, Object>) mapMaker(startDate, endDate, flag);
+		map.put("dateType", dateType);
+		return optiMapper.getMlssAvg(map);
+	}
 
 	public List<OptiCntrPacPumpVo> getOptiCntrPacPump() {
 		return optiMapper.getOptiCntrPacPump();
