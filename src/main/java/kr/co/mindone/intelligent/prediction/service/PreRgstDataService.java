@@ -534,48 +534,57 @@ public class PreRgstDataService extends BaseService {
         double A = 0.6;
         double B = 0.05;
         double R = 0;
+        double OD1 = 0;
+        double OD2 = 0;
+        double OD3 = 0;
+        double OD4 = 0;
 
-        double OD1 =
-                A * (
-                    vo.schinOtflw * vo.firstSttnk_1st_bod -
-                    (vo.ttlphInflw - vo.psbr_dschrTrwtr) *
-                    vo.finalSttnk_bod -
-                    2.86 *
-                    vo.schinOtflw *
-                    vo.firstSttnk_1st_tn -
-                    (vo.ttlphInflw - vo.psbr_dschrTrwtr) *
-                    vo.finalSttnk_tn
-                );
+        try {
+            OD1 =
+                    A * (
+                            vo.schinOtflw * vo.firstSttnk_1st_bod -
+                                    (vo.ttlphInflw - vo.psbr_dschrTrwtr) *
+                                            vo.finalSttnk_bod -
+                                    2.86 *
+                                            vo.schinOtflw *
+                                            vo.firstSttnk_1st_tn -
+                                    (vo.ttlphInflw - vo.psbr_dschrTrwtr) *
+                                            vo.finalSttnk_tn
+                    );
 
-        double OD2 =
-                B * (
-                    1680 *
-                    vo.denipho_rctnTank_mlss *
-                    0.772 /
-                    1000
-                );
+            OD2 =
+                    B * (
+                            1680 *
+                                    vo.denipho_rctnTank_mlss *
+                                    0.772 /
+                                    1000
+                    );
 
-        double OD3 =
-                4.57 * (
-                        0.7 *
-                        vo.schinOtflw *
-                        vo.firstSttnk_1st_tn -
-                        0.2 *
-                        (vo.ttlphInflw - vo.psbr_dschrTrwtr) *
-                        vo.finalSttnk_tn -
-                        0.08 *
-                        vo.finalSttnk_excwtAmnt
-                );
+            OD3 =
+                    4.57 * (
+                            0.7 *
+                                    vo.schinOtflw *
+                                    vo.firstSttnk_1st_tn -
+                                    0.2 *
+                                            (vo.ttlphInflw - vo.psbr_dschrTrwtr) *
+                                            vo.finalSttnk_tn -
+                                    0.08 *
+                                            vo.finalSttnk_excwtAmnt
+                    );
 
-        double OD4 =
-                vo.denipho_rctnTank_do *
-                vo.schinOtflw *
-                (
-                    1 +
-                    R +
-                    vo.intrmArtnk_bncRate /
-                    100
-                ) / 1000;
+            OD4 =
+                    vo.denipho_rctnTank_do *
+                            vo.schinOtflw *
+                            (
+                                    1 +
+                                            R +
+                                            vo.intrmArtnk_bncRate /
+                                                    100
+                            ) / 1000;
+        }catch (ArithmeticException e){
+            return 0;
+        }
+
 
 //        System.out.println("OD1 : "+OD1);
 //        System.out.println("OD2 : "+OD2);
@@ -595,21 +604,24 @@ public class PreRgstDataService extends BaseService {
 		double P = 101.3;
 		double T2 = 20;
 
-		double SOR =
-				    AOR
-                        *
+		double SOR = 0;
+        try {
+            SOR =	AOR
+                    *
                     1
-                        /
+                    /
                     Math.pow(1.024, (T1 - T2))
-						*
+                    *
                     Cs1 * r
-						/
+                    /
                     a * (b * Cs2 * r - Co)
-						*
-					101.3
-						/
-					P
-					;
+                    *
+                    101.3
+                    /
+                    P;
+        }catch (ArithmeticException e){
+            return 0;
+        }
 		return SOR;
 	}
 
@@ -621,16 +633,24 @@ public class PreRgstDataService extends BaseService {
 //        System.out.println("GsCal EA * p * Ow : "+ EA * p * Ow);
 //        System.out.println("GsCal 273 + T1 : "+ 273 + T1);
 //        System.out.println("GsCal 1 / 24 * 60 : "+ 1 / 24 * 60);
-        double Gs =
-                SOR
+        double Gs = 0;
+        try {
+            Gs =
+                    SOR
                     /
-                EA * p * Ow
+                    EA * p * Ow
                     *
-                273 + T1
+                    273 + T1
                     /
-                273
+                    273
                     *
-                1 / 24 * 60;
+                    1 / 24 * 60;
+
+        }catch (ArithmeticException  e){
+            return 0;
+        }
+
+
 
 		return Gs;
 	}
