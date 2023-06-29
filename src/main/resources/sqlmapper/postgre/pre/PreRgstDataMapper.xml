@@ -1421,6 +1421,33 @@
 		limit 5;
 
 	</select>
-
+	<insert id="insertRqrdAirvl" parameterType="PreAirCalRgstVO">
+		<foreach collection="list" item="item" separator=";">
+			INSERT
+			INTO procs_mntrg_prcs_efc(
+			recd_dt	,
+			rqrdairvl,
+			reg_id	,
+			reg_dt	,
+			updt_id	,
+			updt_dt
+			)
+			VALUES
+			(
+			#{item.update_time},
+			#{item.rqrdAirvl},
+			'admin',
+			now(),
+			null,
+			null
+			)
+			ON CONFLICT ON CONSTRAINT prcs_mntr_treat_effi_update_time_key
+			DO UPDATE
+			SET
+			rqrdAirvl	= #{item.rqrdAirvl},
+			updt_id = 'admin',
+			updt_dt = now()
+		</foreach>
+	</insert>
 
 </mapper>
