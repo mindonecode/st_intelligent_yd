@@ -266,4 +266,9 @@ public class PreController extends BaseContoller {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getAvgWeekUtilization(todayDate));
     }
 
+    @GetMapping("/getGsChartData/{selectDate}/{type}")
+    public ResponseObject<List<Map<String, Object>>> getGsChartData(@PathVariable String selectDate, @PathVariable String type){
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getGsChartData(selectDate, type));
+    }
+
 }

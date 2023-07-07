@@ -1,10 +1,7 @@
 package kr.co.mindone.intelligent.prediction.mapper;
 
 
-import kr.co.mindone.intelligent.prediction.vo.PreDeniphoRgstVO;
-import kr.co.mindone.intelligent.prediction.vo.PreEffiRgstVO;
-import kr.co.mindone.intelligent.prediction.vo.PrePsbrRgstVO;
-import kr.co.mindone.intelligent.prediction.vo.PreUtilizationVO;
+import kr.co.mindone.intelligent.prediction.vo.*;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
@@ -54,4 +51,17 @@ public interface PreRgstDataMapper {
 
     List<PreUtilizationVO> getAvgWeekUtilization(String startDate);
 
+	void insertRqrdAirvl(List<PreAirCalRgstVO> gsList);
+
+    List<Map<String, Object>> getGsChartData(String selectDate, String type);
+
+    void insertAirCalData(List<PreAirCalRgstVO> list1);
+
+    List<Map<String, Object>> getFalseAirCalData(String startDate, String endDate);
+
+    Map<String, Object> getPsbrAirCalCurData(String date);
+
+    Map<String, Object> getDeniphoAirCalCurData(String date);
+
+    void updateGsCalCurData(List<Map<String, Object>> update);
 }
