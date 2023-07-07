@@ -320,4 +320,8 @@ public class OptiService extends BaseService {
 	public void postIntlBlwrOpr(IntlBlwrVo intlBlwrVo) {
 		optiMapper.postIntlBlwrOpr(intlBlwrVo);
 	}
+
+    public List<Map<String,Object>> getMsrmInfoData() {
+		return optiMapper.getMsrmInfoData();
+    }
 }

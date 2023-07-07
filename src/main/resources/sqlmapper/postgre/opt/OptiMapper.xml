@@ -845,4 +845,49 @@
         recd_dt desc
         limit 1;
     </select>
+
+    <select id="getMsrmInfoData" resultType="hashMap">
+        with t1 as(
+            select ROW_NUMBER() OVER(ORDER BY (SELECT 1)) AS rownum, fi102_ai_fl, lt101_ai_lev
+            from st_intelligent_schema.infl_vol_tag_clct
+            where flag = 'cur'
+            order by recd_dt desc
+            limit 1
+        ), t2 as(
+            select ROW_NUMBER() OVER(ORDER BY (SELECT 1)) AS rownum, nh1002_ai_nh4, do1002_ai_do, ss501_ai_ss
+            from st_intelligent_schema.new_eqp_tag_clct
+            where flag = 'cur'
+            order by recd_dt desc
+            limit 1
+        ), t3 as(
+            select ROW_NUMBER() OVER(ORDER BY (SELECT 1)) AS rownum, nh4_dnsty
+            from st_intelligent_schema.denipho_sers_msur_dnsty
+            where flag = 'cur'
+            order by recd_dt desc
+            limit 1
+        ), t4 as(
+            select ROW_NUMBER() OVER(ORDER BY (SELECT 1)) AS rownum, do401c_ai_do, mlss403a_ai_mlss
+            from st_intelligent_schema.wot_vol_tag_clct
+            where flag = 'cur'
+            order by recd_dt desc
+            limit 1
+        ), t5 as(
+            select ROW_NUMBER() OVER(ORDER BY (SELECT 1)) AS rownum, pfi1001_ai_fl, po4p403b_ai_po4p
+            from st_intelligent_schema.pac_inpt_vol_predict_data
+            where flag = 'cur'
+            order by recd_dt desc
+            limit 1
+        )
+        select *
+        from t1
+        full outer join t2
+        on t1.rownum = t2.rownum
+        full outer join t3
+        on t1.rownum = t3.rownum
+        full outer join t4
+        on t1.rownum = t4.rownum
+        full outer join t5
+        on t1.rownum = t5.rownum
+    </select>
+
 </mapper>

@@ -86,4 +86,6 @@ public interface OptiMapper {
 	void postIntlBlwrOpr(IntlBlwrVo intlBlwrVo);
 
 	double getBlwValLast();
+
+    List<Map<String, Object>> getMsrmInfoData();
 }

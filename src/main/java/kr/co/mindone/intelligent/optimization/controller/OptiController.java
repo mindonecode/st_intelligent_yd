@@ -221,8 +221,16 @@ public class OptiController extends BaseContoller {
 			notes = "주어진 날짜에 대해 Time시간 데이터 가져옴"
 	)
 	@GetMapping("/getPsbrCntrPanelData/{selectDate}/{time}")
-	public ResponseObject<List<Map<String, Object>>> getPsbrCntrPanelData(@PathVariable String selectDate, @PathVariable String time){
+	public ResponseObject<List<Map<String, Object>>> getPsbrCntrPanelData(@PathVariable String selectDate, @PathVariable String time) {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getPsbrCntrPanelData(selectDate, time));
+	}
+	@ApiOperation(
+			value = "지능화 제어 계측정보 데이터",
+			notes = "제일 최근의 1개 데이터 가져옴"
+	)
+	@GetMapping("/getMsrmInfoData")
+	public ResponseObject<List<Map<String, Object>>> getMsrmInfoData(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getMsrmInfoData());
 	}
 }
 
