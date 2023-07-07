@@ -1459,7 +1459,7 @@
 		where
 		recd_dt &gt;= (to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss') - INTERVAL '1 day')
 		AND
-		recd_dt &lt;= (to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss') - INTERVAL '5 minutes')
+		recd_dt &lt;= to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss')
 		and
 		gs is not null
 		and
