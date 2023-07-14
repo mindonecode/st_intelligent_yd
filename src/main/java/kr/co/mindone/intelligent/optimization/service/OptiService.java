@@ -292,12 +292,12 @@ public class OptiService extends BaseService {
 			double do401c_result = rqrAirVlm * (do401c_ai_do / oxygRqrm);
 			double nh4_result = rqrAirVlm * (nh4_dnsty / oxygRqrm);
 			double sum = orp402a_result + mlss403a_result + do401c_result + nh4_result;
-			double optSum;
-			if(type.equals("denipho")){
-				optSum = (1170 / 75) * blwrVal;
-			}else{
-				optSum = sum * 0.8;
-			}
+			double optSum = sum;
+//			if(type.equals("denipho")){
+//				optSum = (1170 / 75) * blwrVal;
+//			}else{
+//				optSum = sum * 0.8;
+//			}
 			returnMap.put("date", date);
 			returnMap.put("bod", orp402a_result);
 			returnMap.put("mlss", mlss403a_result);
