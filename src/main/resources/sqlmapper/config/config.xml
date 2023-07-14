@@ -91,5 +91,6 @@
         <typeAlias alias="RprtVo" type="kr.co.mindone.intelligent.report.vo.RprtVo" />
         <typeAlias alias="RainFallVo" type="kr.co.mindone.intelligent.monitoring.vo.RainFallVo" />
         <typeAlias alias="AgentVo" type="kr.co.mindone.intelligent.manage.vo.AgentVo" />
+        <typeAlias alias="PreAirCalRgstVO" type="kr.co.mindone.intelligent.prediction.vo.PreAirCalRgstVO" />
     </typeAliases>
 </configuration>

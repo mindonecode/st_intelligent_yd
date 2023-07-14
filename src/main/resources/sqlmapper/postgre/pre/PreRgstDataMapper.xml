@@ -1421,6 +1421,300 @@
 		limit 5;
 
 	</select>
+	<insert id="insertRqrdAirvl" parameterType="PreAirCalRgstVO">
+		<foreach collection="list" item="item" separator=";">
+			INSERT
+			INTO procs_mntrg_prcs_efc(
+			recd_dt	,
+			rqrdairvl,
+			reg_id	,
+			reg_dt	,
+			updt_id	,
+			updt_dt
+			)
+			VALUES
+			(
+			#{item.update_time},
+			#{item.rqrdAirvl},
+			'admin',
+			now(),
+			null,
+			null
+			)
+			ON CONFLICT ON CONSTRAINT prcs_mntr_treat_effi_update_time_key
+			DO UPDATE
+			SET
+			rqrdAirvl	= #{item.rqrdAirvl},
+			updt_id = 'admin',
+			updt_dt = now()
+		</foreach>
+	</insert>
 
-
+	<select id="getGsChartData" resultType="hashMap" parameterType="String">
+		select
+			to_char(recd_dt, 'yy-mm-dd hh24:mi') as recd_dt,
+			gs
+		from
+			rqrd_vlmd
+		where
+		recd_dt &gt;= (to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss') - INTERVAL '1 day')
+		AND
+		recd_dt &lt;= to_timestamp(#{selectDate}, 'yyyy-mm-dd hh24:mi:ss')
+		and
+		gs is not null
+		and
+		blw_knd = #{type}
+		order by
+		recd_dt;
+	</select>
+	
+	<insert id="insertAirCalData" parameterType="PreAirCalRgstVO">
+		<foreach collection="list" item="item" separator=";">
+			INSERT
+			INTO air_cal_oper_data(
+			recd_dt,
+			firststtnk_1st_bod,
+			firststtnk_1st_toc,
+			firststtnk_1st_tn,
+			firststtnk_1st_tp,
+			finalsttnk_bod,
+			finalsttnk_toc,
+			finalsttnk_ss,
+			finalsttnk_tn,
+			finalsttnk_tp,
+			psbr_infl_bod,
+			psbr_infl_toc,
+			psbr_infl_tn,
+			psbr_infl_tp,
+			psbr_spil_bod,
+			psbr_spil_toc,
+			psbr_spil_ss,
+			psbr_spil_tn,
+			psbr_spil_tp,
+			intrmartnk_no2,
+			intrmartnk_bncrate,
+			denipho_rctntank_wtemp,
+			denipho_rctntank_do,
+			denipho_rctntank_mlss,
+			psbr_rctntank_wtemp,
+			psbr_rctntank_do,
+			psbr_rctntank_mlss,
+			schinotflw,
+			psbr_inflwswg,
+			psbr_dschrtrwtr,
+			ttlphinflw,
+			finalsttnk_excwtamnt,
+			intrmartnk_dschramnar,
+			psbr_rctntank_dschramnar,
+			psbr_rctntank_excwtamnt
+			)
+			VALUES
+			(
+			#{item.update_time},
+			#{item.firststtnk_1st_bod},
+			#{item.firststtnk_1st_toc},
+			#{item.firststtnk_1st_tn},
+			#{item.firststtnk_1st_tp},
+			#{item.finalsttnk_bod},
+			#{item.finalsttnk_toc},
+			#{item.finalsttnk_ss},
+			#{item.finalsttnk_tn},
+			#{item.finalsttnk_tp},
+			#{item.psbr_infl_bod},
+			#{item.psbr_infl_toc},
+			#{item.psbr_infl_tn},
+			#{item.psbr_infl_tp},
+			#{item.psbr_spil_bod},
+			#{item.psbr_spil_toc},
+			#{item.psbr_spil_ss},
+			#{item.psbr_spil_tn},
+			#{item.psbr_spil_tp},
+			#{item.intrmartnk_no2},
+			#{item.intrmartnk_bncrate},
+			#{item.denipho_rctntank_wtemp},
+			#{item.denipho_rctntank_do},
+			#{item.denipho_rctntank_mlss},
+			#{item.psbr_rctntank_wtemp},
+			#{item.psbr_rctntank_do},
+			#{item.psbr_rctntank_mlss},
+			#{item.schinotflw},
+			#{item.psbr_inflwswg},
+			#{item.psbr_dschrtrwtr},
+			#{item.ttlphinflw},
+			#{item.finalsttnk_excwtamnt},
+			#{item.intrmartnk_dschramnar},
+			#{item.psbr_rctntank_dschramnar},
+			#{item.psbr_rctntank_excwtamnt}
+			)
+			ON CONFLICT ON CONSTRAINT air_cal_oper_data_un
+			DO UPDATE
+			SET
+			firststtnk_1st_bod = #{item.firststtnk_1st_bod},
+			firststtnk_1st_toc = #{item.firststtnk_1st_toc},
+			firststtnk_1st_tn = #{item.firststtnk_1st_tn},
+			firststtnk_1st_tp = #{item.firststtnk_1st_tp},
+			finalsttnk_bod = #{item.finalsttnk_bod},
+			finalsttnk_toc = #{item.finalsttnk_toc},
+			finalsttnk_ss = #{item.finalsttnk_ss},
+			finalsttnk_tn = #{item.finalsttnk_tn},
+			finalsttnk_tp = #{item.finalsttnk_tp},
+			psbr_infl_bod = #{item.psbr_infl_bod},
+			psbr_infl_toc = #{item.psbr_infl_toc},
+			psbr_infl_tn = #{item.psbr_infl_tn},
+			psbr_infl_tp = #{item.psbr_infl_tp},
+			psbr_spil_bod = #{item.psbr_spil_bod},
+			psbr_spil_toc = #{item.psbr_spil_toc},
+			psbr_spil_ss = #{item.psbr_spil_ss},
+			psbr_spil_tn = #{item.psbr_spil_tn},
+			psbr_spil_tp = #{item.psbr_spil_tp},
+			intrmartnk_no2 = #{item.intrmartnk_no2},
+			intrmartnk_bncrate = #{item.intrmartnk_bncrate},
+			denipho_rctntank_wtemp = #{item.denipho_rctntank_wtemp},
+			denipho_rctntank_do = #{item.denipho_rctntank_do},
+			denipho_rctntank_mlss = #{item.denipho_rctntank_mlss},
+			psbr_rctntank_wtemp = #{item.psbr_rctntank_wtemp},
+			psbr_rctntank_do = #{item.psbr_rctntank_do},
+			psbr_rctntank_mlss = #{item.psbr_rctntank_mlss},
+			schinotflw = #{item.schinotflw},
+			psbr_inflwswg = #{item.psbr_inflwswg},
+			psbr_dschrtrwtr = #{item.psbr_dschrtrwtr},
+			ttlphinflw = #{item.ttlphinflw},
+			finalsttnk_excwtamnt = #{item.finalsttnk_excwtamnt},
+			intrmartnk_dschramnar = #{item.intrmartnk_dschramnar},
+			psbr_rctntank_dschramnar = #{item.psbr_rctntank_dschramnar},
+			psbr_rctntank_excwtamnt = #{item.psbr_rctntank_excwtamnt}
+		</foreach>
+	</insert>
+	
+	<select id="getFalseAirCalData" parameterType="String" resultType="hashMap">
+		select
+		recd_dt,
+		blw_knd
+		from
+		rqrd_vlmd
+		where
+		acr = false
+		and
+		recd_dt &gt;= to_timestamp(#{startDate}, 'yyyy-mm-dd hh24:mi:ss')
+		and
+		recd_dt &lt;= to_timestamp(#{endDate}, 'yyyy-mm-dd hh24:mi:ss');
+	</select>
+	
+	<select id="getPsbrAirCalCurData" parameterType="String" resultType="hashMap">
+		with pac_inpt as(
+		select
+		recd_dt, fi1002_ai_fl
+		from
+		pac_inpt_vol_predict_data
+		where
+		flag = 'cur'
+		and
+		recd_dt = to_timestamp(#{date}, 'yyyy-mm-dd hh24:mi:00')
+		),
+		wot_vol as (
+		select
+		recd_dt, mlss1003_ai_mlss
+		from
+		wot_vol_tag_clct
+		where
+		flag = 'cur'
+		and
+		recd_dt = to_timestamp(#{date}, 'yyyy-mm-dd hh24:mi:00')
+		),
+		frst_sdmt as (
+		select
+		recd_dt, fi1003_ai_fl
+		from
+		frst_sdmt_tank_tag_clct
+		where
+		flag = 'cur'
+		and
+		recd_dt = to_timestamp(#{date}, 'yyyy-mm-dd hh24:mi:00')
+		),
+		new_eqp as (
+		select
+		recd_dt, do1002_ai_do
+		from
+		new_eqp_tag_clct
+		where
+		flag = 'cur'
+		and
+		recd_dt = to_timestamp(#{date}, 'yyyy-mm-dd hh24:mi:00')
+		)
+		select
+		fi1002_ai_fl, mlss1003_ai_mlss, fi1003_ai_fl, do1002_ai_do
+		FROM pac_inpt
+		LEFT JOIN wot_vol USING (recd_dt)
+		LEFT JOIN frst_sdmt USING (recd_dt)
+		LEFT JOIN new_eqp USING (recd_dt);
+	</select>
+	
+	<select id="getDeniphoAirCalCurData" resultType="hashMap" parameterType="String">
+		with pac_inpt as(
+			select
+			recd_dt, fi1002_ai_fl, pfi1001_ai_fl
+			from
+			pac_inpt_vol_predict_data
+			where
+			flag = 'cur'
+			and
+			recd_dt = to_timestamp(#{date}, 'yyyy-mm-dd hh24:mi:00')
+		),
+		infl_vol as(
+			select
+			recd_dt, fi301_ai_fl
+			from
+			infl_vol_tag_clct
+			where
+			flag = 'cur'
+			and
+			recd_dt = to_timestamp(#{date}, 'yyyy-mm-dd hh24:mi:00')
+		),
+		denipho_sers as(
+			select
+			recd_dt, nh4_dnsty, no3_dnsty
+			from
+			denipho_sers_msur_dnsty
+			where
+			flag = 'cur'
+			and
+			recd_dt = to_timestamp(#{date}, 'yyyy-mm-dd hh24:mi:00')
+		),
+		wot_vol as (
+			select
+			recd_dt, mlss403a_ai_mlss, do401c_ai_do
+			from
+			wot_vol_tag_clct
+			where
+			flag = 'cur'
+			and
+			recd_dt = to_timestamp(#{date}, 'yyyy-mm-dd hh24:mi:00')
+		),
+		frst_sdmt as (
+			select
+			recd_dt, fi502_al_fl
+			from
+			frst_sdmt_tank_tag_clct
+			where
+			flag = 'cur'
+			and
+			recd_dt = to_timestamp(#{date}, 'yyyy-mm-dd hh24:mi:00')
+		)
+		select
+		fi502_al_fl, mlss403a_ai_mlss, do401c_ai_do, nh4_dnsty, no3_dnsty, fi301_ai_fl, fi1002_ai_fl, pfi1001_ai_fl
+		from pac_inpt
+		LEFT JOIN infl_vol USING (recd_dt)
+		LEFT JOIN denipho_sers USING (recd_dt)
+		LEFT JOIN wot_vol USING (recd_dt)
+		LEFT JOIN frst_sdmt USING (recd_dt);
+	</select>
+	
+	<update id="updateGsCalCurData" parameterType="hashMap">
+		<foreach collection="list" item="item" separator=";">
+			UPDATE st_intelligent_schema.rqrd_vlmd
+			SET od1=#{item.OD1}, od2=#{item.OD2}, od3=#{item.OD3}, od4=#{item.OD4}, aor=#{item.AOR}, sor=#{item.SOR}, gs=#{item.Gs}, acr=true
+			WHERE recd_dt= to_timestamp(#{item.recd_dt}, 'yyyy-mm-dd hh24:mi:ss') AND blw_knd=#{item.blw_knd};
+		</foreach>
+	</update>
+	
 </mapper>

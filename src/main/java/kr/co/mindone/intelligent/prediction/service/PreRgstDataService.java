@@ -14,12 +14,15 @@ import org.apache.poi.ss.formula.functions.T;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -35,6 +38,8 @@ public class PreRgstDataService extends BaseService {
     PoiExcelParser<PrePsbrRgstVO> poiExcelParserPsbr;
     @Autowired
     PoiExcelParser<PreEffiRgstVO> poiExcelParserEffi;
+	@Autowired
+    PoiExcelParser<PreAirCalRgstVO> poiExcelParserAirCal;
     @Autowired
     JWTSecret jwtSecret;
     public int setPreRgstExcelData(MultipartFile xlsxFile, String token) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
@@ -42,6 +47,7 @@ public class PreRgstDataService extends BaseService {
         List<Date> deniphoCnt = setDeNiPhoExcelData(xlsxFile, userInfo);
         List<Date> psbrCnt = setPsbrExcelData(xlsxFile, userInfo);
         List<Date> effiCnt = setEffiExcelData(xlsxFile);
+	    newAirVolumeDataCalculation(xlsxFile);
         List<Date> lengthList = new ArrayList<>();
         deniphoCnt.forEach(data->{
             if (!lengthList.contains(data)) {
@@ -441,5 +447,578 @@ public class PreRgstDataService extends BaseService {
                 else                                     WeekMap.put(field.getName(), new ArrayList<>(Collections.singleton(tempValue)));
             }
         }
+    }
+
+    private void newAirVolumeDataCalculation(@NotNull MultipartFile xlsxFile) throws IOException, InvocationTargetException, NoSuchMethodException, InstantiationException, IllegalAccessException {
+        ZipSecureFile.setMinInflateRatio(0);
+        Workbook workbook = poiExcelParserAirCal.getWorkBook(xlsxFile);
+        HashMap<String, Integer> sheet0 = new HashMap<>();
+        HashMap<String, Integer> sheet1 = new HashMap<>();
+        sheet0.put(UPDATE_TIME, 0);
+        sheet0.put("firststtnk_1st_bod", 31);
+        sheet0.put("firststtnk_1st_toc", 32);
+        sheet0.put("firststtnk_1st_tn", 34);
+        sheet0.put("firststtnk_1st_tp", 35);
+        sheet0.put("finalsttnk_bod", 39);
+        sheet0.put("finalsttnk_toc", 40);
+        sheet0.put("finalsttnk_ss", 41);
+        sheet0.put("finalsttnk_tn", 42);
+        sheet0.put("finalsttnk_tp", 43);
+        sheet0.put("psbr_infl_bod", 53);
+        sheet0.put("psbr_infl_toc", 54);
+        sheet0.put("psbr_infl_tn", 56);
+        sheet0.put("psbr_infl_tp", 57);
+        sheet0.put("psbr_spil_bod", 61);
+        sheet0.put("psbr_spil_toc", 62);
+        sheet0.put("psbr_spil_ss", 63);
+        sheet0.put("psbr_spil_tn", 64);
+        sheet0.put("psbr_spil_tp", 65);
+        sheet0.put("intrmartnk_no2", 104);
+        sheet0.put("intrmartnk_bncrate", 112);
+        sheet0.put("denipho_rctntank_wtemp", 114);
+        sheet0.put("denipho_rctntank_do", 116);
+        sheet0.put("denipho_rctntank_mlss", 119);
+        sheet0.put("psbr_rctntank_wtemp", 145);
+        sheet0.put("psbr_rctntank_do", 147);
+        sheet0.put("psbr_rctntank_mlss", 150);
+
+        sheet1.put(UPDATE_TIME, 0);
+        sheet1.put("schinotflw", 7);
+        sheet1.put("psbr_inflwswg", 8);
+        sheet1.put("psbr_dschrtrwtr", 9);
+        sheet1.put("ttlphinflw", 10);
+        sheet1.put("finalsttnk_excwtamnt", 18);
+        sheet1.put("intrmartnk_dschramnar", 22);
+        sheet1.put("psbr_rctntank_dschramnar", 23);
+        sheet1.put("psbr_rctntank_excwtamnt", 26);
+
+        List<Date> expList1 = new ArrayList<>();
+        List<Date> expList2 = new ArrayList<>();
+        List<PreAirCalRgstVO> list1 = poiExcelParserAirCal.insertSheetData(PreAirCalRgstVO.class, workbook.getSheetAt(0), sheet0, 3, expList1);
+        List<PreAirCalRgstVO> list2 = poiExcelParserAirCal.insertSheetData(PreAirCalRgstVO.class, workbook.getSheetAt(1), sheet1, 3, expList2);
+
+        Date minDate = list1.get(0).update_time;
+        Date maxDate = list1.get(0).update_time;
+		List<PreAirCalRgstVO> GsList = new ArrayList<>();
+        for(PreAirCalRgstVO vo1: list1){
+            Date nowDate = vo1.update_time;
+            if(nowDate.before(minDate)){
+                minDate = nowDate;
+            }
+            if(nowDate.after(maxDate)){
+                maxDate = nowDate;
+            }
+            for(PreAirCalRgstVO vo2: list2){
+                if(vo1.update_time.equals(vo2.update_time)){
+                    vo1.schinotflw = vo2.schinotflw;
+                    vo1.psbr_inflwswg = vo2.psbr_inflwswg;
+                    vo1.psbr_dschrtrwtr = vo2.psbr_dschrtrwtr;
+                    vo1.ttlphinflw = vo2.ttlphinflw;
+                    vo1.finalsttnk_excwtamnt = vo2.finalsttnk_excwtamnt;
+                    vo1.intrmartnk_dschramnar = vo2.intrmartnk_dschramnar;
+                    vo1.psbr_rctntank_dschramnar = vo2.psbr_rctntank_dschramnar;
+                    vo1.psbr_rctntank_excwtamnt = vo2.psbr_rctntank_excwtamnt;
+                    break;
+                }
+            }
+
+//            double T1 = vo1.denipho_rctnTank_wtemp;
+//            System.out.println(vo1.toString());
+//            double AOR = AORCal(vo1);
+//            double SOR = SORCal(AOR, T1);
+//            double Gs = GsCal(SOR, T1);
+//            System.out.println("SOR : "+SOR);
+//            System.out.println("AOR : "+AOR);
+//            System.out.println("Gs : "+Gs);
+
+
+//            PreAirCalRgstVO GsVo = new PreAirCalRgstVO();
+//            GsVo.update_time = vo1.update_time;
+//            GsVo.rqrdAirvl = Gs;
+//            GsList.add(GsVo);
+
+        }
+        //필요공기량 계산 일자료 업데이트
+        preRgstDataMapper.insertAirCalData(list1);
+
+        //업로드된 일자료 최소 날짜 +1, 최대날짜 -1 만큼 기간선정
+        String startDate = dateFormat(minDate, "min");
+        String endDate = dateFormat(maxDate, "max");
+
+        
+        //비동기 계산
+        recalculationRqdAirVol(list1, startDate, endDate);
+//        preRgstDataMapper.insertRqrdAirvl(GsList);
+
+    }
+    @Async
+    public void recalculationRqdAirVol(List<PreAirCalRgstVO> dayData, String startDate, String endDate){
+        List<Map<String, Object>> reCalData = preRgstDataMapper.getFalseAirCalData(startDate, endDate);
+        List<Map<String, Object>> updateList = new ArrayList<>();
+        for(Map<String, Object> map:reCalData){
+            //반복 map 데이터 추출
+            Date date = (Date) map.get("recd_dt");
+            String blw_knd = (String) map.get("blw_knd");
+            if(blw_knd == null){
+                System.out.println("null 발생");
+            }
+
+
+            //update 할 데이터 map
+            Map<String, Object> updateData = new HashMap<>();
+
+
+            //target일자료 데이터
+            PreAirCalRgstVO vo = getTargetAirCalRgst(dayData, date);
+            String selectDate = dateFormat(date, "now");
+
+            //데이터 선언
+            double A = 0.6;
+            double B = 0.05;
+            double R = 0;
+            double T1 = 0;
+            double OD1 = 0;
+            double OD2 = 0;
+            double OD3 = 0;
+            double OD4 = 0;
+            double AOR = 0;
+            double OD4_lst = (1 + R + vo.intrmartnk_bncrate / 100) / 1000;
+            //type에 따른 송풍기 별 계산 시작
+            if(blw_knd.equals("denipho")){
+                T1 = vo.denipho_rctntank_wtemp;
+
+                // 해당 일시의 분자료 데이터
+                Map<String, Object> curData = preRgstDataMapper.getDeniphoAirCalCurData(selectDate);
+
+                // 형 변환 전 데이터 추출
+                BigDecimal fi502_al_fl_big = (BigDecimal) curData.get("fi502_al_fl");
+                BigDecimal mlss403a_ai_mlss_big = (BigDecimal) curData.get("mlss403a_ai_mlss");
+                BigDecimal do401c_ai_do_big = (BigDecimal) curData.get("do401c_ai_do");
+                BigDecimal nh4_dnsty_big = (BigDecimal) curData.get("nh4_dnsty");
+                BigDecimal no3_dnsty_big = (BigDecimal) curData.get("no3_dnsty");
+                BigDecimal fi301_ai_fl_big = (BigDecimal) curData.get("fi301_ai_fl");
+                BigDecimal fi1002_ai_fl_big = (BigDecimal) curData.get("fi1002_ai_fl");
+                BigDecimal pfi1001_ai_fl_big = (BigDecimal) curData.get("pfi1001_ai_fl");
+
+                //데이터 null 체크(null일시 일자료 데이터 대입) 후 double에 대입(수식계산을 위해)
+                double fi502_al_fl;
+                if(fi502_al_fl_big == null){
+                    fi502_al_fl = vo.finalsttnk_excwtamnt;
+                }else{
+                    fi502_al_fl = fi502_al_fl_big.doubleValue();
+                }
+
+                double mlss403a_ai_mlss;
+                if(mlss403a_ai_mlss_big == null){
+                    mlss403a_ai_mlss = vo.psbr_rctntank_wtemp;
+                }else{
+                    mlss403a_ai_mlss = mlss403a_ai_mlss_big.doubleValue();
+                }
+
+                double do401c_ai_do;
+                if(do401c_ai_do_big == null){
+                    do401c_ai_do = vo.denipho_rctntank_do;
+                }else{
+                    do401c_ai_do = do401c_ai_do_big.doubleValue();
+                }
+
+                double nh4_dnsty;
+                if(nh4_dnsty_big == null){
+                    nh4_dnsty = vo.firststtnk_1st_tn;
+                }else{
+                    nh4_dnsty = nh4_dnsty_big.doubleValue();
+                }
+
+                double no3_dnsty;
+                if(no3_dnsty_big == null){
+                    no3_dnsty = vo.finalsttnk_tn;
+                }else{
+                    no3_dnsty = no3_dnsty_big.doubleValue();
+                }
+
+                double fi301_ai_fl;
+                if(fi301_ai_fl_big == null){
+                    fi301_ai_fl = vo.schinotflw;
+                }else {
+                    fi301_ai_fl = fi301_ai_fl_big.doubleValue();
+                }
+
+                double fi1002_ai_fl;
+                if(fi1002_ai_fl_big == null){
+                    fi1002_ai_fl = vo.psbr_dschrtrwtr;
+                }else{
+                    fi1002_ai_fl = fi1002_ai_fl_big.doubleValue();
+                }
+
+                double pfi1001_ai_fl;
+                if(pfi1001_ai_fl_big == null){
+                    pfi1001_ai_fl = vo.ttlphinflw;
+                }else{
+                    pfi1001_ai_fl = pfi1001_ai_fl_big.doubleValue();
+                }
+
+                //수식 계산 OD1
+                try {
+                    OD1 = A * (
+                            fi301_ai_fl * vo.firststtnk_1st_bod / 1000
+                            -
+                            (pfi1001_ai_fl - fi1002_ai_fl) * vo.finalsttnk_bod / 1000
+                            -
+                            2.86 * (
+                                fi301_ai_fl * nh4_dnsty / 1000
+                                -
+                                (pfi1001_ai_fl - fi1002_ai_fl) * no3_dnsty / 1000
+                            )
+                    );
+                }catch (ArithmeticException e){
+                    OD1 = 0;
+                }
+
+                try {
+                    OD2 = B * (
+                            1680 * mlss403a_ai_mlss * 0.772 / 1000
+                    );
+                }catch (ArithmeticException e){
+                    OD2 = 0;
+                }
+                try {
+                    OD3 = 4.57 * (
+                            0.7 * fi301_ai_fl * nh4_dnsty / 1000
+                            -
+                            0.2 * (pfi1001_ai_fl - fi1002_ai_fl) * no3_dnsty / 1000
+                            -
+                            0.08 * fi502_al_fl / 1000
+                    );
+                }catch (ArithmeticException e){
+                    OD3 = 0;
+                }
+
+                try {
+                    OD4 = do401c_ai_do * fi301_ai_fl * OD4_lst;
+                }catch (ArithmeticException e){
+                    OD4 = 0;
+                }
+
+            }else if(blw_knd.equals("psbr")){
+                T1 = vo.psbr_rctntank_wtemp;
+                Map<String, Object> curData = preRgstDataMapper.getPsbrAirCalCurData(selectDate);
+                BigDecimal fi1002_ai_fl_big = (BigDecimal) curData.get("fi1002_ai_fl");
+                BigDecimal mlss1003_ai_mlss_big = (BigDecimal) curData.get("mlss1003_ai_mlss");
+                BigDecimal fi1003_ai_fl_big = (BigDecimal) curData.get("fi1003_ai_fl");
+                BigDecimal do1002_ai_do_big = (BigDecimal) curData.get("do1002_ai_do");
+
+                double fi1002_ai_fl;
+                if(fi1002_ai_fl_big == null){
+                    fi1002_ai_fl = vo.psbr_dschrtrwtr;
+                }else{
+                    fi1002_ai_fl = fi1002_ai_fl_big.doubleValue();
+                }
+
+                double mlss1003_ai_mlss;
+                if(mlss1003_ai_mlss_big == null){
+                    mlss1003_ai_mlss = vo.psbr_rctntank_mlss;
+                }else {
+                    mlss1003_ai_mlss = mlss1003_ai_mlss_big.doubleValue();
+                }
+
+                double fi1003_ai_fl;
+                if(fi1003_ai_fl_big == null){
+                    fi1003_ai_fl = vo.psbr_rctntank_excwtamnt;
+                }else{
+                    fi1003_ai_fl = fi1003_ai_fl_big.doubleValue();
+                }
+
+                double do1002_ai_do;
+                if(do1002_ai_do_big == null){
+                    do1002_ai_do = vo.psbr_rctntank_do;
+                }else {
+                    do1002_ai_do = do1002_ai_do_big.doubleValue();
+                }
+
+                try {
+                    OD1 = A * (
+                            vo.psbr_inflwswg * vo.psbr_infl_bod / 1000
+                            -
+                            fi1002_ai_fl * vo.psbr_spil_bod / 1000
+                            -
+                            2.86 * (
+                                vo.psbr_inflwswg * vo.psbr_infl_tn / 1000
+                                -
+                                fi1002_ai_fl * vo.psbr_spil_tn / 1000
+                            )
+                    );
+                }catch (ArithmeticException e){
+                    OD1 = 0;
+                }
+
+                try {
+                    OD2 = B * (
+                            1680 * mlss1003_ai_mlss * 0.772 / 1000
+                    );
+                }catch (ArithmeticException e){
+                    OD2 = 0;
+                }
+
+                try {
+                    OD3 = 4.57 * (
+                            0.7 * vo.psbr_inflwswg * vo.psbr_infl_tn / 1000
+                            -
+                            0.2 * fi1002_ai_fl * vo.psbr_spil_tn / 1000
+                                    -
+                            0.08 * fi1003_ai_fl / 1000
+                    );
+                }catch (ArithmeticException e){
+                    OD3 = 0;
+                }
+
+                try {
+                    OD4 = do1002_ai_do * vo.psbr_inflwswg * OD4_lst;
+                }catch (ArithmeticException e){
+                    OD4 = 0;
+                }
+
+            }
+            //공통 수식
+            AOR = OD1 + OD2 + OD3 + OD4;
+            double SOR = SORCal(AOR, T1);
+            double Gs = GsCal(SOR, T1);
+            System.out.println(selectDate);
+            updateData.put("recd_dt", selectDate);
+            updateData.put("acr", true);
+            updateData.put("blw_knd", blw_knd);
+            updateData.put("OD1", OD1);
+            updateData.put("OD2", OD2);
+            updateData.put("OD3", OD3);
+            updateData.put("OD4", OD4);
+            updateData.put("AOR", AOR);
+            updateData.put("SOR", SOR);
+            updateData.put("Gs", Gs);
+
+            updateList.add(updateData);
+        }
+        int cnt = 0;
+        List<Map<String, Object>> update = new ArrayList<>();
+        for(Map<String, Object> map:updateList){
+            cnt++;
+            update.add(map);
+
+            if(cnt >= 1000 || map == updateList.get(updateList.size() - 1)){
+                preRgstDataMapper.updateGsCalCurData(update);
+                cnt = 0;
+                update.clear();
+            }
+        }
+        System.out.println(startDate);
+        System.out.println(endDate);
+        System.out.println(reCalData);
+    }
+
+    private PreAirCalRgstVO getTargetAirCalRgst(List<PreAirCalRgstVO> list,Date date){
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        calendar.add(Calendar.DAY_OF_MONTH, -1);
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        String targetDate = formatter.format(calendar.getTime());
+        PreAirCalRgstVO returnVo = new PreAirCalRgstVO();
+        for(PreAirCalRgstVO vo:list){
+            String voDate = formatter.format(vo.update_time);
+            if(targetDate.equals(voDate)){
+                returnVo = vo;
+                break;
+            }
+
+        }
+        return returnVo;
+    }
+    private String dateFormat(Date selectDate, String type){
+        String returnDate = null;
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(selectDate);
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        if(type.equals("min")){
+            calendar.add(Calendar.DAY_OF_MONTH, 1);
+            calendar.set(Calendar.HOUR_OF_DAY, 00);
+            calendar.set(Calendar.MINUTE, 00);
+            calendar.set(Calendar.SECOND, 00);
+            returnDate = formatter.format(calendar.getTime());
+        }else if(type.equals("max")){
+            calendar.add(Calendar.DAY_OF_MONTH, -1);
+            calendar.set(Calendar.HOUR_OF_DAY, 23);
+            calendar.set(Calendar.MINUTE, 59);
+            calendar.set(Calendar.SECOND, 59);
+            returnDate = formatter.format(calendar.getTime());
+        }else{
+            returnDate = formatter.format(selectDate);
+        }
+
+        return returnDate;
+    }
+
+    private double AORCal(PreAirCalRgstVO vo){
+        double A = 0.6;
+        double B = 0.05;
+        double R = 0;
+        double OD1 = 0;
+        double OD2 = 0;
+        double OD3 = 0;
+        double OD4 = 0;
+
+        try {
+            OD1 =
+                    A * (
+                            vo.schinotflw * vo.firststtnk_1st_bod
+                            /
+                            1000
+                            -
+                            (vo.ttlphinflw - vo.psbr_dschrtrwtr) *
+                            vo.finalsttnk_bod
+                            /
+                            1000
+                            -
+                            2.86
+                            *
+                            (
+                                vo.schinotflw
+                                *
+                                vo.firststtnk_1st_tn
+                                /
+                                1000
+                                -
+                                (vo.ttlphinflw - vo.psbr_dschrtrwtr)
+                                *
+                                vo.finalsttnk_tn
+                                /
+                                1000
+                            )
+                    );
+
+            OD2 =
+                    B * (
+                            1680
+                            *
+                            vo.denipho_rctntank_mlss
+                            *
+                            0.772
+                            /
+                            1000
+                    );
+
+            OD3 =
+                    4.57 * (
+                            0.7
+                            *
+                            vo.schinotflw
+                            *
+                            vo.firststtnk_1st_tn
+                            /
+                            1000
+                            -
+                            0.2
+                            *
+                            (vo.ttlphinflw - vo.psbr_dschrtrwtr)
+                            *
+                            vo.finalsttnk_tn
+                            /
+                            1000
+                            -
+                            0.08
+                            *
+                            vo.finalsttnk_excwtamnt
+                            /
+                            1000
+                    );
+
+            OD4 =
+                    vo.denipho_rctntank_do
+                    *
+                    vo.schinotflw
+                    *
+                    (
+                        1
+                        +
+                        R
+                        +
+                        vo.intrmartnk_bncrate
+                        /
+                        100
+                    ) / 1000;
+        }catch (ArithmeticException e){
+            return 0;
+        }
+
+
+        System.out.println("OD1 : "+OD1);
+        System.out.println("OD2 : "+OD2);
+        System.out.println("OD3 : "+OD3);
+        System.out.println("OD4 : "+OD4);
+
+        return OD1 + OD2 + OD3 + OD4;
+    }
+
+	private double SORCal(double AOR, double T1){
+		double Cs1 = 9.08;
+		double r = 1.22;
+		double a = 0.83;
+		double b = 0.95;
+		double Cs2 = 10.77;
+		double Co = 2;
+		double P = 101.3;
+		double T2 = 20;
+
+		double SOR = 0;
+        try {
+            SOR =	AOR
+                    *
+                    1
+                    /
+                    Math.pow(1.024, (T1 - T2))
+                    *
+                    Cs1 * r
+                    /
+                    (a * (b * Cs2 * r - Co))
+                    *
+                    101.3
+                    /
+                    P;
+        }catch (ArithmeticException e){
+            return 0;
+        }
+		return SOR;
+	}
+
+	private double GsCal(double SOR, double T1){
+		double EA = 0.25;
+		double p = 1.2923;
+		double Ow = 0.2315;
+//        System.out.println("GsCal SOR : "+ SOR);
+//        System.out.println("GsCal EA * p * Ow : "+ EA * p * Ow);
+//        System.out.println("GsCal 273 + T1 : "+ 273 + T1);
+//        System.out.println("GsCal 1 / 24 * 60 : "+ 1 / 24 * 60);
+        double Gs = 0;
+        try {
+            Gs =
+                    SOR
+                    /
+                    (EA * p * Ow)
+                    *
+                    (273 + T1)
+                    /
+                    273
+                    *
+                    1
+                    /
+                    (24 * 60);
+
+        }catch (ArithmeticException  e){
+            return 0;
+        }
+
+
+
+		return Gs;
+	}
+
+    public List<Map<String, Object>> getGsChartData(String selectDate, String type) {
+        return preRgstDataMapper.getGsChartData(selectDate, type);
     }
 }
