@@ -5,7 +5,7 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.Parameter;
-import kr.co.mindone.intelligent.common.base.BaseContoller;
+import kr.co.mindone.intelligent.common.base.BaseController;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.exception.exception.ExcelException;
@@ -15,7 +15,6 @@ import kr.co.mindone.intelligent.monitoring.service.MainMonService;
 import kr.co.mindone.intelligent.monitoring.service.MonitoringService;
 import kr.co.mindone.intelligent.monitoring.service.WeatherService;
 import kr.co.mindone.intelligent.monitoring.vo.*;
-import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -38,7 +37,7 @@ import java.util.Map;
 @Api(tags = "Monitoring")
 @RequestMapping("mon")
 @RestController
-public class MonitoringController extends BaseContoller {
+public class MonitoringController extends BaseController {
 	@Autowired
 	MonitoringService monitoringService;
 	@Autowired

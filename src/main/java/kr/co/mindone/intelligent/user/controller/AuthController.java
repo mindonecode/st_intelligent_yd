@@ -3,10 +3,9 @@ package kr.co.mindone.intelligent.user.controller;
 import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import kr.co.mindone.intelligent.common.base.BaseContoller;
+import kr.co.mindone.intelligent.common.base.BaseController;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
-import kr.co.mindone.intelligent.optimization.vo.OptiCntrCndtVo;
 import kr.co.mindone.intelligent.user.service.AuthService;
 import kr.co.mindone.intelligent.user.vo.AuthInfo;
 import kr.co.mindone.intelligent.user.vo.AuthMenuInfo;
@@ -15,7 +14,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.*;
 
-import java.text.ParseException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +23,7 @@ import java.util.Map;
 @Slf4j
 @RestController
 @RequestMapping("auth")
-public class AuthController extends BaseContoller {
+public class AuthController extends BaseController {
 	AuthService authService;
 
 

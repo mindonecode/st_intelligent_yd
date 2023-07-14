@@ -3,12 +3,11 @@ package kr.co.mindone.intelligent.manage.controller;
 import com.google.gson.Gson;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import kr.co.mindone.intelligent.common.base.BaseContoller;
+import kr.co.mindone.intelligent.common.base.BaseController;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.manage.service.*;
 import kr.co.mindone.intelligent.manage.vo.*;
-import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +19,7 @@ import java.util.Map;
 @Api(tags = "Manage")
 @RequestMapping("mng")
 @RestController
-public class ManageController extends BaseContoller {
+public class ManageController extends BaseController {
     @Autowired
     CodeService codeService;
     @Autowired

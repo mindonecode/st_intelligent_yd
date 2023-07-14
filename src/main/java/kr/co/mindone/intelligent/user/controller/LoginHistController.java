@@ -2,7 +2,7 @@ package kr.co.mindone.intelligent.user.controller;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import kr.co.mindone.intelligent.common.base.BaseContoller;
+import kr.co.mindone.intelligent.common.base.BaseController;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.user.service.LoginHistService;
@@ -20,7 +20,7 @@ import java.util.List;
 @Slf4j
 @RestController
 @RequestMapping("loginHist")
-public class LoginHistController extends BaseContoller {
+public class LoginHistController extends BaseController {
     LoginHistService loginHistService;
 
     @ApiOperation(
