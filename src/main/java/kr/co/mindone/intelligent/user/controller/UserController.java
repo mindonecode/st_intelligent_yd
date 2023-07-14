@@ -5,14 +5,13 @@ import io.jsonwebtoken.JwtException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import kr.co.mindone.intelligent.common.base.BaseContoller;
+import kr.co.mindone.intelligent.common.base.BaseController;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.exception.exception.AlreadyUserException;
 import kr.co.mindone.intelligent.exception.exception.PasswordIncorrectException;
 import kr.co.mindone.intelligent.user.service.LoginService;
 import kr.co.mindone.intelligent.user.vo.AuthInfo;
-import kr.co.mindone.intelligent.user.vo.AuthMenuInfo;
 import kr.co.mindone.intelligent.user.vo.UserInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +28,7 @@ import java.util.List;
 @Slf4j
 @RequestMapping("user")
 @Api( tags = "User")
-public class UserController extends BaseContoller {
+public class UserController extends BaseController {
     @Autowired
     LoginService loginService;
 

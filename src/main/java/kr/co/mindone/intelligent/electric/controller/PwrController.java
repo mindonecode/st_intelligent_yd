@@ -2,7 +2,7 @@ package kr.co.mindone.intelligent.electric.controller;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import kr.co.mindone.intelligent.common.base.BaseContoller;
+import kr.co.mindone.intelligent.common.base.BaseController;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.electric.service.PwrService;
@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.text.ParseException;
 import java.util.List;
 import java.util.Map;
 
@@ -22,7 +21,7 @@ import java.util.Map;
 @RequestMapping("pwr")
 @AllArgsConstructor
 @RestController
-public class PwrController extends BaseContoller {
+public class PwrController extends BaseController {
 	PwrService pwrService;
 
 	@ApiOperation(

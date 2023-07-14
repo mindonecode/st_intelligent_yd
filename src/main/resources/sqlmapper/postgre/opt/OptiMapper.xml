@@ -338,7 +338,7 @@
     <select id="getOptiWatt" parameterType="hashMap" resultType="OptiWattVo">
         with
         t1 as (
-            select fi102_ai_fl, lt101_ai_lev, recd_dt update_time
+            select fi102_ai_fl, lt101_ai_lev, lt201_ai_lev, recd_dt update_time
             from infl_vol_tag_clct
             where recd_dt &gt;= #{startDate}
             and recd_dt &lt;= #{endDate}

@@ -2,7 +2,7 @@ package kr.co.mindone.intelligent.common.base;
 
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 
-public abstract class BaseContoller {
+public abstract class BaseController {
 	public final static String file = "file";
 	public final static String multiFile = "multipart/form-data";
 	protected <T> ResponseObject<T> makeSuccessObj(String message, T data){
@@ -12,5 +12,4 @@ public abstract class BaseContoller {
 		responseObject.setData(data);
 		return responseObject;
 	}
-
 }

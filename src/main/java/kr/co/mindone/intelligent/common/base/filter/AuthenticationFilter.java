@@ -35,7 +35,6 @@ public class AuthenticationFilter extends OncePerRequestFilter{
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest req, @NonNull HttpServletResponse res, @NonNull FilterChain chain) throws ServletException, IOException {
-//		log.debug("doFilterInternal : "+req.getMethod());
 		if(req.getMethod().equals(OPTIONS.name())){
 //			log.debug(req.getServletPath());
 			chain.doFilter(req, res);
@@ -43,15 +42,14 @@ public class AuthenticationFilter extends OncePerRequestFilter{
 		}
 		if(req.getServletPath().equals("/user/login")
 		|| req.getServletPath().startsWith("/swagger")
+		||req.getServletPath().endsWith("ico")
+		||req.getServletPath().startsWith("/v2")
 		|| req.getServletPath().startsWith("/user/register")
 		|| req.getServletPath().startsWith("/opti/postHmiSample")
 		|| req.getServletPath().startsWith("/opti/updateDeniphoMonth")
 		|| req.getServletPath().startsWith("/opti/postOptiHmiSample")
 		|| req.getServletPath().startsWith("/mon/setTmsInfo")
-		|| req.getServletPath().startsWith("/mon/setMonInflow")
-		|| req.getServletPath().startsWith("/mon/setExcelRainFall")
-		||req.getServletPath().endsWith("ico")
-		||req.getServletPath().startsWith("/v2")){
+		){
 			chain.doFilter(req, res);
 			return;
 		}

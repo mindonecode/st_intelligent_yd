@@ -3,12 +3,11 @@ package kr.co.mindone.intelligent.optimization.controller;
 import com.google.gson.Gson;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import kr.co.mindone.intelligent.common.base.BaseContoller;
+import kr.co.mindone.intelligent.common.base.BaseController;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.optimization.service.OptiService;
 import kr.co.mindone.intelligent.optimization.vo.*;
-import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +22,7 @@ import java.util.Map;
 @Slf4j
 @RequestMapping("opti")
 @RestController
-public class OptiController extends BaseContoller {
+public class OptiController extends BaseController {
 	@Autowired
 	OptiService optiService;
 	@ApiOperation(

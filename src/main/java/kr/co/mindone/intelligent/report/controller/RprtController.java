@@ -2,7 +2,7 @@ package kr.co.mindone.intelligent.report.controller;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import kr.co.mindone.intelligent.common.base.BaseContoller;
+import kr.co.mindone.intelligent.common.base.BaseController;
 import kr.co.mindone.intelligent.common.config.response.ResponseMessage;
 import kr.co.mindone.intelligent.common.config.response.ResponseObject;
 import kr.co.mindone.intelligent.report.service.RprtService;
@@ -22,7 +22,7 @@ import java.util.Map;
 @RequestMapping("rprt")
 @AllArgsConstructor
 @RestController
-public class RprtController extends BaseContoller {
+public class RprtController extends BaseController {
     RprtService rprtService;
 
     @ApiOperation(
