@@ -293,6 +293,7 @@ public class OptiService extends BaseService {
 			double nh4_result = rqrAirVlm * (nh4_dnsty / oxygRqrm);
 			double sum = orp402a_result + mlss403a_result + do401c_result + nh4_result;
 			double optSum = sum;
+			
 //			if(type.equals("denipho")){
 //				optSum = (1170 / 75) * blwrVal;
 //			}else{
