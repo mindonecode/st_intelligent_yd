@@ -88,4 +88,26 @@ public interface OptiMapper {
 	double getBlwValLast();
 
     List<Map<String, Object>> getMsrmInfoData();
+
+	List<Map<String, Object>> getOptiCntrDataDenipho();
+
+	void postOptiCntrDataDenipho(OptiCntrDataDeniphoVo optiCntrDataDeniphoVo);
+
+	List<Map<String, Object>> getOptiCntrDataMlss();
+
+	void postOptiCntrDataMlss(OptiCntrDataMlssVo optiCntrDataMlssVo);
+
+	List<Map<String, Object>> getOptiCntrDataPac();
+
+	void postOptiCntrDataPac(OptiCntrDataPacVo optiCntrDataPacVo);
+
+	List<Map<String, Object>> getOptiCntrDataPsbr();
+
+	void postOptiCntrDataPsbr(OptiCntrDataPsbrVo optiCntrDataPsbrVo);
+
+	List<Map<String, Object>> getOptiCntrDataPump();
+
+	void postOptiCntrDataPump(OptiCntrDataPumpVo optiCntrDataPumpVo);
+
+
 }
