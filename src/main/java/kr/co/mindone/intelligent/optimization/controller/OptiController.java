@@ -220,8 +220,110 @@ public class OptiController extends BaseController {
 			notes = "주어진 날짜에 대해 Time시간 데이터 가져옴"
 	)
 	@GetMapping("/getPsbrCntrPanelData/{selectDate}/{time}")
-	public ResponseObject<List<Map<String, Object>>> getPsbrCntrPanelData(@PathVariable String selectDate, @PathVariable String time){
+	public ResponseObject<List<Map<String, Object>>> getPsbrCntrPanelData(@PathVariable String selectDate, @PathVariable String time) {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getPsbrCntrPanelData(selectDate, time));
 	}
+	@ApiOperation(
+			value = "지능화 제어 계측정보 데이터",
+			notes = "제일 최근의 1개 데이터 가져옴"
+	)
+	@GetMapping("/getMsrmInfoData")
+	public ResponseObject<List<Map<String, Object>>> getMsrmInfoData(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getMsrmInfoData());
+	}
+
+	@ApiOperation(
+			value = "지능화 제어 운전정보 데이터",
+			notes = "제일 최근의 1개 데이터 가져옴"
+	)
+	@GetMapping("/getOptiCntrDataDenipho")
+	public ResponseObject<List<Map<String, Object>>> getOptiCntrDataDenipho(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrDataDenipho());
+	}
+
+	@ApiOperation(value = "지능화 제어 운전값", notes = "지능화 제어 운전값")
+
+	@PostMapping("postOptiCntrDataDenipho")
+	public ResponseObject<String> postOptiCntrDataDenipho(@RequestBody OptiCntrDataDeniphoVo optiCntrDataDeniphoVo) {
+		optiService.postOptiCntrDataDenipho(optiCntrDataDeniphoVo);
+		String cntrListJson = new Gson().toJson(optiCntrDataDeniphoVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
+	}
+
+
+	@ApiOperation(
+			value = "지능화 제어 운전정보 데이터",
+			notes = "제일 최근의 1개 데이터 가져옴"
+	)
+	@GetMapping("/getOptiCntrDataMlss")
+	public ResponseObject<List<Map<String, Object>>> getOptiCntrDataMlss(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrDataMlss());
+	}
+
+	@ApiOperation(value = "지능화 제어 운전값", notes = "지능화 제어 운전값")
+
+	@PostMapping("postOptiCntrDataMlss")
+	public ResponseObject<String> postOptiCntrDataMlss(@RequestBody OptiCntrDataMlssVo optiCntrDataMlssVo) {
+		optiService.postOptiCntrDataMlss(optiCntrDataMlssVo);
+		String cntrListJson = new Gson().toJson(optiCntrDataMlssVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
+	}
+
+	@ApiOperation(
+			value = "지능화 제어 운전정보 데이터",
+			notes = "제일 최근의 1개 데이터 가져옴"
+	)
+	@GetMapping("/getOptiCntrDataPac")
+	public ResponseObject<List<Map<String, Object>>> getOptiCntrDataPac(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrDataPac());
+	}
+
+	@ApiOperation(value = "지능화 제어 운전값", notes = "지능화 제어 운전값")
+
+	@PostMapping("postOptiCntrDataPac")
+	public ResponseObject<String> postOptiCntrDataPac(@RequestBody OptiCntrDataPacVo optiCntrDataPacVo) {
+		optiService.postOptiCntrDataPac(optiCntrDataPacVo);
+		String cntrListJson = new Gson().toJson(optiCntrDataPacVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
+	}
+
+	@ApiOperation(
+			value = "지능화 제어 운전정보 데이터",
+			notes = "제일 최근의 1개 데이터 가져옴"
+	)
+	@GetMapping("/getOptiCntrDataPsbr")
+	public ResponseObject<List<Map<String, Object>>> getOptiCntrDataPsbr(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrDataPsbr());
+	}
+
+	@ApiOperation(value = "지능화 제어 운전값", notes = "지능화 제어 운전값")
+
+	@PostMapping("postOptiCntrDataPsbr")
+	public ResponseObject<String> postOptiCntrDataPsbr(@RequestBody OptiCntrDataPsbrVo optiCntrDataPsbrVo) {
+		optiService.postOptiCntrDataPsbr(optiCntrDataPsbrVo);
+		String cntrListJson = new Gson().toJson(optiCntrDataPsbrVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
+	}
+
+	@ApiOperation(
+			value = "지능화 제어 운전정보 데이터",
+			notes = "제일 최근의 1개 데이터 가져옴"
+	)
+	@GetMapping("/getOptiCntrDataPump")
+	public ResponseObject<List<Map<String, Object>>> getOptiCntrDataPump(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrDataPump());
+	}
+
+	@ApiOperation(value = "지능화 제어 운전값", notes = "지능화 제어 운전값")
+
+	@PostMapping("postOptiCntrDataPump")
+	public ResponseObject<String> postOptiCntrDataPump(@RequestBody OptiCntrDataPumpVo optiCntrDataPumpVo) {
+		optiService.postOptiCntrDataPump(optiCntrDataPumpVo);
+		String cntrListJson = new Gson().toJson(optiCntrDataPumpVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
+	}
+
+
+
 }
 
