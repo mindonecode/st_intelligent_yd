@@ -845,4 +845,147 @@
         recd_dt desc
         limit 1;
     </select>
+
+    <select id="getMsrmInfoData" resultType="hashMap">
+        with t1 as(
+            select ROW_NUMBER() OVER(ORDER BY (SELECT 1)) AS rownum, fi102_ai_fl, lt101_ai_lev
+            from st_intelligent_schema.infl_vol_tag_clct
+            where flag = 'cur'
+            order by recd_dt desc
+            limit 1
+        ), t2 as(
+            select ROW_NUMBER() OVER(ORDER BY (SELECT 1)) AS rownum, nh1002_ai_nh4, do1002_ai_do, ss501_ai_ss
+            from st_intelligent_schema.new_eqp_tag_clct
+            where flag = 'cur'
+            order by recd_dt desc
+            limit 1
+        ), t3 as(
+            select ROW_NUMBER() OVER(ORDER BY (SELECT 1)) AS rownum, nh4_dnsty
+            from st_intelligent_schema.denipho_sers_msur_dnsty
+            where flag = 'cur'
+            order by recd_dt desc
+            limit 1
+        ), t4 as(
+            select ROW_NUMBER() OVER(ORDER BY (SELECT 1)) AS rownum, do401c_ai_do, mlss403a_ai_mlss
+            from st_intelligent_schema.wot_vol_tag_clct
+            where flag = 'cur'
+            order by recd_dt desc
+            limit 1
+        ), t5 as(
+            select ROW_NUMBER() OVER(ORDER BY (SELECT 1)) AS rownum, pfi1001_ai_fl, po4p403b_ai_po4p
+            from st_intelligent_schema.pac_inpt_vol_predict_data
+            where flag = 'cur'
+            order by recd_dt desc
+            limit 1
+        )
+        select *
+        from t1
+        full outer join t2
+        on t1.rownum = t2.rownum
+        full outer join t3
+        on t1.rownum = t3.rownum
+        full outer join t4
+        on t1.rownum = t4.rownum
+        full outer join t5
+        on t1.rownum = t5.rownum
+    </select>
+    <select id="getOptiCntrDataDenipho" parameterType="hashMap" resultType="hashMap">
+        select *
+        from optmz_cntr_denipho
+        where mark ='Y'
+        order by recd_dt desc
+        limit 1
+    </select>
+    <insert id="postOptiCntrDataDenipho" parameterType="OptiCntrDataDeniphoVo">
+        INSERT INTO st_intelligent_schema.optmz_cntr_denipho
+        (flag, recd_dt, fclt_knd, stng_val)
+        VALUES(
+        #{flag},
+        now(),
+        #{fclt_knd},
+        #{stng_val}
+        );
+    </insert>
+
+    <select id="getOptiCntrDataMlss" parameterType="hashMap" resultType="hashMap">
+        select *
+        from optmz_cntr_mlss
+        where mark ='Y'
+        order by recd_dt desc
+        limit 1
+    </select>
+    <insert id="postOptiCntrDataMlss" parameterType="OptiCntrDataMlssVo">
+        INSERT INTO st_intelligent_schema.optmz_cntr_mlss
+        (flag, recd_dt, open_stng_val, close_stng_val)
+        VALUES(
+        #{flag},
+        now(),
+        #{open_stng_val},
+        #{close_stng_val}
+        );
+    </insert>
+
+    <select id="getOptiCntrDataPac" parameterType="hashMap" resultType="hashMap">
+        select *
+        from optmz_cntr_pac
+        where mark ='Y'
+        order by recd_dt desc
+        limit 1
+    </select>
+    <insert id="postOptiCntrDataPac" parameterType="OptiCntrDataPacVo">
+        INSERT INTO st_intelligent_schema.optmz_cntr_pac
+        (flag, recd_dt, fclt_knd, stng_val)
+        VALUES(
+        #{flag},
+        now(),
+        #{fclt_knd},
+        #{stng_val}
+        );
+    </insert>
+
+    <select id="getOptiCntrDataPsbr" parameterType="hashMap" resultType="hashMap">
+        select *
+        from optmz_cntr_psbr
+        where mark ='Y'
+        order by recd_dt desc
+        limit 1
+    </select>
+    <insert id="postOptiCntrDataPsbr" parameterType="OptiCntrDataPsbrVo">
+        INSERT INTO st_intelligent_schema.optmz_cntr_psbr
+        (flag, recd_dt, m1002a_optmz, m1002b_optmz, pm1009a_optmz, pm1009b_optmz)
+        VALUES(
+        #{flag},
+        now(),
+        #{m1002a_optmz},
+        #{m1002b_optmz},
+        #{pm1009a_optmz},
+        #{pm1009b_optmz}
+        );
+
+    </insert>
+
+    <select id="getOptiCntrDataPump" parameterType="hashMap" resultType="hashMap">
+        select *
+        from optmz_cntr_pump
+        where mark ='Y'
+        order by recd_dt desc
+        limit 1
+    </select>
+    <insert id="postOptiCntrDataPump" parameterType="OptiCntrDataPumpVo">
+        INSERT INTO st_intelligent_schema.optmz_cntr_pump
+        (flag, recd_dt, m117a_optmz, m117b_optmz, m117c_optmz, m118_optmz, m117a_hz, m117b_hz, m117c_hz, m118_hz)
+        VALUES(
+        #{flag},
+        now(),
+        #{m117a_optmz},
+        #{m117b_optmz},
+        #{m117c_optmz},
+        #{m118_optmz},
+        #{m117a_hz},
+        #{m117b_hz},
+        #{m117c_hz},
+        #{m118_hz}
+        );
+
+    </insert>
 </mapper>
