@@ -892,7 +892,6 @@
     <select id="getOptiCntrDataDenipho" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_denipho
-        where mark ='Y'
         order by recd_dt desc
         limit 1
     </select>
@@ -910,7 +909,6 @@
     <select id="getOptiCntrDataMlss" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_mlss
-        where mark ='Y'
         order by recd_dt desc
         limit 1
     </select>
@@ -928,7 +926,6 @@
     <select id="getOptiCntrDataPac" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_pac
-        where mark ='Y'
         order by recd_dt desc
         limit 1
     </select>
@@ -946,7 +943,6 @@
     <select id="getOptiCntrDataPsbr" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_psbr
-        where mark ='Y'
         order by recd_dt desc
         limit 1
     </select>
@@ -967,7 +963,6 @@
     <select id="getOptiCntrDataPump" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_pump
-        where mark ='Y'
         order by recd_dt desc
         limit 1
     </select>
