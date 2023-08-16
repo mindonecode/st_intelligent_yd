@@ -333,11 +333,17 @@ public class OptiService extends BaseService {
 	public void postOptiCntrDataDenipho(OptiCntrDataDeniphoVo optiCntrDataDeniphoVo) { optiMapper.postOptiCntrDataDenipho(optiCntrDataDeniphoVo);
 	}
 
+	public void updateOptiCntrDataDenipho(OptiCntrDataDeniphoVo optiCntrDataDeniphoVo) { optiMapper.updateOptiCntrDataDenipho(optiCntrDataDeniphoVo);
+	}
+
 	public List<Map<String,Object>> getOptiCntrDataMlss() {
 		return optiMapper.getOptiCntrDataMlss();
 	}
 
 	public void postOptiCntrDataMlss(OptiCntrDataMlssVo optiCntrDataMlssVo) { optiMapper.postOptiCntrDataMlss(optiCntrDataMlssVo);
+	}
+
+	public void updateOptiCntrDataMlss(OptiCntrDataMlssVo optiCntrDataMlssVo) { optiMapper.updateOptiCntrDataMlss(optiCntrDataMlssVo);
 	}
 
 	public List<Map<String,Object>> getOptiCntrDataPac() {
@@ -346,6 +352,9 @@ public class OptiService extends BaseService {
 
 	public void postOptiCntrDataPac(OptiCntrDataPacVo optiCntrDataPacVo) { optiMapper.postOptiCntrDataPac(optiCntrDataPacVo);
 	}
+	public void updateOptiCntrDataPac(OptiCntrDataPacVo optiCntrDataPacVo) { optiMapper.updateOptiCntrDataPac(optiCntrDataPacVo);
+	}
+
 
 	public List<Map<String,Object>> getOptiCntrDataPsbr() {
 		return optiMapper.getOptiCntrDataPsbr();
@@ -353,11 +362,15 @@ public class OptiService extends BaseService {
 
 	public void postOptiCntrDataPsbr(OptiCntrDataPsbrVo optiCntrDataPsbrVo) { optiMapper.postOptiCntrDataPsbr(optiCntrDataPsbrVo);
 	}
-
+	public void updateOptiCntrDataPsbr(OptiCntrDataPsbrVo optiCntrDataPsbrVo) { optiMapper.updateOptiCntrDataPsbr(optiCntrDataPsbrVo);
+	}
 	public List<Map<String,Object>> getOptiCntrDataPump() {
 		return optiMapper.getOptiCntrDataPump();
 	}
 
 	public void postOptiCntrDataPump(OptiCntrDataPumpVo optiCntrDataPumpVo) { optiMapper.postOptiCntrDataPump(optiCntrDataPumpVo);
+	}
+
+	public void updateOptiCntrDataPump(OptiCntrDataPumpVo optiCntrDataPumpVo) { optiMapper.updateOptiCntrDataPump(optiCntrDataPumpVo);
 	}
 }

@@ -92,22 +92,27 @@ public interface OptiMapper {
 	List<Map<String, Object>> getOptiCntrDataDenipho();
 
 	void postOptiCntrDataDenipho(OptiCntrDataDeniphoVo optiCntrDataDeniphoVo);
+	void updateOptiCntrDataDenipho(OptiCntrDataDeniphoVo optiCntrDataDeniphoVo);
 
 	List<Map<String, Object>> getOptiCntrDataMlss();
 
 	void postOptiCntrDataMlss(OptiCntrDataMlssVo optiCntrDataMlssVo);
+	void updateOptiCntrDataMlss(OptiCntrDataMlssVo optiCntrDataMlssVo);
 
 	List<Map<String, Object>> getOptiCntrDataPac();
 
 	void postOptiCntrDataPac(OptiCntrDataPacVo optiCntrDataPacVo);
-
+	void updateOptiCntrDataPac(OptiCntrDataPacVo optiCntrDataPacVo);
 	List<Map<String, Object>> getOptiCntrDataPsbr();
 
 	void postOptiCntrDataPsbr(OptiCntrDataPsbrVo optiCntrDataPsbrVo);
 
+	void updateOptiCntrDataPsbr(OptiCntrDataPsbrVo optiCntrDataPsbrVo);
+
 	List<Map<String, Object>> getOptiCntrDataPump();
 
 	void postOptiCntrDataPump(OptiCntrDataPumpVo optiCntrDataPumpVo);
+	void updateOptiCntrDataPump(OptiCntrDataPumpVo optiCntrDataPumpVo);
 
 
 }

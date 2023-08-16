@@ -12,7 +12,9 @@ public class OptiCntrDataPsbrVo {
 	public boolean pm1009b_optmz;
 
 	public String flag;
+	public String mark;
 
+	public String status;
 	public Date recd_dt;
 
 }
