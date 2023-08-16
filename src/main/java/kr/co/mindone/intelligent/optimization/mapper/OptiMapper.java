@@ -114,5 +114,7 @@ public interface OptiMapper {
 	void postOptiCntrDataPump(OptiCntrDataPumpVo optiCntrDataPumpVo);
 	void updateOptiCntrDataPump(OptiCntrDataPumpVo optiCntrDataPumpVo);
 
+	List<Map<String, Object>> getOptiCntrDataPumpOrdr();
+
 
 }

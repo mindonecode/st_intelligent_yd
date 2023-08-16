@@ -373,4 +373,8 @@ public class OptiService extends BaseService {
 
 	public void updateOptiCntrDataPump(OptiCntrDataPumpVo optiCntrDataPumpVo) { optiMapper.updateOptiCntrDataPump(optiCntrDataPumpVo);
 	}
+
+	public List<Map<String,Object>> getOptiCntrDataPumpOrdr() {
+		return optiMapper.getOptiCntrDataPumpOrdr();
+	}
 }

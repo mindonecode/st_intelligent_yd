@@ -367,6 +367,14 @@ public class OptiController extends BaseController {
 		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
 	}
 
+	@ApiOperation(
+			value = "지능화 제어 유입펌프 순서 데이터",
+			notes = "제일 최근의 1개 데이터 가져옴"
+	)
+	@GetMapping("/getOptiCntrDataPumpOrdr")
+	public ResponseObject<List<Map<String, Object>>> getOptiCntrDataPumpOrdr(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrDataPumpOrdr());
+	}
 
 }
 

@@ -82,6 +82,7 @@
         <typeAlias alias="OptiCntrDataPumpVo" type="kr.co.mindone.intelligent.optimization.vo.OptiCntrDataPumpVo" />
         <typeAlias alias="OptiCntrDataMlssVo" type="kr.co.mindone.intelligent.optimization.vo.OptiCntrDataMlssVo" />
         <typeAlias alias="OptiCntrDataPacVo" type="kr.co.mindone.intelligent.optimization.vo.OptiCntrDataPacVo" />
+        <typeAlias alias="OptiCntrDataPumpOrdrVo" type="kr.co.mindone.intelligent.optimization.vo.OptiCntrDataPumpOrdrVo" />
 
         <typeAlias alias="MonVbrtVo" type="kr.co.mindone.intelligent.monitoring.vo.MonVbrtVo" />
         <typeAlias alias="GisChartRequestVo" type="kr.co.mindone.intelligent.monitoring.vo.GisChartRequestVo" />
