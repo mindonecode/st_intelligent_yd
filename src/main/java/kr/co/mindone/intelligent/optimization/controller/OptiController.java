@@ -358,6 +358,14 @@ public class OptiController extends BaseController {
 		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
 	}
 
+	@ApiOperation(value = "지능화 제어 운전값", notes = "지능화 제어 운전값")
+
+	@PostMapping("updateOptiCntrDataPump")
+	public ResponseObject<String> updateOptiCntrDataPump(@RequestBody OptiCntrDataPumpVo optiCntrDataPumpVo) {
+		optiService.updateOptiCntrDataPump(optiCntrDataPumpVo);
+		String cntrListJson = new Gson().toJson(optiCntrDataPumpVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
+	}
 
 
 }
