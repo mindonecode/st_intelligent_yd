@@ -1068,11 +1068,11 @@
 
 
     <update id="updateOptiCntrDataPump" parameterType="OptiCntrDataPumpVo">
-        UPDATE st_intelligent_schema.optmz_cntr_psbr
+        UPDATE st_intelligent_schema.optmz_cntr_pump
         SET flag = 'opt', mark = 'P', recd_dt = now()
         WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
         SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_psbr
+        FROM st_intelligent_schema.optmz_cntr_pump
         WHERE flag = 'opt' AND mark = 'Y'
         )
     </update>
