@@ -15,6 +15,9 @@ public class OptiCntrDataVo {
 	public String rltm_oprt;
 
 	public String flag;
+	public String mark;
+
+	public String status;
 
 	public Date recd_dt;
 

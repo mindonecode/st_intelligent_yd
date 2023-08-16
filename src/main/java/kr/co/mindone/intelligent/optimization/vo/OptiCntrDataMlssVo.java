@@ -10,6 +10,10 @@ public class OptiCntrDataMlssVo {
 	public double open_stng_val;
 	public double close_stng_val;
 
+	public String mark;
+
+	public String status;
+
 	public String flag;
 
 	public Date recd_dt;

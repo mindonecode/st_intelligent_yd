@@ -250,6 +250,14 @@ public class OptiController extends BaseController {
 		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
 	}
 
+	@ApiOperation(value = "지능화 제어 운전값", notes = "지능화 제어 운전값")
+
+	@PostMapping("updateOptiCntrDataDenipho")
+	public ResponseObject<String> updateOptiCntrDataDenipho(@RequestBody OptiCntrDataDeniphoVo optiCntrDataDeniphoVo) {
+		optiService.updateOptiCntrDataDenipho(optiCntrDataDeniphoVo);
+		String cntrListJson = new Gson().toJson(optiCntrDataDeniphoVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
+	}
 
 	@ApiOperation(
 			value = "지능화 제어 운전정보 데이터",
@@ -265,6 +273,15 @@ public class OptiController extends BaseController {
 	@PostMapping("postOptiCntrDataMlss")
 	public ResponseObject<String> postOptiCntrDataMlss(@RequestBody OptiCntrDataMlssVo optiCntrDataMlssVo) {
 		optiService.postOptiCntrDataMlss(optiCntrDataMlssVo);
+		String cntrListJson = new Gson().toJson(optiCntrDataMlssVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
+	}
+
+	@ApiOperation(value = "지능화 제어 운전값", notes = "지능화 제어 운전값")
+
+	@PostMapping("updateOptiCntrDataMlss")
+	public ResponseObject<String> updateOptiCntrDataMlss(@RequestBody OptiCntrDataMlssVo optiCntrDataMlssVo) {
+		optiService.updateOptiCntrDataMlss(optiCntrDataMlssVo);
 		String cntrListJson = new Gson().toJson(optiCntrDataMlssVo);
 		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
 	}
@@ -287,6 +304,15 @@ public class OptiController extends BaseController {
 		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
 	}
 
+	@ApiOperation(value = "지능화 제어 운전값", notes = "지능화 제어 운전값")
+
+	@PostMapping("updateOptiCntrDataPac")
+	public ResponseObject<String> updateOptiCntrDataPac(@RequestBody OptiCntrDataPacVo optiCntrDataPacVo) {
+		optiService.updateOptiCntrDataPac(optiCntrDataPacVo);
+		String cntrListJson = new Gson().toJson(optiCntrDataPacVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
+	}
+
 	@ApiOperation(
 			value = "지능화 제어 운전정보 데이터",
 			notes = "제일 최근의 1개 데이터 가져옴"
@@ -301,6 +327,15 @@ public class OptiController extends BaseController {
 	@PostMapping("postOptiCntrDataPsbr")
 	public ResponseObject<String> postOptiCntrDataPsbr(@RequestBody OptiCntrDataPsbrVo optiCntrDataPsbrVo) {
 		optiService.postOptiCntrDataPsbr(optiCntrDataPsbrVo);
+		String cntrListJson = new Gson().toJson(optiCntrDataPsbrVo);
+		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
+	}
+
+	@ApiOperation(value = "지능화 제어 운전값", notes = "지능화 제어 운전값")
+
+	@PostMapping("updateOptiCntrDataPsbr")
+	public ResponseObject<String> updateOptiCntrDataPsbr(@RequestBody OptiCntrDataPsbrVo optiCntrDataPsbrVo) {
+		optiService.updateOptiCntrDataPsbr(optiCntrDataPsbrVo);
 		String cntrListJson = new Gson().toJson(optiCntrDataPsbrVo);
 		return makeSuccessObj(ResponseMessage.INSERT_SUCCESS,cntrListJson);
 	}

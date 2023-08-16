@@ -11,6 +11,10 @@ public class OptiCntrDataDeniphoVo {
 
 	public String flag;
 
+	public String mark;
+
+	public String status;
+
 	public Date recd_dt;
 
 }

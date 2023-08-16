@@ -8,15 +8,18 @@ import java.util.Date;
 public class OptiCntrDataPumpVo {
 	public String fclt_knd;
 	public String fclt_name;
-	public boolean m117a_optmz;
-	public boolean m117b_optmz;
-	public boolean m117c_optmz;
-	public boolean m118_optmz;
-	public double m117a_hz;
-	public double m117b_hz;
-	public double m117c_hz;
-	public double m118_hz;
+	public int m117a_ordr;
+	public int m117b_ordr;
+	public int m117c_ordr;
+	public int m118_ordr;
+	public double h1_hz;
+	public double h2_hz;
+	public double h3_hz;
+	public double h4_hz;
+	public double h5_hz;
 
+	public String mark;
+	public String status;
 	public String flag;
 
 	public Date recd_dt;

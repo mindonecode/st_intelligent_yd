@@ -10,6 +10,9 @@ public class OptiCntrDataPacVo {
 	public double stng_val;
 
 	public String flag;
+	public String mark;
+
+	public String status;
 
 	public Date recd_dt;
 
