@@ -1076,4 +1076,21 @@
         WHERE flag = 'opt' AND mark = 'Y'
         )
     </update>
+
+    <select id="getOptiCntrDataPumpOrdr" parameterType="hashMap" resultType="hashMap">
+        select m117_ao_rus01,m117_ao_rus02,m117_ao_rus03,m117_ao_rus04,m117_ao_fqh1s,m117_ao_fqh2s,m117_ao_fqh3s,m117_ao_fqh4s,m117_ao_fqh5s
+        from st_intelligent_schema.prcs_anly_stng_tag_clct
+        where flag='cur'
+        and m117_ao_rus01!=0
+        and m117_ao_rus02!=0
+        and m117_ao_rus03!=0
+        and m117_ao_rus04!=0
+        and m117_ao_fqh1s!=0
+        and m117_ao_fqh2s!=0
+        and m117_ao_fqh3s!=0
+        and m117_ao_fqh4s!=0
+        and m117_ao_fqh5s!=0
+        order by recd_dt desc
+        limit 1
+    </select>
 </mapper>
