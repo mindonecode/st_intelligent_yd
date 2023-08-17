@@ -906,12 +906,11 @@
         fclt_knd = #{fclt_knd},
         stng_val = #{stng_val},
         status = NULL
-        WHERE
-        stng_val IS NOT NULL
-        AND recd_dt = (
-        SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_denipho
         WHERE stng_val IS NOT NULL
+        AND recd_dt = (
+            SELECT MAX(recd_dt)
+            FROM st_intelligent_schema.optmz_cntr_denipho
+            WHERE stng_val IS NOT NULL
         );
     </insert>
 
@@ -919,9 +918,9 @@
         UPDATE st_intelligent_schema.optmz_cntr_denipho
         SET flag = 'opt', mark = 'P', recd_dt = now()
         WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
-        SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_denipho
-        WHERE flag = 'opt' AND mark = 'Y'
+            SELECT MAX(recd_dt)
+            FROM st_intelligent_schema.optmz_cntr_denipho
+            WHERE flag = 'opt' AND mark = 'Y'
         )
     </update>
 
@@ -942,12 +941,11 @@
         open_stng_val = #{open_stng_val},
         close_stng_val = #{close_stng_val},
         status = NULL
-        WHERE
-        open_stng_val IS NOT NULL
-        AND recd_dt = (
-        SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_mlss
         WHERE open_stng_val IS NOT NULL
+        AND recd_dt = (
+            SELECT MAX(recd_dt)
+            FROM st_intelligent_schema.optmz_cntr_mlss
+            WHERE open_stng_val IS NOT NULL
         );
     </insert>
 
@@ -955,9 +953,9 @@
         UPDATE st_intelligent_schema.optmz_cntr_mlss
         SET flag = 'opt', mark = 'P', recd_dt = now()
         WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
-        SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_mlss
-        WHERE flag = 'opt' AND mark = 'Y'
+            SELECT MAX(recd_dt)
+            FROM st_intelligent_schema.optmz_cntr_mlss
+            WHERE flag = 'opt' AND mark = 'Y'
         )
     </update>
 
@@ -978,12 +976,11 @@
         fclt_knd = #{fclt_knd},
         stng_val = #{stng_val},
         status = NULL
-        WHERE
-        stng_val IS NOT NULL
-        AND recd_dt = (
-        SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_pac
         WHERE stng_val IS NOT NULL
+        AND recd_dt = (
+            SELECT MAX(recd_dt)
+            FROM st_intelligent_schema.optmz_cntr_pac
+            WHERE stng_val IS NOT NULL
         );
     </insert>
 
@@ -991,9 +988,9 @@
         UPDATE st_intelligent_schema.optmz_cntr_pac
         SET flag = 'opt', mark = 'P', recd_dt = now()
         WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
-        SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_pac
-        WHERE flag = 'opt' AND mark = 'Y'
+            SELECT MAX(recd_dt)
+            FROM st_intelligent_schema.optmz_cntr_pac
+            WHERE flag = 'opt' AND mark = 'Y'
         )
     </update>
 
@@ -1017,14 +1014,13 @@
         pm1009a_optmz=#{pm1009a_optmz},
         pm1009b_optmz= #{pm1009b_optmz},
         status = NULL
-        WHERE
-        m1002a_optmz IS NOT NULL
-        OR m1002b_optmz IS NOT NULL
-        AND recd_dt = (
-        SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_psbr
         WHERE m1002a_optmz IS NOT NULL
         OR m1002b_optmz IS NOT NULL
+        AND recd_dt = (
+            SELECT MAX(recd_dt)
+            FROM st_intelligent_schema.optmz_cntr_psbr
+            WHERE m1002a_optmz IS NOT NULL
+            OR m1002b_optmz IS NOT NULL
         );
     </insert>
 
@@ -1032,9 +1028,9 @@
         UPDATE st_intelligent_schema.optmz_cntr_psbr
         SET flag = 'opt', mark = 'P', recd_dt = now()
         WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
-        SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_psbr
-        WHERE flag = 'opt' AND mark = 'Y'
+            SELECT MAX(recd_dt)
+            FROM st_intelligent_schema.optmz_cntr_psbr
+            WHERE flag = 'opt' AND mark = 'Y'
         )
     </update>
 
@@ -1062,12 +1058,11 @@
         h4_hz= #{h4_hz},
         h5_hz= #{h5_hz},
         status = NULL
-        WHERE
-        m117a_ordr IS NOT NULL
-        AND recd_dt = (
-        SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_pump
         WHERE m117a_ordr IS NOT NULL
+        AND recd_dt = (
+            SELECT MAX(recd_dt)
+            FROM st_intelligent_schema.optmz_cntr_pump
+            WHERE m117a_ordr IS NOT NULL
         );
     </insert>
 
@@ -1076,9 +1071,9 @@
         UPDATE st_intelligent_schema.optmz_cntr_pump
         SET flag = 'opt', mark = 'P', recd_dt = now()
         WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
-        SELECT MAX(recd_dt)
-        FROM st_intelligent_schema.optmz_cntr_pump
-        WHERE flag = 'opt' AND mark = 'Y'
+            SELECT MAX(recd_dt)
+            FROM st_intelligent_schema.optmz_cntr_pump
+            WHERE flag = 'opt' AND mark = 'Y'
         )
     </update>
 
