@@ -898,30 +898,31 @@
         limit 1
     </select>
     <insert id="postOptiCntrDataDenipho" parameterType="OptiCntrDataDeniphoVo">
-        UPDATE st_intelligent_schema.optmz_cntr_denipho
-        SET
-        flag = #{flag},
-        recd_dt = now(),
-        mark = #{mark},
-        fclt_knd = #{fclt_knd},
-        stng_val = #{stng_val},
-        status = NULL
-        WHERE stng_val IS NOT NULL
-        AND recd_dt = (
-            SELECT MAX(recd_dt)
-            FROM st_intelligent_schema.optmz_cntr_denipho
-            WHERE stng_val IS NOT NULL
-        );
+        INSERT INTO st_intelligent_schema.optmz_cntr_denipho
+        (flag, recd_dt, mark, fclt_knd, stng_val, status)
+        VALUES(#{flag}, now(), #{mark}, #{fclt_knd}, #{stng_val}, null)
     </insert>
 
     <update id="updateOptiCntrDataDenipho" parameterType="OptiCntrDataDeniphoVo">
-        UPDATE st_intelligent_schema.optmz_cntr_denipho
-        SET flag = 'opt', mark = 'P', recd_dt = now()
-        WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
-            SELECT MAX(recd_dt)
-            FROM st_intelligent_schema.optmz_cntr_denipho
-            WHERE flag = 'opt' AND mark = 'Y'
+        WITH t1 AS (
+        SELECT flag, fclt_knd, stng_val
+        FROM optmz_cntr_denipho
+        WHERE recd_dt = (SELECT MAX(recd_dt) FROM optmz_cntr_denipho WHERE mark = 'P')
+        ),
+        t2 AS (
+        SELECT flag
+        FROM optmz_cntr_denipho ocd
+        WHERE recd_dt = (SELECT MAX(recd_dt) FROM optmz_cntr_denipho WHERE mark = 'M')
         )
+        INSERT INTO optmz_cntr_denipho (flag, recd_dt, mark, fclt_knd, stng_val, status)
+        SELECT
+        t2.flag, now(), 'P', t1.fclt_knd, t1.stng_val, null
+        FROM t1, t2
+        WHERE NOT EXISTS (
+        SELECT 1
+        FROM optmz_cntr_denipho
+        WHERE t1.flag = t2.flag
+        );
     </update>
 
     <select id="getOptiCntrDataMlss" parameterType="hashMap" resultType="hashMap">
@@ -933,30 +934,31 @@
         limit 1
     </select>
     <insert id="postOptiCntrDataMlss" parameterType="OptiCntrDataMlssVo">
-        UPDATE st_intelligent_schema.optmz_cntr_mlss
-        SET
-        flag = #{flag},
-        recd_dt = now(),
-        mark = #{mark},
-        open_stng_val = #{open_stng_val},
-        close_stng_val = #{close_stng_val},
-        status = NULL
-        WHERE open_stng_val IS NOT NULL
-        AND recd_dt = (
-            SELECT MAX(recd_dt)
-            FROM st_intelligent_schema.optmz_cntr_mlss
-            WHERE open_stng_val IS NOT NULL
-        );
+        INSERT INTO st_intelligent_schema.optmz_cntr_mlss
+        (flag, recd_dt, mark, open_stng_val, close_stng_val, status)
+        VALUES(#{flag}, now(), #{mark}, #{open_stng_val}, #{close_stng_val}, null);
     </insert>
 
     <update id="updateOptiCntrDataMlss" parameterType="OptiCntrDataMlssVo">
-        UPDATE st_intelligent_schema.optmz_cntr_mlss
-        SET flag = 'opt', mark = 'P', recd_dt = now()
-        WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
-            SELECT MAX(recd_dt)
-            FROM st_intelligent_schema.optmz_cntr_mlss
-            WHERE flag = 'opt' AND mark = 'Y'
+        WITH t1 AS (
+        SELECT flag, open_stng_val, close_stng_val
+        FROM optmz_cntr_mlss
+        WHERE recd_dt = (SELECT MAX(recd_dt) FROM optmz_cntr_mlss WHERE mark = 'P')
+        ),
+        t2 AS (
+        SELECT flag
+        FROM optmz_cntr_mlss
+        WHERE recd_dt = (SELECT MAX(recd_dt) FROM optmz_cntr_mlss WHERE mark = 'M')
         )
+        INSERT INTO optmz_cntr_mlss (flag, recd_dt, mark, open_stng_val, close_stng_val, status)
+        SELECT
+        t2.flag, now(), 'P', t1.open_stng_val, t1.close_stng_val, null
+        FROM t1, t2
+        WHERE NOT EXISTS (
+        SELECT 1
+        FROM optmz_cntr_mlss
+        WHERE t1.flag = t2.flag
+        );
     </update>
 
     <select id="getOptiCntrDataPac" parameterType="hashMap" resultType="hashMap">
@@ -968,30 +970,31 @@
         limit 1
     </select>
     <insert id="postOptiCntrDataPac" parameterType="OptiCntrDataPacVo">
-        UPDATE st_intelligent_schema.optmz_cntr_pac
-        SET
-        flag = #{flag},
-        recd_dt = now(),
-        mark = #{mark},
-        fclt_knd = #{fclt_knd},
-        stng_val = #{stng_val},
-        status = NULL
-        WHERE stng_val IS NOT NULL
-        AND recd_dt = (
-            SELECT MAX(recd_dt)
-            FROM st_intelligent_schema.optmz_cntr_pac
-            WHERE stng_val IS NOT NULL
-        );
+        INSERT INTO st_intelligent_schema.optmz_cntr_pac
+        (flag, recd_dt, mark, fclt_knd, stng_val, status)
+        VALUES(#{flag}, now(), #{mark}, #{fclt_knd}, #{stng_val}, null)
     </insert>
 
     <update id="updateOptiCntrDataPac" parameterType="OptiCntrDataPacVo">
-        UPDATE st_intelligent_schema.optmz_cntr_pac
-        SET flag = 'opt', mark = 'P', recd_dt = now()
-        WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
-            SELECT MAX(recd_dt)
-            FROM st_intelligent_schema.optmz_cntr_pac
-            WHERE flag = 'opt' AND mark = 'Y'
+        WITH t1 AS (
+        SELECT flag, fclt_knd, stng_val
+        FROM optmz_cntr_pac
+        WHERE recd_dt = (SELECT MAX(recd_dt) FROM optmz_cntr_pac WHERE mark = 'P')
+        ),
+        t2 AS (
+        SELECT flag
+        FROM optmz_cntr_pac
+        WHERE recd_dt = (SELECT MAX(recd_dt) FROM optmz_cntr_pac WHERE mark = 'M')
         )
+        INSERT INTO optmz_cntr_pac (flag, recd_dt, mark, fclt_knd, stng_val, status)
+        SELECT
+        t2.flag, now(), 'P', t1.fclt_knd, t1.stng_val, null
+        FROM t1, t2
+        WHERE NOT EXISTS (
+        SELECT 1
+        FROM optmz_cntr_pac
+        WHERE t1.flag = t2.flag
+        );
     </update>
 
     <select id="getOptiCntrDataPsbr" parameterType="hashMap" resultType="hashMap">
@@ -1004,34 +1007,32 @@
     </select>
 
     <insert id="postOptiCntrDataPsbr" parameterType="OptiCntrDataPsbrVo">
-        UPDATE st_intelligent_schema.optmz_cntr_psbr
-        SET
-        flag = #{flag},
-        recd_dt = now(),
-        mark = #{mark},
-        m1002a_optmz= #{m1002a_optmz},
-        m1002b_optmz= #{m1002b_optmz},
-        pm1009a_optmz=#{pm1009a_optmz},
-        pm1009b_optmz= #{pm1009b_optmz},
-        status = NULL
-        WHERE m1002a_optmz IS NOT NULL
-        OR m1002b_optmz IS NOT NULL
-        AND recd_dt = (
-            SELECT MAX(recd_dt)
-            FROM st_intelligent_schema.optmz_cntr_psbr
-            WHERE m1002a_optmz IS NOT NULL
-            OR m1002b_optmz IS NOT NULL
-        );
+        INSERT INTO st_intelligent_schema.optmz_cntr_psbr
+        (flag, recd_dt, mark, m1002a_optmz, m1002b_optmz, pm1009a_optmz, pm1009b_optmz, status)
+        VALUES(#{flag}, now(), #{mark}, #{m1002a_optmz}, #{m1002b_optmz}, #{pm1009a_optmz}, #{pm1009b_optmz}, null);
+
     </insert>
 
     <update id="updateOptiCntrDataPsbr" parameterType="OptiCntrDataPsbrVo">
-        UPDATE st_intelligent_schema.optmz_cntr_psbr
-        SET flag = 'opt', mark = 'P', recd_dt = now()
-        WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
-            SELECT MAX(recd_dt)
-            FROM st_intelligent_schema.optmz_cntr_psbr
-            WHERE flag = 'opt' AND mark = 'Y'
+        WITH t1 AS (
+        SELECT flag, m1002a_optmz, m1002b_optmz, pm1009a_optmz, pm1009b_optmz
+        FROM optmz_cntr_psbr
+        WHERE recd_dt = (SELECT MAX(recd_dt) FROM optmz_cntr_psbr WHERE mark = 'P')
+        ),
+        t2 AS (
+        SELECT flag
+        FROM optmz_cntr_psbr
+        WHERE recd_dt = (SELECT MAX(recd_dt) FROM optmz_cntr_psbr WHERE mark = 'M')
         )
+        INSERT INTO optmz_cntr_psbr (flag, recd_dt, mark, m1002a_optmz, m1002b_optmz, pm1009a_optmz, pm1009b_optmz, status)
+        SELECT
+        t2.flag, now(), 'P', t1.m1002a_optmz, t1.m1002b_optmz, t1.pm1009a_optmz, t1.pm1009b_optmz, null
+        FROM t1, t2
+        WHERE NOT EXISTS (
+        SELECT 1
+        FROM optmz_cntr_psbr
+        WHERE t1.flag = t2.flag
+        );
     </update>
 
     <select id="getOptiCntrDataPump" parameterType="hashMap" resultType="hashMap">
@@ -1043,38 +1044,32 @@
         limit 1
     </select>
     <insert id="postOptiCntrDataPump" parameterType="OptiCntrDataPumpVo">
-        UPDATE st_intelligent_schema.optmz_cntr_pump
-        SET
-        flag = #{flag},
-        recd_dt = now(),
-        mark = #{mark},
-        m117a_ordr= #{m117a_ordr},
-        m117b_ordr= #{m117b_ordr},
-        m117c_ordr=#{m117c_ordr},
-        m118_ordr= #{m118_ordr},
-        h1_hz= #{h1_hz},
-        h2_hz= #{h2_hz},
-        h3_hz= #{h3_hz},
-        h4_hz= #{h4_hz},
-        h5_hz= #{h5_hz},
-        status = NULL
-        WHERE m117a_ordr IS NOT NULL
-        AND recd_dt = (
-            SELECT MAX(recd_dt)
-            FROM st_intelligent_schema.optmz_cntr_pump
-            WHERE m117a_ordr IS NOT NULL
-        );
+        INSERT INTO st_intelligent_schema.optmz_cntr_pump
+        (flag, recd_dt, mark, m117a_ordr, m117b_ordr, m117c_ordr, m118_ordr, h5_hz, h4_hz, h3_hz, h2_hz, h1_hz, status)
+        VALUES(#{flag}, now(), #{mark}, #{m117a_ordr}, #{m117b_ordr}, #{m117c_ordr}, #{m118_ordr}, #{h5_hz}, #{h4_hz}, #{h3_hz}, #{h2_hz}, #{h1_hz}, null)
     </insert>
 
 
     <update id="updateOptiCntrDataPump" parameterType="OptiCntrDataPumpVo">
-        UPDATE st_intelligent_schema.optmz_cntr_pump
-        SET flag = 'opt', mark = 'P', recd_dt = now()
-        WHERE flag = 'hmi' AND mark = 'O' AND recd_dt &lt;= (
-            SELECT MAX(recd_dt)
-            FROM st_intelligent_schema.optmz_cntr_pump
-            WHERE flag = 'opt' AND mark = 'Y'
+        WITH t1 AS (
+        SELECT flag, m117a_ordr, m117b_ordr, m117c_ordr, m118_ordr, h5_hz, h4_hz, h3_hz, h2_hz, h1_hz
+        FROM optmz_cntr_pump
+        WHERE recd_dt = (SELECT MAX(recd_dt) FROM optmz_cntr_pump WHERE mark = 'P')
+        ),
+        t2 AS (
+        SELECT flag
+        FROM optmz_cntr_pump
+        WHERE recd_dt = (SELECT MAX(recd_dt) FROM optmz_cntr_pump WHERE mark = 'M')
         )
+        INSERT INTO optmz_cntr_pump (flag, recd_dt, mark, m117a_ordr, m117b_ordr, m117c_ordr, m118_ordr, h5_hz, h4_hz, h3_hz, h2_hz, h1_hz, status)
+        SELECT
+        t2.flag, now(), 'P', t1.m117a_ordr, t1.m117b_ordr, t1.m117c_ordr, t1.m118_ordr, t1.h5_hz, t1.h4_hz, t1.h3_hz, t1.h2_hz, t1.h1_hz, null
+        FROM t1, t2
+        WHERE NOT EXISTS (
+        SELECT 1
+        FROM optmz_cntr_pump
+        WHERE t1.flag = t2.flag
+        );
     </update>
 
     <select id="getOptiCntrDataPumpOrdr" parameterType="hashMap" resultType="hashMap">
