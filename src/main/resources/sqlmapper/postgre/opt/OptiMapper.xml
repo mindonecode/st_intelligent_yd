@@ -900,9 +900,8 @@
     <insert id="postOptiCntrDataDenipho" parameterType="OptiCntrDataDeniphoVo">
         INSERT INTO st_intelligent_schema.optmz_cntr_denipho
         (flag, recd_dt, mark, fclt_knd, stng_val, status)
-        VALUES(#{flag}, now(), #{mark}, #{fclt_knd}, #{stng_val}, null)
+        VALUES(#{flag}, to_timestamp(now()::varchar, 'YYYY-MM-DD HH24:MI:SS'), #{mark}, #{fclt_knd}, #{stng_val}, null)
     </insert>
-
     <update id="updateOptiCntrDataDenipho" parameterType="OptiCntrDataDeniphoVo">
         WITH t1 AS (
         SELECT flag, fclt_knd, stng_val
@@ -916,7 +915,7 @@
         )
         INSERT INTO optmz_cntr_denipho (flag, recd_dt, mark, fclt_knd, stng_val, status)
         SELECT
-        t2.flag, now(), 'P', t1.fclt_knd, t1.stng_val, null
+        t2.flag, to_timestamp(now()::varchar, 'YYYY-MM-DD HH24:MI:SS'), 'P', t1.fclt_knd, t1.stng_val, null
         FROM t1, t2
         WHERE NOT EXISTS (
         SELECT 1
@@ -936,7 +935,7 @@
     <insert id="postOptiCntrDataMlss" parameterType="OptiCntrDataMlssVo">
         INSERT INTO st_intelligent_schema.optmz_cntr_mlss
         (flag, recd_dt, mark, open_stng_val, close_stng_val, status)
-        VALUES(#{flag}, now(), #{mark}, #{open_stng_val}, #{close_stng_val}, null);
+        VALUES(#{flag}, to_timestamp(now()::varchar, 'YYYY-MM-DD HH24:MI:SS'), #{mark}, #{open_stng_val}, #{close_stng_val}, null);
     </insert>
 
     <update id="updateOptiCntrDataMlss" parameterType="OptiCntrDataMlssVo">
@@ -952,7 +951,7 @@
         )
         INSERT INTO optmz_cntr_mlss (flag, recd_dt, mark, open_stng_val, close_stng_val, status)
         SELECT
-        t2.flag, now(), 'P', t1.open_stng_val, t1.close_stng_val, null
+        t2.flag, to_timestamp(now()::varchar, 'YYYY-MM-DD HH24:MI:SS'), 'P', t1.open_stng_val, t1.close_stng_val, null
         FROM t1, t2
         WHERE NOT EXISTS (
         SELECT 1
@@ -972,7 +971,7 @@
     <insert id="postOptiCntrDataPac" parameterType="OptiCntrDataPacVo">
         INSERT INTO st_intelligent_schema.optmz_cntr_pac
         (flag, recd_dt, mark, fclt_knd, stng_val, status)
-        VALUES(#{flag}, now(), #{mark}, #{fclt_knd}, #{stng_val}, null)
+        VALUES(#{flag}, to_timestamp(now()::varchar, 'YYYY-MM-DD HH24:MI:SS'), #{mark}, #{fclt_knd}, #{stng_val}, null)
     </insert>
 
     <update id="updateOptiCntrDataPac" parameterType="OptiCntrDataPacVo">
@@ -988,7 +987,7 @@
         )
         INSERT INTO optmz_cntr_pac (flag, recd_dt, mark, fclt_knd, stng_val, status)
         SELECT
-        t2.flag, now(), 'P', t1.fclt_knd, t1.stng_val, null
+        t2.flag, to_timestamp(now()::varchar, 'YYYY-MM-DD HH24:MI:SS'), 'P', t1.fclt_knd, t1.stng_val, null
         FROM t1, t2
         WHERE NOT EXISTS (
         SELECT 1
@@ -1009,7 +1008,7 @@
     <insert id="postOptiCntrDataPsbr" parameterType="OptiCntrDataPsbrVo">
         INSERT INTO st_intelligent_schema.optmz_cntr_psbr
         (flag, recd_dt, mark, m1002a_optmz, m1002b_optmz, pm1009a_optmz, pm1009b_optmz, status)
-        VALUES(#{flag}, now(), #{mark}, #{m1002a_optmz}, #{m1002b_optmz}, #{pm1009a_optmz}, #{pm1009b_optmz}, null);
+        VALUES(#{flag}, to_timestamp(now()::varchar, 'YYYY-MM-DD HH24:MI:SS'), #{mark}, #{m1002a_optmz}, #{m1002b_optmz}, #{pm1009a_optmz}, #{pm1009b_optmz}, null);
 
     </insert>
 
@@ -1026,7 +1025,7 @@
         )
         INSERT INTO optmz_cntr_psbr (flag, recd_dt, mark, m1002a_optmz, m1002b_optmz, pm1009a_optmz, pm1009b_optmz, status)
         SELECT
-        t2.flag, now(), 'P', t1.m1002a_optmz, t1.m1002b_optmz, t1.pm1009a_optmz, t1.pm1009b_optmz, null
+        t2.flag, to_timestamp(now()::varchar, 'YYYY-MM-DD HH24:MI:SS'), 'P', t1.m1002a_optmz, t1.m1002b_optmz, t1.pm1009a_optmz, t1.pm1009b_optmz, null
         FROM t1, t2
         WHERE NOT EXISTS (
         SELECT 1
@@ -1046,7 +1045,7 @@
     <insert id="postOptiCntrDataPump" parameterType="OptiCntrDataPumpVo">
         INSERT INTO st_intelligent_schema.optmz_cntr_pump
         (flag, recd_dt, mark, m117a_ordr, m117b_ordr, m117c_ordr, m118_ordr, h5_hz, h4_hz, h3_hz, h2_hz, h1_hz, status)
-        VALUES(#{flag}, now(), #{mark}, #{m117a_ordr}, #{m117b_ordr}, #{m117c_ordr}, #{m118_ordr}, #{h5_hz}, #{h4_hz}, #{h3_hz}, #{h2_hz}, #{h1_hz}, null);
+        VALUES(#{flag}, to_timestamp(now()::varchar, 'YYYY-MM-DD HH24:MI:SS'), #{mark}, #{m117a_ordr}, #{m117b_ordr}, #{m117c_ordr}, #{m118_ordr}, #{h5_hz}, #{h4_hz}, #{h3_hz}, #{h2_hz}, #{h1_hz}, null);
 
     </insert>
 
@@ -1071,7 +1070,7 @@
         )
         INSERT INTO optmz_cntr_pump (flag, recd_dt, mark, m117a_ordr, m117b_ordr, m117c_ordr, m118_ordr, h5_hz, h4_hz, h3_hz, h2_hz, h1_hz, status)
         SELECT
-        t2.flag, now(), 'P', t1.m117a_ordr, t1.m117b_ordr, t1.m117c_ordr, t1.m118_ordr, t1.h5_hz, t1.h4_hz, t1.h3_hz, t1.h2_hz, t1.h1_hz, null
+        t2.flag, to_timestamp(now()::varchar, 'YYYY-MM-DD HH24:MI:SS'), 'P', t1.m117a_ordr, t1.m117b_ordr, t1.m117c_ordr, t1.m118_ordr, t1.h5_hz, t1.h4_hz, t1.h3_hz, t1.h2_hz, t1.h1_hz, null
         FROM t1, t2
         WHERE NOT EXISTS (
         SELECT 1
