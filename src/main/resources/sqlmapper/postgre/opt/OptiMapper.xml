@@ -893,7 +893,7 @@
         select *
         from optmz_cntr_denipho
         where stng_val IS NOT NULL
-        and (status != 'Y' OR status IS NULL)
+        and (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
@@ -928,7 +928,7 @@
         select *
         from optmz_cntr_mlss
         where open_stng_val IS NOT NULL
-        and (status != 'Y' OR status IS NULL)
+        and (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
@@ -964,7 +964,7 @@
         select *
         from optmz_cntr_pac
         where stng_val IS NOT NULL
-        and (status != 'Y' OR status IS NULL)
+        and (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
@@ -1000,7 +1000,7 @@
         select *
         from optmz_cntr_psbr
         where m1002a_optmz IS NOT NULL
-        and (status != 'Y' OR status IS NULL)
+        and (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
@@ -1038,7 +1038,7 @@
         select *
         from optmz_cntr_pump
         where m117a_ordr IS NOT NULL
-        and (status != 'Y' OR status IS NULL)
+        and (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
