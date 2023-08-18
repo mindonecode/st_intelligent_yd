@@ -892,8 +892,7 @@
     <select id="getOptiCntrDataDenipho" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_denipho
-        where stng_val IS NOT NULL
-        and (status != 'N' OR status IS NULL)
+        where (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
@@ -927,8 +926,7 @@
     <select id="getOptiCntrDataMlss" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_mlss
-        where open_stng_val IS NOT NULL
-        and (status != 'N' OR status IS NULL)
+        where (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
@@ -963,8 +961,7 @@
     <select id="getOptiCntrDataPac" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_pac
-        where stng_val IS NOT NULL
-        and (status != 'N' OR status IS NULL)
+        where (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
@@ -999,8 +996,7 @@
     <select id="getOptiCntrDataPsbr" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_psbr
-        where m1002a_optmz IS NOT NULL
-        and (status != 'N' OR status IS NULL)
+        where (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
@@ -1037,8 +1033,7 @@
     <select id="getOptiCntrDataPump" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_pump
-        where m117a_ordr IS NOT NULL
-        and (status != 'N' OR status IS NULL)
+        where (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
