@@ -1089,4 +1089,11 @@
         (select m405b_ao_hzs01 from st_intelligent_schema.prcs_anly_stng_tag_clct where flag='cur' order by recd_dt desc limit 1 )
         ) as pastdenipho
     </select>
+
+    <select id="getOptiPumpStdData" parameterType="hashMap" resultType="hashMap">
+        SELECT CAST(replace(replace(split_part(optmz_time, ',' ,2), '[','' ), ']','' ) AS float ) as pump_val
+        FROM st_intelligent_schema.optmz_strt_time
+        where flag ='low_infl'
+    </select>
+
 </mapper>

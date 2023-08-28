@@ -384,5 +384,14 @@ public class OptiController extends BaseController {
 	public ResponseObject<List<Map<String, Object>>> getOptiCntrDataPastDenipho(){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrDataPastDenipho());
 	}
+
+	@ApiOperation(
+			value = "지능화 제어 Pump 최적화 기준 값",
+			notes = "flag ='low_infl' 1개 데이터 가져옴"
+	)
+	@GetMapping("/getOptiPumpStdData")
+	public ResponseObject<List<Map<String, Object>>> getOptiPumpStdData(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiPumpStdData());
+	}
 }
 

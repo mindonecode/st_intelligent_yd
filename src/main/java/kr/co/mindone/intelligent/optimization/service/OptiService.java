@@ -380,4 +380,7 @@ public class OptiService extends BaseService {
 	public List<Map<String,Object>> getOptiCntrDataPastDenipho() {
 		return optiMapper.getOptiCntrDataPastDenipho();
 	}
+	public List<Map<String,Object>> getOptiPumpStdData() {
+		return optiMapper.getOptiPumpStdData();
+	}
 }
