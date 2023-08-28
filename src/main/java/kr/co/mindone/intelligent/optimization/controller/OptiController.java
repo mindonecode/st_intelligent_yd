@@ -376,5 +376,13 @@ public class OptiController extends BaseController {
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrDataPumpOrdr());
 	}
 
+	@ApiOperation(
+			value = "지능화 제어 DeNipho 직전 값",
+			notes = "제일 최근의 1개 데이터 가져옴"
+	)
+	@GetMapping("/getOptiCntrDataPastDenipho")
+	public ResponseObject<List<Map<String, Object>>> getOptiCntrDataPastDenipho(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiCntrDataPastDenipho());
+	}
 }
 

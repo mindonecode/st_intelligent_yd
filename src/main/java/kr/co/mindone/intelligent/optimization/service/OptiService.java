@@ -377,4 +377,7 @@ public class OptiService extends BaseService {
 	public List<Map<String,Object>> getOptiCntrDataPumpOrdr() {
 		return optiMapper.getOptiCntrDataPumpOrdr();
 	}
+	public List<Map<String,Object>> getOptiCntrDataPastDenipho() {
+		return optiMapper.getOptiCntrDataPastDenipho();
+	}
 }
