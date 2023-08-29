@@ -892,7 +892,15 @@
     <select id="getOptiCntrDataDenipho" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_denipho
+        where mark = 'Y'
+        order by recd_dt desc
+        limit 1
+    </select>
+    <select id="getOptiDeniphoSettingData" parameterType="hashMap" resultType="hashMap">
+        select *
+        from optmz_cntr_denipho
         where (status != 'N' OR status IS NULL)
+        and mark = 'R'
         order by recd_dt desc
         limit 1
     </select>
@@ -1033,7 +1041,15 @@
     <select id="getOptiCntrDataPump" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_pump
+        where mark = 'Y'
+        order by recd_dt desc
+        limit 1
+    </select>
+    <select id="getOptiPumpSettingData" parameterType="hashMap" resultType="hashMap">
+        select *
+        from optmz_cntr_pump
         where (status != 'N' OR status IS NULL)
+        and mark = 'R'
         order by recd_dt desc
         limit 1
     </select>

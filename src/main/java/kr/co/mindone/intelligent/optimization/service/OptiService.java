@@ -383,4 +383,10 @@ public class OptiService extends BaseService {
 	public List<Map<String,Object>> getOptiPumpStdData() {
 		return optiMapper.getOptiPumpStdData();
 	}
+	public List<Map<String,Object>> getOptiDeniphoSettingData() {
+		return optiMapper.getOptiDeniphoSettingData();
+	}
+	public List<Map<String,Object>> getOptiPumpSettingData() {
+		return optiMapper.getOptiPumpSettingData();
+	}
 }
