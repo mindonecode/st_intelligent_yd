@@ -29,7 +29,7 @@ public class AlarmVo {
     @ApiModelProperty(value = "처리 유무")
     public String action_flag;
     @ApiModelProperty(value = "알람ID")
-    public String alarm_id;
+    public int alarm_id;
     @ApiModelProperty(value = "알람수량")
     public String alarm_count;
 
