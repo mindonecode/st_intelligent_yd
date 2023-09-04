@@ -1101,10 +1101,13 @@
     </select>
 
     <select id="getOptiCntrDataPastDenipho" parameterType="hashMap" resultType="hashMap">
-        select greatest (
-        (select m405a_ao_hzs01 from st_intelligent_schema.prcs_anly_stng_tag_clct where flag='cur' order by recd_dt desc limit 1 ),
-        (select m405b_ao_hzs01 from st_intelligent_schema.prcs_anly_stng_tag_clct where flag='cur' order by recd_dt desc limit 1 )
-        ) as pastdenipho
+        select
+        case
+        when (select m405a_di_ru from st_intelligent_schema.prcs_anly_stng_tag_clct where flag='cur' order by recd_dt desc limit 1) = 1 then
+        (select m405a_ao_hzs01 from st_intelligent_schema.prcs_anly_stng_tag_clct where flag='cur' and m405a_ao_hzs01 > 0 order by recd_dt desc limit 1)
+        when (select m405b_di_ru from st_intelligent_schema.prcs_anly_stng_tag_clct where flag='cur' order by recd_dt desc limit 1) = 1 then
+        (select m405b_ao_hzs01 from st_intelligent_schema.prcs_anly_stng_tag_clct where flag='cur' and m405a_ao_hzs01 > 0 order by recd_dt desc limit 1)
+        end as pastdenipho
     </select>
 
     <select id="getOptiPumpStdData" parameterType="hashMap" resultType="hashMap">
