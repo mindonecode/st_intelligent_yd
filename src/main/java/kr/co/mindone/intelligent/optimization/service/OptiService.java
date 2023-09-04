@@ -389,4 +389,7 @@ public class OptiService extends BaseService {
 	public List<Map<String,Object>> getOptiPumpSettingData() {
 		return optiMapper.getOptiPumpSettingData();
 	}
+	public List<Map<String,Object>> getOptiDeniphoUseFclty() {
+		return optiMapper.getOptiDeniphoUseFclty();
+	}
 }

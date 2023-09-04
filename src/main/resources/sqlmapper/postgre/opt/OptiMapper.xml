@@ -1116,4 +1116,18 @@
         where flag ='low_infl'
     </select>
 
+    <select id="getOptiDeniphoUseFclty" parameterType="hashMap" resultType="hashMap">
+        SELECT
+        CASE
+        WHEN m405b_di_ru = 1 THEN 'm405b_di_ru'
+        WHEN m405a_di_ru = 1 THEN 'm405a_di_ru'
+        WHEN m405c_di_ru = 1 THEN 'm405c_di_ru'
+        ELSE 'None'
+        END AS result_column
+        FROM st_intelligent_schema.prcs_anly_stng_tag_clct
+        WHERE (m405b_di_ru = 1 OR m405a_di_ru = 1 OR m405c_di_ru = 1)
+        ORDER by recd_dt DESC
+        LIMIT 1;
+    </select>
+
 </mapper>

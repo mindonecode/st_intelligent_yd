@@ -411,5 +411,14 @@ public class OptiController extends BaseController {
 	public ResponseObject<List<Map<String, Object>>> getOptiPumpSettingData(){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiPumpSettingData());
 	}
+
+	@ApiOperation(
+			value = "지능화 제어 동작중인 Denipho 시설명",
+			notes = "값이 1인 최근 1개 데이터 가져옴"
+	)
+	@GetMapping("/getOptiDeniphoUseFclty")
+	public ResponseObject<List<Map<String, Object>>> getOptiDeniphoUseFclty(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiDeniphoUseFclty());
+	}
 }
 
