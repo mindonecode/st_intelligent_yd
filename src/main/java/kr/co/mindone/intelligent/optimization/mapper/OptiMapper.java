@@ -119,6 +119,7 @@ public interface OptiMapper {
 	List<Map<String, Object>> getOptiPumpStdData();
 	List<Map<String, Object>> getOptiDeniphoSettingData();
 	List<Map<String, Object>> getOptiPumpSettingData();
+	List<Map<String, Object>> getOptiDeniphoUseFclty();
 
 
 }
