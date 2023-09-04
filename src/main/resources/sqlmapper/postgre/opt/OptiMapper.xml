@@ -892,7 +892,7 @@
     <select id="getOptiCntrDataDenipho" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_denipho
-        where mark = 'Y'
+        where (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
@@ -1041,7 +1041,7 @@
     <select id="getOptiCntrDataPump" parameterType="hashMap" resultType="hashMap">
         select *
         from optmz_cntr_pump
-        where mark = 'Y'
+        where (status != 'N' OR status IS NULL)
         order by recd_dt desc
         limit 1
     </select>
