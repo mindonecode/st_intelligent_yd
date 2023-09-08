@@ -392,4 +392,8 @@ public class OptiService extends BaseService {
 	public List<Map<String,Object>> getOptiDeniphoUseFclty() {
 		return optiMapper.getOptiDeniphoUseFclty();
 	}
+
+	public List<Map<String,Object>> getThirtyMinuteMoveAvg() {
+		return optiMapper.getThirtyMinuteMoveAvg();
+	}
 }
