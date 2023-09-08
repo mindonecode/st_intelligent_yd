@@ -1128,5 +1128,11 @@
         ORDER by recd_dt DESC
         LIMIT 1;
     </select>
+    
+    <select id="getThirtyMinuteMoveAvg" parameterType="hashMap" resultType="hashMap">
+        select avg(fi102_ai_fl) from st_intelligent_schema.infl_vol_tag_clct
+        where recd_dt between to_timestamp((now() - interval '31 minute')::varchar, 'YYYY-MM-DD HH24:MI:SS') and now()
+        and flag='cur'
+    </select>
 
 </mapper>

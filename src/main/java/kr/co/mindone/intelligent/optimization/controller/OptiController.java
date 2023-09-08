@@ -420,5 +420,15 @@ public class OptiController extends BaseController {
 	public ResponseObject<List<Map<String, Object>>> getOptiDeniphoUseFclty(){
 		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getOptiDeniphoUseFclty());
 	}
+
+	@ApiOperation(
+			value = "유입펌프 30분 이동평균",
+			notes = "1개 데이터 가져옴"
+	)
+	@GetMapping("/getThirtyMinuteMoveAvg")
+	public ResponseObject<List<Map<String, Object>>> getThirtyMinuteMoveAvg(){
+		return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, optiService.getThirtyMinuteMoveAvg());
+	}
+
 }
 

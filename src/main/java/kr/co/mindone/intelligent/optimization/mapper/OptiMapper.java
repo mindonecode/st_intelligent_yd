@@ -122,4 +122,5 @@ public interface OptiMapper {
 	List<Map<String, Object>> getOptiDeniphoUseFclty();
 
 
+	List<Map<String, Object>> getThirtyMinuteMoveAvg();
 }
