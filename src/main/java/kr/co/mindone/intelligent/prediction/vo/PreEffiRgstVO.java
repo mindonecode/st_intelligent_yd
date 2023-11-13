@@ -43,4 +43,25 @@ public class PreEffiRgstVO {
     @ApiModelProperty(value = "등록일시")    public Date regt_dt;
     @ApiModelProperty(value = "수정계정")    public String updt_id;
     @ApiModelProperty(value = "수정일시")    public Date updt_dt;
+    public double gtcb_purity_infwtr_bod;
+    public double last_eflec_bod;
+    public double frst_inflow_dnsty_bod;
+    public double denipho_inflow_dnsty_bod;
+    public double denipho_inflow_dnsty_toc;
+    public double denipho_inflow_dnsty_ss;
+    public double denipho_inflow_dnsty_tn;
+    public double denipho_inflow_dnsty_tp;
+    public double last_trt_wt_dnsty_bod;
+    public double psbr_inflow_dnsty_bod;
+    public double psbr_eflec_dnsty_bod;
+    public double tpfct_inflow_dnsty_bod;
+    public double tpfct_inflow_dnsty_toc;
+    public double tpfct_inflow_dnsty_ss;
+    public double tpfct_inflow_dnsty_tn;
+    public double tpfct_inflow_dnsty_tp;
+    public double tpfct_eflec_dnsty_bod;
+    public double tpfct_eflec_dnsty_toc;
+    public double tpfct_eflec_dnsty_ss;
+    public double tpfct_eflec_dnsty_tn;
+    public double tpfct_eflec_dnsty_tp;
 }

@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.*;
@@ -197,26 +198,47 @@ public class PreRgstDataService extends BaseService {
         HashMap<String, Integer> map1 = new HashMap<>();
         HashMap<String, Integer> map2 = new HashMap<>();
         map1.put(UPDATE_TIME, 0);
+        map1.put("gtcb_purity_infwtr_bod", 6);
         map1.put("pr_inf_concn_toc", 7);
         map1.put("pr_inf_concn_ss", 8);
         map1.put("pr_inf_concn_tn", 9);
         map1.put("pr_inf_concn_tp", 10);
+        map1.put("frst_inflow_dnsty_bod", 17);
         map1.put("init_inf_incom_concn_toc", 18);
         map1.put("init_inf_incom_concn_ss", 19);
         map1.put("init_inf_incom_concn_tn", 20);
         map1.put("init_inf_incom_concn_tp", 21);
+        map1.put("denipho_inflow_dnsty_bod", 31);
+        map1.put("denipho_inflow_dnsty_toc", 32);
+        map1.put("denipho_inflow_dnsty_ss", 33);
+        map1.put("denipho_inflow_dnsty_tn", 34);
+        map1.put("denipho_inflow_dnsty_tp", 35);
+        map1.put("last_trt_wt_dnsty_bod", 39);
         map1.put("chong_treat_concn_toc", 40);
         map1.put("chong_treat_concn_ss", 41);
         map1.put("chong_treat_concn_tn", 42);
         map1.put("chong_treat_concn_tp", 43);
+        map1.put("psbr_inflow_dnsty_bod", 53);
         map1.put("psbr_incom_concn_toc", 54);
         map1.put("psbr_incom_concn_ss", 55);
         map1.put("psbr_incom_concn_tn", 56);
         map1.put("psbr_incom_concn_tp", 57);
+        map1.put("psbr_eflec_dnsty_bod", 61);
         map1.put("psbr_outcom_concn_toc", 62);
         map1.put("psbr_outcom_concn_ss", 63);
         map1.put("psbr_outcom_concn_tn", 64);
         map1.put("psbr_outcom_concn_tp", 65);
+        map1.put("tpfct_inflow_dnsty_bod",75);
+        map1.put("tpfct_inflow_dnsty_toc",76);
+        map1.put("tpfct_inflow_dnsty_ss",77);
+        map1.put("tpfct_inflow_dnsty_tn",78);
+        map1.put("tpfct_inflow_dnsty_tp",79);
+        map1.put("tpfct_eflec_dnsty_tp",83);
+        map1.put("tpfct_eflec_dnsty_tn",84);
+        map1.put("tpfct_eflec_dnsty_ss",85);
+        map1.put("tpfct_eflec_dnsty_toc",86);
+        map1.put("tpfct_eflec_dnsty_bod",87);
+        map1.put("last_eflec_bod", 97);
         map1.put("fnl_efl_concn_toc", 98);
         map1.put("fnl_efl_concn_ss", 99);
         map1.put("fnl_efl_concn_tn", 100);
@@ -1020,5 +1042,8 @@ public class PreRgstDataService extends BaseService {
 
     public List<Map<String, Object>> getGsChartData(String selectDate, String type) {
         return preRgstDataMapper.getGsChartData(selectDate, type);
+    }
+    public List<Map<String, Object>> getProcsMntrgPrcsEfcData(String selectDate) {
+        return preRgstDataMapper.getProcsMntrgPrcsEfcData(selectDate);
     }
 }
