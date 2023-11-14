@@ -274,4 +274,9 @@ public class PreController extends BaseController {
         return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getProcsMntrgPrcsEfcData(selectDate));
     }
 
+    @GetMapping("/getOneDayFluxData/{selectDate}")
+    public ResponseObject<List<Map<String, Object>>> getOneDayFluxData(@PathVariable String selectDate){
+        return makeSuccessObj(ResponseMessage.SELECT_SUCCESS, preRgstDataService.getOneDayFluxData(selectDate));
+    }
+
 }

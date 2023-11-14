@@ -1046,4 +1046,7 @@ public class PreRgstDataService extends BaseService {
     public List<Map<String, Object>> getProcsMntrgPrcsEfcData(String selectDate) {
         return preRgstDataMapper.getProcsMntrgPrcsEfcData(selectDate);
     }
+    public List<Map<String, Object>> getOneDayFluxData(String selectDate) {
+        return preRgstDataMapper.getOneDayFluxData(selectDate);
+    }
 }

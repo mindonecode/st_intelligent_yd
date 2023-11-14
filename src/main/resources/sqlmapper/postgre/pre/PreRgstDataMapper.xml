@@ -1782,6 +1782,27 @@
 	<select id="getProcsMntrgPrcsEfcData" resultType="hashMap" parameterType="String">
 		SELECT *
 		FROM procs_mntrg_prcs_efc
-		WHERE recd_dt = to_timestamp(#{selectDate}, 'yyyy-mm-dd')::timestamp;
+		WHERE recd_dt = to_timestamp(#{selectDate}, 'yyyy-mm-dd')
 	</select>
+	<select id="getOneDayFluxData" resultType="hashMap" parameterType="String">
+		SELECT
+		SUM(ivtc.fi102_ai_fl)/1440*24 as fi102_ai_fl,
+		SUM(ivtc.fi301_ai_fl)/1440*24 as fi301_ai_fl,
+		SUM(ivtc.fi201_ai_fl)/1440*24 as fi201_ai_fl,
+		SUM(ivtc.fi601_ai_fl)/1440*24 as fi601_ai_fl,
+		SUM(fstt.fi1002_ai_fl)/1440*24 as fi1002_ai_fl,
+		SUM(fstt.fi502_ai_fl)/1440*24 as fi502_ai_fl,
+		SUM(pivpd.pfi1001_ai_fl)/1440*24 as pfi1001_ai_fl
+		FROM
+		infl_vol_tag_clct ivtc
+		inner JOIN frst_sdmt_tank_tag_clct fstt ON ivtc.recd_dt = fstt.recd_dt
+		inner JOIN pac_inpt_vol_predict_data pivpd ON ivtc.recd_dt = pivpd.recd_dt
+		WHERE
+		ivtc.recd_dt &gt;= to_timestamp(#{selectDate}, 'yyyy-mm-dd')
+		AND ivtc.recd_dt &lt;= to_timestamp(concat(#{selectDate}, ' ', '23:59:59.999'), 'yyyy-mm-dd hh24:mi:ss.ms')
+		AND ivtc.flag = 'cur'
+		AND fstt.flag = 'cur'
+		AND pivpd.flag = 'cur';
+	</select>
+
 </mapper>
