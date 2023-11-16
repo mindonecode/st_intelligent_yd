@@ -64,4 +64,6 @@ public interface PreRgstDataMapper {
     Map<String, Object> getDeniphoAirCalCurData(String date);
 
     void updateGsCalCurData(List<Map<String, Object>> update);
+    List<Map<String, Object>> getProcsMntrgPrcsEfcData(String selectDate);
+    List<Map<String, Object>> getOneDayFluxData(String selectDate);
 }
