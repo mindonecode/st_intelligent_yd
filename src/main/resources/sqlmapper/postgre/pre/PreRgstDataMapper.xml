@@ -1785,7 +1785,7 @@
 	<select id="getProcsMntrgPrcsEfcData" resultType="hashMap" parameterType="String">
 		SELECT *
 		FROM procs_mntrg_prcs_efc
-		WHERE recd_dt &lt;= to_timestamp(#{selectDate}, 'yyyy-mm-dd')
+		WHERE recd_dt = to_timestamp(#{selectDate}, 'yyyy-mm-dd')
 		ORDER BY recd_dt DESC
 		LIMIT 1;
 	</select>
