@@ -1408,6 +1408,7 @@
 			ec_slg_vol	,
 			psbr_inflow_swge_vol	,
 			psbr_trt_wt_dscamt	,
+			tpfct_inflow_swge_vol,
 			reg_id	,
 			reg_dt	,
 			updt_id	,
@@ -1423,6 +1424,7 @@
 			#{item.exce_slud_amount},
 			#{item.psbr_incom_amount},
 			#{item.psbr_treat_amount},
+			#{item.tpfct_inflow_swge_vol},
 			'admin',
 			now(),
 			null,
@@ -1438,6 +1440,7 @@
 			ec_slg_vol = #{item.exce_slud_amount},
 			psbr_inflow_swge_vol = #{item.psbr_incom_amount},
 			psbr_trt_wt_dscamt = #{item.psbr_treat_amount},
+			tpfct_inflow_swge_vol = #{item.tpfct_inflow_swge_vol},
 			updt_id = 'admin',
 			updt_dt = now()
 		</foreach>
@@ -1789,7 +1792,7 @@
 		SUM(ivtc.fi102_ai_fl)/1440*24 as fi102_ai_fl,
 		SUM(ivtc.fi301_ai_fl)/1440*24 as fi301_ai_fl,
 		SUM(ivtc.fi201_ai_fl)/1440*24 as fi201_ai_fl,
-		SUM(ivtc.fi601_ai_fl)/1440*24 as fi601_ai_fl,
+		SUM(ivtc.fi701_ai_fl)/1440*24 as fi701_ai_fl,
 		SUM(fstt.fi1002_ai_fl)/1440*24 as fi1002_ai_fl,
 		SUM(fstt.fi502_ai_fl)/1440*24 as fi502_ai_fl,
 		SUM(pivpd.pfi1001_ai_fl)/1440*24 as pfi1001_ai_fl
@@ -1804,5 +1807,4 @@
 		AND fstt.flag = 'cur'
 		AND pivpd.flag = 'cur';
 	</select>
-
 </mapper>

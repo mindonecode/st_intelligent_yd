@@ -252,6 +252,7 @@ public class PreRgstDataService extends BaseService {
         map2.put("exce_slud_amount", 18);
         map2.put("psbr_incom_amount", 8);
         map2.put("psbr_treat_amount", 9);
+        map2.put("tpfct_inflow_swge_vol", 10);
         List<Date> expList1 = new ArrayList<>();
         List<Date> expList2 = new ArrayList<>();
         List<PreEffiRgstVO> list1 = poiExcelParserEffi.insertSheetData(PreEffiRgstVO.class, workbook.getSheetAt(0), map1, 3, expList1);

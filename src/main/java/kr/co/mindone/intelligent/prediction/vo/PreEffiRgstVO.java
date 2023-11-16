@@ -64,4 +64,5 @@ public class PreEffiRgstVO {
     public double tpfct_eflec_dnsty_ss;
     public double tpfct_eflec_dnsty_tn;
     public double tpfct_eflec_dnsty_tp;
+    public double tpfct_inflow_swge_vol;
 }
