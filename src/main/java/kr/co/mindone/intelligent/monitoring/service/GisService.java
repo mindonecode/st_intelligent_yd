@@ -115,7 +115,8 @@ public class GisService extends BaseService {
     }
 
     private void runWindowCmdProcess() throws IOException, InterruptedException {
-        ProcessBuilder builder = new ProcessBuilder("cmd.exe", "/c", "cd \"C:\\giscmd\" && runswmm.exe yd.inp yd.rpt");
+//        ProcessBuilder builder = new ProcessBuilder("cmd.exe", "/c", "cd \"C:\\giscmd\" && runswmm.exe yd.inp yd.rpt");
+        ProcessBuilder builder = new ProcessBuilder("python", "/giscmd/yd.py");
         builder.redirectErrorStream(true);
         Process process = null;
         BufferedReader reader = null;
